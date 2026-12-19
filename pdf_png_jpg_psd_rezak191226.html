@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конвертер PDF в PNG / JPG / PSD (с сохранением размера и DPI)</title>
+  <!-- Подключаем проверенные UMD-скрипты через CDN (работает и по file://) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --bg: #111317;
+      --surface: #181b21;
+      --surface-elevated: #20242c;
+      --border: #2c313c;
+      --border-strong: #3d4452;
+      --text: #e6e9ef;
+      --text-muted: #959eab;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --success-border: rgba(16, 185, 129, 0.3);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.3);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.3);
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+      flex: 1;
+    }
+
+    /* Шапка */
+    header {
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .badge-local {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    /* Уведомления */
+    .alert {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .alert-info {
+      background: var(--primary-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+
+    /* Зона загрузки */
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      color: var(--primary);
+    }
+
+    .dropzone-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .dropzone-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+      line-height: 1.25;
+      min-height: 36px;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #2a303b;
+      border-color: #4b5563;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      min-height: 30px;
+    }
+
+    /* Карточка загруженного файла */
+    .file-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .file-name {
+      font-size: 1rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .file-stats {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 2px;
+    }
+
+    /* Сегментный переключатель формата PNG / JPG / PSD */
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .format-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .format-option {
+      position: relative;
+    }
+
+    .format-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .format-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .format-option label span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .format-option input:checked + label {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .format-option label:hover {
+      color: var(--text);
+      background: var(--surface-elevated);
+    }
+
+    .format-option input:checked + label:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .format-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+    }
+
+    .format-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Поля и сетки */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input-text,
+    .input-num {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-text:focus,
+    .input-num:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .input-num-inline {
+      width: 96px;
+      display: inline-block;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    .field-hint code {
+      font-family: var(--mono);
+      background: var(--bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: #93c5fd;
+    }
+
+    /* Чекбоксы и радио */
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .res-mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .res-mode-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: border-color 0.15s;
+    }
+
+    .res-mode-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .res-mode-item input {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .res-subpanel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .slider-val {
+      font-family: var(--mono);
+      font-weight: 700;
+      min-width: 44px;
+      text-align: right;
+    }
+
+    /* Панель действий и прогресса */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .progress-wrap {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-wrap.show {
+      display: block;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.15s ease;
+    }
+
+    /* Таблица страниц */
+    .table-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .table-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .selected-count {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cb-cell {
+      width: 34px;
+    }
+
+    .page-num {
+      font-weight: 600;
+    }
+
+    .out-filename {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .sub-line {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .pill-vector {
+      display: inline-block;
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .pill-warn {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      margin-top: 3px;
+    }
+
+    @media (max-width: 780px) {
+      .table-wrap {
+        overflow-x: visible;
+      }
+
+      table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 12px;
+        margin-bottom: 10px;
+        background: var(--surface-elevated);
+      }
+
+      td {
+        border-bottom: none;
+        padding: 4px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      td::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      td.cb-cell {
+        width: 100%;
+        justify-content: flex-start;
+        padding-bottom: 8px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      td.cb-cell::before {
+        content: "Выбрать страницу";
+        order: 2;
+      }
+
+      td.td-right {
+        text-align: right;
+      }
+
+      td.td-action {
+        padding-top: 8px;
+        margin-top: 6px;
+        border-top: 1px solid var(--border);
+        justify-content: stretch;
+      }
+
+      td.td-action::before {
+        display: none;
+      }
+
+      td.td-action .btn {
+        width: 100%;
+      }
+    }
+
+    /* Справка */
+    details.help-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    details.help-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+
+    details.help-box ul {
+      margin: 10px 0 4px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    details.help-box strong {
+      color: var(--text);
+    }
+
+    details.help-box code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #93c5fd;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Конвертер PDF в PNG / JPG / PSD (с сохранением размера и DPI)</h1>
+        <p class="subtitle">Локальная обработка в браузере без отправки файлов в сеть — точные размеры, родное разрешение и бинарные метаданные DPI.</p>
+      </div>
+      <div class="badge-local">100% локально · Без сервера</div>
+    </header>
+
+    <!-- Сообщение об ошибках загрузки CDN библиотек -->
+    <div id="libAlert" class="alert alert-error" role="alert"></div>
+    <div id="statusAlert" class="alert" role="status"></div>
+
+    <!-- Зона загрузки PDF -->
+    <section id="uploadSection" class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Загрузить PDF файл">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <path d="M12 18v-6"></path>
+          <path d="M9 15l3-3 3 3"></path>
+        </svg>
+        <div class="dropzone-title">Перетащите PDF-файл сюда или нажмите для выбора</div>
+        <div class="dropzone-sub">Автоматический расчёт родного DPI встроенных изображений через pdf-lib</div>
+        <button type="button" id="pickFileBtn" class="btn btn-primary">Выбрать PDF</button>
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" class="hidden">
+      </div>
+    </section>
+
+    <!-- Рабочая область -->
+    <div id="workspace" class="hidden">
+      <!-- Информация о файле -->
+      <section class="card">
+        <div class="file-summary">
+          <div>
+            <div id="sourceFileName" class="file-name"></div>
+            <div class="file-stats">
+              <span id="sourceFileSize"></span>
+              <span id="sourcePageCount"></span>
+            </div>
+          </div>
+          <button type="button" id="resetBtn" class="btn">Загрузить другой PDF</button>
+        </div>
+      </section>
+
+      <!-- Формат и настройки разрешения -->
+      <section class="card">
+        <div class="section-label">Формат вывода</div>
+        <div class="format-switcher" role="radiogroup" aria-label="Формат вывода">
+          <div class="format-option">
+            <input type="radio" id="fmtPng" name="outputFormat" value="png" checked>
+            <label for="fmtPng">PNG<span>без потерь · pHYs DPI</span></label>
+          </div>
+          <div class="format-option">
+            <input type="radio" id="fmtJpg" name="outputFormat" value="jpg">
+            <label for="fmtJpg">JPG<span>компактный · JFIF DPI</span></label>
+          </div>
+          <div class="format-option">
+            <input type="radio" id="fmtPsd" name="outputFormat" value="psd">
+            <label for="fmtPsd">PSD<span>RGB 8-bit · 8BIM 0x03ED</span></label>
+          </div>
+        </div>
+
+        <!-- Динамические настройки PNG -->
+        <div id="panelPng" class="format-panel">
+          <label class="checkbox-label">
+            <input type="checkbox" id="pngWhiteBg" checked>
+            <span>Белый фон (если выключено — прозрачный фон)</span>
+          </label>
+          <div class="format-hint">В файл записывается бинарный чанк <code>pHYs</code> с точным DPI (пикселей на метр).</div>
+        </div>
+
+        <!-- Динамические настройки JPG -->
+        <div id="panelJpg" class="format-panel hidden">
+          <div class="slider-row">
+            <label for="jpgQuality" style="font-weight: 600; white-space: nowrap;">Качество JPG:</label>
+            <input type="range" id="jpgQuality" min="60" max="100" step="1" value="95">
+            <span id="jpgQualityVal" class="slider-val">95%</span>
+          </div>
+          <div class="format-hint">В заголовок <code>JFIF APP0</code> записывается точный DPI (dots per inch). Фон всегда белый.</div>
+        </div>
+
+        <!-- Динамические настройки PSD -->
+        <div id="panelPsd" class="format-panel hidden">
+          <label class="checkbox-label">
+            <input type="checkbox" id="psdRle" checked>
+            <span>Сжатие PackBits RLE (без потерь)</span>
+          </label>
+          <div class="format-hint">
+            Генерируется стандартный 8-битный RGB PSD (один сведённый слой) с блоком <code>ResolutionInfo (0x03ED / 8BIM)</code>, сохраняющим точные пиксели, DPI и размер в сантиметрах. Открывается в Photoshop, Photopea, GIMP, Affinity.
+          </div>
+        </div>
+      </section>
+
+      <!-- Настройки разрешения, диапазона и имени -->
+      <section class="card">
+        <div class="grid-2">
+          <!-- Левая колонка: Разрешение -->
+          <div>
+            <div class="section-label">Разрешение (DPI / размер)</div>
+            <div class="res-mode-list">
+              <label class="res-mode-item active" id="modeAutoLabel">
+                <input type="radio" name="resMode" value="auto" checked>
+                <span><strong>Авто</strong> — родное DPI изображений (или по умолчанию для вектора)</span>
+              </label>
+              <label class="res-mode-item" id="modeFixedDpiLabel">
+                <input type="radio" name="resMode" value="fixedDpi">
+                <span><strong>Фиксированный DPI</strong> — одинаковое разрешение для всех страниц</span>
+              </label>
+              <label class="res-mode-item" id="modeFixedWidthLabel">
+                <input type="radio" name="resMode" value="fixedWidth">
+                <span><strong>Фиксированная ширина (px)</strong> — высота и DPI считаются пропорционально</span>
+              </label>
+            </div>
+
+            <!-- Подпанель Авто -->
+            <div id="subAuto" class="res-subpanel">
+              <label for="vectorDpiInput">DPI для векторных страниц:</label>
+              <input type="number" id="vectorDpiInput" class="input-num input-num-inline" min="36" max="2400" step="1" value="300">
+            </div>
+
+            <!-- Подпанель Фиксированный DPI -->
+            <div id="subFixedDpi" class="res-subpanel hidden">
+              <label for="fixedDpiInput">DPI:</label>
+              <input type="number" id="fixedDpiInput" class="input-num input-num-inline" min="36" max="2400" step="1" value="300">
+              <button type="button" class="btn btn-sm dpi-preset" data-dpi="150">150</button>
+              <button type="button" class="btn btn-sm dpi-preset" data-dpi="300">300</button>
+              <button type="button" class="btn btn-sm dpi-preset" data-dpi="400">400</button>
+              <button type="button" class="btn btn-sm dpi-preset" data-dpi="600">600</button>
+            </div>
+
+            <!-- Подпанель Фиксированная ширина -->
+            <div id="subFixedWidth" class="res-subpanel hidden">
+              <label for="fixedWidthInput">Ширина (px):</label>
+              <input type="number" id="fixedWidthInput" class="input-num input-num-inline" min="100" max="32000" step="1" value="3012">
+            </div>
+
+            <div style="margin-top: 10px;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="limit16k" checked>
+                <span>Лимит стороны 16384 px (защита браузера от переполнения памяти)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Диапазон и шаблон -->
+          <div>
+            <div class="section-label">Страницы и имена файлов</div>
+            <div style="margin-bottom: 14px;">
+              <label class="field-label" for="templateInput">Шаблон имени файла</label>
+              <input type="text" id="templateInput" class="input-text" value="{name}_стр_{0n}" spellcheck="false" autocomplete="off">
+              <div class="field-hint">
+                Плейсхолдеры: <code>{name}</code>, <code>{n}</code>, <code>{0n}</code><br>
+                Пример: <strong id="templatePreview" style="color: var(--text);"></strong>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="rangeInput">Диапазон страниц</label>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <input type="text" id="rangeInput" class="input-text" style="flex: 1; min-width: 140px;" placeholder="пусто = все страницы (напр. 1-6 или 1, 3, 5)" spellcheck="false" autocomplete="off">
+                <button type="button" id="selectAllBtn" class="btn btn-sm">Все</button>
+                <button type="button" id="selectNoneBtn" class="btn btn-sm">Снять</button>
+              </div>
+              <div class="field-hint">Синхронизировано с чекбоксами в таблице ниже.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кнопки пакетного экспорта -->
+        <div class="actions-bar">
+          <button type="button" id="downloadZipBtn" class="btn btn-primary">Скачать все выбранные в ZIP (.png)</button>
+          <button type="button" id="downloadSepBtn" class="btn">Скачать по отдельности (.png)</button>
+        </div>
+
+        <!-- Индикатор прогресса -->
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-top">
+            <span id="progressText">Подготовка…</span>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <strong id="progressPct">0%</strong>
+              <button type="button" id="cancelBtn" class="btn btn-sm btn-danger">Отмена</button>
+            </div>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progressBar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Предупреждение о множественной загрузке -->
+      <div id="multiDownloadAlert" class="alert alert-warn" role="note">
+        Браузер может запросить разрешение на скачивание нескольких файлов одновременно. Если загрузка остановится, разрешите множественное скачивание в адресной строке.
+      </div>
+
+      <!-- Инспекционная таблица страниц -->
+      <section class="card">
+        <div class="table-header-row">
+          <div class="table-title">Инспекция страниц документа</div>
+          <div class="selected-count" id="selectedCount"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="cb-cell"><input type="checkbox" id="masterCheckbox" title="Выбрать / снять все"></th>
+                <th>№ страницы и имя файла</th>
+                <th>Физический размер</th>
+                <th>Встроенное фото</th>
+                <th>Итоговый вывод</th>
+                <th style="text-align: right;">Скачать</th>
+              </tr>
+            </thead>
+            <tbody id="pagesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Справка -->
+    <details class="help-box">
+      <summary>Как проверяется размер и DPI</summary>
+      <ul>
+        <li><strong>PNG (<code>pHYs</code>):</strong> сразу после заголовка <code>IHDR</code> записывается бинарный чанк <code>pHYs</code> с точным числом пикселей на метр (<code>DPI / 0.0254</code>) и валидным CRC32. Проверить можно в Photoshop («Размер изображения»), GIMP, Affinity или через <code>exiftool</code>.</li>
+        <li><strong>JPG (<code>JFIF APP0</code>):</strong> в маркер <code>0xFF 0xE0</code> записываются <code>densityUnits = 1</code> (dpi), <code>Xdensity</code> и <code>Ydensity</code>. Старые программы и типографии читают эти значения напрямую.</li>
+        <li><strong>PSD (<code>8BIM / 0x03ED</code>):</strong> формируется нативный 8-битный RGB PSD (один сведённый слой) с блоком <code>ResolutionInfo</code> (16.16 fixed-point DPI и единицами отображения в сантиметрах). При включённом PackBits RLE файл сжимается без потерь (если длина строки не превышает 65535 байт).</li>
+        <li><strong>Точный родной DPI:</strong> скрипт через <code>pdf-lib</code> рекурсивно обходит <code>XObject /Image</code> (включая вложенные <code>Form XObject</code>) и делит ширину самого крупного изображения на ширину страницы в дюймах (<code>pt / 72</code>).</li>
+      </ul>
+    </details>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. Проверка загрузки библиотек и безопасная настройка pdf.js Worker
+      // ============================================================
+      const libAlert = document.getElementById('libAlert');
+      const missingLibs = [];
+      if (!window.pdfjsLib) {
+        missingLibs.push('pdf.js 3.11.174');
+      }
+      if (!window.PDFLib) {
+        missingLibs.push('pdf-lib 1.17.1');
+      }
+      if (!window.JSZip) {
+        missingLibs.push('JSZip 3.10.1');
+      }
+
+      if (missingLibs.length > 0) {
+        libAlert.textContent =
+          'Не удалось загрузить библиотеки с CDN: ' +
+          missingLibs.join(', ') +
+          '. Проверьте подключение к интернету, блокировщики или CORS-ограничения браузера и перезагрузите страницу.';
+        libAlert.classList.add('show');
+      }
+
+      const WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      let workerBlobUrl = null;
+      let workerDisabled = false;
+
+      async function preparePdfJsWorker() {
+        if (!window.pdfjsLib) return;
+        try {
+          if (location.protocol === 'file:') {
+            // При открытии по file:// браузеры часто блокируют cross-origin Worker — пробуем Blob URL
+            const resp = await fetch(WORKER_URL);
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const code = await resp.text();
+            const blob = new Blob([code], { type: 'application/javascript' });
+            workerBlobUrl = URL.createObjectURL(blob);
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerBlobUrl;
+          } else {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL;
+          }
+        } catch (_) {
+          // Безопасный fallback: работа без внешнего Worker
+          workerDisabled = true;
+          try {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL;
+          } catch (__) {}
+        }
+      }
+
+      // ============================================================
+      // 2. Состояние приложения и DOM-элементы
+      // ============================================================
+      const MAX_SAFE_SIDE = 16384;
+
+      const state = {
+        rawBytes: null, // Uint8Array исходного PDF
+        pdfLibDoc: null,
+        pdfJsDoc: null,
+        sourceName: 'document',
+        sourceFileName: 'document.pdf',
+        sourceSize: 0,
+        pageCount: 0,
+        pages: [],
+        selected: new Set(),
+        format: 'png', // 'png' | 'jpg' | 'psd'
+        busy: false,
+        cancelRequested: false
+      };
+
+      const el = {
+        statusAlert: document.getElementById('statusAlert'),
+        multiDownloadAlert: document.getElementById('multiDownloadAlert'),
+        uploadSection: document.getElementById('uploadSection'),
+        dropzone: document.getElementById('dropzone'),
+        pickFileBtn: document.getElementById('pickFileBtn'),
+        fileInput: document.getElementById('fileInput'),
+        workspace: document.getElementById('workspace'),
+        sourceFileName: document.getElementById('sourceFileName'),
+        sourceFileSize: document.getElementById('sourceFileSize'),
+        sourcePageCount: document.getElementById('sourcePageCount'),
+        resetBtn: document.getElementById('resetBtn'),
+
+        panelPng: document.getElementById('panelPng'),
+        panelJpg: document.getElementById('panelJpg'),
+        panelPsd: document.getElementById('panelPsd'),
+        pngWhiteBg: document.getElementById('pngWhiteBg'),
+        jpgQuality: document.getElementById('jpgQuality'),
+        jpgQualityVal: document.getElementById('jpgQualityVal'),
+        psdRle: document.getElementById('psdRle'),
+
+        modeAutoLabel: document.getElementById('modeAutoLabel'),
+        modeFixedDpiLabel: document.getElementById('modeFixedDpiLabel'),
+        modeFixedWidthLabel: document.getElementById('modeFixedWidthLabel'),
+        subAuto: document.getElementById('subAuto'),
+        subFixedDpi: document.getElementById('subFixedDpi'),
+        subFixedWidth: document.getElementById('subFixedWidth'),
+        vectorDpiInput: document.getElementById('vectorDpiInput'),
+        fixedDpiInput: document.getElementById('fixedDpiInput'),
+        fixedWidthInput: document.getElementById('fixedWidthInput'),
+        limit16k: document.getElementById('limit16k'),
+
+        templateInput: document.getElementById('templateInput'),
+        templatePreview: document.getElementById('templatePreview'),
+        rangeInput: document.getElementById('rangeInput'),
+        selectAllBtn: document.getElementById('selectAllBtn'),
+        selectNoneBtn: document.getElementById('selectNoneBtn'),
+        masterCheckbox: document.getElementById('masterCheckbox'),
+        selectedCount: document.getElementById('selectedCount'),
+
+        downloadZipBtn: document.getElementById('downloadZipBtn'),
+        downloadSepBtn: document.getElementById('downloadSepBtn'),
+        progressWrap: document.getElementById('progressWrap'),
+        progressText: document.getElementById('progressText'),
+        progressPct: document.getElementById('progressPct'),
+        progressBar: document.getElementById('progressBar'),
+        cancelBtn: document.getElementById('cancelBtn'),
+        pagesBody: document.getElementById('pagesBody')
+      };
+
+      // ============================================================
+      // 3. Вспомогательные утилиты
+      // ============================================================
+      function showStatus(msg, type = 'error') {
+        el.statusAlert.className = 'alert show alert-' + type;
+        el.statusAlert.textContent = msg;
+      }
+
+      function clearStatus() {
+        el.statusAlert.className = 'alert';
+        el.statusAlert.textContent = '';
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return '—';
+        if (bytes < 1024) return bytes + ' Б';
+        const kb = bytes / 1024;
+        if (kb < 1024) return kb.toFixed(kb >= 100 ? 0 : 1) + ' КБ';
+        const mb = kb / 1024;
+        return mb.toFixed(mb >= 10 ? 1 : 2) + ' МБ';
+      }
+
+      function round1(val) {
+        return Math.round(val * 10) / 10;
+      }
+
+      function ptToMm(pt) {
+        return (pt * 25.4) / 72;
+      }
+
+      function ptToCm(pt) {
+        return (pt * 2.54) / 72;
+      }
+
+      function sanitizeFileName(name) {
+        return String(name || 'page')
+          .replace(/[<>:"/\\|?*\x00-\x1F]/g, '_')
+          .replace(/\s+/g, ' ')
+          .trim() || 'page';
+      }
+
+      function stripPdfExt(filename) {
+        return filename.replace(/\.pdf$/i, '') || 'document';
+      }
+
+      function getExtension() {
+        return '.' + state.format;
+      }
+
+      function formatPageFileName(indexZeroBased) {
+        const total = state.pageCount || 1;
+        const padLen = Math.max(2, String(total).length);
+        const n = String(indexZeroBased + 1);
+        const nPad = n.padStart(padLen, '0');
+        const tpl = (el.templateInput.value || '{name}_стр_{0n}').trim();
+        let base = tpl
+          .replace(/\{name\}/g, state.sourceName)
+          .replace(/\{0n\}/g, nPad)
+          .replace(/\{n\}/g, n);
+        base = base.replace(/\.(png|jpe?g|psd|pdf)$/i, '');
+        return sanitizeFileName(base) + getExtension();
+      }
+
+      function parsePageRange(str, total) {
+        if (!str || !str.trim()) {
+          // Пусто = все страницы
+          return new Set(Array.from({ length: total }, (_, i) => i));
+        }
+        const result = new Set();
+        const parts = str.split(/[;,]/);
+        for (const rawPart of parts) {
+          const part = rawPart.trim();
+          if (!part) continue;
+          const matchRange = part.match(/^(\d+)\s*[-–—]\s*(\d+)$/);
+          if (matchRange) {
+            let a = parseInt(matchRange[1], 10);
+            let b = parseInt(matchRange[2], 10);
+            if (a > b) [a, b] = [b, a];
+            a = Math.max(1, a);
+            b = Math.min(total, b);
+            for (let i = a; i <= b; i++) result.add(i - 1);
+          } else if (/^\d+$/.test(part)) {
+            const num = parseInt(part, 10);
+            if (num >= 1 && num <= total) result.add(num - 1);
+          }
+        }
+        return result;
+      }
+
+      function formatSelectedToRange(selectedSet) {
+        const sorted = Array.from(selectedSet).sort((a, b) => a - b);
+        if (sorted.length === 0) return '';
+        const ranges = [];
+        let start = sorted[0];
+        let end = sorted[0];
+        for (let i = 1; i < sorted.length; i++) {
+          if (sorted[i] === end + 1) {
+            end = sorted[i];
+          } else {
+            ranges.push(start === end ? String(start + 1) : (start + 1) + '-' + (end + 1));
+            start = end = sorted[i];
+          }
+        }
+        ranges.push(start === end ? String(start + 1) : (start + 1) + '-' + (end + 1));
+        return ranges.join(', ');
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 15000);
+      }
+
+      // ============================================================
+      // 4. Бинарные энкодеры: PNG pHYs, JPG JFIF APP0, PSD v1 (PackBits RLE)
+      // ============================================================
+
+      // Таблица CRC32 (полином 0xEDB88320)
+      const CRC32_TABLE = (function () {
+        const table = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          table[i] = c >>> 0;
+        }
+        return table;
+      })();
+
+      function crc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      /**
+       * 1. PNG pHYs injector
+       * Вставляет чанк pHYs сразу после IHDR (удаляя существующий pHYs, если он есть).
+       */
+      function injectPngDpi(arrayBuffer, dpi) {
+        const src = new Uint8Array(arrayBuffer);
+        // Проверяем PNG-сигнатуру: 89 50 4E 47 0D 0A 1A 0A
+        if (src.length < 33 || src[0] !== 0x89 || src[1] !== 0x50 || src[2] !== 0x4E || src[3] !== 0x47) {
+          return src;
+        }
+
+        const ppu = Math.max(1, Math.round(dpi / 0.0254));
+        const physChunk = new Uint8Array(4 + 4 + 9 + 4);
+        const dv = new DataView(physChunk.buffer);
+        dv.setUint32(0, 9, false); // length = 9
+        physChunk[4] = 0x70; // 'p'
+        physChunk[5] = 0x48; // 'H'
+        physChunk[6] = 0x59; // 'Y'
+        physChunk[7] = 0x73; // 's'
+        dv.setUint32(8, ppu, false);  // ppuX
+        dv.setUint32(12, ppu, false); // ppuY
+        physChunk[16] = 1;            // unit = meter
+        const crc = crc32(physChunk.subarray(4, 17));
+        dv.setUint32(17, crc, false);
+
+        // Конец IHDR: 8 (sig) + 4 (len) + 4 ('IHDR') + 13 (data) + 4 (crc) = 33
+        const parts = [src.subarray(0, 33), physChunk];
+
+        let offset = 33;
+        let runStart = offset;
+        while (offset + 8 <= src.length) {
+          const chunkLen =
+            ((src[offset] << 24) >>> 0) +
+            (src[offset + 1] << 16) +
+            (src[offset + 2] << 8) +
+            src[offset + 3];
+          const isPhys =
+            src[offset + 4] === 0x70 &&
+            src[offset + 5] === 0x48 &&
+            src[offset + 6] === 0x59 &&
+            src[offset + 7] === 0x73;
+          const totalChunkSize = 4 + 4 + chunkLen + 4;
+          if (offset + totalChunkSize > src.length) break;
+
+          if (isPhys) {
+            if (offset > runStart) {
+              parts.push(src.subarray(runStart, offset));
+            }
+            runStart = offset + totalChunkSize;
+          }
+          offset += totalChunkSize;
+        }
+        if (runStart < src.length) {
+          parts.push(src.subarray(runStart));
+        }
+
+        let totalLen = 0;
+        for (const p of parts) totalLen += p.length;
+        const out = new Uint8Array(totalLen);
+        let pos = 0;
+        for (const p of parts) {
+          out.set(p, pos);
+          pos += p.length;
+        }
+        return out;
+      }
+
+      /**
+       * 2. JPG JFIF DPI patcher
+       * Обновляет JFIF APP0 (0xFF 0xE0) либо вставляет валидный 18-байтовый сегмент сразу после SOI.
+       */
+      function patchJpgDpi(arrayBuffer, dpi) {
+        const src = new Uint8Array(arrayBuffer);
+        if (src.length < 4 || src[0] !== 0xFF || src[1] !== 0xD8) {
+          return src;
+        }
+        const d = Math.max(1, Math.min(65535, Math.round(dpi)));
+        const dHi = (d >>> 8) & 0xFF;
+        const dLo = d & 0xFF;
+
+        // Проверяем наличие JFIF APP0 сразу после SOI (0xFF 0xD8)
+        const hasJfif =
+          src.length >= 20 &&
+          src[2] === 0xFF &&
+          src[3] === 0xE0 &&
+          src[6] === 0x4A && // 'J'
+          src[7] === 0x46 && // 'F'
+          src[8] === 0x49 && // 'I'
+          src[9] === 0x46 && // 'F'
+          src[10] === 0x00;
+
+        if (hasJfif) {
+          const out = new Uint8Array(src);
+          out[13] = 1;    // densityUnits = dots per inch
+          out[14] = dHi;  // Xdensity hi
+          out[15] = dLo;  // Xdensity lo
+          out[16] = dHi;  // Ydensity hi
+          out[17] = dLo;  // Ydensity lo
+          return out;
+        }
+
+        // Вставляем 18-байтовый сегмент JFIF APP0 сразу после 0xFF 0xD8
+        const jfifSeg = new Uint8Array([
+          0xFF, 0xE0, 0x00, 0x10,
+          0x4A, 0x46, 0x49, 0x46, 0x00, // 'JFIF\0'
+          0x01, 0x01,                   // version 1.01
+          0x01,                         // units = dpi
+          dHi, dLo,                     // Xdensity
+          dHi, dLo,                     // Ydensity
+          0x00, 0x00                    // thumbnail 0x0
+        ]);
+
+        const out = new Uint8Array(2 + jfifSeg.length + (src.length - 2));
+        out.set(src.subarray(0, 2), 0);
+        out.set(jfifSeg, 2);
+        out.set(src.subarray(2), 2 + jfifSeg.length);
+        return out;
+      }
+
+      /**
+       * Кодировщик одной строки методом PackBits RLE (стандарт Apple/Adobe PSD).
+       */
+      function encodePackBitsRow(row) {
+        const n = row.length;
+        // В худшем случае PackBits даёт n + ceil(n / 128) байт
+        const out = new Uint8Array(n + Math.ceil(n / 128) + 2);
+        let srcPos = 0;
+        let dstPos = 0;
+
+        while (srcPos < n) {
+          // Проверяем серию одинаковых байт
+          let runLen = 1;
+          while (srcPos + runLen < n && runLen < 128 && row[srcPos] === row[srcPos + runLen]) {
+            runLen++;
+          }
+          if (runLen >= 3) {
+            out[dstPos++] = (257 - runLen) & 0xFF; // -(runLen - 1) в uint8
+            out[dstPos++] = row[srcPos];
+            srcPos += runLen;
+            continue;
+          }
+
+          // Собираем серию различных байт
+          let litStart = srcPos;
+          let litLen = 0;
+          while (srcPos < n && litLen < 128) {
+            if (
+              srcPos + 2 < n &&
+              row[srcPos] === row[srcPos + 1] &&
+              row[srcPos] === row[srcPos + 2]
+            ) {
+              break;
+            }
+            srcPos++;
+            litLen++;
+          }
+          if (litLen > 0) {
+            out[dstPos++] = litLen - 1;
+            for (let i = 0; i < litLen; i++) {
+              out[dstPos++] = row[litStart + i];
+            }
+          }
+        }
+        return out.subarray(0, dstPos);
+      }
+
+      /**
+       * 3. Нативный PSD v1 encoder (8-битный RGB, 1 сведённый слой, блок 8BIM 0x03ED ResolutionInfo)
+       */
+      function encodePsdV1(imageData, width, height, dpi, useRle) {
+        const rgba = imageData.data;
+        const pixelCount = width * height;
+
+        // Разделяем на каналы R, G, B (alpha композитится поверх белого фона)
+        const chR = new Uint8Array(pixelCount);
+        const chG = new Uint8Array(pixelCount);
+        const chB = new Uint8Array(pixelCount);
+
+        for (let i = 0, p = 0; i < pixelCount; i++, p += 4) {
+          const a = rgba[p + 3];
+          if (a === 255) {
+            chR[i] = rgba[p];
+            chG[i] = rgba[p + 1];
+            chB[i] = rgba[p + 2];
+          } else {
+            const inv = 255 - a;
+            chR[i] = (rgba[p] * a + 255 * inv + 127) / 255;
+            chG[i] = (rgba[p + 1] * a + 255 * inv + 127) / 255;
+            chB[i] = (rgba[p + 2] * a + 255 * inv + 127) / 255;
+          }
+        }
+
+        // Формируем общую шапку PSD (Header + Color Mode + Image Resources + Layer/Mask)
+        // 26 (Header) + 4 (ColorMode len=0) + 4+28 (ImageRes) + 4 (LayerMask len=0) = 66 байт
+        const fixedHeader = new Uint8Array(66);
+        const hdv = new DataView(fixedHeader.buffer);
+        // Signature '8BPS'
+        fixedHeader[0] = 0x38; fixedHeader[1] = 0x42; fixedHeader[2] = 0x50; fixedHeader[3] = 0x53;
+        hdv.setUint16(4, 1, false);        // version = 1
+        // 6 нулевых байт [6..11]
+        hdv.setUint16(12, 3, false);       // channels = 3 (RGB)
+        hdv.setUint32(14, height, false);  // height
+        hdv.setUint32(18, width, false);   // width
+        hdv.setUint16(22, 8, false);       // depth = 8
+        hdv.setUint16(24, 3, false);       // colorMode = 3 (RGB)
+
+        // Color Mode Data Section: length = 0
+        hdv.setUint32(26, 0, false);
+
+        // Image Resources Section: length = 28
+        hdv.setUint32(30, 28, false);
+        // '8BIM'
+        fixedHeader[34] = 0x38; fixedHeader[35] = 0x42; fixedHeader[36] = 0x49; fixedHeader[37] = 0x4D;
+        hdv.setUint16(38, 0x03ED, false);  // resourceId = 1005 (ResolutionInfo)
+        fixedHeader[40] = 0x00;            // пустое pascal-имя
+        fixedHeader[41] = 0x00;            // padding до чётной длины
+        hdv.setUint32(42, 16, false);      // dataLength = 16
+        const fixedDpi = Math.round(dpi * 65536);
+        hdv.setUint32(46, fixedDpi, false); // hRes (16.16 fixed-point)
+        hdv.setUint16(50, 1, false);        // hResUnit = 1 (px/inch)
+        hdv.setUint16(52, 2, false);        // widthUnit = 2 (cm)
+        hdv.setUint32(54, fixedDpi, false); // vRes
+        hdv.setUint16(58, 1, false);        // vResUnit = 1 (px/inch)
+        hdv.setUint16(60, 2, false);        // heightUnit = 2 (cm)
+
+        // Layer and Mask Info Section: length = 0
+        hdv.setUint32(62, 0, false);
+
+        // Секция Image Data
+        const channels = [chR, chG, chB];
+        let actuallyUseRle = Boolean(useRle);
+        let rleRows = null;
+        let rleDataLen = 0;
+
+        if (actuallyUseRle) {
+          rleRows = new Array(height * 3);
+          let rowIdx = 0;
+          outer: for (let c = 0; c < 3; c++) {
+            const ch = channels[c];
+            for (let y = 0; y < height; y++) {
+              const rowSlice = ch.subarray(y * width, (y + 1) * width);
+              const enc = encodePackBitsRow(rowSlice);
+              if (enc.length > 65535) {
+                // Ограничение uint16 таблицы длин в PSD v1 — переключаемся на raw
+                actuallyUseRle = false;
+                rleRows = null;
+                break outer;
+              }
+              rleRows[rowIdx++] = enc;
+              rleDataLen += enc.length;
+            }
+          }
+        }
+
+        if (actuallyUseRle && rleRows) {
+          const tableSize = height * 3 * 2;
+          const totalSize = fixedHeader.length + 2 + tableSize + rleDataLen;
+          const out = new Uint8Array(totalSize);
+          const odv = new DataView(out.buffer);
+          out.set(fixedHeader, 0);
+          let pos = fixedHeader.length;
+          odv.setUint16(pos, 1, false); // compression = 1 (PackBits RLE)
+          pos += 2;
+
+          // Таблица длин строк
+          for (let i = 0; i < rleRows.length; i++) {
+            odv.setUint16(pos, rleRows[i].length, false);
+            pos += 2;
+          }
+          // Сжатые строки
+          for (let i = 0; i < rleRows.length; i++) {
+            out.set(rleRows[i], pos);
+            pos += rleRows[i].length;
+          }
+          return { bytes: out, compressionUsed: 1 };
+        }
+
+        // Raw (compression = 0)
+        const totalSize = fixedHeader.length + 2 + pixelCount * 3;
+        const out = new Uint8Array(totalSize);
+        const odv = new DataView(out.buffer);
+        out.set(fixedHeader, 0);
+        let pos = fixedHeader.length;
+        odv.setUint16(pos, 0, false); // compression = 0 (raw)
+        pos += 2;
+        out.set(chR, pos); pos += pixelCount;
+        out.set(chG, pos); pos += pixelCount;
+        out.set(chB, pos);
+        return { bytes: out, compressionUsed: 0 };
+      }
+
+      // ============================================================
+      // 5. Анализ страниц PDF через pdf-lib (MediaBox/CropBox/поворот/XObject)
+      // ============================================================
+      function inspectPageImages(srcDoc, page, effWidthPt) {
+        try {
+          const { PDFName, PDFDict } = window.PDFLib;
+          const context = srcDoc.context;
+          const visited = new Set();
+          let best = null;
+
+          function toNum(v) {
+            if (!v) return null;
+            if (typeof v.asNumber === 'function') return v.asNumber();
+            if (typeof v.value === 'number') return v.value;
+            return null;
+          }
+
+          function scan(resObj) {
+            if (!resObj) return;
+            const res = context.lookup(resObj);
+            if (!res || typeof res.get !== 'function') return;
+            const xObjRef = res.get(PDFName.of('XObject'));
+            if (!xObjRef) return;
+            const xObjDict = context.lookup(xObjRef);
+            if (!xObjDict || typeof xObjDict.entries !== 'function') return;
+
+            for (const [, ref] of xObjDict.entries()) {
+              if (!ref) continue;
+              const key = typeof ref.toString === 'function' ? ref.toString() : ref;
+              if (visited.has(key)) continue;
+              visited.add(key);
+
+              let obj;
+              try {
+                obj = context.lookup(ref);
+              } catch (_) {
+                continue;
+              }
+              if (!obj || !obj.dict || typeof obj.dict.get !== 'function') continue;
+
+              const subtype = obj.dict.get(PDFName.of('Subtype'));
+              const st = subtype ? subtype.toString() : '';
+
+              if (st === '/Image') {
+                const w = toNum(obj.dict.get(PDFName.of('Width')));
+                const h = toNum(obj.dict.get(PDFName.of('Height')));
+                if (w > 0 && h > 0) {
+                  if (!best || w * h > best.w * best.h) {
+                    best = { w, h };
+                  }
+                }
+              } else if (st === '/Form') {
+                const nested = obj.dict.get(PDFName.of('Resources'));
+                if (nested && (nested instanceof PDFDict || typeof nested === 'object')) {
+                  scan(nested);
+                }
+              }
+            }
+          }
+
+          const pageRes = page.node.Resources ? page.node.Resources() : null;
+          scan(pageRes);
+
+          if (best) {
+            const widthIn = effWidthPt / 72;
+            const nativeDpi = widthIn > 0 ? best.w / widthIn : 0;
+            return { kind: 'image', w: best.w, h: best.h, nativeDpi };
+          }
+          return { kind: 'vector', w: 0, h: 0, nativeDpi: 0 };
+        } catch (_) {
+          return { kind: 'vector', w: 0, h: 0, nativeDpi: 0 };
+        }
+      }
+
+      function analyzePagesWithPdfLib(pdfLibDoc) {
+        const count = pdfLibDoc.getPageCount();
+        const pages = [];
+        for (let i = 0; i < count; i++) {
+          const page = pdfLibDoc.getPage(i);
+          let media = { x: 0, y: 0, width: 595.28, height: 841.89 };
+          let crop = null;
+          let rotation = 0;
+          try { media = page.getMediaBox(); } catch (_) {}
+          try {
+            const cb = page.getCropBox();
+            if (
+              cb &&
+              (Math.abs(cb.x - media.x) > 0.5 ||
+                Math.abs(cb.y - media.y) > 0.5 ||
+                Math.abs(cb.width - media.width) > 0.5 ||
+                Math.abs(cb.height - media.height) > 0.5)
+            ) {
+              crop = cb;
+            }
+          } catch (_) {}
+          try { rotation = page.getRotation().angle || 0; } catch (_) {}
+
+          const box = crop || media;
+          const isSwapped = Math.abs(rotation) % 180 === 90;
+          const effW = isSwapped ? box.height : box.width;
+          const effH = isSwapped ? box.width : box.height;
+          const imgInfo = inspectPageImages(pdfLibDoc, page, effW);
+
+          pages.push({
+            index: i,
+            effW,
+            effH,
+            rotation,
+            imgInfo
+          });
+        }
+        return pages;
+      }
+
+      // Расчёт итоговых пикселей и DPI для страницы с учётом текущего режима и лимита
+      function getPageTarget(pageMeta) {
+        const mode = document.querySelector('input[name="resMode"]:checked').value;
+        const widthIn = pageMeta.effW / 72;
+        const heightIn = pageMeta.effH / 72;
+        let dpi = 300;
+
+        if (mode === 'auto') {
+          const fallback = Math.max(36, Math.min(2400, Number(el.vectorDpiInput.value) || 300));
+          // Считаем изображение "крупным растром", если оно шире 400 px
+          if (pageMeta.imgInfo.kind === 'image' && pageMeta.imgInfo.w >= 400 && pageMeta.imgInfo.nativeDpi > 0) {
+            dpi = pageMeta.imgInfo.nativeDpi;
+          } else {
+            dpi = fallback;
+          }
+        } else if (mode === 'fixedDpi') {
+          dpi = Math.max(36, Math.min(2400, Number(el.fixedDpiInput.value) || 300));
+        } else if (mode === 'fixedWidth') {
+          const targetW = Math.max(100, Math.min(32000, Number(el.fixedWidthInput.value) || 3012));
+          dpi = widthIn > 0 ? targetW / widthIn : 300;
+        }
+
+        let pxW = Math.max(1, Math.round(widthIn * dpi));
+        let pxH = Math.max(1, Math.round(heightIn * dpi));
+        let clamped = false;
+
+        if (el.limit16k.checked && (pxW > MAX_SAFE_SIDE || pxH > MAX_SAFE_SIDE)) {
+          const ratio = Math.min(MAX_SAFE_SIDE / pxW, MAX_SAFE_SIDE / pxH);
+          pxW = Math.max(1, Math.round(pxW * ratio));
+          pxH = Math.max(1, Math.round(pxH * ratio));
+          dpi = dpi * ratio;
+          clamped = true;
+        }
+
+        return {
+          dpi: Math.round(dpi * 10) / 10,
+          dpiInt: Math.round(dpi),
+          pxW,
+          pxH,
+          cmW: round1(ptToCm(pageMeta.effW)),
+          cmH: round1(ptToCm(pageMeta.effH)),
+          clamped
+        };
+      }
+
+      // ============================================================
+      // 6. Загрузка и рендер PDF
+      // ============================================================
+      async function handleFile(file) {
+        clearStatus();
+        el.multiDownloadAlert.classList.remove('show');
+        if (!window.pdfjsLib || !window.PDFLib || !window.JSZip) {
+          showStatus('Не все библиотеки CDN загружены. Обновите страницу или проверьте интернет.', 'error');
+          return;
+        }
+        if (!file) return;
+        if (file.type && file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+          showStatus('Пожалуйста, выберите файл в формате PDF.', 'error');
+          return;
+        }
+
+        try {
+          const buffer = await file.arrayBuffer();
+          const bytesForLib = buffer.slice(0);
+          const bytesForJs = buffer.slice(0);
+
+          const pdfLibDoc = await window.PDFLib.PDFDocument.load(bytesForLib, { updateMetadata: false });
+          const loadingTask = window.pdfjsLib.getDocument({
+            data: new Uint8Array(bytesForJs),
+            disableWorker: workerDisabled
+          });
+          const pdfJsDoc = await loadingTask.promise;
+
+          state.pdfLibDoc = pdfLibDoc;
+          state.pdfJsDoc = pdfJsDoc;
+          state.sourceFileName = file.name;
+          state.sourceName = stripPdfExt(file.name);
+          state.sourceSize = file.size;
+          state.pageCount = pdfJsDoc.numPages;
+          state.pages = analyzePagesWithPdfLib(pdfLibDoc);
+          state.selected = new Set(Array.from({ length: state.pageCount }, (_, i) => i));
+
+          el.sourceFileName.textContent = file.name;
+          el.sourceFileSize.textContent = 'Размер: ' + formatBytes(file.size);
+          el.sourcePageCount.textContent = 'Страниц: ' + state.pageCount;
+          el.rangeInput.value = '';
+
+          el.uploadSection.classList.add('hidden');
+          el.workspace.classList.remove('hidden');
+
+          renderTable();
+          updateFormatUI();
+          updateSelectionUI();
+        } catch (err) {
+          const msg = err && err.message ? err.message : '';
+          if (/password|encrypt/i.test(msg)) {
+            showStatus('Этот PDF защищён паролем. Снимите защиту перед конвертацией.', 'error');
+          } else {
+            showStatus('Не удалось открыть PDF: ' + (msg || 'файл повреждён или неподдерживаем.'), 'error');
+          }
+        }
+      }
+
+      function canvasToBlobAsync(canvas, mime, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('canvas.toBlob вернул null (возможно, превышен лимит памяти браузера)'));
+          }, mime, quality);
+        });
+      }
+
+      async function renderAndEncodePage(pageMeta) {
+        const target = getPageTarget(pageMeta);
+        const page = await state.pdfJsDoc.getPage(pageMeta.index + 1);
+        const baseViewport = page.getViewport({ scale: 1.0 });
+        const scale = target.pxW / baseViewport.width;
+        const viewport = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = target.pxW;
+        canvas.height = target.pxH;
+        const ctx = canvas.getContext('2d', { alpha: true });
+
+        const needWhiteBg =
+          state.format === 'jpg' ||
+          state.format === 'psd' ||
+          (state.format === 'png' && el.pngWhiteBg.checked);
+
+        if (needWhiteBg) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        await page.render({
+          canvasContext: ctx,
+          viewport,
+          background: needWhiteBg ? '#ffffff' : 'rgba(0,0,0,0)'
+        }).promise;
+
+        let resultBytes = null;
+        let mime = 'application/octet-stream';
+        let psdCompression = null;
+
+        try {
+          if (state.format === 'png') {
+            const blob = await canvasToBlobAsync(canvas, 'image/png');
+            const ab = await blob.arrayBuffer();
+            resultBytes = injectPngDpi(ab, target.dpi);
+            mime = 'image/png';
+          } else if (state.format === 'jpg') {
+            const q = Math.max(0.6, Math.min(1.0, (Number(el.jpgQuality.value) || 95) / 100));
+            const blob = await canvasToBlobAsync(canvas, 'image/jpeg', q);
+            const ab = await blob.arrayBuffer();
+            resultBytes = patchJpgDpi(ab, target.dpi);
+            mime = 'image/jpeg';
+          } else if (state.format === 'psd') {
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const enc = encodePsdV1(imgData, canvas.width, canvas.height, target.dpi, el.psdRle.checked);
+            resultBytes = enc.bytes;
+            psdCompression = enc.compressionUsed;
+            mime = 'image/vnd.adobe.photoshop';
+          }
+        } finally {
+          // Освобождаем память canvas сразу после кодирования
+          canvas.width = 0;
+          canvas.height = 0;
+          if (typeof page.cleanup === 'function') {
+            page.cleanup();
+          }
+        }
+
+        return {
+          bytes: resultBytes,
+          mime,
+          filename: formatPageFileName(pageMeta.index),
+          psdCompression
+        };
+      }
+
+      // ============================================================
+      // 7. Отрисовка интерфейса
+      // ============================================================
+      function updateFormatUI() {
+        el.panelPng.classList.toggle('hidden', state.format !== 'png');
+        el.panelJpg.classList.toggle('hidden', state.format !== 'jpg');
+        el.panelPsd.classList.toggle('hidden', state.format !== 'psd');
+
+        const ext = getExtension();
+        el.downloadZipBtn.textContent = 'Скачать все выбранные в ZIP (' + ext + ')';
+        el.downloadSepBtn.textContent = 'Скачать по отдельности (' + ext + ')';
+
+        updateTemplatePreview();
+        el.pagesBody.querySelectorAll('[data-role="dl-btn"]').forEach((btn) => {
+          btn.textContent = ext.toUpperCase().slice(1);
+        });
+      }
+
+      function updateTemplatePreview() {
+        if (!state.pageCount) {
+          el.templatePreview.textContent = '';
+          return;
+        }
+        const first = formatPageFileName(0);
+        if (state.pageCount === 1) {
+          el.templatePreview.textContent = first;
+        } else {
+          el.templatePreview.textContent = first + ' … ' + formatPageFileName(state.pageCount - 1);
+        }
+        el.pagesBody.querySelectorAll('[data-role="filename"]').forEach((node, idx) => {
+          node.textContent = formatPageFileName(idx);
+        });
+      }
+
+      function updateResolutionModeUI() {
+        const mode = document.querySelector('input[name="resMode"]:checked').value;
+        el.modeAutoLabel.classList.toggle('active', mode === 'auto');
+        el.modeFixedDpiLabel.classList.toggle('active', mode === 'fixedDpi');
+        el.modeFixedWidthLabel.classList.toggle('active', mode === 'fixedWidth');
+
+        el.subAuto.classList.toggle('hidden', mode !== 'auto');
+        el.subFixedDpi.classList.toggle('hidden', mode !== 'fixedDpi');
+        el.subFixedWidth.classList.toggle('hidden', mode !== 'fixedWidth');
+
+        refreshTableOutputs();
+      }
+
+      function refreshTableOutputs() {
+        const rows = el.pagesBody.querySelectorAll('tr');
+        rows.forEach((tr, idx) => {
+          const p = state.pages[idx];
+          if (!p) return;
+          const target = getPageTarget(p);
+          const outCell = tr.querySelector('[data-role="output"]');
+          if (!outCell) return;
+          outCell.innerHTML = '';
+
+          const line1 = document.createElement('div');
+          line1.textContent = target.pxW + ' × ' + target.pxH + ' px';
+          outCell.appendChild(line1);
+
+          const line2 = document.createElement('span');
+          line2.className = 'sub-line';
+          line2.textContent = target.dpiInt + ' DPI · ' + target.cmW + ' × ' + target.cmH + ' см';
+          outCell.appendChild(line2);
+
+          if (target.clamped) {
+            const warn = document.createElement('span');
+            warn.className = 'pill-warn';
+            warn.textContent = 'Ограничено 16384 px';
+            outCell.appendChild(warn);
+          }
+        });
+      }
+
+      function renderTable() {
+        el.pagesBody.innerHTML = '';
+        for (const p of state.pages) {
+          const tr = document.createElement('tr');
+
+          // Чекбокс
+          const tdCb = document.createElement('td');
+          tdCb.className = 'cb-cell';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = state.selected.has(p.index);
+          cb.addEventListener('change', () => {
+            if (cb.checked) state.selected.add(p.index);
+            else state.selected.delete(p.index);
+            el.rangeInput.value = formatSelectedToRange(state.selected);
+            updateSelectionUI();
+          });
+          tdCb.appendChild(cb);
+          tr.appendChild(tdCb);
+
+          // № страницы и имя
+          const tdName = document.createElement('td');
+          tdName.setAttribute('data-label', 'Страница');
+          const nameWrap = document.createElement('div');
+          nameWrap.className = 'td-right';
+          const numDiv = document.createElement('div');
+          numDiv.className = 'page-num';
+          numDiv.textContent = 'Стр. ' + (p.index + 1);
+          const fnDiv = document.createElement('div');
+          fnDiv.className = 'out-filename';
+          fnDiv.dataset.role = 'filename';
+          fnDiv.textContent = formatPageFileName(p.index);
+          nameWrap.appendChild(numDiv);
+          nameWrap.appendChild(fnDiv);
+          tdName.appendChild(nameWrap);
+          tr.appendChild(tdName);
+
+          // Физический размер
+          const tdPhys = document.createElement('td');
+          tdPhys.setAttribute('data-label', 'Размер');
+          const physWrap = document.createElement('div');
+          physWrap.className = 'td-right';
+          const mmDiv = document.createElement('div');
+          mmDiv.textContent = round1(ptToMm(p.effW)) + ' × ' + round1(ptToMm(p.effH)) + ' мм';
+          const ptSpan = document.createElement('span');
+          ptSpan.className = 'sub-line';
+          ptSpan.textContent = round1(p.effW) + ' × ' + round1(p.effH) + ' pt' + (p.rotation ? ' · ' + p.rotation + '°' : '');
+          physWrap.appendChild(mmDiv);
+          physWrap.appendChild(ptSpan);
+          tdPhys.appendChild(physWrap);
+          tr.appendChild(tdPhys);
+
+          // Встроенное фото
+          const tdImg = document.createElement('td');
+          tdImg.setAttribute('data-label', 'Встроенное фото');
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'td-right';
+          if (p.imgInfo.kind === 'image') {
+            const dim = document.createElement('div');
+            dim.textContent = p.imgInfo.w + ' × ' + p.imgInfo.h + ' px';
+            const dpiSpan = document.createElement('span');
+            dpiSpan.className = 'sub-line';
+            dpiSpan.textContent = 'родной ~' + Math.round(p.imgInfo.nativeDpi) + ' DPI';
+            imgWrap.appendChild(dim);
+            imgWrap.appendChild(dpiSpan);
+          } else {
+            const pill = document.createElement('span');
+            pill.className = 'pill-vector';
+            pill.textContent = 'Вектор / текст';
+            imgWrap.appendChild(pill);
+          }
+          tdImg.appendChild(imgWrap);
+          tr.appendChild(tdImg);
+
+          // Итоговый вывод
+          const tdOut = document.createElement('td');
+          tdOut.setAttribute('data-label', 'Вывод');
+          const outWrap = document.createElement('div');
+          outWrap.className = 'td-right';
+          outWrap.dataset.role = 'output';
+          tdOut.appendChild(outWrap);
+          tr.appendChild(tdOut);
+
+          // Кнопка скачивания одной страницы
+          const tdAct = document.createElement('td');
+          tdAct.className = 'td-action';
+          tdAct.style.textAlign = 'right';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm';
+          btn.dataset.role = 'dl-btn';
+          btn.textContent = state.format.toUpperCase();
+          btn.addEventListener('click', () => downloadSinglePage(p.index, btn));
+          tdAct.appendChild(btn);
+          tr.appendChild(tdAct);
+
+          el.pagesBody.appendChild(tr);
+        }
+        refreshTableOutputs();
+      }
+
+      function updateSelectionUI() {
+        const count = state.selected.size;
+        el.selectedCount.textContent = 'Выбрано: ' + count + ' из ' + state.pageCount;
+        el.masterCheckbox.checked = count > 0 && count === state.pageCount;
+        el.masterCheckbox.indeterminate = count > 0 && count < state.pageCount;
+
+        el.pagesBody.querySelectorAll('input[type="checkbox"]').forEach((cb, idx) => {
+          cb.checked = state.selected.has(idx);
+        });
+
+        const dis = count === 0 || state.busy;
+        el.downloadZipBtn.disabled = dis;
+        el.downloadSepBtn.disabled = dis;
+      }
+
+      function setProgress(show, text, pct) {
+        if (!show) {
+          el.progressWrap.classList.remove('show');
+          return;
+        }
+        el.progressWrap.classList.add('show');
+        el.progressText.textContent = text;
+        const p = Math.max(0, Math.min(100, Math.round(pct)));
+        el.progressPct.textContent = p + '%';
+        el.progressBar.style.width = p + '%';
+      }
+
+      function setBusy(busy) {
+        state.busy = busy;
+        el.downloadZipBtn.disabled = busy || state.selected.size === 0;
+        el.downloadSepBtn.disabled = busy || state.selected.size === 0;
+        el.resetBtn.disabled = busy;
+      }
+
+      // ============================================================
+      // 8. Экспорт: одиночный, ZIP, по отдельности
+      // ============================================================
+      async function downloadSinglePage(index, btn) {
+        if (state.busy || !state.pdfJsDoc) return;
+        clearStatus();
+        const prev = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '…';
+        try {
+          const res = await renderAndEncodePage(state.pages[index]);
+          const blob = new Blob([res.bytes], { type: res.mime });
+          triggerBlobDownload(blob, res.filename);
+        } catch (err) {
+          showStatus('Ошибка при экспорте страницы ' + (index + 1) + ': ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prev;
+        }
+      }
+
+      async function handleDownloadZip() {
+        if (state.busy || state.selected.size === 0) return;
+        clearStatus();
+        const indices = Array.from(state.selected).sort((a, b) => a - b);
+        const total = indices.length;
+
+        state.cancelRequested = false;
+        setBusy(true);
+        setProgress(true, 'Подготовка…', 0);
+
+        try {
+          const zip = new window.JSZip();
+          for (let i = 0; i < total; i++) {
+            if (state.cancelRequested) {
+              showStatus('Операция отменена пользователем.', 'warn');
+              setProgress(false);
+              return;
+            }
+            const pageMeta = state.pages[indices[i]];
+            setProgress(
+              true,
+              'Кодирование стр. ' + (pageMeta.index + 1) + ' (' + (i + 1) + ' из ' + total + ')…',
+              (i / total) * 85
+            );
+            const res = await renderAndEncodePage(pageMeta);
+
+            // Оптимальный режим сжатия ZIP
+            let zipOpts = { compression: 'STORE' };
+            if (state.format === 'psd' && !el.psdRle.checked) {
+              zipOpts = { compression: 'DEFLATE', compressionOptions: { level: 1 } };
+            }
+            zip.file(res.filename, res.bytes, zipOpts);
+            res.bytes = null; // освобождаем память
+          }
+
+          if (state.cancelRequested) {
+            showStatus('Операция отменена пользователем.', 'warn');
+            setProgress(false);
+            return;
+          }
+
+          setProgress(true, 'Упаковка в ZIP…', 92);
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          const zipName = sanitizeFileName(state.sourceName + '_' + state.format) + '.zip';
+          setProgress(true, 'Готово!', 100);
+          triggerBlobDownload(zipBlob, zipName);
+          setTimeout(() => setProgress(false), 1800);
+        } catch (err) {
+          showStatus('Ошибка при создании ZIP: ' + err.message, 'error');
+          setProgress(false);
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function handleDownloadSeparate() {
+        if (state.busy || state.selected.size === 0) return;
+        clearStatus();
+        const indices = Array.from(state.selected).sort((a, b) => a - b);
+        const total = indices.length;
+        if (total > 1) el.multiDownloadAlert.classList.add('show');
+
+        state.cancelRequested = false;
+        setBusy(true);
+        setProgress(true, 'Подготовка…', 0);
+
+        try {
+          for (let i = 0; i < total; i++) {
+            if (state.cancelRequested) {
+              showStatus('Операция отменена пользователем.', 'warn');
+              setProgress(false);
+              return;
+            }
+            const pageMeta = state.pages[indices[i]];
+            setProgress(
+              true,
+              'Кодирование и скачивание стр. ' + (pageMeta.index + 1) + ' (' + (i + 1) + ' из ' + total + ')…',
+              ((i + 1) / total) * 100
+            );
+            const res = await renderAndEncodePage(pageMeta);
+            const blob = new Blob([res.bytes], { type: res.mime });
+            triggerBlobDownload(blob, res.filename);
+            res.bytes = null;
+
+            if (i < total - 1 && !state.cancelRequested) {
+              await new Promise((r) => setTimeout(r, 350));
+            }
+          }
+          setTimeout(() => setProgress(false), 1800);
+        } catch (err) {
+          showStatus('Ошибка при скачивании файлов: ' + err.message, 'error');
+          setProgress(false);
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      function resetApp() {
+        if (state.pdfJsDoc && typeof state.pdfJsDoc.destroy === 'function') {
+          try { state.pdfJsDoc.destroy(); } catch (_) {}
+        }
+        state.pdfLibDoc = null;
+        state.pdfJsDoc = null;
+        state.pages = [];
+        state.selected.clear();
+        el.fileInput.value = '';
+        el.pagesBody.innerHTML = '';
+        clearStatus();
+        el.multiDownloadAlert.classList.remove('show');
+        setProgress(false);
+        el.workspace.classList.add('hidden');
+        el.uploadSection.classList.remove('hidden');
+      }
+
+      // ============================================================
+      // 9. События интерфейса
+      // ============================================================
+      el.pickFileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        el.fileInput.click();
+      });
+
+      el.dropzone.addEventListener('click', () => el.fileInput.click());
+      el.dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.fileInput.click();
+        }
+      });
+
+      el.fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      });
+
+      ['dragenter', 'dragover'].forEach((name) => {
+        el.dropzone.addEventListener(name, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.add('dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((name) => {
+        el.dropzone.addEventListener(name, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropzone.classList.remove('dragover');
+        });
+      });
+
+      el.dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Переключатель формата
+      document.querySelectorAll('input[name="outputFormat"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          state.format = radio.value;
+          updateFormatUI();
+        });
+      });
+
+      el.jpgQuality.addEventListener('input', () => {
+        el.jpgQualityVal.textContent = el.jpgQuality.value + '%';
+      });
+
+      // Режим разрешения
+      document.querySelectorAll('input[name="resMode"]').forEach((radio) => {
+        radio.addEventListener('change', updateResolutionModeUI);
+      });
+
+      el.vectorDpiInput.addEventListener('input', refreshTableOutputs);
+      el.fixedDpiInput.addEventListener('input', refreshTableOutputs);
+      el.fixedWidthInput.addEventListener('input', refreshTableOutputs);
+      el.limit16k.addEventListener('change', refreshTableOutputs);
+
+      document.querySelectorAll('.dpi-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          el.fixedDpiInput.value = btn.dataset.dpi;
+          refreshTableOutputs();
+        });
+      });
+
+      el.templateInput.addEventListener('input', updateTemplatePreview);
+      el.rangeInput.addEventListener('input', () => {
+        state.selected = parsePageRange(el.rangeInput.value, state.pageCount);
+        updateSelectionUI();
+      });
+
+      el.selectAllBtn.addEventListener('click', () => {
+        state.selected = new Set(Array.from({ length: state.pageCount }, (_, i) => i));
+        el.rangeInput.value = '';
+        updateSelectionUI();
+      });
+
+      el.selectNoneBtn.addEventListener('click', () => {
+        state.selected.clear();
+        el.rangeInput.value = '';
+        updateSelectionUI();
+      });
+
+      el.masterCheckbox.addEventListener('change', () => {
+        if (el.masterCheckbox.checked) {
+          state.selected = new Set(Array.from({ length: state.pageCount }, (_, i) => i));
+          el.rangeInput.value = '';
+        } else {
+          state.selected.clear();
+          el.rangeInput.value = '';
+        }
+        updateSelectionUI();
+      });
+
+      el.downloadZipBtn.addEventListener('click', handleDownloadZip);
+      el.downloadSepBtn.addEventListener('click', handleDownloadSeparate);
+      el.cancelBtn.addEventListener('click', () => { state.cancelRequested = true; });
+      el.resetBtn.addEventListener('click', resetApp);
+
+      window.addEventListener('beforeunload', () => {
+        if (workerBlobUrl) URL.revokeObjectURL(workerBlobUrl);
+      });
+
+      // Инициализируем worker pdf.js
+      preparePdfJsWorker();
+    })();
+  </script>
+</body>
+</html>
