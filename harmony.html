@@ -3,207 +3,544 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Гармония и алгебра живого — Озвучка</title>
+    <title>ГАРАЖ01 // MD→VOICE Плеер</title>
     <style>
         :root {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --text-color: #e0e0e0;
-            --accent-color: #bb86fc;
-            --btn-bg: #333;
-            --btn-hover: #444;
+            --bg: #141414;
+            --panel: #1e1e1e;
+            --panel-2: #181818;
+            --border: #323232;
+            --border-focus: #f59e0b;
+            --text: #e5e5e5;
+            --muted: #9a9a9a;
+            --accent: #f59e0b;
+            --accent-hover: #fbbf24;
+            --accent-dim: rgba(245, 158, 11, 0.16);
+            --danger: #ef4444;
+            --ok: #22c55e;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            min-height: 100vh;
+        }
+
+        body {
+            padding: 16px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
         }
-        .container {
+
+        .app {
             width: 100%;
-            max-width: 800px;
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            max-width: 1280px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
-        h1 {
-            font-size: 1.5rem;
-            color: var(--accent-color);
-            margin-top: 0;
-            border-bottom: 1px solid #333;
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
             padding-bottom: 10px;
         }
-        .controls {
+
+        .brand h1 {
+            margin: 0;
+            font-family: var(--mono);
+            font-size: 1.35rem;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+        }
+
+        .brand p {
+            margin: 3px 0 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .build-tag {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: #777;
+            text-align: right;
+            line-height: 1.4;
+        }
+
+        .player-bar {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .transport-row {
+            display: flex;
             flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
         }
+
         button {
-            background-color: var(--btn-bg);
-            color: var(--text-color);
-            border: none;
-            padding: 10px 16px;
-            border-radius: 6px;
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #2a2a2a;
+            color: var(--text);
+            padding: 9px 14px;
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.2s;
+            transition: background 0.15s, border-color 0.15s, transform 0.08s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
-        button:hover {
-            background-color: var(--btn-hover);
+
+        button:hover:not(:disabled) {
+            background: #363636;
+            border-color: #555;
         }
+
+        button:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
         button.primary {
-            background-color: var(--accent-color);
-            color: #121212;
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #111;
+            min-width: 150px;
+            font-weight: 700;
         }
-        button.primary:hover {
-            opacity: 0.9;
+
+        button.primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
         }
-        .content {
-            white-space: pre-wrap;
-            background: #181818;
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #333;
-            max-height: 400px;
+
+        button.icon-btn {
+            padding: 9px 12px;
+            min-width: 42px;
+        }
+
+        button.small {
+            padding: 5px 10px;
+            font-size: 0.76rem;
+            border-radius: 5px;
+        }
+
+        button.chip {
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            border-radius: 5px;
+            background: #242424;
+        }
+
+        button.chip.active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        button.danger-hover:hover:not(:disabled) {
+            background: #5c1a1a;
+            border-color: #991b1b;
+            color: #fff;
+        }
+
+        .progress-wrap {
+            flex: 1 1 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-left: 4px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #121212;
+            border: 1px solid #2e2e2e;
+            border-radius: 999px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 0.2s ease;
+        }
+
+        .status-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        #statusText.err {
+            color: #f87171;
+        }
+
+        #statusText.ok {
+            color: #4ade80;
+        }
+
+        .settings-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #2b2b2b;
+            font-size: 0.82rem;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-group label {
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        select {
+            background: #141414;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 0.82rem;
+            max-width: 320px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: var(--accent);
+        }
+
+        input[type="range"] {
+            accent-color: var(--accent);
+            cursor: pointer;
+            width: 110px;
+        }
+
+        .mono-val {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--accent);
+            min-width: 40px;
+        }
+
+        .filters-bar {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+            font-size: 0.8rem;
+        }
+
+        .filters-title {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+        }
+
+        .toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: #d4d4d4;
+            user-select: none;
+        }
+
+        .toggle input {
+            accent-color: var(--accent);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .panes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            min-height: 460px;
+        }
+
+        .pane {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .pane-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .pane-label {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted);
+        }
+
+        .pane-label.gold {
+            color: var(--accent);
+        }
+
+        .pane-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .pane-box {
+            flex: 1;
+            min-height: 420px;
+            max-height: 62vh;
+            background: var(--panel-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .pane-box:focus-within {
+            border-color: var(--border-focus);
+        }
+
+        textarea {
+            width: 100%;
+            height: 100%;
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            resize: none;
+            color: #e0e0e0;
+            padding: 14px;
+            font-family: var(--mono);
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        textarea.clean-raw {
+            font-family: var(--sans);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            color: #f3f0e0;
+        }
+
+        .reader-view {
+            flex: 1;
             overflow-y: auto;
-            font-size: 0.95rem;
+            padding: 14px 16px;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: #ececec;
         }
-        #status {
-            margin-bottom: 15px;
+
+        .reader-empty {
+            color: #666;
             font-size: 0.9rem;
-            color: #888;
+            font-style: italic;
+        }
+
+        .para {
+            margin: 0 0 12px;
+        }
+
+        .chunk {
+            cursor: pointer;
+            border-radius: 4px;
+            padding: 1px 2px;
+            transition: background 0.12s, color 0.12s;
+        }
+
+        .chunk:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .chunk.active {
+            background: var(--accent-dim);
+            color: #fde68a;
+            outline: 1px solid rgba(245, 158, 11, 0.5);
+        }
+
+        .chunk.done {
+            color: #8f8f8f;
+        }
+
+        .pane-foot {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: #7a7a7a;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 2px;
+        }
+
+        .drop-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 20, 20, 0.9);
+            border: 3px dashed var(--accent);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 1.2rem;
+            color: var(--accent);
+            pointer-events: none;
+        }
+
+        .drop-overlay.show {
+            display: flex;
+        }
+
+        .hotkeys {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: #666;
+            text-align: center;
+        }
+
+        .hotkeys kbd {
+            background: #242424;
+            border: 1px solid #3c3c3c;
+            border-radius: 3px;
+            padding: 1px 5px;
+            color: #aaa;
+        }
+
+        @media (max-width: 860px) {
+            .panes {
+                grid-template-columns: 1fr;
+            }
+            .pane-box {
+                min-height: 260px;
+                max-height: 45vh;
+            }
+            select {
+                max-width: 100%;
+                width: 100%;
+            }
+            .control-group.voice-group {
+                width: 100%;
+                flex-wrap: wrap;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Гармония и алгебра живого — Озвучка</h1>
-    
-    <div class="controls">
-        <button class="primary" id="playBtn" onclick="toggleSpeech()">▶ Озвучить и записать</button>
-        <button onclick="stopSpeech()">⏹ Стоп и скачать файл</button>
-        <button onclick="downloadTxt()">📥 Скачать как TXT</button>
-    </div>
+<div class="drop-overlay" id="dropOverlay">Отпусти .md или .txt файл сюда</div>
 
-    <div id="status">Статус: Готово к работе</div>
+<div class="app">
+    <header>
+        <div class="brand">
+            <h1>ГАРАЖ01 // MD→VOICE</h1>
+            <p>Авточистка Markdown/LaTeX/сносок и пошаговая озвучка через браузер без обрывов и пустышек.</p>
+        </div>
+        <div class="build-tag">
+            BUILD: 2.0_OFFLINE<br>
+            NO EXTERNAL CDN
+        </div>
+    </header>
 
-    <div class="content" id="textContent">Книга «Гармония и алгебра живого» (1990 г.), написанная биологом Г. А. Голицыным и физиком-математиком В. М. Петровым, представляет собой попытку построения единой фундаментальной теории биологии и поведения на основе точных математических методов и теории информации.
+    <section class="player-bar">
+        <div class="transport-row">
+            <button class="icon-btn" id="prevBtn" onclick="prevChunk()" title="Предыдущая фраза (←)">⏮</button>
+            <button class="primary" id="playBtn" onclick="togglePlay()">▶ Читать</button>
+            <button class="icon-btn" id="nextBtn" onclick="nextChunk()" title="Следующая фраза (→)">⏭</button>
+            <button class="icon-btn danger-hover" id="stopBtn" onclick="stopPlayback()" title="Стоп и в начало (Esc)">⏹</button>
 
-Ниже приведено подробное резюме книги и изложение её ключевых тезисов.
+            <div class="progress-wrap">
+                <div class="progress-track" id="progressTrack" title="Клик для перехода по тексту">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="status-line">
+                    <span id="statusText">Готов. Вставь текст или брось .md/.txt файл.</span>
+                    <span id="counterText">0 / 0 · ~0:00</span>
+                </div>
+            </div>
+        </div>
 
-Общее резюме
+        <div class="settings-row">
+            <div class="control-group voice-group">
+                <label for="voiceSelect">Голос:</label>
+                <select id="voiceSelect"></select>
+            </div>
 
-Авторы исходят из концепции централизации научных теорий: по аналогии с физикой, где разнородные явления выводятся из единых экстремальных (вариационных) принципов (например, принципа наименьшего действия в механике или принципа Ферма в оптике), теория биологических систем должна опираться на базовый критерий оптимальности. В качестве такого единого фундамента они предлагают принцип максимума информации.
+            <div class="control-group">
+                <label for="rateRange">Скорость:</label>
+                <input type="range" id="rateRange" min="0.5" max="2.5" step="0.05" value="1.0">
+                <span class="mono-val" id="rateVal">1.00×</span>
+                <button class="chip" data-rate="1">1×</button>
+                <button class="chip" data-rate="1.25">1.25×</button>
+                <button class="chip" data-rate="1.5">1.5×</button>
+                <button class="chip" data-rate="1.75">1.75×</button>
+                <button class="chip" data-rate="2">2×</button>
+            </div>
 
-В книге последовательно доказывается, что живой организм — целенаправленная система, стремящаяся максимально согласовать свои реакции с воздействиями внешней среды с учётом ресурсных ограничений.</div>
-</div>
+            <div class="control-group">
+                <label for="pitchRange">Тон:</label>
+                <input type="range" id="pitchRange" min="0.7" max="1.3" step="0.05" value="1.0">
+                <span class="mono-val" id="pitchVal">1.00</span>
+            </div>
+        </div>
+    </section>
 
-<script>
-    const textElement = document.getElementById('textContent');
-    const playBtn = document.getElementById('playBtn');
-    const statusDiv = document.getElementById('status');
-
-    let synth = window.speechSynthesis;
-    let utterance = null;
-    let mediaRecorder;
-    let audioChunks = [];
-    let audioContext;
-    let dest;
-
-    async function setupAudioRecording() {
-        if (!audioContext) {
-            audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            dest = audioContext.createMediaStreamDestination();
-            
-            // Создаем MediaRecorder для записи потока из Web Audio API
-            mediaRecorder = new MediaRecorder(dest.stream);
-            
-            mediaRecorder.ondataavailable = event => {
-                if (event.data.size > 0) {
-                    audioChunks.push(event.data);
-                }
-            };
-
-            mediaRecorder.onstop = () => {
-                const blob = new Blob(audioChunks, { type: 'audio/webm' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'harmony_and_algebra_speech.webm';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                statusDiv.innerText = "Статус: Аудиофайл успешно сохранен!";
-            };
-        }
-    }
-
-    async function toggleSpeech() {
-        if (synth.speaking) {
-            if (synth.paused) {
-                synth.resume();
-                playBtn.innerText = "⏸ Пауза";
-            } else {
-                synth.pause();
-                playBtn.innerText = "▶ Продолжить";
-            }
-            return;
-        }
-
-        await setupAudioRecording();
-        audioChunks = [];
-        mediaRecorder.start();
-
-        const text = textElement.innerText;
-        utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'ru-RU';
-        utterance.rate = 1.0;
-
-        utterance.onend = function() {
-            if (mediaRecorder && mediaRecorder.state === "recording") {
-                mediaRecorder.stop();
-            }
-            playBtn.innerText = "▶ Озвучить и записать";
-            statusDiv.innerText = "Статус: Озвучивание завершено, файл скачивается...";
-        };
-
-        playBtn.innerText = "⏸ Пауза";
-        statusDiv.innerText = "Статус: Идет воспроизведение и запись...";
-        synth.speak(utterance);
-    }
-
-    function stopSpeech() {
-        if (synth) {
-            synth.cancel();
-        }
-        if (mediaRecorder && mediaRecorder.state === "recording") {
-            mediaRecorder.stop();
-        }
-        playBtn.innerText = "▶ Озвучить и записать";
-        statusDiv.innerText = "Статус: Остановлено пользователем";
-    }
-
-    function downloadTxt() {
-        const text = textElement.innerText;
-        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'harmony_and_algebra.txt';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    }
-</script>
-
-</body>
-</html>
+    <section class="filters-bar">
+        <span class="filters-title">Чистильщик:</span>
+        <label class="toggle"><input type="checkbox" id="optCitations" checked> Сноски [1],
