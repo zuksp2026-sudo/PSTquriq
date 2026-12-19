@@ -27,809 +27,139 @@
             --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
             --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
-
-        * {
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; }
         html, body {
-            margin: 0;
-            padding: 0;
-            background: var(--bg);
-            color: var(--text);
-            font-family: var(--sans);
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
+            margin: 0; padding: 0; background: var(--bg); color: var(--text);
+            font-family: var(--sans); min-height: 100vh; -webkit-font-smoothing: antialiased;
         }
-
-        .app {
-            width: 100%;
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        /* 1. ШАПКА */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 12px;
-        }
-
-        .brand h1 {
-            margin: 0;
-            font-family: var(--mono);
-            font-size: 1.32rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            color: var(--accent);
-        }
-
-        .brand p {
-            margin: 4px 0 0;
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-        .btn-download-app {
-            background: var(--green);
-            border: 1px solid #22c55e;
-            color: #ffffff;
-            font-family: var(--sans);
-            font-size: 0.88rem;
-            font-weight: 700;
-            padding: 10px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            transition: background 0.15s, transform 0.08s;
-            box-shadow: 0 2px 10px rgba(22, 163, 74, 0.35);
-        }
-
-        .btn-download-app:hover {
-            background: var(--green-hover);
-        }
-
-        .btn-download-app:active {
-            transform: scale(0.98);
-        }
-
-        /* КНОПКИ */
-        button, .file-btn {
-            font-family: var(--sans);
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid var(--border-strong);
-            border-radius: 7px;
-            background: #222630;
-            color: var(--text);
-            padding: 8px 12px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.08s;
-            user-select: none;
-            line-height: 1.2;
-        }
-
-        button:hover:not(:disabled), .file-btn:hover {
-            background: #2c313e;
-            border-color: #525b6e;
-        }
-
-        button:active:not(:disabled), .file-btn:active {
-            transform: scale(0.98);
-        }
-
-        button:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
-        button.primary {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #111111;
-            font-weight: 700;
-            min-width: 136px;
-            padding: 10px 18px;
-        }
-
-        button.primary:hover:not(:disabled) {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
-        }
-
-        button.small {
-            padding: 6px 10px;
-            font-size: 0.78rem;
-            border-radius: 6px;
-        }
-
-        button.toggle-btn.active {
-            background: var(--accent-soft);
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        button.btn-clear {
-            background: var(--danger-bg);
-            border-color: var(--danger-border);
-            color: #fecaca;
-            font-weight: 700;
-        }
-
-        button.btn-clear:hover:not(:disabled) {
-            background: var(--danger-hover);
-            border-color: #ef4444;
-            color: #ffffff;
-        }
-
-        button.chip {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            padding: 5px 9px;
-            min-width: 36px;
-            border-radius: 6px;
-            background: #1b1f27;
-            border-color: var(--border-strong);
-            color: var(--text);
-        }
-
-        button.chip.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #111111;
-            font-weight: 700;
-        }
-
-        /* КАРТОЧКИ */
-        .card {
-            width: 100%;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        /* 2. ПАНЕЛЬ ТРАНСПОРТА И ТАЙМЕРА */
-        .transport-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .wakelock-btn {
-            margin-left: auto;
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            padding: 7px 10px;
-            background: #1b1f27;
-        }
-
-        .wakelock-btn.active {
-            background: rgba(22, 163, 74, 0.2);
-            border-color: #22c55e;
-            color: #86efac;
-        }
-
-        .progress-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px 12px;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background: #1f2430;
-            border-radius: 999px;
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--accent);
-            transition: width 0.15s linear;
-        }
-
-        .step-track {
-            width: 100%;
-            height: 4px;
-            background: #1f2430;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .step-fill {
-            height: 100%;
-            width: 0%;
-            background: #38bdf8;
-            transition: width 0.08s linear;
-        }
-
-        .status-line {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        #stepBadge {
-            color: var(--accent);
-            font-weight: 700;
-        }
-
+        .app { width: 100%; max-width: 980px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+        header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid var(--accent); padding-bottom: 12px; }
+        .brand h1 { margin: 0; font-family: var(--mono); font-size: 1.32rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); }
+        .brand p { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+        .btn-download-app { background: var(--green); border: 1px solid #22c55e; color: #ffffff; font-family: var(--sans); font-size: 0.88rem; font-weight: 700; padding: 10px 16px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+        button, .file-btn { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; border: 1px solid var(--border-strong); border-radius: 7px; background: #222630; color: var(--text); padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; user-select: none; line-height: 1.2; }
+        button:disabled { opacity: 0.45; cursor: not-allowed; }
+        button.primary { background: var(--accent); border-color: var(--accent); color: #111111; font-weight: 700; min-width: 136px; padding: 10px 18px; }
+        button.small { padding: 6px 10px; font-size: 0.78rem; border-radius: 6px; }
+        button.toggle-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+        button.btn-clear { background: var(--danger-bg); border-color: var(--danger-border); color: #fecaca; font-weight: 700; }
+        button.chip { font-family: var(--mono); font-size: 0.78rem; padding: 5px 9px; min-width: 36px; border-radius: 6px; background: #1b1f27; border-color: var(--border-strong); color: var(--text); }
+        button.chip.active { background: var(--accent); border-color: var(--accent); color: #111111; font-weight: 700; }
+        .card { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+        .transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .wakelock-btn { margin-left: auto; font-family: var(--mono); font-size: 0.75rem; padding: 7px 10px; background: #1b1f27; }
+        .wakelock-btn.active { background: rgba(22, 163, 74, 0.2); border-color: #22c55e; color: #86efac; }
+        .progress-panel { display: flex; flex-direction: column; gap: 7px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+        .progress-track { width: 100%; height: 8px; background: #1f2430; border-radius: 999px; overflow: hidden; cursor: pointer; }
+        .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.15s linear; }
+        .step-track { width: 100%; height: 4px; background: #1f2430; border-radius: 999px; overflow: hidden; }
+        .step-fill { height: 100%; width: 0%; background: #38bdf8; transition: width 0.08s linear; }
+        .status-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+        #stepBadge { color: var(--accent); font-weight: 700; }
         #statusText.ok { color: var(--ok); }
         #statusText.warn { color: var(--warn); }
         #statusText.err { color: var(--err); }
-
-        /* 3. ШЕСТЬ РЯДОВ ЧИПОВ */
-        .chips-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border);
-        }
-
-        @media (max-width: 720px) {
-            .chips-grid {
-                grid-template-columns: 1fr;
-            }
-            .wakelock-btn {
-                margin-left: 0;
-                width: 100%;
-            }
-        }
-
-        .chip-row {
-            background: var(--card-alt);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .chip-label {
-            font-family: var(--mono);
-            font-size: 0.73rem;
-            color: var(--muted);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .chip-label strong {
-            color: var(--accent);
-        }
-
-        .chip-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-
-        /* 4. ГОЛОСА И СКОРОСТЬ */
-        .voices-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border);
-        }
-
-        @media (max-width: 720px) {
-            .voices-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .voice-box {
-            background: var(--card-alt);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .voice-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .voice-box select {
-            width: 100%;
-            background: var(--input-bg);
-            color: var(--text);
-            border: 1px solid var(--border-strong);
-            border-radius: 6px;
-            padding: 6px 8px;
-            font-size: 0.82rem;
-            outline: none;
-        }
-
-        .voice-box select:focus {
-            border-color: var(--accent);
-        }
-
-        .rate-line {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        .rate-line input[type="range"] {
-            flex: 1;
-            accent-color: var(--accent);
-            cursor: pointer;
-        }
-
-        .mono-val {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            color: var(--accent);
-            min-width: 42px;
-            text-align: right;
-        }
-
-        /* 5. ЗАГРУЗКА ФАЙЛОВ И ПОЛЕ ВВОДА */
-        .drop-zone {
-            width: 100%;
-            background: var(--card);
-            border: 2px dashed #3d4454;
-            border-radius: 10px;
-            padding: 18px 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-align: center;
-            cursor: pointer;
-            transition: border-color 0.15s, background 0.15s;
-        }
-
-        .drop-zone:hover,
-        .drop-zone.dragover {
-            border-color: var(--accent);
-            background: var(--accent-soft);
-        }
-
-        .file-btn {
-            background: rgba(245, 158, 11, 0.15);
-            border: 1px solid var(--accent);
-            color: #fde68a;
-            font-weight: 700;
-            padding: 9px 16px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-        }
-
-        .file-btn:hover {
-            background: rgba(245, 158, 11, 0.25);
-            color: #ffffff;
-        }
-
-        .drop-hint {
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        .file-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--input-bg);
-            border: 1px solid var(--border-strong);
-            border-radius: 6px;
-            padding: 4px 10px;
-            font-family: var(--mono);
-            font-size: 0.76rem;
-            color: var(--accent);
-        }
-
-        .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-            opacity: 0;
-        }
-
-        .section-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .section-title {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--muted);
-        }
-
-        .section-title.gold {
-            color: var(--accent);
-        }
-
-        .section-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            align-items: center;
-        }
-
-        textarea#inputText {
-            width: 100%;
-            min-height: 165px;
-            resize: vertical;
-            background: var(--input-bg);
-            border: 1px solid var(--border-strong);
-            border-radius: 8px;
-            color: var(--text);
-            padding: 12px 14px;
-            font-family: var(--mono);
-            font-size: 13.5px;
-            line-height: 1.55;
-            outline: none;
-            display: block;
-        }
-
-        textarea#inputText:focus {
-            border-color: var(--accent);
-        }
-
-        .section-foot {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            color: var(--muted);
-        }
-
-        .warn-box {
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            border-radius: 7px;
-            padding: 8px 10px;
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            color: #fde68a;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        /* 6. СПИСОК КАРТОЧЕК */
-        .pairs-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 520px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-
-        .pair-card {
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            cursor: pointer;
-            transition: border-color 0.12s, background 0.12s;
-        }
-
-        .pair-card:hover {
-            border-color: #525b6e;
-            background: #12151c;
-        }
-
-        .pair-card.active {
-            border-color: var(--accent);
-            background: rgba(245, 158, 11, 0.1);
-            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
-        }
-
-        .pair-card.done {
-            opacity: 0.68;
-        }
-
-        .pair-card.has-warn {
-            border-left: 3px solid var(--err);
-        }
-
-        .pair-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: var(--muted);
-        }
-
-        .pair-num {
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .pair-step-badge {
-            background: var(--accent);
-            color: #111111;
-            font-weight: 700;
-            padding: 1px 7px;
-            border-radius: 999px;
-            font-size: 0.7rem;
-        }
-
-        .pair-warn-badge {
-            background: rgba(248, 113, 113, 0.2);
-            color: #fca5a5;
-            border: 1px solid rgba(248, 113, 113, 0.45);
-            padding: 1px 6px;
-            border-radius: 4px;
-            font-size: 0.68rem;
-        }
-
-        .pair-en {
-            font-size: 0.98rem;
-            font-weight: 600;
-            color: var(--text);
-            line-height: 1.4;
-        }
-
-        .pair-ru {
-            font-size: 0.9rem;
-            color: #a8b0bf;
-            line-height: 1.4;
-        }
-
-        .pairs-list.hide-ru .pair-ru {
-            filter: blur(6px);
-            user-select: none;
-        }
-
-        .pairs-list.hide-all .pair-en,
-        .pairs-list.hide-all .pair-ru {
-            filter: blur(8px);
-            user-select: none;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 24px;
-            color: var(--muted);
-            font-size: 0.9rem;
-            font-style: italic;
-        }
-
-        /* 7. ГОРЯЧИЕ КЛАВИШИ */
-        .hotkeys {
-            text-align: center;
-            font-family: var(--mono);
-            font-size: 0.73rem;
-            color: var(--muted);
-            padding: 4px 0 12px;
-        }
-
-        .hotkeys kbd {
-            background: var(--card);
-            border: 1px solid var(--border-strong);
-            border-radius: 4px;
-            padding: 1px 6px;
-            color: var(--text);
-        }
-
-        /* ПОЛНОЭКРАННЫЙ DRAG & DROP */
-        .drop-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 17, 21, 0.92);
-            border: 3px dashed var(--accent);
-            z-index: 999;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--mono);
-            font-size: 1.2rem;
-            color: var(--accent);
-            pointer-events: none;
-        }
-
-        .drop-overlay.show {
-            display: flex;
-        }
-
-        [hidden] {
-            display: none !important;
-        }
+        .chips-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+        @media (max-width: 720px) { .chips-grid { grid-template-columns: 1fr; } .wakelock-btn { margin-left: 0; width: 100%; } }
+        .chip-row { background: var(--card-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; }
+        .chip-label { font-family: var(--mono); font-size: 0.73rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .chip-label strong { color: var(--accent); }
+        .chip-group { display: flex; flex-wrap: wrap; gap: 5px; }
+        .voices-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+        @media (max-width: 720px) { .voices-grid { grid-template-columns: 1fr; } }
+        .voice-box { background: var(--card-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .voice-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; }
+        .voice-box select { width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 8px; font-size: 0.82rem; outline: none; }
+        .rate-line { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+        .rate-line input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+        .drop-zone { width: 100%; background: var(--card); border: 2px dashed #3d4454; border-radius: 10px; padding: 18px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; cursor: pointer; }
+        .file-btn { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--accent); color: #fde68a; font-weight: 700; padding: 9px 16px; border-radius: 8px; font-size: 0.88rem; }
+        .drop-hint { font-size: 0.8rem; color: var(--muted); }
+        .file-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border-strong); border-radius: 6px; padding: 4px 10px; font-family: var(--mono); font-size: 0.76rem; color: var(--accent); }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .section-title { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+        .section-title.gold { color: var(--accent); }
+        .section-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        textarea#inputText { width: 100%; min-height: 165px; resize: vertical; background: var(--input-bg); border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); padding: 12px 14px; font-family: var(--mono); font-size: 13.5px; line-height: 1.55; outline: none; display: block; }
+        .section-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+        .warn-box { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 7px; padding: 8px 10px; font-family: var(--mono); font-size: 0.75rem; color: #fde68a; display: flex; flex-direction: column; gap: 4px; }
+        .pairs-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+        .pair-card { background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+        .pair-card.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.1); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+        .pair-card.done { opacity: 0.68; }
+        .pair-card.has-warn { border-left: 3px solid var(--err); }
+        .pair-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+        .pair-num { color: var(--accent); font-weight: 700; }
+        .pair-step-badge { background: var(--accent); color: #111111; font-weight: 700; padding: 1px 7px; border-radius: 999px; font-size: 0.7rem; }
+        .pair-warn-badge { background: rgba(248, 113, 113, 0.2); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.45); padding: 1px 6px; border-radius: 4px; font-size: 0.68rem; }
+        .pair-en { font-size: 0.98rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+        .pair-ru { font-size: 0.9rem; color: #a8b0bf; line-height: 1.4; }
+        .pairs-list.hide-ru .pair-ru { filter: blur(6px); user-select: none; }
+        .pairs-list.hide-all .pair-en, .pairs-list.hide-all .pair-ru { filter: blur(8px); user-select: none; }
+        .empty-state { text-align: center; padding: 24px; color: var(--muted); font-size: 0.9rem; font-style: italic; }
+        .hotkeys { text-align: center; font-family: var(--mono); font-size: 0.73rem; color: var(--muted); padding: 4px 0 12px; }
+        .hotkeys kbd { background: var(--card); border: 1px solid var(--border-strong); border-radius: 4px; padding: 1px 6px; color: var(--text); }
+        .drop-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 17, 21, 0.92); border: 3px dashed var(--accent); z-index: 999; align-items: center; justify-content: center; font-family: var(--mono); font-size: 1.2rem; color: var(--accent); pointer-events: none; }
+        .drop-overlay.show { display: flex; }
+        [hidden] { display: none !important; }
     </style>
 </head>
 <body>
-
 <div class="drop-overlay" id="dropOverlay">Отпусти файл .txt / .md / .csv для загрузки</div>
-
 <div class="app">
-    <!-- 1. ШАПКА -->
     <header>
         <div class="brand">
             <h1>ГАРАЖ01 // EN⇄RU ТРЕНАЖЁР</h1>
             <p>Циклическая озвучка пар предложений с живым таймером пауз</p>
         </div>
-        <button type="button" class="btn-download-app" onclick="downloadSelfApp()" title="Скачать автономный HTML-файл">
-            <span>↓ Скачать HTML</span>
-        </button>
+        <button type="button" class="btn-download-app" onclick="downloadSelfApp()"><span>↓ Скачать HTML</span></button>
     </header>
-
-    <!-- 2. ПАНЕЛЬ ТРАНСПОРТА, ЖИВОЙ ТАЙМЕР, 6 РЯДОВ ЧИПОВ И ГОЛОСА -->
-    <section class="card" aria-label="Панель управления тренажёром">
+    <section class="card">
         <div class="transport-row">
-            <button type="button" id="prevBtn" onclick="prevPair()" title="Предыдущая пара" disabled="">⏮</button>
+            <button type="button" id="prevBtn" onclick="prevPair()" disabled="">⏮</button>
             <button type="button" class="primary" id="playBtn" onclick="togglePlay()" disabled="">▶ Старт</button>
-            <button type="button" id="nextBtn" onclick="nextPair()" title="Следующая пара" disabled="">⏭</button>
-            <button type="button" id="stopBtn" onclick="stopPlayback()" title="Стоп" disabled="">■ Стоп</button>
-            <button type="button" class="wakelock-btn" id="wakeLockBtn" onclick="toggleWakeLock()" title="Не давать экрану гаснуть во время тренировки">Экран: авто</button>
+            <button type="button" id="nextBtn" onclick="nextPair()" disabled="">⏭</button>
+            <button type="button" id="stopBtn" onclick="stopPlayback()" disabled="">■ Стоп</button>
+            <button type="button" class="wakelock-btn" id="wakeLockBtn" onclick="toggleWakeLock()">Экран: авто</button>
         </div>
-
         <div class="progress-panel">
-            <div class="progress-track" id="progressTrack" title="Клик для перехода по списку пар">
-                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
-            </div>
-            <div class="step-track" title="Прогресс текущего шага / паузы">
-                <div class="step-fill" id="stepFill" style="width: 0%;"></div>
-            </div>
+            <div class="progress-track" id="progressTrack"><div class="progress-fill" id="progressFill" style="width: 0%;"></div></div>
+            <div class="step-track"><div class="step-fill" id="stepFill" style="width: 0%;"></div></div>
             <div class="status-line">
-                <span id="statusText" class="">Готов. Нажми «Старт» для проверки примера.</span>
+                <span id="statusText">Готов. Нажми «Старт» для проверки примера.</span>
                 <span id="stepBadge">Ожидание</span>
                 <span id="counterText">0 / 0 · 0%</span>
             </div>
         </div>
-
-        <!-- 3. ШЕСТЬ РЯДОВ КНОПОК-ЧИПОВ -->
         <div class="chips-grid">
-            <div class="chip-row">
-                <div class="chip-label">
-                    <span>1. Повторы EN (первый заход)</span>
-                    <strong id="valEnFirst">1 раз</strong>
-                </div>
-                <div class="chip-group" data-cfg="enFirst"><button type="button" class="chip">0</button><button type="button" class="chip active">1</button><button type="button" class="chip">2</button><button type="button" class="chip">3</button></div>
-            </div>
-
-            <div class="chip-row">
-                <div class="chip-label">
-                    <span>2. Пауза до русского (сек)</span>
-                    <strong id="valPauseBeforeRu">5 с</strong>
-                </div>
-                <div class="chip-group" data-cfg="pauseBeforeRu"><button type="button" class="chip">0.5</button><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip">3</button><button type="button" class="chip active">5</button><button type="button" class="chip">7</button><button type="button" class="chip">10</button></div>
-            </div>
-
-            <div class="chip-row">
-                <div class="chip-label">
-                    <span>3. Повторы RU</span>
-                    <strong id="valRuCount">1 раз</strong>
-                </div>
-                <div class="chip-group" data-cfg="ruCount"><button type="button" class="chip">0</button><button type="button" class="chip active">1</button><button type="button" class="chip">2</button><button type="button" class="chip">3</button></div>
-            </div>
-
-            <div class="chip-row">
-                <div class="chip-label">
-                    <span>4. Паузы RU (сек)</span>
-                    <strong id="valRuPause">3 с</strong>
-                </div>
-                <div class="chip-group" data-cfg="ruPause"><button type="button" class="chip">0.5</button><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip active">3</button><button type="button" class="chip">5</button><button type="button" class="chip">7</button><button type="button" class="chip">10</button></div>
-            </div>
-
-            <div class="chip-row">
-                <div class="chip-label">
-                    <span>5. Повторы EN (закрепление)</span>
-                    <strong id="valEnAgain">3 раза</strong>
-                </div>
-                <div class="chip-group" data-cfg="enAgain"><button type="button" class="chip">0</button><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip active">3</button><button type="button" class="chip">4</button><button type="button" class="chip">5</button></div>
-            </div>
-
-            <div class="chip-row">
-                <div class="chip-label">
-                    <span>6. Паузы EN (сек)</span>
-                    <strong id="valEnPause">3 с</strong>
-                </div>
-                <div class="chip-group" data-cfg="enPause"><button type="button" class="chip">0.5</button><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip active">3</button><button type="button" class="chip">5</button><button type="button" class="chip">7</button><button type="button" class="chip">10</button></div>
-            </div>
+            <div class="chip-row"><div class="chip-label"><span>1. Повторы EN (первый заход)</span><strong id="valEnFirst">1 раз</strong></div><div class="chip-group" data-cfg="enFirst"></div></div>
+            <div class="chip-row"><div class="chip-label"><span>2. Пауза до русского (сек)</span><strong id="valPauseBeforeRu">5 с</strong></div><div class="chip-group" data-cfg="pauseBeforeRu"></div></div>
+            <div class="chip-row"><div class="chip-label"><span>3. Повторы RU</span><strong id="valRuCount">1 раз</strong></div><div class="chip-group" data-cfg="ruCount"></div></div>
+            <div class="chip-row"><div class="chip-label"><span>4. Паузы RU (сек)</span><strong id="valRuPause">3 с</strong></div><div class="chip-group" data-cfg="ruPause"></div></div>
+            <div class="chip-row"><div class="chip-label"><span>5. Повторы EN (закрепление)</span><strong id="valEnAgain">3 раза</strong></div><div class="chip-group" data-cfg="enAgain"></div></div>
+            <div class="chip-row"><div class="chip-label"><span>6. Паузы EN (сек)</span><strong id="valEnPause">3 с</strong></div><div class="chip-group" data-cfg="enPause"></div></div>
         </div>
-
-        <!-- 4. ДВА НЕЗАВИСИМЫХ ГОЛОСА И СКОРОСТЬ -->
         <div class="voices-grid">
             <div class="voice-box">
-                <div class="voice-head">
-                    <span>ГОЛОС EN (Английский)</span>
-                    <span id="enRateVal">0.95×</span>
-                </div>
+                <div class="voice-head"><span>ГОЛОС EN (Английский)</span><span id="enRateVal">0.95×</span></div>
                 <select id="voiceEnSelect"></select>
-                <div class="rate-line">
-                    <span>Скорость EN</span>
-                    <input type="range" id="rateEnRange" min="0.5" max="1.8" step="0.05" value="0.95">
-                </div>
+                <div class="rate-line"><span>Скорость EN</span><input type="range" id="rateEnRange" min="0.5" max="1.8" step="0.05" value="0.95"></div>
             </div>
-
             <div class="voice-box">
-                <div class="voice-head">
-                    <span>ГОЛОС RU (Русский)</span>
-                    <span id="ruRateVal">1.05×</span>
-                </div>
+                <div class="voice-head"><span>ГОЛОС RU (Русский)</span><span id="ruRateVal">1.05×</span></div>
                 <select id="voiceRuSelect"></select>
-                <div class="rate-line">
-                    <span>Скорость RU</span>
-                    <input type="range" id="rateRuRange" min="0.5" max="1.8" step="0.05" value="1.05">
-                </div>
+                <div class="rate-line"><span>Скорость RU</span><input type="range" id="rateRuRange" min="0.5" max="1.8" step="0.05" value="1.05"></div>
             </div>
         </div>
     </section>
-
-    <!-- 5. ЗАГРУЗКА ФАЙЛОВ -->
-    <section class="drop-zone" id="dropZone" aria-label="Загрузка файлов со списком предложений">
+    <section class="drop-zone" id="dropZone">
         <label for="fileInput" class="file-btn">📂 Загрузить .txt / .md / .csv</label>
         <input type="file" id="fileInput" class="visually-hidden" accept=".txt,.md,.csv,.markdown,text/plain,text/markdown,text/csv">
         <div class="drop-hint">или перетащи файл сюда в любое место окна</div>
-        <div class="file-badge" id="fileBadge" hidden="">
-            <span id="fileNameText"></span>
-            <button type="button" class="small btn-clear" onclick="removeLoadedFile(event)">Убрать</button>
-        </div>
+        <div class="file-badge" id="fileBadge" hidden=""><span id="fileNameText"></span><button type="button" class="small btn-clear" onclick="removeLoadedFile(event)">Убрать</button></div>
     </section>
-
-    <!-- ПОЛЕ ВВОДА СПИСКА -->
-    <section class="card" aria-label="Поле ввода пар предложений">
+    <section class="card">
         <div class="section-head">
             <span class="section-title">СПИСОК ПРЕДЛОЖЕНИЙ (EN / RU или построчно парами)</span>
             <div class="section-actions">
@@ -839,22 +169,11 @@
                 <button type="button" class="small toggle-btn active" onclick="parseFromInput(true)">Разобрать пары</button>
             </div>
         </div>
-        <textarea id="inputText" placeholder="Формат 1 (через /, | или таб):
-I am doing / Я делаю сейчас
-I do / Я делаю вообще
-
-Формат 2 (построчно парами):
-I am doing
-Я делаю сейчас"></textarea>
-        <div class="section-foot">
-            <span id="parseSummary">Пар: 0 · Предупреждений: 0</span>
-            <span>Поддерживаются разделители: / , | , табуляция или пары строк</span>
-        </div>
+        <textarea id="inputText"></textarea>
+        <div class="section-foot"><span id="parseSummary">Пар: 0 · Предупреждений: 0</span><span>Разделители: / , | , таб или пары строк</span></div>
         <div class="warn-box" id="warnBox" hidden=""></div>
     </section>
-
-    <!-- 6. СПИСОК КАРТОЧЕК -->
-    <main class="card" aria-label="Карточки пар предложений">
+    <main class="card">
         <div class="section-head">
             <span class="section-title gold">ОЧЕРЕДЬ КАРТОЧЕК (клик по карточке — старт с неё)</span>
             <div class="section-actions">
@@ -867,29 +186,18 @@ I am doing
         </div>
         <div class="pairs-list" id="pairsList"></div>
     </main>
-
-    <!-- 7. ГОРЯЧИЕ КЛАВИШИ -->
-    <div class="hotkeys">
-        <kbd>Пробел</kbd> старт / пауза · <kbd>←</kbd> / <kbd>→</kbd> пред. / след. пара · <kbd>Esc</kbd> стоп
-    </div>
+    <div class="hotkeys"><kbd>Пробел</kbd> старт / пауза · <kbd>←</kbd> / <kbd>→</kbd> пред. / след. пара · <kbd>Esc</kbd> стоп</div>
 </div>
-
 <script id="appScript">
 (() => {
     'use strict';
-
-    const STORAGE_KEY = 'garage01_en_ru_trainer_v1';
+    const STORAGE_KEY = 'garage01_en_ru_trainer_v2';
     const synth = window.speechSynthesis || null;
-
     const CHIP_OPTIONS = {
-        enFirst: [0, 1, 2, 3],
-        pauseBeforeRu: [0.5, 1, 2, 3, 5, 7, 10],
-        ruCount: [0, 1, 2, 3],
-        ruPause: [0.5, 1, 2, 3, 5, 7, 10],
-        enAgain: [0, 1, 2, 3, 4, 5],
-        enPause: [0.5, 1, 2, 3, 5, 7, 10]
+        enFirst: [0, 1, 2, 3], pauseBeforeRu: [0.5, 1, 2, 3, 5, 7, 10],
+        ruCount: [0, 1, 2, 3], ruPause: [0.5, 1, 2, 3, 5, 7, 10],
+        enAgain: [0, 1, 2, 3, 4, 5], enPause: [0.5, 1, 2, 3, 5, 7, 10]
     };
-
     const SAMPLE_TEXT = [
         'I am doing / Я делаю сейчас',
         'I do / Я делаю вообще',
@@ -897,143 +205,55 @@ I am doing
         'It makes sense to me. / Для меня это имеет смысл.',
         'Let me check that right now. / Дай мне проверить это прямо сейчас.'
     ].join('\n');
-
     const el = {
-        playBtn: document.getElementById('playBtn'),
-        prevBtn: document.getElementById('prevBtn'),
-        nextBtn: document.getElementById('nextBtn'),
-        stopBtn: document.getElementById('stopBtn'),
-        wakeLockBtn: document.getElementById('wakeLockBtn'),
-        progressTrack: document.getElementById('progressTrack'),
-        progressFill: document.getElementById('progressFill'),
-        stepFill: document.getElementById('stepFill'),
-        statusText: document.getElementById('statusText'),
-        stepBadge: document.getElementById('stepBadge'),
-        counterText: document.getElementById('counterText'),
-        voiceEnSelect: document.getElementById('voiceEnSelect'),
-        voiceRuSelect: document.getElementById('voiceRuSelect'),
-        rateEnRange: document.getElementById('rateEnRange'),
-        rateRuRange: document.getElementById('rateRuRange'),
-        enRateVal: document.getElementById('enRateVal'),
-        ruRateVal: document.getElementById('ruRateVal'),
-        fileInput: document.getElementById('fileInput'),
-        dropZone: document.getElementById('dropZone'),
-        fileBadge: document.getElementById('fileBadge'),
-        fileNameText: document.getElementById('fileNameText'),
-        dropOverlay: document.getElementById('dropOverlay'),
-        input: document.getElementById('inputText'),
-        parseSummary: document.getElementById('parseSummary'),
-        warnBox: document.getElementById('warnBox'),
-        pairsList: document.getElementById('pairsList'),
-        hideRuBtn: document.getElementById('hideRuBtn'),
-        hideAllBtn: document.getElementById('hideAllBtn'),
+        playBtn: document.getElementById('playBtn'), prevBtn: document.getElementById('prevBtn'),
+        nextBtn: document.getElementById('nextBtn'), stopBtn: document.getElementById('stopBtn'),
+        wakeLockBtn: document.getElementById('wakeLockBtn'), progressTrack: document.getElementById('progressTrack'),
+        progressFill: document.getElementById('progressFill'), stepFill: document.getElementById('stepFill'),
+        statusText: document.getElementById('statusText'), stepBadge: document.getElementById('stepBadge'),
+        counterText: document.getElementById('counterText'), voiceEnSelect: document.getElementById('voiceEnSelect'),
+        voiceRuSelect: document.getElementById('voiceRuSelect'), rateEnRange: document.getElementById('rateEnRange'),
+        rateRuRange: document.getElementById('rateRuRange'), enRateVal: document.getElementById('enRateVal'),
+        ruRateVal: document.getElementById('ruRateVal'), fileInput: document.getElementById('fileInput'),
+        dropZone: document.getElementById('dropZone'), fileBadge: document.getElementById('fileBadge'),
+        fileNameText: document.getElementById('fileNameText'), dropOverlay: document.getElementById('dropOverlay'),
+        input: document.getElementById('inputText'), parseSummary: document.getElementById('parseSummary'),
+        warnBox: document.getElementById('warnBox'), pairsList: document.getElementById('pairsList'),
+        hideRuBtn: document.getElementById('hideRuBtn'), hideAllBtn: document.getElementById('hideAllBtn'),
         loopBtn: document.getElementById('loopBtn')
     };
-
     const state = {
-        cfg: {
-            enFirst: 1,
-            pauseBeforeRu: 5,
-            ruCount: 1,
-            ruPause: 3,
-            enAgain: 3,
-            enPause: 3,
-            rateEn: 0.95,
-            rateRu: 1.05,
-            voiceEnURI: '',
-            voiceRuURI: '',
-            hideRu: false,
-            hideAll: false,
-            loop: false
-        },
-        pairs: [],
-        warnings: [],
-        pairIndex: 0,
-        queue: [],
-        stepIndex: 0,
-        playing: false,
-        paused: false,
-        playToken: 0,
-        pauseTimer: null,
-        speakDelayTimer: null,
-        lastLang: null,
-        voices: [],
-        wakeLock: null,
-        currentStepLabel: 'Ожидание'
+        cfg: { enFirst: 1, pauseBeforeRu: 5, ruCount: 1, ruPause: 3, enAgain: 3, enPause: 3, rateEn: 0.95, rateRu: 1.05, voiceEnURI: '', voiceRuURI: '', hideRu: false, hideAll: false, loop: false },
+        pairs: [], warnings: [], pairIndex: 0, queue: [], stepIndex: 0, playing: false, paused: false,
+        playToken: 0, pauseTimer: null, speakDelayTimer: null, lastLang: null, voices: [], wakeLock: null, currentStepLabel: 'Ожидание'
     };
-
-    // ==================== УТИЛИТЫ ====================
-
-    function clamp(v, min, max) {
-        return Math.min(max, Math.max(min, v));
-    }
-
-    function setStatus(msg, kind = '') {
-        el.statusText.textContent = msg;
-        el.statusText.className = kind;
-    }
-
-    function formatRuCount(n) {
-        if (n === 0) return '0 (выкл)';
-        if (n === 1) return '1 раз';
-        if (n >= 2 && n <= 4) return n + ' раза';
-        return n + ' раз';
-    }
-
-    function saveState() {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                cfg: state.cfg,
-                rawText: el.input.value,
-                pairIndex: state.pairIndex
-            }));
-        } catch (_) {}
-    }
-
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+    const setStatus = (msg, kind = '') => { el.statusText.textContent = msg; el.statusText.className = kind; };
+    const formatRuCount = n => n === 0 ? '0 (выкл)' : n === 1 ? '1 раз' : (n >= 2 && n <= 4 ? n + ' раза' : n + ' раз');
+    const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cfg: state.cfg, rawText: el.input.value, pairIndex: state.pairIndex })); } catch (_) {} }
     function loadState() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) {
-                el.input.value = SAMPLE_TEXT;
-                return;
-            }
+            if (!raw) { el.input.value = SAMPLE_TEXT; return; }
             const data = JSON.parse(raw);
-            if (data.cfg && typeof data.cfg === 'object') {
-                Object.assign(state.cfg, data.cfg);
-            }
-            if (typeof data.rawText === 'string') {
-                el.input.value = data.rawText;
-            } else {
-                el.input.value = SAMPLE_TEXT;
-            }
-            if (typeof data.pairIndex === 'number' && data.pairIndex >= 0) {
-                state.pairIndex = data.pairIndex;
-            }
-        } catch (_) {
-            el.input.value = SAMPLE_TEXT;
-        }
+            if (data.cfg && typeof data.cfg === 'object') Object.assign(state.cfg, data.cfg);
+            el.input.value = (typeof data.rawText === 'string' && data.rawText.trim().length > 0) ? data.rawText : SAMPLE_TEXT;
+            if (typeof data.pairIndex === 'number' && data.pairIndex >= 0) state.pairIndex = data.pairIndex;
+        } catch (_) { el.input.value = SAMPLE_TEXT; }
     }
-
-    // ==================== ЧИПЫ НАСТРОЕК ====================
-
     function renderChipGroups() {
         document.querySelectorAll('.chip-group[data-cfg]').forEach(group => {
             const key = group.dataset.cfg;
-            const opts = CHIP_OPTIONS[key] || [];
             group.innerHTML = '';
-
-            opts.forEach(val => {
+            (CHIP_OPTIONS[key] || []).forEach(val => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'chip' + (state.cfg[key] === val ? ' active' : '');
                 btn.textContent = String(val);
                 btn.addEventListener('click', () => {
-                    state.cfg[key] = val;
-                    syncChipsUI();
-                    saveState();
-                    if (state.playing || state.paused) {
-                        rebuildCurrentQueueKeepSafe();
-                    }
+                    state.cfg[key] = val; syncChipsUI(); saveState();
+                    if (state.playing || state.paused) rebuildCurrentQueueKeepSafe();
                     setStatus('Настройка обновлена и подхвачена.');
                 });
                 group.appendChild(btn);
@@ -1041,44 +261,31 @@ I am doing
         });
         syncChipsUI();
     }
-
     function syncChipsUI() {
         document.querySelectorAll('.chip-group[data-cfg]').forEach(group => {
-            const key = group.dataset.cfg;
-            const cur = state.cfg[key];
-            Array.from(group.children).forEach(btn => {
-                btn.classList.toggle('active', Number(btn.textContent) === cur);
-            });
+            const cur = state.cfg[group.dataset.cfg];
+            Array.from(group.children).forEach(btn => btn.classList.toggle('active', Number(btn.textContent) === cur));
         });
-
         document.getElementById('valEnFirst').textContent = formatRuCount(state.cfg.enFirst);
         document.getElementById('valPauseBeforeRu').textContent = state.cfg.pauseBeforeRu + ' с';
         document.getElementById('valRuCount').textContent = formatRuCount(state.cfg.ruCount);
         document.getElementById('valRuPause').textContent = state.cfg.ruPause + ' с';
         document.getElementById('valEnAgain').textContent = formatRuCount(state.cfg.enAgain);
         document.getElementById('valEnPause').textContent = state.cfg.enPause + ' с';
-
         el.rateEnRange.value = String(clamp(state.cfg.rateEn, 0.5, 1.8));
         el.rateRuRange.value = String(clamp(state.cfg.rateRu, 0.5, 1.8));
         el.enRateVal.textContent = Number(state.cfg.rateEn).toFixed(2) + '×';
         el.ruRateVal.textContent = Number(state.cfg.rateRu).toFixed(2) + '×';
-
         el.hideRuBtn.classList.toggle('active', state.cfg.hideRu);
         el.hideAllBtn.classList.toggle('active', state.cfg.hideAll);
         el.loopBtn.classList.toggle('active', state.cfg.loop);
-
         el.pairsList.classList.toggle('hide-ru', state.cfg.hideRu && !state.cfg.hideAll);
         el.pairsList.classList.toggle('hide-all', state.cfg.hideAll);
     }
-
-    // ==================== ГОЛОСА ====================
-
     function scoreVoice(v, targetPrefix) {
         let s = 0;
-        const lang = (v.lang || '').toLowerCase();
-        const name = (v.name || '').toLowerCase();
-        if (lang.startsWith(targetPrefix)) s += 200;
-        else if (lang.includes(targetPrefix)) s += 100;
+        const lang = (v.lang || '').toLowerCase(), name = (v.name || '').toLowerCase();
+        if (lang.startsWith(targetPrefix)) s += 200; else if (lang.includes(targetPrefix)) s += 100;
         if (targetPrefix === 'en' && lang === 'en-us') s += 30;
         if (targetPrefix === 'en' && lang === 'en-gb') s += 20;
         if (name.includes('natural') || name.includes('online')) s += 25;
@@ -1087,916 +294,215 @@ I am doing
         if (v.default) s += 5;
         return s;
     }
-
     function populateVoices() {
-        if (!synth) {
-            el.voiceEnSelect.innerHTML = '<option>Web Speech API не поддерживается</option>';
-            el.voiceRuSelect.innerHTML = '<option>Web Speech API не поддерживается</option>';
-            el.voiceEnSelect.disabled = true;
-            el.voiceRuSelect.disabled = true;
-            el.playBtn.disabled = true;
-            setStatus('Этот браузер не поддерживает озвучку (speechSynthesis).', 'err');
-            return;
-        }
-
-        const list = synth.getVoices() || [];
-        state.voices = list;
-
-        if (!list.length) {
-            el.voiceEnSelect.innerHTML = '<option value="">Голос по умолчанию (en-US)</option>';
-            el.voiceRuSelect.innerHTML = '<option value="">Голос по умолчанию (ru-RU)</option>';
-            return;
-        }
-
+        if (!synth) { el.playBtn.disabled = true; setStatus('Web Speech API не поддерживается.', 'err'); return; }
+        const list = synth.getVoices() || []; state.voices = list;
+        if (!list.length) return;
         const enSorted = [...list].sort((a, b) => scoreVoice(b, 'en') - scoreVoice(a, 'en'));
         const ruSorted = [...list].sort((a, b) => scoreVoice(b, 'ru') - scoreVoice(a, 'ru'));
-
-        el.voiceEnSelect.innerHTML = '';
-        enSorted.forEach(v => {
-            const opt = document.createElement('option');
-            opt.value = v.voiceURI;
-            opt.textContent = v.name + ' (' + v.lang + ')' + (v.localService ? ' · лок.' : ' · сеть');
-            el.voiceEnSelect.appendChild(opt);
-        });
-
-        el.voiceRuSelect.innerHTML = '';
-        ruSorted.forEach(v => {
-            const opt = document.createElement('option');
-            opt.value = v.voiceURI;
-            opt.textContent = v.name + ' (' + v.lang + ')' + (v.localService ? ' · лок.' : ' · сеть');
-            el.voiceRuSelect.appendChild(opt);
-        });
-
-        if (state.cfg.voiceEnURI && list.some(v => v.voiceURI === state.cfg.voiceEnURI)) {
-            el.voiceEnSelect.value = state.cfg.voiceEnURI;
-        } else if (enSorted.length) {
-            el.voiceEnSelect.value = enSorted[0].voiceURI;
-            state.cfg.voiceEnURI = enSorted[0].voiceURI;
-        }
-
-        if (state.cfg.voiceRuURI && list.some(v => v.voiceURI === state.cfg.voiceRuURI)) {
-            el.voiceRuSelect.value = state.cfg.voiceRuURI;
-        } else if (ruSorted.length) {
-            el.voiceRuSelect.value = ruSorted[0].voiceURI;
-            state.cfg.voiceRuURI = ruSorted[0].voiceURI;
-        }
+        const fill = (sel, arr) => { sel.innerHTML = ''; arr.forEach(v => { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = v.name + ' (' + v.lang + ')'; sel.appendChild(o); }); };
+        fill(el.voiceEnSelect, enSorted); fill(el.voiceRuSelect, ruSorted);
+        if (state.cfg.voiceEnURI && list.some(v => v.voiceURI === state.cfg.voiceEnURI)) el.voiceEnSelect.value = state.cfg.voiceEnURI;
+        else if (enSorted.length) { el.voiceEnSelect.value = enSorted[0].voiceURI; state.cfg.voiceEnURI = enSorted[0].voiceURI; }
+        if (state.cfg.voiceRuURI && list.some(v => v.voiceURI === state.cfg.voiceRuURI)) el.voiceRuSelect.value = state.cfg.voiceRuURI;
+        else if (ruSorted.length) { el.voiceRuSelect.value = ruSorted[0].voiceURI; state.cfg.voiceRuURI = ruSorted[0].voiceURI; }
     }
-
-    function getVoiceByURI(uri) {
-        return state.voices.find(v => v.voiceURI === uri) || null;
-    }
-
-    // ==================== УМНЫЙ ПАРСЕР ПАР ====================
-
-    function hasCyrillic(s) {
-        return /[а-яёА-ЯЁ]/.test(s);
-    }
-
-    function hasLatin(s) {
-        return /[a-zA-Z]/.test(s);
-    }
-
-    function stripLeadingNumber(line) {
-        return line.replace(/^\s*\d{1,4}\s*[.)\-:]\s+/, '').trim();
-    }
-
+    const getVoiceByURI = uri => state.voices.find(v => v.voiceURI === uri) || null;
+    const stripLeadingNumber = line => line.replace(/^\s*\d{1,4}\s*[.)\-:]\s+/, '').trim();
     function parsePairsText(raw) {
-        const lines = (raw || '')
-            .replace(/\r\n?/g, '\n')
-            .split('\n')
-            .map(l => l.trim())
-            .filter(Boolean);
-
-        const pairs = [];
-        const warnings = [];
+        const lines = (raw || '').replace(/\r\n?/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+        const pairs = [], warnings = [];
         const hasDelim = lines.some(l => l.includes('/') || l.includes('|') || l.includes('\t'));
-
         if (hasDelim) {
             lines.forEach((rawLine, idx) => {
-                const line = stripLeadingNumber(rawLine);
-                const match = line.match(/[\/|\t]/);
-                if (!match) {
-                    const warn = 'Строка ' + (idx + 1) + ': нет разделителя (пропущен перевод)';
-                    warnings.push(warn);
-                    pairs.push({ en: line, ru: '', warn });
-                    return;
-                }
-                const pos = match.index;
-                const left = line.slice(0, pos).trim();
-                const right = line.slice(pos + 1).trim();
-                let warn = '';
-                if (!left || !right) {
-                    warn = 'Строка ' + (idx + 1) + ': пустая одна из частей';
-                } else if (hasCyrillic(left) && !hasCyrillic(right) && hasLatin(right)) {
-                    warn = 'Строка ' + (idx + 1) + ': похоже, EN и RU перепутаны местами';
-                } else if (!hasCyrillic(right)) {
-                    warn = 'Строка ' + (idx + 1) + ': в переводе нет кириллицы';
-                }
+                const line = stripLeadingNumber(rawLine), m = line.match(/[\/|\t]/);
+                if (!m) { const w = 'Строка ' + (idx + 1) + ': нет разделителя'; warnings.push(w); pairs.push({ en: line, ru: '', warn: w }); return; }
+                const left = line.slice(0, m.index).trim(), right = line.slice(m.index + 1).trim();
+                const warn = (!left || !right) ? 'Строка ' + (idx + 1) + ': пустая часть' : '';
                 if (warn) warnings.push(warn);
                 pairs.push({ en: left, ru: right, warn });
             });
         } else {
             const cleaned = lines.map(stripLeadingNumber).filter(Boolean);
             for (let i = 0; i < cleaned.length; i += 2) {
-                const en = cleaned[i] || '';
-                const ru = cleaned[i + 1] || '';
-                const pairNum = Math.floor(i / 2) + 1;
-                let warn = '';
-                if (!ru) {
-                    warn = 'Пара ' + pairNum + ': нет строки с переводом';
-                } else if (hasCyrillic(en) && !hasCyrillic(ru) && hasLatin(ru)) {
-                    warn = 'Пара ' + pairNum + ': похоже, EN и RU перепутаны местами';
-                } else if (!hasCyrillic(ru)) {
-                    warn = 'Пара ' + pairNum + ': в переводе нет кириллицы';
-                }
+                const en = cleaned[i] || '', ru = cleaned[i + 1] || '';
+                const warn = !ru ? 'Пара ' + (Math.floor(i / 2) + 1) + ': нет перевода' : '';
                 if (warn) warnings.push(warn);
                 pairs.push({ en, ru, warn });
             }
         }
-
         return { pairs, warnings };
     }
-
     function parseFromInput(showMessage = false) {
-        if (state.playing || state.paused) {
-            stopPlayback(true);
-        }
+        if (state.playing || state.paused) stopPlayback(true);
         const res = parsePairsText(el.input.value);
-        state.pairs = res.pairs;
-        state.warnings = res.warnings;
-        if (state.pairIndex >= state.pairs.length) {
-            state.pairIndex = 0;
-        }
-        renderPairsList();
-        updateProgressUI();
-        saveState();
-
+        state.pairs = res.pairs; state.warnings = res.warnings;
+        if (state.pairIndex >= state.pairs.length) state.pairIndex = 0;
+        renderPairsList(); updateProgressUI(); saveState();
         el.parseSummary.textContent = 'Пар: ' + state.pairs.length + ' · Предупреждений: ' + state.warnings.length;
-        if (state.warnings.length) {
-            el.warnBox.hidden = false;
-            el.warnBox.innerHTML = state.warnings.slice(0, 6).map(w => '<div>⚠ ' + escapeHtml(w) + '</div>').join('') +
-                (state.warnings.length > 6 ? '<div>… и ещё ' + (state.warnings.length - 6) + '</div>' : '');
-        } else {
-            el.warnBox.hidden = true;
-            el.warnBox.innerHTML = '';
-        }
-
-        if (showMessage) {
-            if (state.pairs.length) {
-                setStatus('Разобрано пар: ' + state.pairs.length + (state.warnings.length ? ' (есть предупреждения)' : ''), state.warnings.length ? 'warn' : 'ok');
-            } else {
-                setStatus('Список пуст. Вставь пары EN / RU или загрузи файл.', 'warn');
-            }
-        }
+        el.warnBox.hidden = !state.warnings.length;
+        el.warnBox.innerHTML = state.warnings.slice(0, 6).map(w => '<div>⚠ ' + escapeHtml(w) + '</div>').join('');
+        if (showMessage) setStatus('Разобрано пар: ' + state.pairs.length, state.pairs.length ? 'ok' : 'warn');
     }
-
-    function escapeHtml(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
     function renderPairsList() {
         el.pairsList.innerHTML = '';
-        if (!state.pairs.length) {
-            const empty = document.createElement('div');
-            empty.className = 'empty-state';
-            empty.textContent = 'Список пуст. Загрузи .txt / .md / .csv файл или вставь пары выше.';
-            el.pairsList.appendChild(empty);
-            return;
-        }
-
+        if (!state.pairs.length) { el.pairsList.innerHTML = '<div class="empty-state">Список пуст.</div>'; return; }
         state.pairs.forEach((pair, idx) => {
             const card = document.createElement('div');
-            card.className = 'pair-card';
-            if (idx === state.pairIndex) card.classList.add('active');
-            else if (idx < state.pairIndex) card.classList.add('done');
-            if (pair.warn) card.classList.add('has-warn');
+            card.className = 'pair-card' + (idx === state.pairIndex ? ' active' : (idx < state.pairIndex ? ' done' : '')) + (pair.warn ? ' has-warn' : '');
             card.dataset.idx = String(idx);
-
-            const top = document.createElement('div');
-            top.className = 'pair-top';
-
-            const leftTop = document.createElement('span');
-            leftTop.innerHTML = '<span class="pair-num">#' + (idx + 1) + '</span>';
-            top.appendChild(leftTop);
-
-            const rightTop = document.createElement('span');
-            rightTop.style.display = 'inline-flex';
-            rightTop.style.gap = '6px';
-            if (pair.warn) {
-                const wb = document.createElement('span');
-                wb.className = 'pair-warn-badge';
-                wb.textContent = '⚠ проверь';
-                wb.title = pair.warn;
-                rightTop.appendChild(wb);
-            }
-            if (idx === state.pairIndex && (state.playing || state.paused)) {
-                const sb = document.createElement('span');
-                sb.className = 'pair-step-badge';
-                sb.textContent = state.currentStepLabel;
-                rightTop.appendChild(sb);
-            }
-            top.appendChild(rightTop);
-
-            const enDiv = document.createElement('div');
-            enDiv.className = 'pair-en';
-            enDiv.textContent = pair.en || '(пусто)';
-
-            const ruDiv = document.createElement('div');
-            ruDiv.className = 'pair-ru';
-            ruDiv.textContent = pair.ru || '(нет перевода)';
-
-            card.appendChild(top);
-            card.appendChild(enDiv);
-            card.appendChild(ruDiv);
+            card.innerHTML = '<div class="pair-top"><span class="pair-num">#' + (idx + 1) + '</span><span>' +
+                (pair.warn ? '<span class="pair-warn-badge">⚠ проверь</span>' : '') +
+                (idx === state.pairIndex && (state.playing || state.paused) ? '<span class="pair-step-badge">' + escapeHtml(state.currentStepLabel) + '</span>' : '') +
+                '</span></div><div class="pair-en">' + escapeHtml(pair.en || '(пусто)') + '</div><div class="pair-ru">' + escapeHtml(pair.ru || '(нет перевода)') + '</div>';
             card.addEventListener('click', () => jumpToPair(idx, state.playing || !state.paused));
             el.pairsList.appendChild(card);
         });
     }
-
     function updateActiveCardHighlight(autoScroll = true) {
-        const cards = el.pairsList.querySelectorAll('.pair-card');
-        cards.forEach(c => {
-            const idx = Number(c.dataset.idx);
-            const isActive = idx === state.pairIndex;
-            c.classList.toggle('active', isActive);
-            c.classList.toggle('done', idx < state.pairIndex);
-
-            const oldBadge = c.querySelector('.pair-step-badge');
-            if (isActive && (state.playing || state.paused)) {
-                if (oldBadge) {
-                    oldBadge.textContent = state.currentStepLabel;
-                } else {
-                    const topRight = c.querySelector('.pair-top > span:last-child');
-                    if (topRight) {
-                        const sb = document.createElement('span');
-                        sb.className = 'pair-step-badge';
-                        sb.textContent = state.currentStepLabel;
-                        topRight.appendChild(sb);
-                    }
-                }
-                if (autoScroll) {
-                    c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }
-            } else if (oldBadge) {
-                oldBadge.remove();
-            }
+        el.pairsList.querySelectorAll('.pair-card').forEach(c => {
+            const idx = Number(c.dataset.idx), isActive = idx === state.pairIndex;
+            c.classList.toggle('active', isActive); c.classList.toggle('done', idx < state.pairIndex);
+            if (isActive && autoScroll) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
     }
-
     function updateProgressUI() {
-        const total = state.pairs.length;
-        const idx = total ? state.pairIndex : 0;
-        const pct = total ? Math.round(((idx + (state.playing || state.paused ? 0 : 0)) / total) * 100) : 0;
-        const displayNum = total ? idx + 1 : 0;
-        el.counterText.textContent = displayNum + ' / ' + total + ' · ' + pct + '%';
+        const total = state.pairs.length, idx = total ? state.pairIndex : 0;
+        const pct = total ? Math.round((idx / total) * 100) : 0;
+        el.counterText.textContent = (total ? idx + 1 : 0) + ' / ' + total + ' · ' + pct + '%';
         el.progressFill.style.width = clamp(total ? ((idx + (state.playing ? 0.5 : 0)) / total) * 100 : 0, 0, 100) + '%';
         el.stepBadge.textContent = state.currentStepLabel;
-
         el.playBtn.disabled = !synth || total === 0;
         el.prevBtn.disabled = !synth || total === 0 || state.pairIndex <= 0;
         el.nextBtn.disabled = !synth || total === 0 || state.pairIndex >= total - 1;
         el.stopBtn.disabled = !synth || (!state.playing && !state.paused && state.pairIndex === 0);
     }
-
-    // ==================== АРХИТЕКТУРА ОЧЕРЕДИ ====================
-
     function buildPairQueue(pair, cfg) {
-        const q = [];
-        const en1 = Number(cfg.enFirst) || 0;
-        const ruReps = Number(cfg.ruCount) || 0;
-        const en2 = Number(cfg.enAgain) || 0;
-
-        if (en1 === 0 && ruReps === 0 && en2 === 0) {
-            return q;
-        }
-
-        // 1. Первый заход EN
-        if (en1 > 0) {
-            for (let i = 0; i < en1; i++) {
-                q.push({
-                    type: 'speak',
-                    lang: 'en',
-                    text: pair.en,
-                    label: 'EN (заход 1): ' + (i + 1) + '/' + en1
-                });
-                if (i < en1 - 1) {
-                    q.push({ type: 'pause', sec: cfg.enPause, label: 'Пауза EN' });
-                }
-            }
-        }
-
-        // 2. Пауза до RU — только если есть и первый EN, и RU
-        if (en1 > 0 && ruReps > 0) {
-            q.push({ type: 'pause', sec: cfg.pauseBeforeRu, label: 'Пауза до RU' });
-        }
-
-        // 3. Повторы RU + пауза RU (между повторами или перед закреплением EN)
-        if (ruReps > 0) {
-            for (let i = 0; i < ruReps; i++) {
-                if (pair.ru) {
-                    q.push({
-                        type: 'speak',
-                        lang: 'ru',
-                        text: pair.ru,
-                        label: 'RU: ' + (i + 1) + '/' + ruReps
-                    });
-                }
-                if (i < ruReps - 1 || en2 > 0) {
-                    q.push({ type: 'pause', sec: cfg.ruPause, label: 'Пауза RU' });
-                }
-            }
-        }
-
-        // 4. Закрепление EN
-        if (en2 > 0) {
-            for (let i = 0; i < en2; i++) {
-                q.push({
-                    type: 'speak',
-                    lang: 'en',
-                    text: pair.en,
-                    label: 'EN (закрепление): ' + (i + 1) + '/' + en2
-                });
-                if (i < en2 - 1) {
-                    q.push({ type: 'pause', sec: cfg.enPause, label: 'Пауза EN' });
-                }
-            }
-        }
-
-        // 5. Зазор перед следующей парой
+        const q = [], en1 = Number(cfg.enFirst) || 0, ruReps = Number(cfg.ruCount) || 0, en2 = Number(cfg.enAgain) || 0;
+        if (!en1 && !ruReps && !en2) return q;
+        for (let i = 0; i < en1; i++) { q.push({ type: 'speak', lang: 'en', text: pair.en, label: 'EN 1: ' + (i + 1) + '/' + en1 }); if (i < en1 - 1) q.push({ type: 'pause', sec: cfg.enPause, label: 'Пауза EN' }); }
+        if (en1 > 0 && ruReps > 0) q.push({ type: 'pause', sec: cfg.pauseBeforeRu, label: 'Пауза до RU' });
+        for (let i = 0; i < ruReps; i++) { if (pair.ru) q.push({ type: 'speak', lang: 'ru', text: pair.ru, label: 'RU: ' + (i + 1) + '/' + ruReps }); if (i < ruReps - 1 || en2 > 0) q.push({ type: 'pause', sec: cfg.ruPause, label: 'Пауза RU' }); }
+        for (let i = 0; i < en2; i++) { q.push({ type: 'speak', lang: 'en', text: pair.en, label: 'EN 2: ' + (i + 1) + '/' + en2 }); if (i < en2 - 1) q.push({ type: 'pause', sec: cfg.enPause, label: 'Пауза EN' }); }
         q.push({ type: 'pause', sec: cfg.enPause, label: 'Пауза перед след.' });
-
         return q;
     }
-
     function clearTimersAndSynth() {
         state.playToken++;
-        if (state.pauseTimer) {
-            clearInterval(state.pauseTimer);
-            state.pauseTimer = null;
-        }
-        if (state.speakDelayTimer) {
-            clearTimeout(state.speakDelayTimer);
-            state.speakDelayTimer = null;
-        }
-        if (synth) {
-            try { synth.cancel(); } catch (_) {}
-        }
+        if (state.pauseTimer) { clearInterval(state.pauseTimer); state.pauseTimer = null; }
+        if (state.speakDelayTimer) { clearTimeout(state.speakDelayTimer); state.speakDelayTimer = null; }
+        if (synth) { try { synth.cancel(); } catch (_) {} }
     }
-
     function rebuildCurrentQueueKeepSafe() {
         const pair = state.pairs[state.pairIndex];
         if (!pair) return;
         state.queue = buildPairQueue(pair, state.cfg);
         if (state.stepIndex >= state.queue.length) state.stepIndex = 0;
     }
-
     function runCurrentStep() {
         if (!state.playing || !state.pairs.length) return;
-
         const pair = state.pairs[state.pairIndex];
-        if (!pair) {
-            finishSession();
-            return;
-        }
-
-        if (!state.queue.length) {
-            state.queue = buildPairQueue(pair, state.cfg);
-            state.stepIndex = 0;
-            if (!state.queue.length) {
-                clearTimersAndSynth();
-                state.playing = false;
-                state.paused = false;
-                state.currentStepLabel = 'Нет активных повторов';
-                el.playBtn.textContent = '▶ Старт';
-                el.stepFill.style.width = '0%';
-                setStatus('Все повторы равны 0 — включи хотя бы один заход EN или RU.', 'warn');
-                updateActiveCardHighlight(false);
-                updateProgressUI();
-                return;
-            }
-        }
-
+        if (!pair) { finishSession(); return; }
+        if (!state.queue.length) { state.queue = buildPairQueue(pair, state.cfg); state.stepIndex = 0; if (!state.queue.length) { stopPlayback(); return; } }
         if (state.stepIndex >= state.queue.length) {
-            if (state.pairIndex < state.pairs.length - 1) {
-                state.pairIndex++;
-            } else if (state.cfg.loop) {
-                state.pairIndex = 0;
-            } else {
-                finishSession();
-                return;
-            }
-            saveState();
-            state.queue = buildPairQueue(state.pairs[state.pairIndex], state.cfg);
-            state.stepIndex = 0;
-            updateActiveCardHighlight(true);
-            updateProgressUI();
-            runCurrentStep();
-            return;
+            if (state.pairIndex < state.pairs.length - 1) state.pairIndex++;
+            else if (state.cfg.loop) state.pairIndex = 0;
+            else { finishSession(); return; }
+            saveState(); state.queue = buildPairQueue(state.pairs[state.pairIndex], state.cfg); state.stepIndex = 0;
+            updateActiveCardHighlight(true); updateProgressUI(); runCurrentStep(); return;
         }
-
-        const step = state.queue[state.stepIndex];
-        const myToken = state.playToken;
-
+        const step = state.queue[state.stepIndex], myToken = state.playToken;
         if (step.type === 'pause') {
-            const totalMs = Math.max(50, step.sec * 1000);
-            const startTs = performance.now();
-            const updateCountdown = () => {
+            const totalMs = Math.max(50, step.sec * 1000), startTs = performance.now();
+            const tick = () => {
                 if (myToken !== state.playToken || !state.playing) return;
                 const elapsed = performance.now() - startTs;
-                const leftSec = Math.max(0, (totalMs - elapsed) / 1000);
-                state.currentStepLabel = step.label + ': ' + leftSec.toFixed(1) + ' с';
+                state.currentStepLabel = step.label + ': ' + Math.max(0, (totalMs - elapsed) / 1000).toFixed(1) + ' с';
                 el.stepFill.style.width = clamp((elapsed / totalMs) * 100, 0, 100) + '%';
                 el.stepBadge.textContent = state.currentStepLabel;
-                setStatus('Пара #' + (state.pairIndex + 1) + ' — ' + state.currentStepLabel);
-                updateActiveCardHighlight(false);
-
-                if (elapsed >= totalMs) {
-                    clearInterval(state.pauseTimer);
-                    state.pauseTimer = null;
-                    el.stepFill.style.width = '100%';
-                    state.stepIndex++;
-                    runCurrentStep();
-                }
+                if (elapsed >= totalMs) { clearInterval(state.pauseTimer); state.pauseTimer = null; state.stepIndex++; runCurrentStep(); }
             };
-            updateCountdown();
-            state.pauseTimer = setInterval(updateCountdown, 60);
-            return;
+            tick(); state.pauseTimer = setInterval(tick, 60); return;
         }
-
-        // Шаг speak
-        if (!step.text) {
-            state.stepIndex++;
-            runCurrentStep();
-            return;
-        }
-
-        state.currentStepLabel = step.label;
-        el.stepFill.style.width = '100%';
-        el.stepBadge.textContent = step.label;
-        setStatus('Пара #' + (state.pairIndex + 1) + ' — ' + step.label);
-        updateActiveCardHighlight(true);
-        updateProgressUI();
-
-        const doSpeak = () => {
+        if (!step.text) { state.stepIndex++; runCurrentStep(); return; }
+        state.currentStepLabel = step.label; el.stepFill.style.width = '100%'; el.stepBadge.textContent = step.label;
+        updateActiveCardHighlight(true); updateProgressUI();
+        state.speakDelayTimer = setTimeout(() => {
             if (myToken !== state.playToken || !state.playing) return;
             const u = new SpeechSynthesisUtterance(step.text);
-            if (step.lang === 'en') {
-                const vEn = getVoiceByURI(state.cfg.voiceEnURI);
-                if (vEn) {
-                    u.voice = vEn;
-                    u.lang = vEn.lang;
-                } else {
-                    u.lang = 'en-US';
-                }
-                u.rate = Number(state.cfg.rateEn) || 0.95;
-            } else {
-                const vRu = getVoiceByURI(state.cfg.voiceRuURI);
-                if (vRu) {
-                    u.voice = vRu;
-                    u.lang = vRu.lang;
-                } else {
-                    u.lang = 'ru-RU';
-                }
-                u.rate = Number(state.cfg.rateRu) || 1.05;
-            }
-
+            const v = getVoiceByURI(step.lang === 'en' ? state.cfg.voiceEnURI : state.cfg.voiceRuURI);
+            if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = step.lang === 'en' ? 'en-US' : 'ru-RU'; }
+            u.rate = step.lang === 'en' ? (Number(state.cfg.rateEn) || 0.95) : (Number(state.cfg.rateRu) || 1.05);
             state.lastLang = step.lang;
-
-            u.onend = () => {
-                if (myToken !== state.playToken || !state.playing) return;
-                state.stepIndex++;
-                runCurrentStep();
-            };
-
-            u.onerror = (e) => {
-                if (myToken !== state.playToken) return;
-                const code = e && e.error ? e.error : 'unknown';
-                if (code === 'canceled' || code === 'interrupted') return;
-                state.playing = false;
-                state.paused = true;
-                el.playBtn.textContent = '▶ Продолжить';
-                setStatus('Ошибка озвучки (' + code + '). Попробуй выбрать локальный голос.', 'err');
-                updateProgressUI();
-            };
-
-            try {
-                synth.speak(u);
-            } catch (err) {
-                state.playing = false;
-                state.paused = true;
-                el.playBtn.textContent = '▶ Продолжить';
-                setStatus('Сбой синтеза: ' + err.message, 'err');
-            }
-        };
-
-        const delayMs = state.lastLang && state.lastLang !== step.lang ? 70 : 20;
-        state.speakDelayTimer = setTimeout(doSpeak, delayMs);
+            u.onend = () => { if (myToken === state.playToken && state.playing) { state.stepIndex++; runCurrentStep(); } };
+            synth.speak(u);
+        }, state.lastLang && state.lastLang !== step.lang ? 70 : 20);
     }
-
-    function finishSession() {
-        clearTimersAndSynth();
-        state.playing = false;
-        state.paused = false;
-        state.stepIndex = 0;
-        state.queue = [];
-        state.currentStepLabel = 'Готово';
-        el.stepFill.style.width = '100%';
-        el.playBtn.textContent = '▶ Старт';
-        setStatus('Список пройден до конца!', 'ok');
-        updateActiveCardHighlight(false);
-        updateProgressUI();
-    }
-
+    function finishSession() { clearTimersAndSynth(); state.playing = false; state.paused = false; state.currentStepLabel = 'Готово'; el.playBtn.textContent = '▶ Старт'; updateProgressUI(); }
     function togglePlay() {
         if (!synth || !state.pairs.length) return;
-        if (state.playing) {
-            clearTimersAndSynth();
-            state.playing = false;
-            state.paused = true;
-            el.playBtn.textContent = '▶ Продолжить';
-            state.currentStepLabel = 'Пауза';
-            setStatus('Пауза на паре #' + (state.pairIndex + 1) + '.');
-            updateActiveCardHighlight(false);
-            updateProgressUI();
-        } else {
-            if ((Number(state.cfg.enFirst) || 0) === 0 && (Number(state.cfg.ruCount) || 0) === 0 && (Number(state.cfg.enAgain) || 0) === 0) {
-                setStatus('Все повторы равны 0 — включи хотя бы один заход EN или RU.', 'warn');
-                return;
-            }
-            state.playing = true;
-            state.paused = false;
-            el.playBtn.textContent = '⏸ Пауза';
-            if (!state.queue.length || state.stepIndex >= state.queue.length) {
-                state.queue = buildPairQueue(state.pairs[state.pairIndex], state.cfg);
-                state.stepIndex = 0;
-            }
-            runCurrentStep();
-        }
+        if (state.playing) { clearTimersAndSynth(); state.playing = false; state.paused = true; el.playBtn.textContent = '▶ Продолжить'; state.currentStepLabel = 'Пауза'; updateProgressUI(); return; }
+        state.playing = true; state.paused = false; el.playBtn.textContent = '⏸ Пауза';
+        if (!state.queue.length || state.stepIndex >= state.queue.length) { state.queue = buildPairQueue(state.pairs[state.pairIndex], state.cfg); state.stepIndex = 0; }
+        runCurrentStep();
     }
-
-    function stopPlayback(silent = false) {
-        clearTimersAndSynth();
-        state.playing = false;
-        state.paused = false;
-        state.stepIndex = 0;
-        state.queue = [];
-        state.currentStepLabel = 'Ожидание';
-        el.stepFill.style.width = '0%';
-        el.playBtn.textContent = '▶ Старт';
-        if (!silent) setStatus('Остановлено.');
-        updateActiveCardHighlight(false);
-        updateProgressUI();
-    }
-
+    function stopPlayback(silent = false) { clearTimersAndSynth(); state.playing = false; state.paused = false; state.stepIndex = 0; state.queue = []; state.currentStepLabel = 'Ожидание'; el.stepFill.style.width = '0%'; el.playBtn.textContent = '▶ Старт'; if (!silent) setStatus('Остановлено.'); updateProgressUI(); }
     function jumpToPair(idx, autoStart = false) {
         if (!state.pairs.length) return;
-        clearTimersAndSynth();
-        state.pairIndex = clamp(idx, 0, state.pairs.length - 1);
-        state.queue = buildPairQueue(state.pairs[state.pairIndex], state.cfg);
-        state.stepIndex = 0;
-        saveState();
-
-        if (autoStart) {
-            state.playing = true;
-            state.paused = false;
-            el.playBtn.textContent = '⏸ Пауза';
-            runCurrentStep();
-        } else {
-            state.playing = false;
-            state.paused = true;
-            state.currentStepLabel = 'Готово к старту';
-            el.playBtn.textContent = '▶ Старт';
-            el.stepFill.style.width = '0%';
-            setStatus('Выбрана пара #' + (state.pairIndex + 1) + '.');
-            updateActiveCardHighlight(true);
-            updateProgressUI();
-        }
+        clearTimersAndSynth(); state.pairIndex = clamp(idx, 0, state.pairs.length - 1); state.queue = buildPairQueue(state.pairs[state.pairIndex], state.cfg); state.stepIndex = 0; saveState();
+        if (autoStart) { state.playing = true; state.paused = false; el.playBtn.textContent = '⏸ Пауза'; runCurrentStep(); }
+        else { state.playing = false; state.paused = true; state.currentStepLabel = 'Готово к старту'; el.playBtn.textContent = '▶ Старт'; updateActiveCardHighlight(true); updateProgressUI(); }
     }
-
-    function prevPair() {
-        jumpToPair(state.pairIndex - 1, state.playing);
-    }
-
-    function nextPair() {
-        jumpToPair(state.pairIndex + 1, state.playing);
-    }
-
-    // ==================== WAKE LOCK ====================
-
+    const prevPair = () => jumpToPair(state.pairIndex - 1, state.playing);
+    const nextPair = () => jumpToPair(state.pairIndex + 1, state.playing);
     async function toggleWakeLock() {
-        if (!('wakeLock' in navigator)) {
-            setStatus('Wake Lock API не поддерживается в этом браузере.', 'warn');
-            return;
-        }
-        try {
-            if (state.wakeLock) {
-                await state.wakeLock.release();
-                state.wakeLock = null;
-                el.wakeLockBtn.classList.remove('active');
-                el.wakeLockBtn.textContent = 'Экран: авто';
-                setStatus('Удержание экрана выключено.');
-            } else {
-                state.wakeLock = await navigator.wakeLock.request('screen');
-                el.wakeLockBtn.classList.add('active');
-                el.wakeLockBtn.textContent = 'Экран: не гаснет';
-                setStatus('Экран не будет гаснуть, пока открыта вкладка.', 'ok');
-                state.wakeLock.addEventListener('release', () => {
-                    state.wakeLock = null;
-                    el.wakeLockBtn.classList.remove('active');
-                    el.wakeLockBtn.textContent = 'Экран: авто';
-                });
-            }
-        } catch (err) {
-            setStatus('Не удалось включить удержание экрана: ' + err.message, 'warn');
-        }
+        if (!('wakeLock' in navigator)) return;
+        if (state.wakeLock) { await state.wakeLock.release(); state.wakeLock = null; el.wakeLockBtn.classList.remove('active'); el.wakeLockBtn.textContent = 'Экран: авто'; }
+        else { state.wakeLock = await navigator.wakeLock.request('screen'); el.wakeLockBtn.classList.add('active'); el.wakeLockBtn.textContent = 'Экран: не гаснет'; }
     }
-
-    // ==================== ЭРГОНОМИКА СПИСКА И ФАЙЛЫ ====================
-
-    function toggleHideRu() {
-        state.cfg.hideRu = !state.cfg.hideRu;
-        syncChipsUI();
-        saveState();
-    }
-
-    function toggleHideAll() {
-        state.cfg.hideAll = !state.cfg.hideAll;
-        syncChipsUI();
-        saveState();
-    }
-
-    function toggleLoop() {
-        state.cfg.loop = !state.cfg.loop;
-        syncChipsUI();
-        saveState();
-    }
-
+    const toggleHideRu = () => { state.cfg.hideRu = !state.cfg.hideRu; syncChipsUI(); saveState(); };
+    const toggleHideAll = () => { state.cfg.hideAll = !state.cfg.hideAll; syncChipsUI(); saveState(); };
+    const toggleLoop = () => { state.cfg.loop = !state.cfg.loop; syncChipsUI(); saveState(); };
     function shufflePairs() {
         if (state.pairs.length < 2) return;
-        const wasPlaying = state.playing;
         clearTimersAndSynth();
-        for (let i = state.pairs.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            const tmp = state.pairs[i];
-            state.pairs[i] = state.pairs[j];
-            state.pairs[j] = tmp;
-        }
-        state.pairIndex = 0;
-        state.queue = buildPairQueue(state.pairs[0], state.cfg);
-        state.stepIndex = 0;
-        renderPairsList();
-        updateProgressUI();
-        saveState();
-        setStatus('Список перемешан (Fisher-Yates).', 'ok');
-        if (wasPlaying) {
-            state.playing = true;
-            el.playBtn.textContent = '⏸ Пауза';
-            runCurrentStep();
-        }
+        for (let i = state.pairs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.pairs[i], state.pairs[j]] = [state.pairs[j], state.pairs[i]]; }
+        state.pairIndex = 0; renderPairsList(); updateProgressUI(); saveState();
     }
-
-    function resetProgress() {
-        jumpToPair(0, false);
-        setStatus('Прогресс сброшен к паре #1.');
-    }
-
-    function loadSampleList() {
-        el.input.value = SAMPLE_TEXT;
-        el.fileBadge.hidden = true;
-        el.fileInput.value = '';
-        state.pairIndex = 0;
-        parseFromInput(true);
-    }
-
-    function clearInput() {
-        stopPlayback(true);
-        el.input.value = '';
-        el.fileBadge.hidden = true;
-        el.fileInput.value = '';
-        state.pairIndex = 0;
-        parseFromInput(true);
-    }
-
-    function removeLoadedFile(e) {
-        if (e) e.stopPropagation();
-        el.fileBadge.hidden = true;
-        el.fileNameText.textContent = '';
-        el.fileInput.value = '';
-    }
-
-    async function pasteFromClipboard() {
-        try {
-            const text = await navigator.clipboard.readText();
-            if (!text) {
-                setStatus('Буфер обмена пуст.');
-                return;
-            }
-            el.input.value = text;
-            state.pairIndex = 0;
-            parseFromInput(true);
-        } catch (_) {
-            el.input.focus();
-            setStatus('Нажми Ctrl+V в поле ввода списка.');
-        }
-    }
-
-    function readFile(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-            el.input.value = String(reader.result || '');
-            el.fileNameText.textContent = file.name;
-            el.fileBadge.hidden = false;
-            state.pairIndex = 0;
-            parseFromInput(true);
-            setStatus('Загружен «' + file.name + '», пар: ' + state.pairs.length, 'ok');
-        };
-        reader.onerror = () => setStatus('Не удалось прочитать файл.', 'err');
-        reader.readAsText(file, 'utf-8');
-    }
-
-    // ==================== ЭКСПОРТ ЧИСТОГО HTML ====================
-
+    const resetProgress = () => jumpToPair(0, false);
+    function loadSampleList() { el.input.value = SAMPLE_TEXT; el.fileBadge.hidden = true; state.pairIndex = 0; parseFromInput(true); }
+    function clearInput() { stopPlayback(true); el.input.value = ''; el.fileBadge.hidden = true; state.pairIndex = 0; parseFromInput(true); try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} }
+    function removeLoadedFile(e) { if (e) e.stopPropagation(); el.fileBadge.hidden = true; el.fileInput.value = ''; }
+    async function pasteFromClipboard() { try { const t = await navigator.clipboard.readText(); if (t) { el.input.value = t; state.pairIndex = 0; parseFromInput(true); } } catch (_) { el.input.focus(); } }
+    function readFile(file) { const r = new FileReader(); r.onload = () => { el.input.value = String(r.result || ''); el.fileNameText.textContent = file.name; el.fileBadge.hidden = false; state.pairIndex = 0; parseFromInput(true); }; r.readAsText(file, 'utf-8'); }
     function downloadSelfApp() {
-        const clone = document.documentElement.cloneNode(true);
-
-        clone.querySelectorAll('script').forEach(sc => {
-            if (sc.id !== 'appScript') sc.remove();
-        });
-        clone.querySelectorAll('style').forEach(st => {
-            if (st.id !== 'appStyles') st.remove();
-        });
-
-        const inEl = clone.querySelector('#inputText');
-        if (inEl) { inEl.value = ''; inEl.textContent = ''; }
-
-        const badge = clone.querySelector('#fileBadge');
-        if (badge) badge.setAttribute('hidden', '');
-        const fileEl = clone.querySelector('#fileInput');
-        if (fileEl) fileEl.value = '';
-
-        const warnEl = clone.querySelector('#warnBox');
-        if (warnEl) { warnEl.setAttribute('hidden', ''); warnEl.innerHTML = ''; }
-
-        const listEl = clone.querySelector('#pairsList');
-        if (listEl) listEl.innerHTML = '';
-
-        const selEn = clone.querySelector('#voiceEnSelect');
-        if (selEn) selEn.innerHTML = '';
-        const selRu = clone.querySelector('#voiceRuSelect');
-        if (selRu) selRu.innerHTML = '';
-
-        const playBtn = clone.querySelector('#playBtn');
-        if (playBtn) playBtn.textContent = '▶ Старт';
-        const statusEl = clone.querySelector('#statusText');
-        if (statusEl) { statusEl.textContent = 'Готов. Нажми «Старт» для проверки примера.'; statusEl.className = ''; }
-        const stepBadge = clone.querySelector('#stepBadge');
-        if (stepBadge) stepBadge.textContent = 'Ожидание';
-        const counterEl = clone.querySelector('#counterText');
-        if (counterEl) counterEl.textContent = '0 / 0 · 0%';
-        const pFill = clone.querySelector('#progressFill');
-        if (pFill) pFill.style.width = '0%';
-        const sFill = clone.querySelector('#stepFill');
-        if (sFill) sFill.style.width = '0%';
-
-        const wlBtn = clone.querySelector('#wakeLockBtn');
-        if (wlBtn) { wlBtn.classList.remove('active'); wlBtn.textContent = 'Экран: авто'; }
-
-        const ov = clone.querySelector('#dropOverlay');
-        if (ov) ov.classList.remove('show');
-        const dz = clone.querySelector('#dropZone');
-        if (dz) dz.classList.remove('dragover');
-
-        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'garage_en_ru_trainer.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        setStatus('Автономный файл garage_en_ru_trainer.html скачан.', 'ok');
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = 'garage_en_ru_trainer.html'; a.click(); URL.revokeObjectURL(url);
     }
-
-    // ==================== СОБЫТИЯ ====================
-
-    el.voiceEnSelect.addEventListener('change', () => {
-        state.cfg.voiceEnURI = el.voiceEnSelect.value;
-        saveState();
-    });
-
-    el.voiceRuSelect.addEventListener('change', () => {
-        state.cfg.voiceRuURI = el.voiceRuSelect.value;
-        saveState();
-    });
-
-    el.rateEnRange.addEventListener('input', () => {
-        state.cfg.rateEn = parseFloat(el.rateEnRange.value);
-        el.enRateVal.textContent = state.cfg.rateEn.toFixed(2) + '×';
-        saveState();
-    });
-
-    el.rateRuRange.addEventListener('input', () => {
-        state.cfg.rateRu = parseFloat(el.rateRuRange.value);
-        el.ruRateVal.textContent = state.cfg.rateRu.toFixed(2) + '×';
-        saveState();
-    });
-
-    el.progressTrack.addEventListener('click', (e) => {
-        if (!state.pairs.length) return;
-        const rect = el.progressTrack.getBoundingClientRect();
-        const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-        const idx = Math.floor(ratio * state.pairs.length);
-        jumpToPair(idx, state.playing);
-    });
-
-    el.fileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (file) readFile(file);
-    });
-
-    el.dropZone.addEventListener('click', (e) => {
-        if (e.target.closest('button') || e.target.closest('label') || e.target === el.fileInput) return;
-        el.fileInput.click();
-    });
-
-    let dragCounter = 0;
-    window.addEventListener('dragenter', (e) => {
-        if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
-            e.preventDefault();
-            dragCounter++;
-            el.dropOverlay.classList.add('show');
-        }
-    });
-    window.addEventListener('dragover', (e) => {
-        if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
-            e.preventDefault();
-        }
-    });
-    window.addEventListener('dragleave', () => {
-        dragCounter = Math.max(0, dragCounter - 1);
-        if (dragCounter === 0) el.dropOverlay.classList.remove('show');
-    });
-    window.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dragCounter = 0;
-        el.dropOverlay.classList.remove('show');
-        el.dropZone.classList.remove('dragover');
-        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file) readFile(file);
-    });
-
-    window.addEventListener('keydown', (e) => {
+    let inputDebounceTimer = null;
+    el.input.addEventListener('input', () => { clearTimeout(inputDebounceTimer); inputDebounceTimer = setTimeout(() => parseFromInput(false), 120); });
+    el.input.addEventListener('paste', () => setTimeout(() => parseFromInput(false), 30));
+    el.voiceEnSelect.addEventListener('change', () => { state.cfg.voiceEnURI = el.voiceEnSelect.value; saveState(); });
+    el.voiceRuSelect.addEventListener('change', () => { state.cfg.voiceRuURI = el.voiceRuSelect.value; saveState(); });
+    el.rateEnRange.addEventListener('input', () => { state.cfg.rateEn = parseFloat(el.rateEnRange.value); el.enRateVal.textContent = state.cfg.rateEn.toFixed(2) + '×'; saveState(); });
+    el.rateRuRange.addEventListener('input', () => { state.cfg.rateRu = parseFloat(el.rateRuRange.value); el.ruRateVal.textContent = state.cfg.rateRu.toFixed(2) + '×'; saveState(); });
+    el.progressTrack.addEventListener('click', e => { if (!state.pairs.length) return; const r = el.progressTrack.getBoundingClientRect(); jumpToPair(Math.floor(clamp((e.clientX - r.left) / r.width, 0, 1) * state.pairs.length), state.playing); });
+    el.fileInput.addEventListener('change', e => { if (e.target.files && e.target.files[0]) readFile(e.target.files[0]); });
+    el.dropZone.addEventListener('click', e => { if (!e.target.closest('button') && !e.target.closest('label')) el.fileInput.click(); });
+    window.addEventListener('keydown', e => {
         const tag = (e.target && e.target.tagName || '').toLowerCase();
-        if (tag === 'textarea' || tag === 'input' || tag === 'select') return;
-        if (!state.pairs.length) return;
-
-        if (e.code === 'Space') {
-            e.preventDefault();
-            togglePlay();
-        } else if (e.code === 'ArrowRight') {
-            e.preventDefault();
-            nextPair();
-        } else if (e.code === 'ArrowLeft') {
-            e.preventDefault();
-            prevPair();
-        } else if (e.code === 'Escape') {
-            stopPlayback();
-        }
+        if (tag === 'textarea' || tag === 'input' || tag === 'select' || !state.pairs.length) return;
+        if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+        else if (e.code === 'ArrowRight') { e.preventDefault(); nextPair(); }
+        else if (e.code === 'ArrowLeft') { e.preventDefault(); prevPair(); }
+        else if (e.code === 'Escape') stopPlayback();
     });
-
-    window.addEventListener('beforeunload', () => clearTimersAndSynth());
-
-    // Экспорт для onclick
-    window.togglePlay = togglePlay;
-    window.stopPlayback = stopPlayback;
-    window.prevPair = prevPair;
-    window.nextPair = nextPair;
-    window.toggleWakeLock = toggleWakeLock;
-    window.toggleHideRu = toggleHideRu;
-    window.toggleHideAll = toggleHideAll;
-    window.toggleLoop = toggleLoop;
-    window.shufflePairs = shufflePairs;
-    window.resetProgress = resetProgress;
-    window.loadSampleList = loadSampleList;
-    window.clearInput = clearInput;
-    window.removeLoadedFile = removeLoadedFile;
-    window.pasteFromClipboard = pasteFromClipboard;
-    window.parseFromInput = parseFromInput;
-    window.downloadSelfApp = downloadSelfApp;
-
-    // СТАРТ
-    loadState();
-    renderChipGroups();
-    populateVoices();
-    if (synth && typeof synth.onvoiceschanged !== 'undefined') {
-        synth.addEventListener('voiceschanged', populateVoices);
-    }
+    Object.assign(window, { togglePlay, stopPlayback, prevPair, nextPair, toggleWakeLock, toggleHideRu, toggleHideAll, toggleLoop, shufflePairs, resetProgress, loadSampleList, clearInput, removeLoadedFile, pasteFromClipboard, parseFromInput, downloadSelfApp });
+    loadState(); renderChipGroups(); populateVoices();
+    if (synth && typeof synth.onvoiceschanged !== 'undefined') synth.addEventListener('voiceschanged', populateVoices);
     parseFromInput(false);
 })();
 </script>
-
-
 </body></html>
