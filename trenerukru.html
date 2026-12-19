@@ -718,8 +718,8 @@
     <section class="card" aria-label="Панель управления тренажёром">
         <div class="transport-row">
             <button type="button" id="prevBtn" onclick="prevPair()" title="Предыдущая пара" disabled="">⏮</button>
-            <button type="button" class="primary" id="playBtn" onclick="togglePlay()">▶ Старт</button>
-            <button type="button" id="nextBtn" onclick="nextPair()" title="Следующая пара">⏭</button>
+            <button type="button" class="primary" id="playBtn" onclick="togglePlay()" disabled="">▶ Старт</button>
+            <button type="button" id="nextBtn" onclick="nextPair()" title="Следующая пара" disabled="">⏭</button>
             <button type="button" id="stopBtn" onclick="stopPlayback()" title="Стоп" disabled="">■ Стоп</button>
             <button type="button" class="wakelock-btn" id="wakeLockBtn" onclick="toggleWakeLock()" title="Не давать экрану гаснуть во время тренировки">Экран: авто</button>
         </div>
@@ -847,7 +847,7 @@ I do / Я делаю вообще
 I am doing
 Я делаю сейчас"></textarea>
         <div class="section-foot">
-            <span id="parseSummary">Пар: 5 · Предупреждений: 0</span>
+            <span id="parseSummary">Пар: 0 · Предупреждений: 0</span>
             <span>Поддерживаются разделители: / , | , табуляция или пары строк</span>
         </div>
         <div class="warn-box" id="warnBox" hidden=""></div>
