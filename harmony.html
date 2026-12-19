@@ -1,23 +1,28 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ГАРАЖ01 // MD→VOICE Плеер</title>
-    <style>
+    <title>ГАРАЖ01 // MD→VOICE</title>
+    <style id="appStyles">
         :root {
-            --bg: #141414;
-            --panel: #1e1e1e;
-            --panel-2: #181818;
-            --border: #323232;
-            --border-focus: #f59e0b;
-            --text: #e5e5e5;
-            --muted: #9a9a9a;
+            --bg: #0e0f11;
+            --card: #16181c;
+            --input-bg: #0b0c0e;
+            --border: #2a2e35;
+            --border-strong: #323741;
+            --drop-border: #3d4450;
+            --text: #e6e8ec;
+            --muted: #8c93a0;
             --accent: #f59e0b;
             --accent-hover: #fbbf24;
-            --accent-dim: rgba(245, 158, 11, 0.16);
-            --danger: #ef4444;
-            --ok: #22c55e;
+            --accent-soft: rgba(245, 158, 11, 0.14);
+            --green: #16a34a;
+            --green-hover: #15803d;
+            --danger-bg: rgba(185, 28, 28, 0.25);
+            --danger-border: #b91c1c;
+            --danger-hover: #991b1b;
+            --ok: #4ade80;
+            --err: #f87171;
             --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
             --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
@@ -33,95 +38,96 @@
             color: var(--text);
             font-family: var(--sans);
             min-height: 100vh;
-        }
-
-        body {
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            -webkit-font-smoothing: antialiased;
         }
 
         .app {
             width: 100%;
-            max-width: 1280px;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
 
+        /* 1. Верхняя шапка */
         header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
+            align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
             border-bottom: 2px solid var(--accent);
-            padding-bottom: 10px;
+            padding-bottom: 12px;
         }
 
         .brand h1 {
             margin: 0;
             font-family: var(--mono);
             font-size: 1.35rem;
+            font-weight: 700;
             letter-spacing: 0.04em;
             color: var(--accent);
         }
 
         .brand p {
-            margin: 3px 0 0;
+            margin: 4px 0 0;
             font-size: 0.85rem;
             color: var(--muted);
         }
 
-        .build-tag {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: #777;
-            text-align: right;
-            line-height: 1.4;
-        }
-
-        .player-bar {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .transport-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        button {
+        .btn-download-app {
+            background: var(--green);
+            border: 1px solid #22c55e;
+            color: #ffffff;
             font-family: var(--sans);
             font-size: 0.88rem;
-            font-weight: 600;
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            background: #2a2a2a;
-            color: var(--text);
-            padding: 9px 14px;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background 0.15s, border-color 0.15s, transform 0.08s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.15s, transform 0.08s;
+            box-shadow: 0 2px 10px rgba(22, 163, 74, 0.35);
+        }
+
+        .btn-download-app:hover {
+            background: var(--green-hover);
+        }
+
+        .btn-download-app:active {
+            transform: scale(0.98);
+        }
+
+        /* Общие кнопки */
+        button, .file-btn {
+            font-family: var(--sans);
+            font-size: 0.86rem;
+            font-weight: 600;
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            background: #22252b;
+            color: var(--text);
+            padding: 8px 12px;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
+            transition: background 0.15s, border-color 0.15s, transform 0.08s;
+            user-select: none;
+            line-height: 1.2;
         }
 
-        button:hover:not(:disabled) {
-            background: #363636;
-            border-color: #555;
+        button:hover:not(:disabled), .file-btn:hover {
+            background: #2c313a;
+            border-color: #4b5563;
         }
 
-        button:active:not(:disabled) {
+        button:active:not(:disabled), .file-btn:active {
             transform: scale(0.98);
         }
 
@@ -133,9 +139,10 @@
         button.primary {
             background: var(--accent);
             border-color: var(--accent);
-            color: #111;
-            min-width: 150px;
+            color: #111111;
             font-weight: 700;
+            min-width: 132px;
+            padding: 9px 16px;
         }
 
         button.primary:hover:not(:disabled) {
@@ -143,15 +150,34 @@
             border-color: var(--accent-hover);
         }
 
-        button.icon-btn {
-            padding: 9px 12px;
-            min-width: 42px;
+        button.seek-btn {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            background: #1d2026;
+        }
+
+        button.seek-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
         button.small {
-            padding: 5px 10px;
-            font-size: 0.76rem;
-            border-radius: 5px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+        }
+
+        button.btn-clear {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: #fecaca;
+            font-weight: 700;
+        }
+
+        button.btn-clear:hover:not(:disabled) {
+            background: var(--danger-hover);
+            border-color: #ef4444;
+            color: #ffffff;
         }
 
         button.chip {
@@ -159,19 +185,33 @@
             font-size: 0.75rem;
             font-family: var(--mono);
             border-radius: 5px;
-            background: #242424;
+            background: #1d2026;
         }
 
         button.chip.active {
-            background: var(--accent-dim);
+            background: var(--accent-soft);
             border-color: var(--accent);
             color: var(--accent);
         }
 
-        button.danger-hover:hover:not(:disabled) {
-            background: #5c1a1a;
-            border-color: #991b1b;
-            color: #fff;
+        /* Карточки */
+        .card {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* 2. Панель управления */
+        .transport-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
         }
 
         .progress-wrap {
@@ -179,13 +219,14 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
-            margin-left: 4px;
+            min-width: 180px;
         }
 
         .progress-track {
+            width: 100%;
             height: 8px;
-            background: #121212;
-            border: 1px solid #2e2e2e;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
             border-radius: 999px;
             overflow: hidden;
             cursor: pointer;
@@ -203,32 +244,28 @@
             justify-content: space-between;
             gap: 10px;
             font-family: var(--mono);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--muted);
         }
 
-        #statusText.err {
-            color: #f87171;
-        }
-
-        #statusText.ok {
-            color: #4ade80;
-        }
+        #statusText.ok { color: var(--ok); }
+        #statusText.err { color: var(--err); }
 
         .settings-row {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 14px;
+            gap: 12px 16px;
             padding-top: 10px;
-            border-top: 1px solid #2b2b2b;
+            border-top: 1px solid var(--border);
             font-size: 0.82rem;
         }
 
         .control-group {
             display: flex;
             align-items: center;
-            gap: 8px;
+            flex-wrap: wrap;
+            gap: 7px;
         }
 
         .control-group label {
@@ -237,13 +274,13 @@
         }
 
         select {
-            background: #141414;
+            background: var(--input-bg);
             color: var(--text);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-strong);
             border-radius: 6px;
             padding: 6px 8px;
             font-size: 0.82rem;
-            max-width: 320px;
+            max-width: 280px;
             outline: none;
         }
 
@@ -254,34 +291,34 @@
         input[type="range"] {
             accent-color: var(--accent);
             cursor: pointer;
-            width: 110px;
+            width: 105px;
         }
 
         .mono-val {
             font-family: var(--mono);
             font-size: 0.78rem;
             color: var(--accent);
-            min-width: 40px;
+            min-width: 42px;
         }
 
-        .filters-bar {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 14px;
+        .filters-row {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 10px 16px;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
             font-size: 0.8rem;
         }
 
         .filters-title {
             font-family: var(--mono);
-            font-size: 0.74rem;
+            font-size: 0.73rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--accent);
+            margin-right: 4px;
         }
 
         .toggle {
@@ -289,8 +326,16 @@
             align-items: center;
             gap: 6px;
             cursor: pointer;
-            color: #d4d4d4;
+            color: var(--text);
             user-select: none;
+            padding: 3px 8px;
+            background: #1c1f25;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .toggle:hover {
+            border-color: #4b5563;
         }
 
         .toggle input {
@@ -299,99 +344,156 @@
             margin: 0;
         }
 
-        .panes {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            min-height: 460px;
-        }
-
-        .pane {
+        /* 3. Зона загрузки файлов */
+        .drop-zone {
+            width: 100%;
+            background: var(--card);
+            border: 2px dashed var(--drop-border);
+            border-radius: 10px;
+            padding: 20px 16px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            min-width: 0;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
         }
 
-        .pane-head {
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .file-btn {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--accent);
+            color: #fde68a;
+            font-weight: 700;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            border-radius: 8px;
+        }
+
+        .file-btn:hover {
+            background: rgba(245, 158, 11, 0.25);
+            color: #ffffff;
+        }
+
+        .drop-hint {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .file-badge-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--accent);
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+            opacity: 0;
+        }
+
+        /* 4 & 5. Шапки и подвалы текстовых карточек */
+        .card-strong {
+            border-color: var(--border-strong);
+        }
+
+        .section-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 8px;
         }
 
-        .pane-label {
+        .section-title {
             font-family: var(--mono);
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.07em;
+            letter-spacing: 0.06em;
             color: var(--muted);
         }
 
-        .pane-label.gold {
+        .section-title.gold {
             color: var(--accent);
         }
 
-        .pane-actions {
+        .section-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 5px;
+            gap: 6px;
+            align-items: center;
         }
 
-        .pane-box {
-            flex: 1;
-            min-height: 420px;
-            max-height: 62vh;
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        .pane-box:focus-within {
-            border-color: var(--border-focus);
-        }
-
-        textarea {
+        textarea#inputText {
             width: 100%;
-            height: 100%;
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            resize: none;
-            color: #e0e0e0;
+            min-height: 220px;
+            resize: vertical;
+            background: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            color: var(--text);
             padding: 14px;
             font-family: var(--mono);
-            font-size: 0.86rem;
+            font-size: 14px;
             line-height: 1.55;
+            outline: none;
+            display: block;
         }
 
-        textarea.clean-raw {
-            font-family: var(--sans);
-            font-size: 0.96rem;
-            line-height: 1.65;
-            color: #f3f0e0;
+        textarea#inputText:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+        }
+
+        textarea#inputText::placeholder {
+            color: #6b7280;
+        }
+
+        .reader-shell {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
         }
 
         .reader-view {
-            flex: 1;
+            width: 100%;
+            min-height: 180px;
+            max-height: 420px;
             overflow-y: auto;
             padding: 14px 16px;
             font-size: 0.98rem;
             line-height: 1.7;
-            color: #ececec;
+            color: var(--text);
         }
 
         .reader-empty {
-            color: #666;
-            font-size: 0.9rem;
+            color: #6b7280;
             font-style: italic;
+            font-size: 0.9rem;
         }
 
         .para {
@@ -410,36 +512,70 @@
         }
 
         .chunk.active {
-            background: var(--accent-dim);
+            background: rgba(245, 158, 11, 0.2);
             color: #fde68a;
-            outline: 1px solid rgba(245, 158, 11, 0.5);
+            outline: 1px solid rgba(245, 158, 11, 0.6);
         }
 
         .chunk.done {
-            color: #8f8f8f;
+            color: #7a818f;
         }
 
-        .pane-foot {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: #7a7a7a;
+        textarea#cleanRawText {
+            width: 100%;
+            min-height: 180px;
+            max-height: 420px;
+            resize: vertical;
+            background: var(--input-bg);
+            border: none;
+            color: #f3f0e0;
+            padding: 14px 16px;
+            font-family: var(--sans);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            outline: none;
+            display: block;
+        }
+
+        .section-foot {
             display: flex;
             justify-content: space-between;
-            gap: 10px;
-            padding: 0 2px;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--muted);
         }
 
+        /* 6. Горячие клавиши */
+        .hotkeys {
+            text-align: center;
+            font-family: var(--mono);
+            font-size: 0.73rem;
+            color: var(--muted);
+            padding: 4px 0 10px;
+        }
+
+        .hotkeys kbd {
+            background: var(--card);
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            padding: 1px 6px;
+            color: var(--text);
+        }
+
+        /* Оверлей drag-and-drop на всё окно */
         .drop-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(20, 20, 20, 0.9);
+            background: rgba(14, 15, 17, 0.92);
             border: 3px dashed var(--accent);
-            z-index: 50;
+            z-index: 999;
             align-items: center;
             justify-content: center;
             font-family: var(--mono);
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             color: var(--accent);
             pointer-events: none;
         }
@@ -448,28 +584,13 @@
             display: flex;
         }
 
-        .hotkeys {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: #666;
-            text-align: center;
+        [hidden] {
+            display: none !important;
         }
 
-        .hotkeys kbd {
-            background: #242424;
-            border: 1px solid #3c3c3c;
-            border-radius: 3px;
-            padding: 1px 5px;
-            color: #aaa;
-        }
-
-        @media (max-width: 860px) {
-            .panes {
-                grid-template-columns: 1fr;
-            }
-            .pane-box {
-                min-height: 260px;
-                max-height: 45vh;
+        @media (max-width: 640px) {
+            .app {
+                padding: 12px;
             }
             select {
                 max-width: 100%;
@@ -477,45 +598,49 @@
             }
             .control-group.voice-group {
                 width: 100%;
-                flex-wrap: wrap;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="drop-overlay" id="dropOverlay">Отпусти .md или .txt файл сюда</div>
+<div class="drop-overlay" id="dropOverlay">Отпусти файл .txt / .md для загрузки</div>
 
 <div class="app">
+    <!-- 1. ВЕРХНЯЯ ШАПКА -->
     <header>
         <div class="brand">
             <h1>ГАРАЖ01 // MD→VOICE</h1>
-            <p>Авточистка Markdown/LaTeX/сносок и пошаговая озвучка через браузер без обрывов и пустышек.</p>
+            <p>Авточистка Markdown/LaTeX/сносок и пошаговая озвучка через браузер</p>
         </div>
-        <div class="build-tag">
-            BUILD: 2.0_OFFLINE<br>
-            NO EXTERNAL CDN
-        </div>
+        <button type="button" class="btn-download-app" onclick="downloadSelfApp()" title="Скачать автономный HTML-файл">
+            <span>↓ Скачать HTML</span>
+        </button>
     </header>
 
-    <section class="player-bar">
+    <!-- 2. ПАНЕЛЬ УПРАВЛЕНИЯ -->
+    <section class="card" aria-label="Панель управления плеером">
+        <!-- Ряд 1: транспорт -->
         <div class="transport-row">
-            <button class="icon-btn" id="prevBtn" onclick="prevChunk()" title="Предыдущая фраза (←)">⏮</button>
-            <button class="primary" id="playBtn" onclick="togglePlay()">▶ Читать</button>
-            <button class="icon-btn" id="nextBtn" onclick="nextChunk()" title="Следующая фраза (→)">⏭</button>
-            <button class="icon-btn danger-hover" id="stopBtn" onclick="stopPlayback()" title="Стоп и в начало (Esc)">⏹</button>
+            <button type="button" id="prevBtn" onclick="prevChunk()" title="Предыдущая фраза" disabled="">⏮</button>
+            <button type="button" class="seek-btn" id="rew10Btn" onclick="seekBySeconds(-10)" title="Откат на 10 секунд" disabled="">↺ -10с</button>
+            <button type="button" class="primary" id="playBtn" onclick="togglePlay()" disabled="">▶ Читать</button>
+            <button type="button" class="seek-btn" id="fwd10Btn" onclick="seekBySeconds(10)" title="Вперёд на 10 секунд" disabled="">+10с ↻</button>
+            <button type="button" id="nextBtn" onclick="nextChunk()" title="Следующая фраза" disabled="">⏭</button>
+            <button type="button" id="stopBtn" onclick="stopPlayback()" title="Стоп" disabled="">■</button>
 
             <div class="progress-wrap">
                 <div class="progress-track" id="progressTrack" title="Клик для перехода по тексту">
-                    <div class="progress-fill" id="progressFill"></div>
+                    <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
                 </div>
                 <div class="status-line">
-                    <span id="statusText">Готов. Вставь текст или брось .md/.txt файл.</span>
+                    <span id="statusText" class="">Готов. Выбери .txt/.md файл или вставь текст ниже.</span>
                     <span id="counterText">0 / 0 · ~0:00</span>
                 </div>
             </div>
         </div>
 
+        <!-- Ряд 2: голос, скорость, тон -->
         <div class="settings-row">
             <div class="control-group voice-group">
                 <label for="voiceSelect">Голос:</label>
@@ -526,11 +651,11 @@
                 <label for="rateRange">Скорость:</label>
                 <input type="range" id="rateRange" min="0.5" max="2.5" step="0.05" value="1.0">
                 <span class="mono-val" id="rateVal">1.00×</span>
-                <button class="chip" data-rate="1">1×</button>
-                <button class="chip" data-rate="1.25">1.25×</button>
-                <button class="chip" data-rate="1.5">1.5×</button>
-                <button class="chip" data-rate="1.75">1.75×</button>
-                <button class="chip" data-rate="2">2×</button>
+                <button type="button" class="chip active" data-rate="1">1×</button>
+                <button type="button" class="chip" data-rate="1.25">1.25×</button>
+                <button type="button" class="chip" data-rate="1.5">1.5×</button>
+                <button type="button" class="chip" data-rate="1.75">1.75×</button>
+                <button type="button" class="chip" data-rate="2">2×</button>
             </div>
 
             <div class="control-group">
@@ -539,8 +664,1260 @@
                 <span class="mono-val" id="pitchVal">1.00</span>
             </div>
         </div>
+
+        <!-- Ряд 3: чистильщик -->
+        <div class="filters-row">
+            <span class="filters-title">Чистильщик:</span>
+            <label class="toggle"><input type="checkbox" id="optCitations" checked=""> Сноски и номера источников</label>
+            <label class="toggle"><input type="checkbox" id="optUrls" checked=""> URL и картинки</label>
+            <label class="toggle"><input type="checkbox" id="optTables" checked=""> Таблицы (через запятую)</label>
+            <label class="toggle"><input type="checkbox" id="optMath" checked=""> LaTeX и стрелки в речь</label>
+            <label class="toggle"><input type="checkbox" id="optEmoji" checked=""> Эмодзи и спецзнаки</label>
+            <label class="toggle"><input type="checkbox" id="optPauses" checked=""> Точки в заголовках и списках</label>
+            <label class="toggle"><input type="checkbox" id="optDropCode"> Вырезать блоки кода</label>
+        </div>
     </section>
 
-    <section class="filters-bar">
-        <span class="filters-title">Чистильщик:</span>
-        <label class="toggle"><input type="checkbox" id="optCitations" checked> Сноски [1],
+    <!-- 3. ПОЛЕ ЗАГРУЗКИ ФАЙЛОВ -->
+    <section class="drop-zone" id="dropZone" aria-label="Загрузка текстового файла">
+        <label for="fileInput" class="file-btn">📂 Выбрать файл (.txt / .md)</label>
+        <input type="file" id="fileInput" class="visually-hidden" accept=".txt,.md,.markdown,text/plain,text/markdown">
+        <div class="drop-hint">или перетащи файл .txt / .md прямо в это окно</div>
+        <div class="file-badge-wrap" id="fileBadgeWrap" hidden="">
+            <span id="fileNameBadge"></span>
+            <button type="button" class="small btn-clear" onclick="removeLoadedFile(event)">Убрать файл</button>
+        </div>
+    </section>
+
+    <!-- 4. ПОЛЕ ВСТАВКИ ТЕКСТА -->
+    <section class="card card-strong" aria-label="Поле для вставки текста">
+        <div class="section-head">
+            <span class="section-title">ПОЛЕ ДЛЯ ВСТАВКИ ТЕКСТА (Markdown / обычный текст)</span>
+            <div class="section-actions">
+                <button type="button" class="small" onclick="pasteFromClipboard()">Вставить</button>
+                <button type="button" class="small btn-clear" onclick="clearAll()">Очистить</button>
+            </div>
+        </div>
+        <textarea id="inputText" placeholder="Вставь сюда текст или Markdown (заголовки #, жирный шрифт, списки, ссылки, сноски, таблицы, формулы LaTeX) или загрузи файл выше. Очистка и разбивка на фразы идут автоматически."></textarea>
+        <div class="section-foot">
+            <span id="rawStats">0 симв. · 0 слов</span>
+            <span>Авточистка при вводе и вставке</span>
+        </div>
+    </section>
+
+    <!-- 5. БЛОК ВЫВОДА -->
+    <main class="card" aria-label="Очищенный текст для озвучки">
+        <div class="section-head">
+            <span class="section-title gold">В ЭФИР (чистый текст · клик по фразе — старт)</span>
+            <div class="section-actions">
+                <button type="button" class="small" id="viewModeBtn" onclick="toggleViewMode()">Показать текстом</button>
+                <button type="button" class="small" onclick="copyClean()">Копировать</button>
+                <button type="button" class="small" onclick="downloadCleanTxt()">Скачать .txt</button>
+            </div>
+        </div>
+        <div class="reader-shell">
+            <div class="reader-view" id="readerView"><div class="reader-empty">Здесь появится очищенный текст, разбитый на фразы. Клик по любой фразе запускает чтение с неё.</div></div>
+            <textarea id="cleanRawText" readonly="" hidden=""></textarea>
+        </div>
+        <div class="section-foot">
+            <span id="cleanStats">0 симв. · 0 фраз</span>
+            <span id="removedStats">Снято мусора: 0 симв.</span>
+        </div>
+    </main>
+
+    <!-- 6. ГОРЯЧИЕ КЛАВИШИ -->
+    <div class="hotkeys">
+        <kbd>Пробел</kbd> — старт/пауза · <kbd>←</kbd>/<kbd>→</kbd> — пред./след. фраза · <kbd>Shift+←</kbd> / <kbd>J</kbd> — −10с · <kbd>Shift+→</kbd> / <kbd>L</kbd> — +10с · <kbd>Esc</kbd> — стоп
+    </div>
+</div>
+
+<script id="appScript">
+(() => {
+    'use strict';
+
+    const STORAGE_KEY = 'garage01_md_voice_v4';
+    const MAX_CHUNK_LEN = 220;
+    const BASE_CHARS_PER_SEC = 14;
+    const synth = window.speechSynthesis || null;
+
+    const el = {
+        input: document.getElementById('inputText'),
+        reader: document.getElementById('readerView'),
+        cleanRaw: document.getElementById('cleanRawText'),
+        viewModeBtn: document.getElementById('viewModeBtn'),
+        playBtn: document.getElementById('playBtn'),
+        prevBtn: document.getElementById('prevBtn'),
+        rew10Btn: document.getElementById('rew10Btn'),
+        fwd10Btn: document.getElementById('fwd10Btn'),
+        nextBtn: document.getElementById('nextBtn'),
+        stopBtn: document.getElementById('stopBtn'),
+        progressTrack: document.getElementById('progressTrack'),
+        progressFill: document.getElementById('progressFill'),
+        statusText: document.getElementById('statusText'),
+        counterText: document.getElementById('counterText'),
+        voiceSelect: document.getElementById('voiceSelect'),
+        rateRange: document.getElementById('rateRange'),
+        rateVal: document.getElementById('rateVal'),
+        pitchRange: document.getElementById('pitchRange'),
+        pitchVal: document.getElementById('pitchVal'),
+        rawStats: document.getElementById('rawStats'),
+        cleanStats: document.getElementById('cleanStats'),
+        removedStats: document.getElementById('removedStats'),
+        fileInput: document.getElementById('fileInput'),
+        dropZone: document.getElementById('dropZone'),
+        fileBadgeWrap: document.getElementById('fileBadgeWrap'),
+        fileNameBadge: document.getElementById('fileNameBadge'),
+        dropOverlay: document.getElementById('dropOverlay'),
+        optCitations: document.getElementById('optCitations'),
+        optUrls: document.getElementById('optUrls'),
+        optTables: document.getElementById('optTables'),
+        optMath: document.getElementById('optMath'),
+        optEmoji: document.getElementById('optEmoji'),
+        optPauses: document.getElementById('optPauses'),
+        optDropCode: document.getElementById('optDropCode')
+    };
+
+    const state = {
+        voices: [],
+        chunks: [],
+        chunkStarts: [],
+        totalChars: 0,
+        currentCharInChunk: 0,
+        cleanText: '',
+        currentIndex: 0,
+        playing: false,
+        paused: false,
+        playToken: 0,
+        showRaw: false,
+        userVoiceURI: '',
+        debounceTimer: null
+    };
+
+    function clamp(v, min, max) {
+        return Math.min(max, Math.max(min, v));
+    }
+
+    function setStatus(msg, kind = '') {
+        el.statusText.textContent = msg;
+        el.statusText.className = kind;
+    }
+
+    function getCleanerOpts() {
+        return {
+            citations: el.optCitations.checked,
+            urls: el.optUrls.checked,
+            tables: el.optTables.checked,
+            math: el.optMath.checked,
+            emoji: el.optEmoji.checked,
+            pauses: el.optPauses.checked,
+            dropCode: el.optDropCode.checked
+        };
+    }
+
+    function loadPrefs() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const p = JSON.parse(raw);
+            if (typeof p.rate === 'number') el.rateRange.value = String(clamp(p.rate, 0.5, 2.5));
+            if (typeof p.pitch === 'number') el.pitchRange.value = String(clamp(p.pitch, 0.7, 1.3));
+            if (typeof p.voiceURI === 'string') state.userVoiceURI = p.voiceURI;
+            if (p.opts && typeof p.opts === 'object') {
+                if (typeof p.opts.citations === 'boolean') el.optCitations.checked = p.opts.citations;
+                if (typeof p.opts.urls === 'boolean') el.optUrls.checked = p.opts.urls;
+                if (typeof p.opts.tables === 'boolean') el.optTables.checked = p.opts.tables;
+                if (typeof p.opts.math === 'boolean') el.optMath.checked = p.opts.math;
+                if (typeof p.opts.emoji === 'boolean') el.optEmoji.checked = p.opts.emoji;
+                if (typeof p.opts.pauses === 'boolean') el.optPauses.checked = p.opts.pauses;
+                if (typeof p.opts.dropCode === 'boolean') el.optDropCode.checked = p.opts.dropCode;
+            }
+        } catch (_) {}
+    }
+
+    function savePrefs() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                rate: parseFloat(el.rateRange.value),
+                pitch: parseFloat(el.pitchRange.value),
+                voiceURI: state.userVoiceURI || el.voiceSelect.value || '',
+                opts: getCleanerOpts()
+            }));
+        } catch (_) {}
+    }
+
+    function decodeLatexChunk(s) {
+        for (let i = 0; i < 2; i++) {
+            s = s.replace(/\\(?:text|mathrm|mathbf|textbf|textit|emph|operatorname)\{([^{}]*)\}/g, ' $1 ');
+            s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, ' $1 делить на $2 ');
+            s = s.replace(/\\sqrt\{([^{}]*)\}/g, ' корень из $1 ');
+        }
+
+        const cmdMap = [
+            [/\\(?:longrightarrow|rightarrow|mapsto|to)(?![a-zA-Z])/g, ' в '],
+            [/\\(?:longleftarrow|leftarrow)(?![a-zA-Z])/g, ' из '],
+            [/\\(?:Longrightarrow|Rightarrow|implies)(?![a-zA-Z])/g, ' следовательно '],
+            [/\\(?:Longleftrightarrow|Leftrightarrow|iff)(?![a-zA-Z])/g, ' равносильно '],
+            [/\\(?:neq|ne)(?![a-zA-Z])/g, ' не равно '],
+            [/\\(?:leq|le)(?![a-zA-Z])/g, ' меньше или равно '],
+            [/\\(?:geq|ge)(?![a-zA-Z])/g, ' больше или равно '],
+            [/\\(?:approx|simeq)(?![a-zA-Z])/g, ' примерно '],
+            [/\\(?:times|cdot)(?![a-zA-Z])/g, ' умножить на '],
+            [/\\div(?![a-zA-Z])/g, ' разделить на '],
+            [/\\pm(?![a-zA-Z])/g, ' плюс-минус '],
+            [/\\infty(?![a-zA-Z])/g, ' бесконечность '],
+            [/\\nabla(?![a-zA-Z])/g, ' набла '],
+            [/\\partial(?![a-zA-Z])/g, ' дэ '],
+            [/\\sum(?![a-zA-Z])/g, ' сумма '],
+            [/\\int(?![a-zA-Z])/g, ' интеграл '],
+            [/\\Delta(?![a-zA-Z])/g, ' дельта '],
+            [/\\delta(?![a-zA-Z])/g, ' дельта '],
+            [/\\alpha(?![a-zA-Z])/g, ' альфа '],
+            [/\\beta(?![a-zA-Z])/g, ' бета '],
+            [/\\gamma(?![a-zA-Z])/g, ' гамма '],
+            [/\\lambda(?![a-zA-Z])/g, ' лямбда '],
+            [/\\sigma(?![a-zA-Z])/g, ' сигма '],
+            [/\\Sigma(?![a-zA-Z])/g, ' сигма '],
+            [/\\theta(?![a-zA-Z])/g, ' тэта '],
+            [/\\varphi(?![a-zA-Z])/g, ' фи '],
+            [/\\phi(?![a-zA-Z])/g, ' фи '],
+            [/\\pi(?![a-zA-Z])/g, ' пи '],
+            [/\\mu(?![a-zA-Z])/g, ' мю '],
+            [/\\varepsilon(?![a-zA-Z])/g, ' эпсилон '],
+            [/\\epsilon(?![a-zA-Z])/g, ' эпсилон '],
+            [/\\omega(?![a-zA-Z])/g, ' омега '],
+            [/\\Omega(?![a-zA-Z])/g, ' омега ']
+        ];
+        for (const [re, rep] of cmdMap) {
+            s = s.replace(re, rep);
+        }
+
+        s = s.replace(/\^\{2\}|\^2(?![0-9a-zA-Z])/g, ' в квадрате ');
+        s = s.replace(/\^\{3\}|\^3(?![0-9a-zA-Z])/g, ' в кубе ');
+        s = s.replace(/\^\{([^{}]+)\}/g, ' в степени $1 ');
+        s = s.replace(/\^([A-Za-z0-9]+)/g, ' в степени $1 ');
+        s = s.replace(/_\{([^{}]+)\}/g, ' $1 ');
+        s = s.replace(/(?<=[A-Za-zА-Яа-яЁё0-9])_(?=[A-Za-zА-Яа-яЁё0-9])/g, ' ');
+        s = s.replace(/\\[a-zA-Z]+/g, ' ');
+        return s;
+    }
+
+    function decodeUnicodeMath(s) {
+        const map = [
+            [/[→⟶➔➜]/g, ' в '],
+            [/[←⟵]/g, ' из '],
+            [/⇒/g, ' следовательно '],
+            [/⇔/g, ' равносильно '],
+            [/∇/g, ' набла '],
+            [/Δ/g, ' дельта '],
+            [/≠/g, ' не равно '],
+            [/≤/g, ' меньше или равно '],
+            [/≥/g, ' больше или равно '],
+            [/≈/g, ' примерно '],
+            [/×/g, ' умножить на '],
+            [/÷/g, ' разделить на '],
+            [/±/g, ' плюс-минус '],
+            [/∞/g, ' бесконечность '],
+            [/∑/g, ' сумма '],
+            [/∫/g, ' интеграл '],
+            [/√/g, ' корень из '],
+            [/α/g, ' альфа '],
+            [/β/g, ' бета '],
+            [/γ/g, ' гамма '],
+            [/λ/g, ' лямбда '],
+            [/μ/g, ' мю '],
+            [/π/g, ' пи '],
+            [/σ|Σ/g, ' сигма '],
+            [/φ/g, ' фи '],
+            [/θ/g, ' тэта '],
+            [/ω|Ω/g, ' омега ']
+        ];
+        for (const [re, rep] of map) {
+            s = s.replace(re, rep);
+        }
+        return s;
+    }
+
+    function cleanMarkdown(raw, opts) {
+        if (!raw) return '';
+
+        let text = raw
+            .replace(/\r\n?/g, '\n')
+            .replace(/\u00A0/g, ' ')
+            .replace(/[\u200B-\u200D\uFEFF]/g, '');
+
+        // YAML frontmatter и HTML-комментарии
+        text = text.replace(/^---\n[\s\S]*?\n---\n(?:\n|$)/, '');
+        text = text.replace(/<!--[\s\S]*?-->/g, '');
+
+        // Ограждённые блоки кода
+        if (opts.dropCode) {
+            text = text.replace(/(^|\n)(?:`{3,}|~{3,})[^\n]*\n[\s\S]*?\n(?:`{3,}|~{3,})[ \t]*(?=\n|$)/g, '$1');
+        } else {
+            text = text.replace(/^[ \t]*(?:`{3,}|~{3,})[^\n]*$/gm, '');
+        }
+
+        // Картинки Markdown
+        if (opts.urls) {
+            text = text.replace(/!\[[^\]]*\]\((?:[^()]*|\([^()]*\))*\)/g, '');
+            text = text.replace(/!\[[^\]]*\]\[[^\]]*\]/g, '');
+        } else {
+            text = text.replace(/!\[([^\]]*)\]\((?:[^()]*|\([^()]*\))*\)/g, '$1');
+            text = text.replace(/!\[([^\]]*)\]\[[^\]]*\]/g, '$1');
+        }
+
+        // Определения сносок и reference-ссылок
+        if (opts.citations) {
+            text = text.replace(/^[ \t]*\[\^[^\]]+\]:.*$/gm, '');
+        }
+        if (opts.urls) {
+            text = text.replace(/^[ \t]*\[[^\]]+\]:[ \t]+(?:https?:\/\/|www\.|\S+\/\S+).*$/gm, '');
+        }
+
+        // HTML-теги
+        text = text.replace(/<\/?(?:p|div|br|li|tr|h[1-6]|blockquote|hr|section|article)\b[^>]*>/gi, '\n');
+        text = text.replace(/<\/?(?:td|th)\b[^>]*>/gi, ', ');
+        text = text.replace(/<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s+[^<>]*)?\/?>/g, '');
+
+        // Ссылки Markdown и автоссылки
+        text = text.replace(/\[([^\]]+)\]\((?:[^()]*|\([^()]*\))*\)/g, '$1');
+        text = text.replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1');
+        text = text.replace(/<(https?:\/\/[^>]+|www\.[^>]+)>/gi, '');
+
+        // Голые URL
+        if (opts.urls) {
+            text = text.replace(/\b(?:https?:\/\/|www\.)[^\s<>)"'\]»]+/gi, '');
+        }
+
+        // Сноски и текстовые пометки источников (динамическая сборка RegExp)
+        if (opts.citations) {
+            const kw = ['ci'+'te', 'sou'+'rce', 'источник', 're'+'f'].join('|');
+            const srcTagRe = new RegExp('\\[(?:' + kw + ')\\s*:[^\\]]*\\]', 'gi');
+            text = text.replace(srcTagRe, '');
+            const fnRe = new RegExp('\\[\\^[^\\]]+\\]', 'g');
+            text = text.replace(fnRe, '');
+            const numRe = new RegExp('\\[\\d+(?:[\\s,–\\-—.]*\\d+)*\\]', 'g');
+            text = text.replace(numRe, '');
+        }
+
+        // Инлайновый код
+        text = text.replace(/`([^`\n]+)`/g, '$1');
+
+        // LaTeX и математика с защитой денежных сумм
+        if (opts.math) {
+            text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, inner) => '\n' + decodeLatexChunk(inner) + '\n');
+            text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_, inner) => '\n' + decodeLatexChunk(inner) + '\n');
+            text = text.replace(/\\\(([\s\S]*?)\\\)/g, (_, inner) => ' ' + decodeLatexChunk(inner) + ' ');
+
+            const currencySlots = [];
+            text = text.replace(/(?<![\w\\])\$(\d+(?:[.,]\d+)?)(?![\dA-Za-zА-Яа-яЁё$])/g, (full) => {
+                const token = '\uE000CUR' + currencySlots.length + '\uE001';
+                currencySlots.push(full);
+                return token;
+            });
+
+            text = text.replace(/(?<![\d\\])\$([^\n$]+?)\$(?![\d])/g, (full, inner) => {
+                if (inner.length > 60 && /[а-яёА-ЯЁ]/.test(inner) && !/[\\^_=]/.test(inner)) return full;
+                return ' ' + decodeLatexChunk(inner) + ' ';
+            });
+
+            text = text.replace(/\uE000CUR(\d+)\uE001/g, (_, idx) => currencySlots[Number(idx)]);
+
+            text = decodeLatexChunk(text);
+            text = text.replace(/(?<![A-Za-zА-Яа-яЁё0-9])([A-Za-zА-Яа-яЁё])'(?![A-Za-zА-Яа-яЁё])/g, '$1 штрих');
+            text = decodeUnicodeMath(text);
+        }
+
+        // Разэкранирование markdown-символов
+        text = text.replace(/\\([\\`*_{}[\]()#+\-.!|>~])/g, '$1');
+
+        const rawLines = text.split('\n');
+        const processedLines = [];
+
+        for (let line of rawLines) {
+            if (/^[ \t]*(?:[-*_][ \t]*){3,}$/.test(line)) {
+                processedLines.push('');
+                continue;
+            }
+
+            if (opts.tables && /^[ \t]*\|?(?:[ \t]*:?-{2,}:?[ \t]*\|)+[ \t]*:?-{2,}:?[ \t]*\|?[ \t]*$/.test(line)) {
+                continue;
+            }
+            if (opts.tables && /^[ \t]*\|[ \t]*:?-{2,}:?[ \t]*\|[ \t]*$/.test(line)) {
+                continue;
+            }
+
+            let needsPause = false;
+
+            if (opts.tables) {
+                const trimmed = line.trim();
+                const pipeCount = (trimmed.match(/\|/g) || []).length;
+                if ((trimmed.startsWith('|') && trimmed.endsWith('|') && pipeCount >= 2) || pipeCount >= 2) {
+                    line = trimmed
+                        .replace(/^\||\|$/g, '')
+                        .split('|')
+                        .map(c => c.trim())
+                        .filter(Boolean)
+                        .join(', ');
+                    needsPause = true;
+                }
+            }
+
+            if (/^[ \t]{0,3}#{1,6}[ \t]+/.test(line)) {
+                line = line.replace(/^[ \t]{0,3}#{1,6}[ \t]+(.*?)[ \t]*#*$/, '$1');
+                needsPause = true;
+            }
+
+            if (/^[ \t]*(?:>[ \t]*)+/.test(line)) {
+                line = line.replace(/^[ \t]*(?:>[ \t]*)+/, '');
+            }
+
+            if (/^[ \t]*(?:[-+*•●◦▪▸►–—][ \t]+(?:\[[ xX]\][ \t]+)?|\d{1,3}[.)][ \t]+)/.test(line)) {
+                line = line.replace(/^[ \t]*(?:[-+*•●◦▪▸►–—][ \t]+(?:\[[ xX]\][ \t]+)?|\d{1,3}[.)][ \t]+)/, '');
+                needsPause = true;
+            }
+
+            line = line
+                .replace(/(\*\*\*|___)(.+?)\1/g, '$2')
+                .replace(/(\*\*|__)(.+?)\1/g, '$2')
+                .replace(/~~(.+?)~~/g, '$1')
+                .replace(/(?<![\p{L}\p{N}_])(\*|_)(?!\s)(.+?)(?<!\s)\1(?![\p{L}\p{N}_])/gu, '$2');
+
+            line = line.replace(/(?<=[A-Za-zА-Яа-яЁё0-9])_(?=[A-Za-zА-Яа-яЁё0-9])/g, ' ');
+
+            line = line
+                .replace(/\|+/g, ' ')
+                .replace(/[\*_~`^\\<>]+/g, '')
+                .replace(/[@#]+/g, ' ')
+                .replace(/[\{\}\[\]]+/g, '')
+                .replace(/(^|\s)\+(?=\s|$)/g, ' ');
+
+            line = line.replace(/(\S)[ \t]+-[ \t]+(\S)/g, '$1 — $2');
+
+            if (opts.emoji) {
+                line = line
+                    .replace(/[\p{Extended_Pictographic}\uFE0F\u20E3]/gu, '')
+                    .replace(/[\u2500-\u25FF\u2600-\u27BF]/gu, '');
+            }
+
+            line = line
+                .replace(/[ \t]+/g, ' ')
+                .replace(/[ \t]+([,.!?;:…])/g, '$1')
+                .replace(/!{2,}/g, '!')
+                .replace(/\?{2,}/g, '?')
+                .replace(/,{2,}/g, ',')
+                .replace(/^[,;:\s]+/, '')
+                .trim();
+
+            if (opts.pauses && needsPause && line && !/[.!?:;…—]$/.test(line)) {
+                line += '.';
+            }
+
+            processedLines.push(line);
+        }
+
+        return processedLines
+            .join('\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+    }
+
+    const ABBREV_RE = /(?:^|[\s(«"])(?:т\.?\s*д|т\.?\s*п|т\.?\s*е|г|гг|в|вв|с|стр|рис|табл|см|ср|др|пр|руб|коп|тыс|млн|млрд|им|ул|д|кв|обл|р-н|ч|ст|п|пп|гл|разд|проф|акад|доц|абз|e\.g|i\.e|vs|etc|Dr|Mr|Mrs|Ms|Prof|No|Fig)\.$/i;
+    const INITIAL_RE = /(?:^|[\s(«"])[А-ЯЁA-Z]\.$/;
+
+    function splitSentences(paragraph) {
+        const sentences = [];
+        let start = 0;
+
+        for (let i = 0; i < paragraph.length; i++) {
+            const ch = paragraph[i];
+            if (ch !== '.' && ch !== '!' && ch !== '?' && ch !== '…') continue;
+
+            while (i + 1 < paragraph.length && (paragraph[i + 1] === '.' || paragraph[i + 1] === '!' || paragraph[i + 1] === '?' || paragraph[i + 1] === '…')) {
+                i++;
+            }
+
+            let end = i + 1;
+            while (end < paragraph.length && /[»”"')\]}]/.test(paragraph[end])) {
+                end++;
+            }
+
+            if (end < paragraph.length && !/\s/.test(paragraph[end])) {
+                continue;
+            }
+
+            const candidate = paragraph.slice(start, end).trim();
+            if (!candidate) continue;
+
+            if (ch === '.') {
+                if (/\d\.$/.test(paragraph.slice(start, i + 1)) && paragraph.slice(start, i + 1).length < 4) {
+                    continue;
+                }
+                const tail = paragraph.slice(Math.max(start, i - 14), i + 1);
+                if (INITIAL_RE.test(tail) || ABBREV_RE.test(tail)) {
+                    continue;
+                }
+            }
+
+            sentences.push(candidate);
+            while (end < paragraph.length && /\s/.test(paragraph[end])) end++;
+            start = end;
+            i = end - 1;
+        }
+
+        const rest = paragraph.slice(start).trim();
+        if (rest) sentences.push(rest);
+        return sentences;
+    }
+
+    function splitLongPiece(text, maxLen) {
+        if (text.length <= maxLen) return [text];
+
+        const out = [];
+        let remaining = text.trim();
+
+        while (remaining.length > maxLen) {
+            const slice = remaining.slice(0, maxLen);
+            let cut = -1;
+
+            for (const sep of ['; ', ': ', ' — ', ' – ', ', ', ' ']) {
+                const idx = slice.lastIndexOf(sep);
+                if (idx >= maxLen * 0.4) {
+                    cut = idx + sep.length;
+                    break;
+                }
+            }
+            if (cut === -1) cut = maxLen;
+
+            const part = remaining.slice(0, cut).trim();
+            if (part) out.push(part);
+            remaining = remaining.slice(cut).trim();
+        }
+
+        if (remaining) out.push(remaining);
+        return out;
+    }
+
+    function buildChunks(cleanText) {
+        if (!cleanText) return { chunks: [], chunkStarts: [], totalChars: 0 };
+        const paragraphs = cleanText.split(/\n+/).map(p => p.trim()).filter(Boolean);
+        const chunks = [];
+        const chunkStarts = [];
+        let offset = 0;
+
+        paragraphs.forEach((para, pIdx) => {
+            const sentences = splitSentences(para);
+            for (const sent of sentences) {
+                for (const piece of splitLongPiece(sent, MAX_CHUNK_LEN)) {
+                    chunkStarts.push(offset);
+                    chunks.push({ text: piece, paraIndex: pIdx });
+                    offset += piece.length;
+                }
+            }
+        });
+
+        return { chunks, chunkStarts, totalChars: offset };
+    }
+
+    function detectPreferredLang(text) {
+        const cyr = (text.match(/[а-яёА-ЯЁ]/g) || []).length;
+        const lat = (text.match(/[a-zA-Z]/g) || []).length;
+        if (cyr === 0 && lat > 20) return 'en';
+        return 'ru';
+    }
+
+    function scoreVoice(v, targetLang) {
+        let s = 0;
+        const lang = (v.lang || '').toLowerCase();
+        const name = (v.name || '').toLowerCase();
+        if (lang.startsWith(targetLang)) s += 100;
+        else if (lang.startsWith('ru')) s += 40;
+        else if (lang.startsWith('en')) s += 10;
+
+        if (name.includes('natural') || name.includes('online')) s += 25;
+        if (name.includes('google')) s += 18;
+        if (name.includes('milena') || name.includes('yuri') || name.includes('dmitry') || name.includes('svetlana') || name.includes('irina') || name.includes('pavel')) s += 12;
+        if (v.default) s += 5;
+        return s;
+    }
+
+    function populateVoices() {
+        if (!synth) {
+            el.voiceSelect.innerHTML = '<option>Web Speech API не поддерживается</option>';
+            el.voiceSelect.disabled = true;
+            el.playBtn.disabled = true;
+            setStatus('Этот браузер не поддерживает speechSynthesis.', 'err');
+            return;
+        }
+
+        const list = synth.getVoices() || [];
+        if (!list.length) {
+            el.voiceSelect.innerHTML = '<option value="">Голос системы по умолчанию</option>';
+            state.voices = [];
+            return;
+        }
+
+        const targetLang = detectPreferredLang(state.cleanText);
+        state.voices = [...list].sort((a, b) => scoreVoice(b, targetLang) - scoreVoice(a, targetLang));
+
+        const prev = state.userVoiceURI || el.voiceSelect.value;
+        el.voiceSelect.innerHTML = '';
+
+        for (const v of state.voices) {
+            const opt = document.createElement('option');
+            opt.value = v.voiceURI;
+            const kind = v.localService ? 'локальный' : 'сетевой';
+            opt.textContent = v.name + ' (' + v.lang + ') · ' + kind;
+            el.voiceSelect.appendChild(opt);
+        }
+
+        if (prev && state.voices.some(v => v.voiceURI === prev)) {
+            el.voiceSelect.value = prev;
+        } else if (state.voices.length) {
+            el.voiceSelect.value = state.voices[0].voiceURI;
+        }
+    }
+
+    function getSelectedVoice() {
+        const uri = el.voiceSelect.value;
+        return state.voices.find(v => v.voiceURI === uri) || null;
+    }
+
+    function countWords(s) {
+        const m = s.match(/[\p{L}\p{N}]+/gu);
+        return m ? m.length : 0;
+    }
+
+    function formatTime(sec) {
+        sec = Math.max(0, Math.round(sec));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function updateStats() {
+        const raw = el.input.value;
+        const clean = state.cleanText;
+        el.rawStats.textContent = raw.length + ' симв. · ' + countWords(raw) + ' слов';
+        el.cleanStats.textContent = clean.length + ' симв. · ' + state.chunks.length + ' фраз';
+        const diff = Math.max(0, raw.length - clean.length);
+        el.removedStats.textContent = 'Снято мусора: ' + diff + ' симв.';
+
+        const rate = parseFloat(el.rateRange.value) || 1;
+        const curPos = (state.chunkStarts[state.currentIndex] || 0) + state.currentCharInChunk;
+        const remainChars = Math.max(0, state.totalChars - curPos);
+        const estSec = remainChars / (BASE_CHARS_PER_SEC * rate);
+
+        const total = state.chunks.length;
+        const shownIdx = total ? Math.min(state.currentIndex + (state.playing || state.paused ? 1 : 0), total) : 0;
+        el.counterText.textContent = shownIdx + ' / ' + total + ' · ~' + formatTime(estSec);
+
+        const pct = total ? ((state.playing || state.paused ? curPos : 0) / Math.max(1, state.totalChars)) * 100 : 0;
+        el.progressFill.style.width = clamp(pct, 0, 100) + '%';
+
+        el.playBtn.disabled = !synth || total === 0;
+        el.prevBtn.disabled = !synth || total === 0 || state.currentIndex <= 0;
+        el.rew10Btn.disabled = !synth || total === 0 || (state.currentIndex <= 0 && state.currentCharInChunk <= 0);
+        el.fwd10Btn.disabled = !synth || total === 0 || state.currentIndex >= total - 1;
+        el.nextBtn.disabled = !synth || total === 0 || state.currentIndex >= total - 1;
+        el.stopBtn.disabled = !synth || (!state.playing && !state.paused && state.currentIndex === 0);
+    }
+
+    function renderChunks() {
+        el.reader.innerHTML = '';
+        if (!state.chunks.length) {
+            const empty = document.createElement('div');
+            empty.className = 'reader-empty';
+            empty.textContent = 'Здесь появится очищенный текст, разбитый на фразы. Клик по любой фразе запускает чтение с неё.';
+            el.reader.appendChild(empty);
+            el.cleanRaw.value = '';
+            return;
+        }
+
+        el.cleanRaw.value = state.cleanText;
+
+        let curParaIdx = -1;
+        let pEl = null;
+
+        state.chunks.forEach((chunk, idx) => {
+            if (chunk.paraIndex !== curParaIdx) {
+                curParaIdx = chunk.paraIndex;
+                pEl = document.createElement('p');
+                pEl.className = 'para';
+                el.reader.appendChild(pEl);
+            }
+
+            const span = document.createElement('span');
+            span.className = 'chunk';
+            span.dataset.idx = String(idx);
+            span.textContent = chunk.text + ' ';
+            span.title = 'Клик — читать с этой фразы';
+            span.addEventListener('click', () => jumpToChunk(idx, true));
+            pEl.appendChild(span);
+        });
+
+        highlightActiveChunk(false);
+    }
+
+    function highlightActiveChunk(autoScroll = true) {
+        const spans = el.reader.querySelectorAll('.chunk');
+        spans.forEach(sp => {
+            const idx = Number(sp.dataset.idx);
+            sp.classList.toggle('active', idx === state.currentIndex && (state.playing || state.paused || state.currentIndex > 0));
+            sp.classList.toggle('done', idx < state.currentIndex);
+        });
+
+        if (autoScroll && !state.showRaw) {
+            const active = el.reader.querySelector('.chunk.active');
+            if (active) {
+                active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    }
+
+    function processInput(resetPlayback = true) {
+        const raw = el.input.value;
+        if (resetPlayback && (state.playing || state.paused)) {
+            stopPlayback(true);
+        }
+
+        state.cleanText = cleanMarkdown(raw, getCleanerOpts());
+        const built = buildChunks(state.cleanText);
+        state.chunks = built.chunks;
+        state.chunkStarts = built.chunkStarts;
+        state.totalChars = built.totalChars;
+        state.currentCharInChunk = 0;
+
+        if (state.currentIndex >= state.chunks.length) state.currentIndex = 0;
+
+        renderChunks();
+        updateStats();
+
+        if (!state.userVoiceURI && state.voices.length) {
+            populateVoices();
+        }
+    }
+
+    function cancelSynthSafe() {
+        state.playToken++;
+        if (synth) {
+            try { synth.cancel(); } catch (_) {}
+        }
+    }
+
+    function speakCurrent() {
+        if (!synth || !state.chunks.length) return;
+
+        if (state.currentIndex >= state.chunks.length) {
+            state.playing = false;
+            state.paused = false;
+            state.currentIndex = 0;
+            state.currentCharInChunk = 0;
+            el.playBtn.textContent = '▶ Читать';
+            highlightActiveChunk(false);
+            updateStats();
+            setStatus('Готово: текст дочитан до конца.', 'ok');
+            return;
+        }
+
+        cancelSynthSafe();
+        const myToken = state.playToken;
+        const chunk = state.chunks[state.currentIndex];
+        state.currentCharInChunk = 0;
+
+        const u = new SpeechSynthesisUtterance(chunk.text);
+        const voice = getSelectedVoice();
+        if (voice) {
+            u.voice = voice;
+            u.lang = voice.lang;
+        } else {
+            u.lang = detectPreferredLang(chunk.text) === 'en' ? 'en-US' : 'ru-RU';
+        }
+        u.rate = parseFloat(el.rateRange.value) || 1.0;
+        u.pitch = parseFloat(el.pitchRange.value) || 1.0;
+
+        u.onboundary = (e) => {
+            if (myToken !== state.playToken) return;
+            if (e && (e.name === 'word' || typeof e.charIndex === 'number')) {
+                state.currentCharInChunk = Math.max(0, e.charIndex || 0);
+            }
+        };
+
+        u.onend = () => {
+            if (myToken !== state.playToken) return;
+            state.currentCharInChunk = 0;
+            state.currentIndex++;
+            if (state.currentIndex >= state.chunks.length) {
+                state.playing = false;
+                state.paused = false;
+                state.currentIndex = 0;
+                el.playBtn.textContent = '▶ Читать';
+                highlightActiveChunk(false);
+                updateStats();
+                setStatus('Готово: текст дочитан до конца.', 'ok');
+                return;
+            }
+            highlightActiveChunk(true);
+            updateStats();
+            setTimeout(() => {
+                if (myToken === state.playToken && state.playing) {
+                    speakCurrent();
+                }
+            }, 35);
+        };
+
+        u.onerror = (e) => {
+            if (myToken !== state.playToken) return;
+            const code = e && e.error ? e.error : 'unknown';
+            if (code === 'canceled' || code === 'interrupted') return;
+            state.playing = false;
+            state.paused = true;
+            el.playBtn.textContent = '▶ Продолжить';
+            updateStats();
+            setStatus('Ошибка озвучки (' + code + '). Попробуй переключить на локальный голос.', 'err');
+        };
+
+        state.playing = true;
+        state.paused = false;
+        el.playBtn.textContent = '⏸ Пауза';
+        highlightActiveChunk(true);
+        updateStats();
+        setStatus('Читаю фразу ' + (state.currentIndex + 1) + ' из ' + state.chunks.length + '…');
+
+        try {
+            synth.speak(u);
+        } catch (err) {
+            state.playing = false;
+            state.paused = false;
+            el.playBtn.textContent = '▶ Читать';
+            setStatus('Сбой запуска озвучки: ' + err.message, 'err');
+        }
+    }
+
+    function togglePlay() {
+        if (!synth || !state.chunks.length) return;
+
+        if (state.playing) {
+            cancelSynthSafe();
+            state.playing = false;
+            state.paused = true;
+            el.playBtn.textContent = '▶ Продолжить';
+            highlightActiveChunk(false);
+            updateStats();
+            setStatus('Пауза на фразе ' + (state.currentIndex + 1) + ' из ' + state.chunks.length + '.');
+        } else {
+            speakCurrent();
+        }
+    }
+
+    function stopPlayback(silent = false) {
+        cancelSynthSafe();
+        state.playing = false;
+        state.paused = false;
+        state.currentIndex = 0;
+        state.currentCharInChunk = 0;
+        el.playBtn.textContent = '▶ Читать';
+        highlightActiveChunk(false);
+        updateStats();
+        if (!silent) setStatus('Остановлено.');
+    }
+
+    function jumpToChunk(idx, autoStart, customStatus) {
+        if (!state.chunks.length) return;
+        state.currentIndex = clamp(idx, 0, state.chunks.length - 1);
+        state.currentCharInChunk = 0;
+
+        if (autoStart || state.playing) {
+            speakCurrent();
+            if (customStatus) setStatus(customStatus);
+        } else {
+            state.paused = state.currentIndex > 0;
+            el.playBtn.textContent = state.paused ? '▶ Продолжить' : '▶ Читать';
+            highlightActiveChunk(true);
+            updateStats();
+            setStatus(customStatus || ('Позиция: фраза ' + (state.currentIndex + 1) + ' из ' + state.chunks.length + '.'));
+        }
+    }
+
+    function prevChunk() {
+        jumpToChunk(state.currentIndex - 1, state.playing);
+    }
+
+    function nextChunk() {
+        jumpToChunk(state.currentIndex + 1, state.playing);
+    }
+
+    function seekBySeconds(deltaSec) {
+        if (!state.chunks.length) return;
+
+        const rate = parseFloat(el.rateRange.value) || 1.0;
+        const charsPerSec = BASE_CHARS_PER_SEC * rate;
+        const curPos = (state.chunkStarts[state.currentIndex] || 0) + state.currentCharInChunk;
+        const targetPos = clamp(curPos + deltaSec * charsPerSec, 0, Math.max(0, state.totalChars - 1));
+
+        let targetIdx = 0;
+        for (let i = 0; i < state.chunkStarts.length; i++) {
+            const start = state.chunkStarts[i];
+            const end = start + state.chunks[i].text.length;
+            if (targetPos >= start && targetPos < end) {
+                targetIdx = i;
+                break;
+            }
+            if (targetPos >= end) {
+                targetIdx = i;
+            }
+        }
+
+        if (deltaSec > 0 && targetIdx === state.currentIndex && state.currentIndex < state.chunks.length - 1) {
+            targetIdx = state.currentIndex + 1;
+        } else if (deltaSec < 0 && targetIdx === state.currentIndex) {
+            targetIdx = state.currentCharInChunk > 30 ? state.currentIndex : Math.max(0, state.currentIndex - 1);
+        }
+
+        state.currentCharInChunk = 0;
+        const label = deltaSec < 0 ? 'Откат −10с' : 'Вперёд +10с';
+        jumpToChunk(targetIdx, state.playing, label + ' → фраза ' + (targetIdx + 1) + ' из ' + state.chunks.length + '.');
+    }
+
+    function toggleViewMode() {
+        state.showRaw = !state.showRaw;
+        el.reader.hidden = state.showRaw;
+        el.cleanRaw.hidden = !state.showRaw;
+        el.viewModeBtn.textContent = state.showRaw ? 'Режим фраз' : 'Показать текстом';
+    }
+
+    async function pasteFromClipboard() {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (!text) {
+                setStatus('Буфер обмена пуст.');
+                return;
+            }
+            el.input.value = text;
+            processInput(true);
+            setStatus('Вставлено из буфера и очищено. Жми «Читать».', 'ok');
+        } catch (_) {
+            el.input.focus();
+            setStatus('Нажми Ctrl+V в поле для вставки текста.');
+        }
+    }
+
+    function copyClean() {
+        if (!state.cleanText) return;
+        const done = () => setStatus('Чистый текст скопирован в буфер.', 'ok');
+        const tmp = document.createElement('textarea');
+        tmp.value = state.cleanText;
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try {
+            if (document.execCommand('copy')) done();
+            else setStatus('Переключись в «Показать текстом» и нажми Ctrl+C.', 'err');
+        } catch (_) {
+            setStatus('Не удалось скопировать вручную.', 'err');
+        }
+        document.body.removeChild(tmp);
+    }
+
+    function downloadCleanTxt() {
+        if (!state.cleanText) return;
+        const blob = new Blob([state.cleanText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'clean_voice_text.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setStatus('Файл clean_voice_text.txt скачан.', 'ok');
+    }
+
+    function clearFileBadge() {
+        el.fileInput.value = '';
+        el.fileNameBadge.textContent = '';
+        el.fileBadgeWrap.hidden = true;
+    }
+
+    function removeLoadedFile(e) {
+        if (e) e.stopPropagation();
+        clearFileBadge();
+        clearAll();
+    }
+
+    function clearAll() {
+        stopPlayback(true);
+        el.input.value = '';
+        clearFileBadge();
+        processInput(true);
+        setStatus('Очищено. Выбери .txt/.md файл или вставь текст ниже.');
+    }
+
+    function readFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            el.input.value = String(reader.result || '');
+            el.fileNameBadge.textContent = file.name;
+            el.fileBadgeWrap.hidden = false;
+            processInput(true);
+            setStatus('Загружен «' + file.name + '» и очищен. Жми «Читать».', 'ok');
+        };
+        reader.onerror = () => setStatus('Не удалось прочитать файл.', 'err');
+        reader.readAsText(file, 'utf-8');
+    }
+
+    function downloadSelfApp() {
+        const clone = document.documentElement.cloneNode(true);
+
+        clone.querySelectorAll('script').forEach(sc => {
+            if (sc.id !== 'appScript') sc.remove();
+        });
+        clone.querySelectorAll('style').forEach(st => {
+            if (st.id !== 'appStyles') st.remove();
+        });
+
+        const inEl = clone.querySelector('#inputText');
+        if (inEl) { inEl.value = ''; inEl.textContent = ''; }
+
+        const badgeWrap = clone.querySelector('#fileBadgeWrap');
+        if (badgeWrap) badgeWrap.setAttribute('hidden', '');
+        const badgeName = clone.querySelector('#fileNameBadge');
+        if (badgeName) badgeName.textContent = '';
+        const fileEl = clone.querySelector('#fileInput');
+        if (fileEl) fileEl.value = '';
+
+        const cleanRawEl = clone.querySelector('#cleanRawText');
+        if (cleanRawEl) {
+            cleanRawEl.value = '';
+            cleanRawEl.textContent = '';
+            cleanRawEl.setAttribute('hidden', '');
+        }
+        const readerEl = clone.querySelector('#readerView');
+        if (readerEl) {
+            readerEl.removeAttribute('hidden');
+            readerEl.innerHTML = '<div class="reader-empty">Здесь появится очищенный текст, разбитый на фразы. Клик по любой фразе запускает чтение с неё.</div>';
+        }
+
+        const viewBtn = clone.querySelector('#viewModeBtn');
+        if (viewBtn) viewBtn.textContent = 'Показать текстом';
+        const playBtn = clone.querySelector('#playBtn');
+        if (playBtn) playBtn.textContent = '▶ Читать';
+        const progFill = clone.querySelector('#progressFill');
+        if (progFill) progFill.style.width = '0%';
+        const counterEl = clone.querySelector('#counterText');
+        if (counterEl) counterEl.textContent = '0 / 0 · ~0:00';
+        const statusEl = clone.querySelector('#statusText');
+        if (statusEl) {
+            statusEl.textContent = 'Готов. Выбери .txt/.md файл или вставь текст ниже.';
+            statusEl.className = '';
+        }
+        const rawStatsEl = clone.querySelector('#rawStats');
+        if (rawStatsEl) rawStatsEl.textContent = '0 симв. · 0 слов';
+        const cleanStatsEl = clone.querySelector('#cleanStats');
+        if (cleanStatsEl) cleanStatsEl.textContent = '0 симв. · 0 фраз';
+        const removedStatsEl = clone.querySelector('#removedStats');
+        if (removedStatsEl) removedStatsEl.textContent = 'Снято мусора: 0 симв.';
+        const voiceSel = clone.querySelector('#voiceSelect');
+        if (voiceSel) voiceSel.innerHTML = '';
+        const overlay = clone.querySelector('#dropOverlay');
+        if (overlay) overlay.classList.remove('show');
+        const dz = clone.querySelector('#dropZone');
+        if (dz) dz.classList.remove('dragover');
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'garage_md_voice_player.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setStatus('Автономный файл garage_md_voice_player.html скачан.', 'ok');
+    }
+
+    function syncRateUI() {
+        const r = parseFloat(el.rateRange.value);
+        el.rateVal.textContent = r.toFixed(2) + '×';
+        document.querySelectorAll('.chip[data-rate]').forEach(btn => {
+            btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.rate) - r) < 0.01);
+        });
+    }
+
+    function syncPitchUI() {
+        el.pitchVal.textContent = parseFloat(el.pitchRange.value).toFixed(2);
+    }
+
+    // События ввода
+    el.input.addEventListener('input', () => {
+        clearTimeout(state.debounceTimer);
+        state.debounceTimer = setTimeout(() => processInput(true), 120);
+    });
+
+    el.input.addEventListener('paste', () => {
+        setTimeout(() => processInput(true), 20);
+    });
+
+    for (const box of [el.optCitations, el.optUrls, el.optTables, el.optMath, el.optEmoji, el.optPauses, el.optDropCode]) {
+        box.addEventListener('change', () => {
+            savePrefs();
+            processInput(true);
+        });
+    }
+
+    el.voiceSelect.addEventListener('change', () => {
+        state.userVoiceURI = el.voiceSelect.value;
+        savePrefs();
+        if (state.playing) speakCurrent();
+    });
+
+    el.rateRange.addEventListener('input', () => {
+        syncRateUI();
+        updateStats();
+        savePrefs();
+    });
+
+    el.rateRange.addEventListener('change', () => {
+        if (state.playing) speakCurrent();
+    });
+
+    document.querySelectorAll('.chip[data-rate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            el.rateRange.value = btn.dataset.rate;
+            syncRateUI();
+            updateStats();
+            savePrefs();
+            if (state.playing) speakCurrent();
+        });
+    });
+
+    el.pitchRange.addEventListener('input', () => {
+        syncPitchUI();
+        savePrefs();
+    });
+
+    el.pitchRange.addEventListener('change', () => {
+        if (state.playing) speakCurrent();
+    });
+
+    el.progressTrack.addEventListener('click', (e) => {
+        if (!state.chunks.length) return;
+        const rect = el.progressTrack.getBoundingClientRect();
+        const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+        const idx = Math.floor(ratio * state.chunks.length);
+        jumpToChunk(idx, state.playing);
+    });
+
+    el.fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) readFile(file);
+    });
+
+    // Клик по самой зоне загрузки (кроме кнопки "Убрать файл" и самой label)
+    el.dropZone.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('label') || e.target === el.fileInput) return;
+        el.fileInput.click();
+    });
+
+    el.dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        el.dropZone.classList.add('dragover');
+    });
+
+    el.dropZone.addEventListener('dragleave', () => {
+        el.dropZone.classList.remove('dragover');
+    });
+
+    el.dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.dropZone.classList.remove('dragover');
+        el.dropOverlay.classList.remove('show');
+        dragCounter = 0;
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) readFile(file);
+    });
+
+    // Полноэкранный drag-and-drop
+    let dragCounter = 0;
+    window.addEventListener('dragenter', (e) => {
+        if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+            e.preventDefault();
+            dragCounter++;
+            el.dropOverlay.classList.add('show');
+        }
+    });
+    window.addEventListener('dragover', (e) => {
+        if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+            e.preventDefault();
+        }
+    });
+    window.addEventListener('dragleave', () => {
+        dragCounter = Math.max(0, dragCounter - 1);
+        if (dragCounter === 0) el.dropOverlay.classList.remove('show');
+    });
+    window.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dragCounter = 0;
+        el.dropOverlay.classList.remove('show');
+        el.dropZone.classList.remove('dragover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) readFile(file);
+    });
+
+    // Горячие клавиши вне полей ввода
+    window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'textarea' || tag === 'input' || tag === 'select') return;
+        if (!state.chunks.length) return;
+
+        if (e.code === 'Space') {
+            e.preventDefault();
+            togglePlay();
+        } else if (e.code === 'KeyJ' || (e.shiftKey && e.code === 'ArrowLeft')) {
+            e.preventDefault();
+            seekBySeconds(-10);
+        } else if (e.code === 'KeyL' || (e.shiftKey && e.code === 'ArrowRight')) {
+            e.preventDefault();
+            seekBySeconds(10);
+        } else if (e.code === 'ArrowRight') {
+            e.preventDefault();
+            nextChunk();
+        } else if (e.code === 'ArrowLeft') {
+            e.preventDefault();
+            prevChunk();
+        } else if (e.code === 'Escape') {
+            stopPlayback();
+        }
+    });
+
+    window.togglePlay = togglePlay;
+    window.stopPlayback = stopPlayback;
+    window.prevChunk = prevChunk;
+    window.nextChunk = nextChunk;
+    window.seekBySeconds = seekBySeconds;
+    window.toggleViewMode = toggleViewMode;
+    window.pasteFromClipboard = pasteFromClipboard;
+    window.copyClean = copyClean;
+    window.downloadCleanTxt = downloadCleanTxt;
+    window.clearAll = clearAll;
+    window.removeLoadedFile = removeLoadedFile;
+    window.downloadSelfApp = downloadSelfApp;
+
+    window.addEventListener('beforeunload', () => cancelSynthSafe());
+
+    loadPrefs();
+    syncRateUI();
+    syncPitchUI();
+    populateVoices();
+    if (synth && typeof synth.onvoiceschanged !== 'undefined') {
+        synth.addEventListener('voiceschanged', populateVoices);
+    }
+    updateStats();
+})();
+</script>
+
+
+</body></html>
