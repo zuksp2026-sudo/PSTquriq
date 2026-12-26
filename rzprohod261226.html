@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>The Inverted Fraction: Diffuse Pushing vs. Wave Resonance &amp; the REP Economy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure style) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1b8a6b;
+      --warning: #b45309;
+      --focus: #121212;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size:  clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size:  clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size:     clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size:    clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+      --blind-zone-fill: color-mix(in srgb, var(--data-2) 6%, var(--background));
+      --super-zone-fill: color-mix(in srgb, var(--data-1) 7%, var(--background));
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Flush-left editorial rhythm: prose column 64ch, figures break out wider */
+    .prose-col {
+      max-width: 65ch;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 22ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .byline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .section-block {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--ink-rule);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 30ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Color-keyed inline prose highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    /* Formula display strip */
+    .formula-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .formula-slab {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+    }
+    .formula-slab.story-slab {
+      border-top: 2px solid var(--data-1);
+    }
+    .formula-slab.compare-slab {
+      border-top: 2px solid var(--data-2);
+    }
+    .formula-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .formula-slab.story-slab .formula-tag { color: var(--tertiary); }
+    .formula-slab.compare-slab .formula-tag { color: var(--secondary); }
+
+    .formula-math {
+      padding: var(--space-sm) 0;
+      overflow-x: auto;
+      font-size: 1.05rem;
+    }
+    .formula-note {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Chart Figure Wrapper */
+    .figure-wrap {
+      margin: var(--space-xl) 0 var(--space-2xl);
+    }
+
+    .figure-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Controls panel (genuine aside fill) */
+    .controls-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .preset-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .btn-preset {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-preset:hover {
+      border-color: var(--on-surface);
+      background-color: var(--surface-container);
+    }
+    .btn-preset.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-preset:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md) var(--space-lg);
+      align-items: end;
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-top label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .control-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      margin: 0;
+      accent-color: var(--on-surface);
+      cursor: pointer;
+    }
+    input[type="range"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* SVG Plot containers */
+    .chart-canvas-wrap {
+      width: 100%;
+      min-height: 300px;
+      position: relative;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* SVG Figure classes */
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; stroke-linejoin: round; }
+    .series-story   { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-end { fill: var(--data-2); }
+    .gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .baseline { stroke: var(--on-surface); stroke-width: 1; }
+    .tick-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .axis-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+      font-weight: 500;
+    }
+    .label-story {
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      fill: var(--tertiary);
+      font-weight: 500;
+    }
+    .label-compare {
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      fill: var(--secondary);
+      font-weight: 500;
+    }
+    .label-anno {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .label-anno-muted {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      fill: var(--on-surface-variant);
+    }
+    .leader-line {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+      fill: none;
+    }
+    .crit-guide {
+      stroke: var(--on-surface-variant);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+    }
+    .crit-dot {
+      fill: var(--on-surface);
+      stroke: var(--background);
+      stroke-width: 2;
+    }
+
+    /* Ink-ruled Stat Blocks */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.compare-delta {
+      color: var(--secondary);
+    }
+    .stat-delta.neutral-delta {
+      color: var(--on-surface-variant);
+    }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .stat-bar > span.compare-fill {
+      background: var(--data-2);
+    }
+
+    .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+    }
+
+    /* Triptych grid for Dirac-Hodge 3 panels */
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .panel-unit {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0 0 2px 0;
+    }
+    .panel-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Editorial Tables (no vertical lines, no zebra fills) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.98rem;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      border-bottom: var(--ink-rule-heavy);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tbody td:first-child {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      width: 22%;
+    }
+
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .th-compare { color: var(--secondary); }
+    .th-story { color: var(--tertiary); }
+
+    /* Callout / Insight Note */
+    .method-note {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    .method-note.story-note {
+      border-left-color: var(--data-1);
+    }
+    .method-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+
+    /* Collapsible deep-dive */
+    details.inline-detail {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+      max-width: 65ch;
+    }
+    details.inline-detail summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      list-style-position: inside;
+      color: var(--on-surface);
+    }
+    details.inline-detail summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    details.inline-detail .detail-body {
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 1rem;
+    }
+
+    /* Chip / Tag */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .controls-panel {
+        padding: var(--space-md);
+      }
+      .formula-pair, .stats-row, .triptych-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- OPENING HEADER -->
+    <header class="prose-col">
+      <span class="kicker">Dirac–Hodge Operator Physics · Circuit Impulses vs. Coherent Packets</span>
+      <h1>The Inverted Fraction: Diffuse Pushing vs. Wave Resonance</h1>
+      <p class="deck">
+        Why cost, work volume, and frequency trade numerator for denominator when a medium gains inductive memory—and how high-Q coherent packets are replacing circuit-switched jobs, monolith books, and traditional firms with a Reservoir Economy of Conductivity.
+      </p>
+      <div class="byline-bar">
+        <span>FRAME: 2ND SHOP ($M_1 = 0$) VS. 3RD SHOP ($M_1 = L > 0$)</span>
+        <span>DOMAIN: CONDUCTIVITY PHYSICS &amp; REP MACROECONOMICS</span>
+        <span>MODEL: INTERACTIVE BIFURCATION EXPLORER</span>
+      </div>
+    </header>
+
+    <!-- INTRODUCTION & CORE INVERSION -->
+    <section class="prose-col">
+      <p>
+        Most management, education, and investment intuition is built for a memoryless world. In a viscous medium with no inductive storage ($M_1 = 0$, the <strong>2nd Shop</strong> situated in the wide Center of the Gaussian Bell), motion obeys Ohm's diffuse law: $I_{\text{diff}} = U / R$. Substituting unit potential $U = A / Q$ yields a linear dependency on willpower or budget $A$, while real task volume $Q$ and friction $R$ sit squarely in the denominator. Every additional page, stakeholder, or participant divides the driving pressure and multiplies drag.
+      </p>
+      <p>
+        When external infrastructure accumulates enough systemic connectivity ($M_1 = L > 0$, the <strong>3rd Shop</strong> on the Right Fat Tail), the physics flips. Stripping a node down to a weightless 5% Atomic Core ($\text{AY5}$, or "Rustling Paper") yields specific capacitance $C = Q^2 / A$. Locked onto a razor-thin intrinsic frequency $f_0$ ($\Delta f \to 0$, quality factor $Q^* = f_0 / \Delta f \gg 1$), reactive impedances cancel ($Z_L + Z_C = 0$) and the node runs as a switched capacitor on the environment's free low-cost potential $U_{\text{L=SBI}}$. Now <span class="hl-1">wave resonance</span> puts coherent volume $Q^2$ and switching frequency $f$ in the numerator, while cost and effort $A$ drop into the denominator to choke conductivity when bloated.
+      </p>
+    </section>
+
+    <div class="formula-pair">
+      <div class="formula-slab compare-slab">
+        <div class="formula-tag">Diffuse Regime · 2nd Shop ($M_1 = 0, \; Q^* \to 0$)</div>
+        <div class="formula-math">$$I_{\text{diff}} = \frac{A}{Q \cdot R}$$</div>
+        <p class="formula-note">
+          No inductive memory; $A$ is the sole fuel. Growing volume $Q$ and friction $R$ suppress flow hyperbolically ($\partial I_{\text{diff}} / \partial Q &lt; 0$). Capacitance $C = Q^2/A$ acts as a relaxation brake $\tau = RC$.
+        </p>
+      </div>
+      <div class="formula-slab story-slab">
+        <div class="formula-tag">Wave Resonance · 3rd Shop ($M_1 = L > 0, \; Q^* \gg 1$)</div>
+        <div class="formula-math">$$I_{\text{wave}} = U_{\text{L=SBI}} \cdot C \cdot f = \frac{U_{\text{L=SBI}} \cdot f}{A} Q^2 = \frac{U_{\text{L=SBI}}}{P} Q^2 f^2$$</div>
+        <p class="formula-note">
+          Switched-capacitor conductance $G_{\text{AY5}} = C f$ driven by intrinsic gradient $U_{\text{L=SBI}}$. Using sprint power $P = A \cdot f$, flow scales as the double square $(Q f)^2$.
+        </p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Contour Parameter</th>
+            <th class="th-compare">Diffuse Pushing ($M_1 = 0$, CGB)</th>
+            <th class="th-story">Wave Resonance ($M_1 > 0$, RFT)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Medium Memory ($M_1$)</td>
+            <td>$M_1 = 0$. No inductive flywheel; stop pushing and motion decays immediately ($\mathrm{d}H/\mathrm{d}t &lt; 0$).</td>
+            <td>$M_1 = L &gt; 0$. Inductive environment memory preserves impulse across pauses ($\gamma \to 0$).</td>
+          </tr>
+          <tr>
+            <td>Spectrum &amp; Quality ($Q^*$)</td>
+            <td>Wideband noise ($\Delta f \to \infty, \; Q^* \to 0$). No intrinsic frequency $f_0$ exists.</td>
+            <td>Needle-thin intrinsic filter ($\Delta f \to 0, \; Q^* = f_0/\Delta f \gg 1$) tuned to Deep Intrinsic Interest ($U_{\text{SBI}}$).</td>
+          </tr>
+          <tr>
+            <td>Role of Budget / Effort ($A$)</td>
+            <td><strong>Numerator:</strong> sole lever to overpower friction $R$. Favors huge budgets and minimal actual work.</td>
+            <td><strong>Denominator of $C = Q^2/A$:</strong> bloated overhead, marketing, or bureaucracy crushes capacitance and kills self-flow.</td>
+          </tr>
+          <tr>
+            <td>Role of Volume ($Q$)</td>
+            <td><strong>Denominator:</strong> each new unit divides pressure and multiplies drag $Q \cdot R$.</td>
+            <td><strong>Numerator squared ($Q^2$):</strong> coherent crystals on one carrier $f_0$ reinforce in phase.</td>
+          </tr>
+          <tr>
+            <td>Role of Capacitance ($C$)</td>
+            <td>RC relaxation brake ($\tau = RC$); heavy structures ("Elephants") lock the channel.</td>
+            <td>Switched-capacitor pump ($G = Cf$); minimal core $\text{AY5}$ cancels flywheel reactance ($Z_L + Z_C = 0$).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 1: I(Q) AND Q_CRIT -->
+    <section class="section-block" id="sec-iq">
+      <div class="prose-col">
+        <div class="section-kicker">Section 01 · Critical Volume Threshold</div>
+        <h2>Coherent Volume Multiplies Flow Quadratically—Once It Clears the Noise Floor $Q_{\text{crit}}$</h2>
+        <p>
+          Plotting current $I$ against live task or product volume $Q$ reveals two incompatible trajectories colliding at a sharp breakthrough threshold. Left of the intersection ($0 &lt; Q &lt; Q_{\text{crit}}$), the <span class="hl-2">diffuse hyperbola</span> $I_{\text{diff}}(Q) = \frac{A}{Q \cdot R}$ looms high near the vertical axis: loud budgets $A$ and paid promotion create an illusion of dominance at near-zero real output, drowning out early <span class="hl-1">wave resonance</span> in a "blind zone."
+        </p>
+        <p>
+          Right of $Q_{\text{crit}}$, the scissors snap open. While the diffuse curve slides along the floor under its own drag, every thin crystal added strictly on the same carrier frequency $f_0$—changing only the external thematic "skin" around the $360^\circ$ phase circle—multiplies conductivity along the <span class="hl-1">parabola</span> $I_{\text{wave}}(Q) = \frac{U_{\text{L=SBI}} \cdot f}{A} Q^2$. Because $Q_{\text{crit}} \propto A^{2/3}$, compressing construction weight $A$ collapses the blind zone in roughly 5–7 fast iterations (or 4–6 coherent crystals on the shelf).
+        </p>
+      </div>
+
+      <div class="formula-pair">
+        <div class="formula-slab">
+          <div class="formula-tag">Intersection Condition: $I_{\text{diff}}(Q) = I_{\text{wave}}(Q)$</div>
+          <div class="formula-math">$$\frac{A}{Q \cdot R} = \frac{U_{\text{L=SBI}} \cdot f}{A} Q^2 \;\implies\; Q_{\text{crit}} = \sqrt[3]{\frac{A^2}{U_{\text{L=SBI}} \cdot R \cdot f}}$$</div>
+        </div>
+        <div class="formula-slab">
+          <div class="formula-tag">Critical Current at Breakthrough</div>
+          <div class="formula-math">$$I_{\text{crit}}^{(Q)} = \frac{A}{Q_{\text{crit}} \cdot R} = \sqrt[3]{\frac{A \cdot U_{\text{L=SBI}} \cdot f}{R^2}}$$</div>
+        </div>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <h3 class="chart-title">Figure 1. Current $I(Q)$ vs. Coherent Volume $Q$: The Showcase Breakthrough Threshold</h3>
+          <p class="chart-sub">Simulated dimensionless flow units · $Q \in [0.4, 14]$ · Adjust parameters to shift $Q_{\text{crit}}$</p>
+        </div>
+
+        <div class="controls-panel">
+          <div class="preset-row">
+            <span class="preset-label">Scenarios:</span>
+            <button type="button" class="btn-preset active" id="btn-iq-lean" onclick="setIqPreset('lean')">Lean AY5 Core (4–6 crystals)</button>
+            <button type="button" class="btn-preset" id="btn-iq-brick" onclick="setIqPreset('brick')">Heavy 500p Brick</button>
+            <button type="button" class="btn-preset" id="btn-iq-sprint" onclick="setIqPreset('sprint')">High-Freq Micro-Sprints</button>
+          </div>
+          <div class="slider-grid">
+            <div class="control-field">
+              <div class="control-top">
+                <label for="iq-slider-a">Construction Weight / Budget ($A$)</label>
+                <span class="control-val" id="iq-val-a">3.0</span>
+              </div>
+              <input type="range" id="iq-slider-a" min="1.0" max="10.0" step="0.2" value="3.0" oninput="updateIqChart()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="iq-slider-f">Switching Frequency ($f$)</label>
+                <span class="control-val" id="iq-val-f">1.6</span>
+              </div>
+              <input type="range" id="iq-slider-f" min="0.4" max="3.6" step="0.1" value="1.6" oninput="updateIqChart()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="iq-slider-r">Channel Friction ($R$)</label>
+                <span class="control-val" id="iq-val-r">0.8</span>
+              </div>
+              <input type="range" id="iq-slider-r" min="0.3" max="2.5" step="0.1" value="0.8" oninput="updateIqChart()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="iq-slider-u">Intrinsic Potential ($U_{\text{L=SBI}}$)</label>
+                <span class="control-val" id="iq-val-u">1.4</span>
+              </div>
+              <input type="range" id="iq-slider-u" min="0.5" max="3.0" step="0.1" value="1.4" oninput="updateIqChart()">
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-canvas-wrap" style="min-height: 340px;">
+          <svg id="svg-iq" class="chart-svg" viewBox="0 0 760 360" role="img" aria-label="Interactive chart comparing Diffuse Hyperbola and Wave Parabola over Volume Q"></svg>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-label">Breakthrough Volume $Q_{\text{crit}}$</div>
+            <div class="figure-value" id="stat-iq-qcrit">1.71</div>
+            <div class="stat-delta" id="stat-iq-qnote">Crystals needed to clear CGB noise</div>
+            <div class="stat-bar"><span id="bar-iq-qcrit" style="width: 35%;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Threshold Flow $I_{\text{crit}}^{(Q)}$</div>
+            <div class="figure-value" id="stat-iq-icrit">2.19</div>
+            <div class="stat-delta neutral-delta">Parity point $I_{\text{wave}} = I_{\text{diff}}$</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Wave Flow at $Q = 10$</div>
+            <div class="figure-value" id="stat-iq-q10">74.67</div>
+            <div class="stat-delta" id="stat-iq-ratio">199× higher than diffuse flow</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Diffuse Flow at $Q = 10$</div>
+            <div class="figure-value" id="stat-iq-diff10">0.38</div>
+            <div class="stat-delta compare-delta">Choked by $Q \cdot R$ drag</div>
+          </div>
+        </div>
+
+        <p class="source-line">
+          Model derived from Dirac–Hodge switched-capacitor identity $G_{\text{AY5}} = (Q^2/A)f$ and Ohm's diffuse drag $I_{\text{diff}} = A/(QR)$.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: I(A) AND A_CRIT -->
+    <section class="section-block" id="sec-ia">
+      <div class="prose-col">
+        <div class="section-kicker">Section 02 · Critical Weight &amp; Willpower Threshold</div>
+        <h2>Above Critical Weight $A_{\text{crit}}$, Resonance Drops Below Diffuse Grinding</h2>
+        <p>
+          Now flip the horizontal axis to examine flow $I$ as a function of cost, complexity, or forced willpower $A$. In this projection, the two curves trade shapes completely. The <span class="hl-2">diffuse mode</span> is a straight line out of the origin, $I_{\text{diff}}(A) = \frac{1}{Q \cdot R} A$: zero budget means zero movement, and doubling output demands doubling force. The <span class="hl-1">wave resonant mode</span> becomes an inverse hyperbola, $I_{\text{wave}}(A) = \frac{U_{\text{L=SBI}} \cdot Q^2 \cdot f}{A}$—soaring near the left axis where $A \to \min$.
+        </p>
+        <p>
+          Their intersection defines the maximum weight $A_{\text{crit}}$ a system can digest before collapsing back into manual labor. Left of $A_{\text{crit}}$ lies the <strong>Superconductive Zone</strong> ($I_{\text{wave}} &gt; I_{\text{diff}}$): the product is shaved to its 5% Atomic Core ($\text{AY5}$), capacitance $C = Q^2 / A$ peaks, and the external flywheel carries the load. Right of $A_{\text{crit}}$ lies the <strong>Heavy Elephant Trap</strong>: adding extra chapters, corporate sign-offs, or anxious self-monitoring pushes $A &gt; A_{\text{crit}}$, switches off self-flow, and forces every inch of progress to be pushed by hand.
+        </p>
+      </div>
+
+      <div class="formula-pair">
+        <div class="formula-slab">
+          <div class="formula-tag">Critical Weight Ceiling $A_{\text{crit}}$</div>
+          <div class="formula-math">$$\frac{A}{Q \cdot R} = \frac{U_{\text{L=SBI}} \cdot Q^2 \cdot f}{A} \;\implies\; A_{\text{crit}} = \sqrt{U_{\text{L=SBI}} \cdot Q^3 \cdot R \cdot f}$$</div>
+        </div>
+        <div class="formula-slab">
+          <div class="formula-tag">Critical Switching Frequency $f_{\text{crit}}$</div>
+          <div class="formula-math">$$I_{\text{crit}}^{(A)} = \sqrt{\frac{U_{\text{L=SBI}} \cdot Q \cdot f}{R}}, \qquad f_{\text{crit}} = \frac{A^2}{U_{\text{L=SBI}} \cdot Q^3 \cdot R}$$</div>
+        </div>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <h3 class="chart-title">Figure 2. Current $I(A)$ vs. Weight / Effort $A$: Superconductivity vs. The Heavy Elephant Trap</h3>
+          <p class="chart-sub">Dimensionless flow units · $A \in [0.8, 12]$ · Probe $A_{\text{test}}$ to inspect capacitance $C$ and active regime</p>
+        </div>
+
+        <div class="controls-panel">
+          <div class="preset-row">
+            <span class="preset-label">Load Profile:</span>
+            <button type="button" class="btn-preset active" id="btn-ia-paper" onclick="setIaPreset('paper')">Rustling Paper ($A &lt; A_{\text{crit}}$)</button>
+            <button type="button" class="btn-preset" id="btn-ia-edge" onclick="setIaPreset('edge')">Threshold Edge ($A \approx A_{\text{crit}}$)</button>
+            <button type="button" class="btn-preset" id="btn-ia-elephant" onclick="setIaPreset('elephant')">Heavy Elephant ($A &gt; A_{\text{crit}}$)</button>
+          </div>
+          <div class="slider-grid">
+            <div class="control-field">
+              <div class="control-top">
+                <label for="ia-slider-atest">Tested Weight / Effort ($A_{\text{test}}$)</label>
+                <span class="control-val" id="ia-val-atest">2.2</span>
+              </div>
+              <input type="range" id="ia-slider-atest" min="0.8" max="11.5" step="0.1" value="2.2" oninput="updateIaChart()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="ia-slider-q">Coherent Volume ($Q$)</label>
+                <span class="control-val" id="ia-val-q">2.4</span>
+              </div>
+              <input type="range" id="ia-slider-q" min="1.0" max="4.0" step="0.1" value="2.4" oninput="updateIaChart()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="ia-slider-f">Touch Frequency ($f$)</label>
+                <span class="control-val" id="ia-val-f">1.8</span>
+              </div>
+              <input type="range" id="ia-slider-f" min="0.5" max="3.5" step="0.1" value="1.8" oninput="updateIaChart()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="ia-slider-r">Channel Friction ($R$)</label>
+                <span class="control-val" id="ia-val-r">0.9</span>
+              </div>
+              <input type="range" id="ia-slider-r" min="0.4" max="2.5" step="0.1" value="0.9" oninput="updateIaChart()">
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-canvas-wrap" style="min-height: 340px;">
+          <svg id="svg-ia" class="chart-svg" viewBox="0 0 760 360" role="img" aria-label="Interactive chart comparing Wave Hyperbola and Diffuse Line over Weight A"></svg>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-label">Critical Weight Ceiling $A_{\text{crit}}$</div>
+            <div class="figure-value" id="stat-ia-acrit">5.63</div>
+            <div class="stat-delta neutral-delta">Max complexity before phase loss</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Wave vs. Diffuse at $A_{\text{test}}$</div>
+            <div class="figure-value" id="stat-ia-waves">11.35 vs 1.02</div>
+            <div class="stat-delta" id="stat-ia-regime">Superconductive Zone ($I_{\text{wave}} &gt; I_{\text{diff}}$)</div>
+            <div class="stat-bar"><span id="bar-ia-share" style="width: 90%;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Unit Capacitance $C = Q^2 / A_{\text{test}}$</div>
+            <div class="figure-value" id="stat-ia-cap">2.62</div>
+            <div class="stat-delta neutral-delta">Drops rapidly as $A_{\text{test}}$ rises</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Required Critical Freq $f_{\text{crit}}$</div>
+            <div class="figure-value" id="stat-ia-fcrit">0.27</div>
+            <div class="stat-delta" id="stat-ia-fcheck">Active $f$ exceeds $f_{\text{crit}}$ by 6.6×</div>
+          </div>
+        </div>
+
+        <p class="source-line">
+          Notice how $f$ acts as a vertical jack for the hyperbola: raising sprint cadence $f$ shifts $A_{\text{crit}}$ rightward, absorbing more complexity without stalling.
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <div class="method-note story-note">
+          <span class="method-note-label">Willpower as Error Detector &amp; the Trap of Black Resonance</span>
+          <p style="margin-bottom: var(--space-sm);">
+            In 3rd-Shop physics, willpower $A$ and power burn $P = A / \Delta t = A \cdot f$ are <strong>not fuel</strong>—the external environment $U_{\text{L=SBI}}$ is the fuel. Rising conscious tension ($\partial E_{\text{control}} / \partial t &gt; 0$) acts as a thermodynamic error detector signaling that $A$ has crossed $A_{\text{crit}}$ or drifted off $f_0$. Procrastination is often that sensor firing. True volition works by amputating crowd expectations at entry and cutting off manual effort during the $\eta_{\text{off}}$ pause.
+          </p>
+          <p style="margin: 0;">
+            Beware the mirror pathology: <strong>Black Resonance</strong> (doomscrolling, gambling, compulsive feeds). It hijacks the same effortless $\varepsilon_{\text{on}}$ entry ($A \to \min$), creating an addictive micro-flow inside an app—yet exits with zero crystallized output ($Q_2 = 0$), draining the user's primary life current. Fighting Black Resonance with diffuse bans and brute willpower fails because it attacks a resonant loop with a 2nd-Shop club.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THREE DIRAC-HODGE PROJECTIONS -->
+    <section class="section-block" id="sec-dirac">
+      <div class="prose-col">
+        <div class="section-kicker">Section 03 · Unified Dirac–Hodge Geometry</div>
+        <h2>Why Burnout Vanishes After Phase-Lock: Time, Spectrum, and Symplectic Orbit</h2>
+        <p>
+          Both critical thresholds ($Q_{\text{crit}}$ and $A_{\text{crit}}$) are slices of a single bifurcation in Dirac–Hodge space governed by the damped wave equation:
+          $$M_0 \ddot{x} + 2\gamma M_0 \dot{x} + L_{\text{wave}} x = 0, \qquad Q_k = \frac{\omega_k}{2\gamma}, \qquad \lambda_k^\pm = -\gamma \pm i\sqrt{\omega_k^2 - \gamma^2}.$$
+          Diffusion is not a separate law of nature—it is simply the <em>overdamped slow root</em> ($\lambda_k \approx -\omega_k^2 / 2\gamma$) when junction losses $\gamma$ erase inductive memory ($M_1 \to 0$). Once losses fall and bandwidth narrows onto $f_0$, the poles turn complex and launch three synchronized phenomena across time, frequency, and phase space.
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <h3 class="chart-title">Figure 3. Three Projections of the $M_1$ Bifurcation: Accumulation, Selectivity, and Orbit</h3>
+          <p class="chart-sub">Synchronized Dirac–Hodge views · Narrow $\Delta f$ or cut damping $\gamma$ to trigger Phase Lock ($Z_L + Z_C = 0$)</p>
+        </div>
+
+        <div class="controls-panel">
+          <div class="slider-grid">
+            <div class="control-field">
+              <div class="control-top">
+                <label for="dh-slider-df">Bandwidth Spread ($\Delta f$ · Narrow = Intrinsic SBI)</label>
+                <span class="control-val" id="dh-val-df">0.12</span>
+              </div>
+              <input type="range" id="dh-slider-df" min="0.06" max="0.90" step="0.02" value="0.12" oninput="updateDiracCharts()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="dh-slider-m1">Inductive Memory ($M_1 = L$)</label>
+                <span class="control-val" id="dh-val-m1">0.85</span>
+              </div>
+              <input type="range" id="dh-slider-m1" min="0.05" max="1.00" step="0.05" value="0.85" oninput="updateDiracCharts()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="dh-slider-gamma">Junction Damping Loss ($\gamma$)</label>
+                <span class="control-val" id="dh-val-gamma">0.15</span>
+              </div>
+              <input type="range" id="dh-slider-gamma" min="0.05" max="0.95" step="0.05" value="0.15" oninput="updateDiracCharts()">
+            </div>
+          </div>
+        </div>
+
+        <div class="triptych-grid">
+          <div class="panel-unit">
+            <h4 class="panel-title">A. Time Accumulation $x(t)$</h4>
+            <p class="panel-sub">Ratchet sprints ($\varepsilon_{\text{on}}$ + $\eta_{\text{off}}$) vs. RC ceiling</p>
+            <div class="chart-canvas-wrap" style="min-height: 220px;">
+              <svg id="svg-dh-time" class="chart-svg" viewBox="0 0 320 220" role="img" aria-label="Time domain ratchet vs diffuse saturation"></svg>
+            </div>
+          </div>
+          <div class="panel-unit">
+            <h4 class="panel-title">B. Spectral Selectivity $|I(f)|$</h4>
+            <p class="panel-sub">Needle peak at $f_0$ rising above $I_{\text{crit}}$ floor</p>
+            <div class="chart-canvas-wrap" style="min-height: 220px;">
+              <svg id="svg-dh-spec" class="chart-svg" viewBox="0 0 320 220" role="img" aria-label="Frequency spectrum peak vs wideband noise"></svg>
+            </div>
+          </div>
+          <div class="panel-unit">
+            <h4 class="panel-title">C. Symplectic Orbit $(x, f)$</h4>
+            <p class="panel-sub">Energy exchange $C \leftrightarrow L$ &amp; $360^\circ$ entry</p>
+            <div class="chart-canvas-wrap" style="min-height: 220px;">
+              <svg id="svg-dh-phase" class="chart-svg" viewBox="0 0 320 220" role="img" aria-label="Phase portrait closed symplectic circle vs diffuse ray"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-label">Quality Factor $Q^* = f_0 / \Delta f$</div>
+            <div class="figure-value" id="stat-dh-qstar">8.33</div>
+            <div class="stat-delta" id="stat-dh-phase-status">Phase Lock Active ($Z_L + Z_C = 0$)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">KL Divergence $D_{\mathrm{KL}}(P_{\text{SBI}} \parallel M_{\text{CGB}})$</div>
+            <div class="figure-value" id="stat-dh-dkl">0.46 nats</div>
+            <div class="stat-delta neutral-delta">Penalty explodes if $\Delta f$ widens to CGB</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Critical Phase Point $(x_{\text{crit}}, f_{\text{crit}})$</div>
+            <div class="figure-value" id="stat-dh-xcrit">(0.78, 0.58)</div>
+            <div class="stat-delta neutral-delta">Matches $Q_{\text{crit}}$ &amp; $A_{\text{crit}}$ crossover</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Operator Pole Regime</div>
+            <div class="figure-value" id="stat-dh-poles">Complex $\lambda_k^\pm$</div>
+            <div class="stat-delta" id="stat-dh-polenote">Unitary wave oscillation sustained</div>
+          </div>
+        </div>
+
+        <p class="source-line">
+          Sanov's theorem bounds breakthrough probability by $P_{\text{breakthrough}} \propto \exp(-N \cdot D_{\mathrm{KL}})$; chasing mass consensus expands $\Delta f_{\text{CGB}}$ and kills resonance exponentially.
+        </p>
+      </div>
+
+      <details class="inline-detail">
+        <summary>Geometric Lock: How $(x_{\text{crit}}, f_{\text{crit}})$ on the Phase Circle Unifies $Q_{\text{crit}}$ and $A_{\text{crit}}$</summary>
+        <div class="detail-body">
+          <p>
+            In the $(x, f)$ phase plane (Panel C), the <span class="hl-2">diffuse mode</span> is trapped on a degenerate ray $f = k \cdot x$ ($k \propto \frac{1}{Q R}$) confined to the first quadrant: stop applying force $x$ and flow $f$ vanishes. The <span class="hl-1">wave mode</span> traces a closed symplectic orbit $x^2 + f^2 = \rho^2$ driven by $\frac{1}{2}CU^2 + \frac{1}{2}LI^2 = E_0$. They intersect at:
+            $$x_{\text{crit}} = \frac{\rho}{\sqrt{1 + k^2}}, \qquad f_{\text{crit}} = \frac{k \rho}{\sqrt{1 + k^2}}.$$
+            The upper-left arc ($0 &lt; x &lt; x_{\text{crit}}, \; f &gt; f_{\text{crit}}$) corresponds directly to the superconductive zone $A &lt; A_{\text{crit}}$ and $Q &gt; Q_{\text{crit}}$: maximum velocity $f_{\max}$ occurs where catalyst mass $x \to 0$. Negative quadrants ($x &lt; 0$ or $f &lt; 0$) represent legitimate recovery pauses and temporary environmental pushback that slingshot the cycle back upward—allowing entry from any $360^\circ$ phase angle.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 4: THE REP ECONOMY -->
+    <section class="section-block" id="sec-rep">
+      <div class="prose-col">
+        <div class="section-kicker">Section 04 · Macroeconomic Phase Transition</div>
+        <h2>Packet Switching Killed Dedicated PBX Lines; Coherent RUP-Packets Are Building the REP Economy</h2>
+        <p>
+          Two decades ago, IP packet switching wiped out dedicated circuit-switched PBX phone networks. Mathematical queueing theory (Erlang and Kleinrock, the foundation of ARPANET) proved long ago that when demand arrives in irregular bursts rather than steady streams, holding open a dedicated circuit wastes orders of magnitude of capacity. Between 2025 and 2026, dropping junction friction ($\gamma \to 0$ via AI assembly, cloud APIs, algorithmic distribution graphs, and agent protocols) pushed the global economy past the same critical $Q_k$ threshold.
+        </p>
+        <p>
+          Modern market needs, creative niches, and engineering bottlenecks all sit on the bursty Right Fat Tail. Holding a full-time desk employee, a 400-page "brick" manual, or a bloated consulting agency for bursty demand is economically identical to leasing a transatlantic cable for two phone calls a week. In its place rises the <strong>Reservoir Economy of Conductivity (REP)</strong>: payouts no longer flow along bilateral "hours-for-salary" pipes, but distribute out of <em>shared global reservoirs</em>—Kindle Unlimited page pools (KENP), YouTube RPM, GitHub/MCP skill registries, partner pools, and HTTP 402 (x402) agentic micropayments—strictly proportional to transit current.
+        </p>
+        <p>
+          Crucially, packetization only works on <strong>high-Q narrow addressing</strong>. Wideband generic slop ($\Delta f \to \infty$) triggers immediate $D_{\mathrm{KL}}$ penalties and algorithmic filtering. A true <strong>Product-Beam</strong> acts like the insulated gate of a field-effect transistor ($g_m = \Delta I_{\text{ds}} / \Delta U_{\text{gs}}$) or a Fabry–Pérot laser cavity: minimal input weight ($A \to \min$) triggers massive external flow along one carrier frequency $f_0$, transforming the creator from a terminal "wall socket" at the end of an employer's wire into a private <strong>Internet Exchange Point (IXP)</strong> earning transit rent across thousands of external chains.
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <h3 class="chart-title">Figure 4. Circuit-Switched Impulses vs. Coherent Packet Multiplexing under Bursty Demand</h3>
+          <p class="chart-sub">24-cycle bursty demand timeline · Compare fixed-line waste against zero-idle RUP multiplexing into a shared REP pool</p>
+        </div>
+
+        <div class="controls-panel">
+          <div class="slider-grid">
+            <div class="control-field">
+              <div class="control-top">
+                <label for="rep-slider-burst">Demand Burstiness (Right-Tail Spikes)</label>
+                <span class="control-val" id="rep-val-burst">0.75</span>
+              </div>
+              <input type="range" id="rep-slider-burst" min="0.15" max="1.00" step="0.05" value="0.75" oninput="updateRepChart()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="rep-slider-coh">Packet Coherence (Carrier Lock $f_0$)</label>
+                <span class="control-val" id="rep-val-coh">0.88</span>
+              </div>
+              <input type="range" id="rep-slider-coh" min="0.20" max="1.00" step="0.04" value="0.88" oninput="updateRepChart()">
+            </div>
+            <div class="control-field">
+              <div class="control-top">
+                <label for="rep-slider-fric">Transaction / Routing Friction ($\gamma$)</label>
+                <span class="control-val" id="rep-val-fric">0.12</span>
+              </div>
+              <input type="range" id="rep-slider-fric" min="0.05" max="0.85" step="0.05" value="0.12" oninput="updateRepChart()">
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-canvas-wrap" style="min-height: 310px;">
+          <svg id="svg-rep" class="chart-svg" viewBox="0 0 760 320" role="img" aria-label="Bursty demand curve comparing Circuit Fixed Capacity and Packet REP Multiplexing"></svg>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-label">Circuit Idle Overhead Waste</div>
+            <div class="figure-value" id="stat-rep-waste">64%</div>
+            <div class="stat-delta compare-delta">Fixed payroll / retainer burned in gaps</div>
+            <div class="stat-bar"><span class="compare-fill" id="bar-rep-waste" style="width: 64%;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Packet REP Throughput Yield</div>
+            <div class="figure-value" id="stat-rep-yield">4.82×</div>
+            <div class="stat-delta" id="stat-rep-mult">Quadratic lift from coherent carrier lock</div>
+            <div class="stat-bar"><span id="bar-rep-yield" style="width: 78%;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Coase Firm Status (1937)</div>
+            <div class="figure-value" id="stat-rep-coase">QUIC 0-RTT</div>
+            <div class="stat-delta neutral-delta" id="stat-rep-coasenote">Transaction cost below corridor threshold</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Active Node Role</div>
+            <div class="figure-value" id="stat-rep-role">Private IXP</div>
+            <div class="stat-delta" id="stat-rep-rolenote">Transit rent across multiple chains</div>
+          </div>
+        </div>
+
+        <p class="source-line">
+          As transaction friction $\gamma$ collapses, Coase's firm dissolves into ephemeral flash-swarms (2–6 week sprints or single-evening missions) governed by TCP-style flags without "ACK-on-ACK" reporting bloat.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Economic Layer</th>
+              <th class="th-compare">Circuit Impulse Era (2nd Shop, $M_1=0$)</th>
+              <th class="th-story">Coherent Packet REP Era (3rd–4th Shop, $M_1 &gt; 0$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Labor &amp; Identity</td>
+              <td><strong>Resumes &amp; 40h Leases:</strong> selling pipe width (degrees, tenure, presence in a corridor). Re-skilling only shifts from one dying copper wire to another.</td>
+              <td><strong>Human BGP Routing Table:</strong> public registry of autonomous RUP-packets ("Input Port $\to$ Output Reset"), 5% Atomic Core ($\text{AY5}$), and zero-latency hop cost.</td>
+            </tr>
+            <tr>
+              <td>Firm Boundary (Coase, 1937)</td>
+              <td>Monolithic payroll justified because external search &amp; coordination costs exceeded idle corridor wages.</td>
+              <td><strong>Flash-Swarms (QUIC 0-RTT):</strong> assemble on demand, execute via RST/SYN/ACK/FIN, and dissolve. 4th-Shop Wolff pruning feeds only active conductors.</td>
+            </tr>
+            <tr>
+              <td>Books &amp; Knowledge</td>
+              <td><strong>Book-Impulse (400p Brick):</strong> 95% filler padding pushed by paid ad funnels ($A_{\text{mktg}} \uparrow$), decaying immediately after cover close.</td>
+              <td><strong>Coherent Packet Series:</strong> 60–100p crystal beams sharing one carrier $f_0$, split across Kindle KENP, paperback contagion, audio plates, and MCP/agent blocks.</td>
+            </tr>
+            <tr>
+              <td>Highest-Rent Asset</td>
+              <td>Adding hours, headcount, and feature bloat—increasing $R$ and pushing $A &gt; A_{\text{crit}}$.</td>
+              <td><strong>Negative RUP-Packet ("Hole"):</strong> calibrated $\varepsilon_{\text{off}}$ / RST filter that strips 80–95% dead channels out of someone else's pipeline, multiplying $\prod K_p^{(i)}(s)$.</td>
+            </tr>
+            <tr>
+              <td>Capital &amp; Grants</td>
+              <td>Chasing large single-ticket budgets $A$ with low real $Q$—creating fat targets vulnerable to disruption.</td>
+              <td>Micro-stakes across dozens of high-Q coherent nodes ($Q^2 f^2 / A$), or automated pool royalties rewarding verified noise suppression.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THE 4-SHOP MACHINE -->
+    <section class="section-block" id="sec-shops">
+      <div class="prose-col">
+        <div class="section-kicker">Section 05 · Operational Architecture</div>
+        <h2>How a Resonant System Runs Without Separate Bureaucratic Control</h2>
+        <p>
+          In the diffuse 2nd Shop, "management and control" are built as a separate supervisory organ that piles verification rings atop verification rings—bloating $A$ until $A &gt; A_{\text{crit}}$ and choking the very flow it claims to protect. Healthy resonant systems abolish standalone internal surveillance. Like a cyclist watching the road ahead rather than measuring handlebar tilt, control is moved entirely to the front edge as input reconnaissance, leaving a clean four-shop cycle with zero dead weight.
+        </p>
+      </div>
+
+      <div class="figure-wrap">
+        <div class="figure-header">
+          <h3 class="chart-title">Figure 5. The Four-Shop Resonant Cycle vs. Diffuse Supervisory Bloat</h3>
+          <p class="chart-sub">Category-theoretic flow $Q_1 \to U \to R_{\min} \to I \to Q_2 \to Q_1'$ · Selective crystallization &amp; automatic pruning</p>
+        </div>
+
+        <div class="chart-canvas-wrap" style="min-height: 250px;">
+          <svg id="svg-shops" class="chart-svg" viewBox="0 0 860 250" role="img" aria-label="Schematic of the Four-Shop Resonant Architecture"></svg>
+        </div>
+
+        <div class="chip-row">
+          <span class="chip">1st Shop: Recon = Control ($\Phi_{z1} + \varepsilon_{\text{off}}$)</span>
+          <span class="chip">2nd Shop: Switchboard ($\Phi_{o2} \to \text{AY5}$)</span>
+          <span class="chip">3rd Shop: Phase Trigger ($\Phi_{z3} + \varepsilon_{\text{on}}$)</span>
+          <span class="chip">4th Shop: Wolff Pruning &amp; Spring ($\Phi_{o4} + \eta_{\text{off}}$)</span>
+        </div>
+
+        <p class="source-line">
+          Sources &amp; theoretical grounding: Dirac–Hodge operator bundle dynamics ($M_1 = 0$ vs. $M_1 = L &gt; 0$); Erlang &amp; Kleinrock statistical multiplexing; Ronald Coase (1937) transaction-cost boundary; Sanov's theorem &amp; Kullback–Leibler divergence; Zipf/Pareto 5% core scaling; Wolff/Burnet selective crystallization; JAB Barbell &amp; 4-Shop resonant notes.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. FIGURE 1: I(Q) — Critical Volume Q_crit
+    // =========================================================================
+    var iqState = { A: 3.0, f: 1.6, R: 0.8, U: 1.4 };
+
+    function setIqPreset(name) {
+      var presets = {
+        lean:   { A: 2.2, f: 1.8, R: 0.7, U: 1.6 },
+        brick:  { A: 8.6, f: 0.6, R: 1.9, U: 0.9 },
+        sprint: { A: 2.6, f: 3.2, R: 0.6, U: 2.0 }
+      };
+      var p = presets[name];
+      if (!p) return;
+      var sA = document.getElementById('iq-slider-a');
+      var sF = document.getElementById('iq-slider-f');
+      var sR = document.getElementById('iq-slider-r');
+      var sU = document.getElementById('iq-slider-u');
+      if (sA) sA.value = p.A;
+      if (sF) sF.value = p.f;
+      if (sR) sR.value = p.R;
+      if (sU) sU.value = p.U;
+
+      var ids = ['btn-iq-lean', 'btn-iq-brick', 'btn-iq-sprint'];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById(ids[i]);
+        if (b) b.classList.remove('active');
+      }
+      var activeBtn = document.getElementById('btn-iq-' + name);
+      if (activeBtn) activeBtn.classList.add('active');
+      updateIqChart();
+    }
+
+    function updateIqChart() {
+      var sA = document.getElementById('iq-slider-a');
+      var sF = document.getElementById('iq-slider-f');
+      var sR = document.getElementById('iq-slider-r');
+      var sU = document.getElementById('iq-slider-u');
+      if (!sA || !sF || !sR || !sU) return;
+
+      iqState.A = parseFloat(sA.value);
+      iqState.f = parseFloat(sF.value);
+      iqState.R = parseFloat(sR.value);
+      iqState.U = parseFloat(sU.value);
+
+      var vA = document.getElementById('iq-val-a');
+      var vF = document.getElementById('iq-val-f');
+      var vR = document.getElementById('iq-val-r');
+      var vU = document.getElementById('iq-val-u');
+      if (vA) vA.textContent = iqState.A.toFixed(1);
+      if (vF) vF.textContent = iqState.f.toFixed(1);
+      if (vR) vR.textContent = iqState.R.toFixed(1);
+      if (vU) vU.textContent = iqState.U.toFixed(1);
+
+      var A = iqState.A, f = iqState.f, R = iqState.R, U = iqState.U;
+      var qCrit = Math.cbrt((A * A) / (U * R * f));
+      var iCrit = A / (qCrit * R);
+
+      var iWave10 = (U * f / A) * 100;
+      var iDiff10 = A / (10 * R);
+      var ratio10 = iWave10 / Math.max(iDiff10, 0.0001);
+
+      var elQcrit = document.getElementById('stat-iq-qcrit');
+      var elQnote = document.getElementById('stat-iq-qnote');
+      var elIcrit = document.getElementById('stat-iq-icrit');
+      var elQ10 = document.getElementById('stat-iq-q10');
+      var elRatio = document.getElementById('stat-iq-ratio');
+      var elDiff10 = document.getElementById('stat-iq-diff10');
+      var elBar = document.getElementById('bar-iq-qcrit');
+
+      if (elQcrit) elQcrit.textContent = qCrit.toFixed(2);
+      if (elIcrit) elIcrit.textContent = iCrit.toFixed(2);
+      if (elQ10) elQ10.textContent = iWave10.toFixed(2);
+      if (elDiff10) elDiff10.textContent = iDiff10.toFixed(2);
+      if (elRatio) elRatio.textContent = ratio10.toFixed(1) + '× higher than diffuse flow';
+      if (elQnote) {
+        elQnote.textContent = qCrit < 3.5
+          ? 'Fast breakthrough: ~4–6 thin packets clear noise'
+          : 'Wide blind zone: heavy cost delays phase-lock';
+      }
+      if (elBar) {
+        var pct = Math.min(100, Math.max(4, (qCrit / 10) * 100));
+        elBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      renderIqSvg(A, f, R, U, qCrit, iCrit);
+    }
+
+    function renderIqSvg(A, f, R, U, qCrit, iCrit) {
+      var svg = document.getElementById('svg-iq');
+      if (!svg) return;
+
+      var W = 760, H = 360;
+      var padL = 56, padR = 128, padT = 32, padB = 46;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      var qMax = Math.max(10, Math.min(16, qCrit * 2.2));
+      var yMax = Math.max(12, Math.min(90, iCrit * 4.2));
+
+      function sx(q) { return padL + (q / qMax) * plotW; }
+      function sy(val) { return padT + plotH - (Math.min(val, yMax) / yMax) * plotH; }
+
+      var parts = [];
+
+      // Subtle zone shading left/right of qCrit
+      if (qCrit < qMax) {
+        var xC = sx(qCrit);
+        parts.push(`<rect x="${padL}" y="${padT}" width="${Math.max(0, xC - padL).toFixed(1)}" height="${plotH}" fill="var(--blind-zone-fill)"></rect>`);
+        parts.push(`<rect x="${xC.toFixed(1)}" y="${padT}" width="${Math.max(0, padL + plotW - xC).toFixed(1)}" height="${plotH}" fill="var(--super-zone-fill)"></rect>`);
+        parts.push(`<text x="${(padL + 8)}" y="${padT + 16}" class="label-anno-muted">BLIND ZONE (0 &lt; Q &lt; Q_crit)</text>`);
+        if (padL + plotW - xC > 130) {
+          parts.push(`<text x="${(xC + 10).toFixed(1)}" y="${padT + 16}" class="label-story">RIGHT FAT TAIL (Q &gt; Q_crit)</text>`);
+        }
+      }
+
+      // Horizontal gridlines & ticks
+      var ySteps = 4;
+      for (var i = 0; i <= ySteps; i++) {
+        var yVal = (yMax / ySteps) * i;
+        var yPos = sy(yVal);
+        if (i === 0) {
+          parts.push(`<line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${padL + plotW}" y2="${yPos.toFixed(1)}" class="baseline"></line>`);
+        } else {
+          parts.push(`<line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${padL + plotW}" y2="${yPos.toFixed(1)}" class="gridline"></line>`);
+        }
+        parts.push(`<text x="${padL - 8}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" class="tick-label">${yVal.toFixed(0)}</text>`);
+      }
+
+      // X ticks
+      var xSteps = 5;
+      for (var j = 0; j <= xSteps; j++) {
+        var qVal = (qMax / xSteps) * j;
+        var xPos = sx(qVal);
+        parts.push(`<text x="${xPos.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" class="tick-label">${qVal.toFixed(1)}</text>`);
+      }
+      parts.push(`<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" class="axis-label">Coherent Volume / Number of Packets (Q)</text>`);
+      parts.push(`<text x="14" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + plotH / 2})" class="axis-label">Flow Current (I)</text>`);
+
+      // Build diffuse curve path
+      var diffPts = [];
+      var wavePts = [];
+      var nSamples = 140;
+      var lastWave = { x: padL, y: sy(0) };
+      var lastDiff = { x: padL, y: sy(yMax) };
+      var waveExitedTop = false;
+
+      for (var k = 1; k <= nSamples; k++) {
+        var q = (qMax / nSamples) * k;
+        var iD = A / (q * R);
+        if (iD <= yMax * 1.15) {
+          var xd = sx(q);
+          var yd = sy(iD);
+          diffPts.push((diffPts.length === 0 ? 'M' : 'L') + xd.toFixed(1) + ',' + yd.toFixed(1));
+          lastDiff = { x: xd, y: yd };
+        }
+
+        var iW = (U * f / A) * q * q;
+        if (!waveExitedTop) {
+          var xw = sx(q);
+          var yw = sy(iW);
+          wavePts.push((wavePts.length === 0 ? 'M0,' + sy(0).toFixed(1) + ' M' : 'L') + xw.toFixed(1) + ',' + yw.toFixed(1));
+          if (wavePts.length === 1) {
+            wavePts[0] = `M${sx(0).toFixed(1)},${sy(0).toFixed(1)} L${xw.toFixed(1)},${yw.toFixed(1)}`;
+          }
+          lastWave = { x: xw, y: yw };
+          if (iW >= yMax) waveExitedTop = true;
+        }
+      }
+
+      if (diffPts.length > 0) {
+        parts.push(`<path d="${diffPts.join(' ')}" class="series-compare"></path>`);
+        parts.push(`<circle cx="${lastDiff.x.toFixed(1)}" cy="${lastDiff.y.toFixed(1)}" r="3.5" class="series-compare-end"></circle>`);
+        parts.push(`<text x="${(lastDiff.x + 8).toFixed(1)}" y="${Math.min(padT + plotH - 6, lastDiff.y + 4).toFixed(1)}" class="label-compare">Diffuse: A/(QR)</text>`);
+      }
+
+      if (wavePts.length > 0) {
+        parts.push(`<path d="${wavePts.join(' ')}" class="series-story"></path>`);
+        parts.push(`<circle cx="${lastWave.x.toFixed(1)}" cy="${lastWave.y.toFixed(1)}" r="4.5" class="series-story-end"></circle>`);
+        parts.push(`<text x="${(lastWave.x + 8).toFixed(1)}" y="${Math.max(padT + 14, lastWave.y + 4).toFixed(1)}" class="label-story">Wave: (U·f/A)Q²</text>`);
+      }
+
+      // Critical intersection point
+      if (qCrit <= qMax && iCrit <= yMax) {
+        var cx = sx(qCrit);
+        var cy = sy(iCrit);
+        parts.push(`<line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${padT + plotH}" class="crit-guide"></line>`);
+        parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" class="crit-dot"></circle>`);
+        var annX = Math.min(padL + plotW - 115, cx + 18);
+        var annY = Math.max(padT + 38, cy - 26);
+        parts.push(`<polyline points="${cx.toFixed(1)},${cy.toFixed(1)} ${annX.toFixed(1)},${annY.toFixed(1)}" class="leader-line"></polyline>`);
+        parts.push(`<text x="${(annX + 4).toFixed(1)}" y="${(annY - 2).toFixed(1)}" class="label-anno">(Q_crit=${qCrit.toFixed(2)}, I=${iCrit.toFixed(2)})</text>`);
+        parts.push(`<text x="${(cx).toFixed(1)}" y="${padT + plotH + 32}" text-anchor="middle" class="label-anno">Q_crit</text>`);
+      }
+
+      svg.innerHTML = parts.join('');
+    }
+
+    // =========================================================================
+    // 2. FIGURE 2: I(A) — Critical Weight A_crit
+    // =========================================================================
+    var iaState = { Atest: 2.2, Q: 2.4, f: 1.8, R: 0.9, U: 1.4 };
+
+    function setIaPreset(name) {
+      var presets = {
+        paper:    { Atest: 2.2, Q: 2.4, f: 1.8, R: 0.9 },
+        edge:     { Atest: 5.6, Q: 2.4, f: 1.8, R: 0.9 },
+        elephant: { Atest: 9.2, Q: 2.4, f: 1.2, R: 1.4 }
+      };
+      var p = presets[name];
+      if (!p) return;
+      var sAt = document.getElementById('ia-slider-atest');
+      var sQ  = document.getElementById('ia-slider-q');
+      var sF  = document.getElementById('ia-slider-f');
+      var sR  = document.getElementById('ia-slider-r');
+      if (sAt) sAt.value = p.Atest;
+      if (sQ)  sQ.value = p.Q;
+      if (sF)  sF.value = p.f;
+      if (sR)  sR.value = p.R;
+
+      var ids = ['btn-ia-paper', 'btn-ia-edge', 'btn-ia-elephant'];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById(ids[i]);
+        if (b) b.classList.remove('active');
+      }
+      var activeBtn = document.getElementById('btn-ia-' + name);
+      if (activeBtn) activeBtn.classList.add('active');
+      updateIaChart();
+    }
+
+    function updateIaChart() {
+      var sAt = document.getElementById('ia-slider-atest');
+      var sQ  = document.getElementById('ia-slider-q');
+      var sF  = document.getElementById('ia-slider-f');
+      var sR  = document.getElementById('ia-slider-r');
+      if (!sAt || !sQ || !sF || !sR) return;
+
+      iaState.Atest = parseFloat(sAt.value);
+      iaState.Q = parseFloat(sQ.value);
+      iaState.f = parseFloat(sF.value);
+      iaState.R = parseFloat(sR.value);
+
+      var vAt = document.getElementById('ia-val-atest');
+      var vQ  = document.getElementById('ia-val-q');
+      var vF  = document.getElementById('ia-val-f');
+      var vR  = document.getElementById('ia-val-r');
+      if (vAt) vAt.textContent = iaState.Atest.toFixed(1);
+      if (vQ)  vQ.textContent = iaState.Q.toFixed(1);
+      if (vF)  vF.textContent = iaState.f.toFixed(1);
+      if (vR)  vR.textContent = iaState.R.toFixed(1);
+
+      var Atest = iaState.Atest, Q = iaState.Q, f = iaState.f, R = iaState.R, U = iaState.U;
+      var aCrit = Math.sqrt(U * Math.pow(Q, 3) * R * f);
+      var iCrit = aCrit / (Q * R);
+
+      var iWaveTest = (U * Q * Q * f) / Atest;
+      var iDiffTest = Atest / (Q * R);
+      var capTest = (Q * Q) / Atest;
+      var fCrit = (Atest * Atest) / (U * Math.pow(Q, 3) * R);
+
+      var elAcrit = document.getElementById('stat-ia-acrit');
+      var elWaves = document.getElementById('stat-ia-waves');
+      var elRegime = document.getElementById('stat-ia-regime');
+      var elBar = document.getElementById('bar-ia-share');
+      var elCap = document.getElementById('stat-ia-cap');
+      var elFcrit = document.getElementById('stat-ia-fcrit');
+      var elFcheck = document.getElementById('stat-ia-fcheck');
+
+      if (elAcrit) elAcrit.textContent = aCrit.toFixed(2);
+      if (elWaves) elWaves.textContent = iWaveTest.toFixed(2) + ' vs ' + iDiffTest.toFixed(2);
+      if (elCap) elCap.textContent = capTest.toFixed(2);
+      if (elFcrit) elFcrit.textContent = fCrit.toFixed(2);
+
+      if (elRegime) {
+        if (Atest < aCrit * 0.95) {
+          elRegime.textContent = 'Superconductive Zone (I_wave > I_diff)';
+          elRegime.className = 'stat-delta';
+        } else if (Atest <= aCrit * 1.05) {
+          elRegime.textContent = 'Threshold Parity (A_test ≈ A_crit)';
+          elRegime.className = 'stat-delta neutral-delta';
+        } else {
+          elRegime.textContent = 'Heavy Elephant Trap (I_diff > I_wave)';
+          elRegime.className = 'stat-delta compare-delta';
+        }
+      }
+      if (elBar) {
+        var share = (iWaveTest / (iWaveTest + iDiffTest)) * 100;
+        elBar.style.width = share.toFixed(1) + '%';
+        elBar.className = Atest > aCrit ? 'compare-fill' : '';
+      }
+      if (elFcheck) {
+        var fRatio = f / Math.max(fCrit, 0.001);
+        if (fRatio >= 1) {
+          elFcheck.textContent = 'Active f exceeds f_crit by ' + fRatio.toFixed(1) + '×';
+          elFcheck.className = 'stat-delta';
+        } else {
+          elFcheck.textContent = 'Below f_crit (' + fRatio.toFixed(2) + '×): resonance collapsed';
+          elFcheck.className = 'stat-delta compare-delta';
+        }
+      }
+
+      renderIaSvg(Atest, Q, f, R, U, aCrit, iCrit);
+    }
+
+    function renderIaSvg(Atest, Q, f, R, U, aCrit, iCrit) {
+      var svg = document.getElementById('svg-ia');
+      if (!svg) return;
+
+      var W = 760, H = 360;
+      var padL = 56, padR = 132, padT = 32, padB = 46;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      var aMax = 12.0;
+      var yMax = Math.max(12, Math.min(45, iCrit * 3.8));
+
+      function sx(a) { return padL + (a / aMax) * plotW; }
+      function sy(val) { return padT + plotH - (Math.min(val, yMax) / yMax) * plotH; }
+
+      var parts = [];
+
+      // Zone shading
+      var xC = sx(Math.min(aCrit, aMax));
+      parts.push(`<rect x="${padL}" y="${padT}" width="${Math.max(0, xC - padL).toFixed(1)}" height="${plotH}" fill="var(--super-zone-fill)"></rect>`);
+      parts.push(`<rect x="${xC.toFixed(1)}" y="${padT}" width="${Math.max(0, padL + plotW - xC).toFixed(1)}" height="${plotH}" fill="var(--blind-zone-fill)"></rect>`);
+      if (xC - padL > 120) {
+        parts.push(`<text x="${padL + 8}" y="${padT + 16}" class="label-story">SUPERCONDUCTIVE (A &lt; A_crit)</text>`);
+      }
+      if (padL + plotW - xC > 130) {
+        parts.push(`<text x="${(xC + 8).toFixed(1)}" y="${padT + 16}" class="label-compare">HEAVY ELEPHANT TRAP (A &gt; A_crit)</text>`);
+      }
+
+      // Gridlines & Y ticks
+      var ySteps = 4;
+      for (var i = 0; i <= ySteps; i++) {
+        var yVal = (yMax / ySteps) * i;
+        var yPos = sy(yVal);
+        if (i === 0) {
+          parts.push(`<line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${padL + plotW}" y2="${yPos.toFixed(1)}" class="baseline"></line>`);
+        } else {
+          parts.push(`<line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${padL + plotW}" y2="${yPos.toFixed(1)}" class="gridline"></line>`);
+        }
+        parts.push(`<text x="${padL - 8}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" class="tick-label">${yVal.toFixed(0)}</text>`);
+      }
+
+      // X ticks
+      for (var j = 0; j <= 6; j++) {
+        var aVal = 2 * j;
+        var xPos = sx(aVal);
+        parts.push(`<text x="${xPos.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" class="tick-label">${aVal}</text>`);
+      }
+      parts.push(`<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" class="axis-label">Construction Weight / Budget / Willpower (A)</text>`);
+      parts.push(`<text x="14" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + plotH / 2})" class="axis-label">Flow Current (I)</text>`);
+
+      // Wave Hyperbola I_wave(A)
+      var wavePts = [];
+      var diffPts = [];
+      var nSamples = 140;
+      var lastWave = { x: padL, y: sy(0) };
+      var lastDiff = { x: padL, y: sy(0) };
+
+      for (var k = 1; k <= nSamples; k++) {
+        var a = (aMax / nSamples) * k;
+        var iW = (U * Q * Q * f) / a;
+        if (iW <= yMax * 1.15) {
+          var xw = sx(a);
+          var yw = sy(iW);
+          wavePts.push((wavePts.length === 0 ? 'M' : 'L') + xw.toFixed(1) + ',' + yw.toFixed(1));
+          lastWave = { x: xw, y: yw };
+        }
+        var iD = a / (Q * R);
+        if (iD <= yMax * 1.05) {
+          var xd = sx(a);
+          var yd = sy(iD);
+          if (diffPts.length === 0) {
+            diffPts.push(`M${sx(0).toFixed(1)},${sy(0).toFixed(1)} L${xd.toFixed(1)},${yd.toFixed(1)}`);
+          } else {
+            diffPts.push(`L${xd.toFixed(1)},${yd.toFixed(1)}`);
+          }
+          lastDiff = { x: xd, y: yd };
+        }
+      }
+
+      if (diffPts.length > 0) {
+        parts.push(`<path d="${diffPts.join(' ')}" class="series-compare"></path>`);
+        parts.push(`<circle cx="${lastDiff.x.toFixed(1)}" cy="${lastDiff.y.toFixed(1)}" r="3.5" class="series-compare-end"></circle>`);
+        parts.push(`<text x="${(lastDiff.x + 8).toFixed(1)}" y="${(lastDiff.y + 4).toFixed(1)}" class="label-compare">Diffuse: A/(QR)</text>`);
+      }
+
+      if (wavePts.length > 0) {
+        parts.push(`<path d="${wavePts.join(' ')}" class="series-story"></path>`);
+        parts.push(`<circle cx="${lastWave.x.toFixed(1)}" cy="${lastWave.y.toFixed(1)}" r="4.5" class="series-story-end"></circle>`);
+        parts.push(`<text x="${(lastWave.x + 8).toFixed(1)}" y="${Math.min(padT + plotH - 6, lastWave.y + 4).toFixed(1)}" class="label-story">Wave: (U·Q²·f)/A</text>`);
+      }
+
+      // Probe line at A_test
+      var xTest = sx(Atest);
+      var yWTest = sy((U * Q * Q * f) / Atest);
+      var yDTest = sy(Atest / (Q * R));
+      parts.push(`<line x1="${xTest.toFixed(1)}" y1="${padT + 22}" x2="${xTest.toFixed(1)}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="2 2"></line>`);
+      parts.push(`<circle cx="${xTest.toFixed(1)}" cy="${yWTest.toFixed(1)}" r="4" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5"></circle>`);
+      parts.push(`<circle cx="${xTest.toFixed(1)}" cy="${yDTest.toFixed(1)}" r="4" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5"></circle>`);
+      parts.push(`<text x="${xTest.toFixed(1)}" y="${padT + plotH + 32}" text-anchor="middle" class="label-anno">A_test=${Atest.toFixed(1)}</text>`);
+
+      // Critical intersection point
+      if (aCrit <= aMax && iCrit <= yMax) {
+        var cx = sx(aCrit);
+        var cy = sy(iCrit);
+        parts.push(`<line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${padT + plotH}" class="crit-guide"></line>`);
+        parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" class="crit-dot"></circle>`);
+        var annX = Math.min(padL + plotW - 110, cx + 16);
+        var annY = Math.max(padT + 38, cy - 28);
+        parts.push(`<polyline points="${cx.toFixed(1)},${cy.toFixed(1)} ${annX.toFixed(1)},${annY.toFixed(1)}" class="leader-line"></polyline>`);
+        parts.push(`<text x="${(annX + 4).toFixed(1)}" y="${(annY - 2).toFixed(1)}" class="label-anno">(A_crit=${aCrit.toFixed(2)}, I=${iCrit.toFixed(2)})</text>`);
+      }
+
+      svg.innerHTML = parts.join('');
+    }
+
+    // =========================================================================
+    // 3. FIGURE 3: THREE PROJECTIONS OF M1 BIFURCATION
+    // =========================================================================
+    function updateDiracCharts() {
+      var sDf = document.getElementById('dh-slider-df');
+      var sM1 = document.getElementById('dh-slider-m1');
+      var sGm = document.getElementById('dh-slider-gamma');
+      if (!sDf || !sM1 || !sGm) return;
+
+      var df = parseFloat(sDf.value);
+      var m1 = parseFloat(sM1.value);
+      var gamma = parseFloat(sGm.value);
+
+      var vDf = document.getElementById('dh-val-df');
+      var vM1 = document.getElementById('dh-val-m1');
+      var vGm = document.getElementById('dh-val-gamma');
+      if (vDf) vDf.textContent = df.toFixed(2);
+      if (vM1) vM1.textContent = m1.toFixed(2);
+      if (vGm) vGm.textContent = gamma.toFixed(2);
+
+      var f0 = 1.0;
+      var qStar = (f0 / df) * (0.4 + 0.6 * m1) / (0.3 + gamma);
+      var dfCgb = 1.4;
+      var dkl = Math.log(dfCgb / df) + (df * df) / (2 * dfCgb * dfCgb) - 0.5;
+      var kSlope = 0.75;
+      var rho = 0.6 + 0.45 * m1 * (1 - 0.45 * gamma);
+      var xCrit = rho / Math.sqrt(1 + kSlope * kSlope);
+      var fCrit = (kSlope * rho) / Math.sqrt(1 + kSlope * kSlope);
+
+      var elQstar = document.getElementById('stat-dh-qstar');
+      var elPhase = document.getElementById('stat-dh-phase-status');
+      var elDkl = document.getElementById('stat-dh-dkl');
+      var elXcrit = document.getElementById('stat-dh-xcrit');
+      var elPoles = document.getElementById('stat-dh-poles');
+      var elPoleNote = document.getElementById('stat-dh-polenote');
+
+      if (elQstar) elQstar.textContent = qStar.toFixed(2);
+      if (elDkl) elDkl.textContent = dkl.toFixed(2) + ' nats';
+      if (elXcrit) elXcrit.textContent = '(' + xCrit.toFixed(2) + ', ' + fCrit.toFixed(2) + ')';
+
+      var isWave = (m1 >= 0.35 && gamma <= 0.65 && df <= 0.45);
+      if (elPhase) {
+        elPhase.textContent = isWave ? 'Phase Lock Active (Z_L + Z_C = 0)' : 'Damped / Wideband Drift';
+        elPhase.className = isWave ? 'stat-delta' : 'stat-delta compare-delta';
+      }
+      if (elPoles && elPoleNote) {
+        if (gamma < 0.55 && m1 > 0.25) {
+          elPoles.textContent = 'Complex λ±';
+          elPoleNote.textContent = 'Unitary wave oscillation sustained';
+          elPoleNote.className = 'stat-delta';
+        } else {
+          elPoles.textContent = 'Real λ < 0';
+          elPoleNote.textContent = 'Overdamped diffusion (memory erased)';
+          elPoleNote.className = 'stat-delta compare-delta';
+        }
+      }
+
+      renderDhTime(m1, gamma);
+      renderDhSpec(df, m1, gamma);
+      renderDhPhase(rho, kSlope, xCrit, fCrit);
+    }
+
+    function renderDhTime(m1, gamma) {
+      var svg = document.getElementById('svg-dh-time');
+      if (!svg) return;
+      var W = 320, H = 220, pL = 32, pR = 14, pT = 18, pB = 28;
+      var w = W - pL - pR, h = H - pT - pB;
+
+      function sx(t) { return pL + t * w; }
+      function sy(v) { return pT + h - Math.min(1.0, Math.max(0, v)) * h; }
+
+      var parts = [];
+      parts.push(`<line x1="${pL}" y1="${sy(0)}" x2="${pL + w}" y2="${sy(0)}" class="baseline"></line>`);
+      parts.push(`<line x1="${pL}" y1="${sy(0.5)}" x2="${pL + w}" y2="${sy(0.5)}" class="gridline"></line>`);
+      parts.push(`<line x1="${pL}" y1="${sy(1.0)}" x2="${pL + w}" y2="${sy(1.0)}" class="gridline"></line>`);
+
+      // Diffuse RC saturation ceiling at ~0.52
+      var diffPts = [];
+      for (var i = 0; i <= 80; i++) {
+        var t = i / 80;
+        var v = 0.50 * (1 - Math.exp(-5.0 * t));
+        diffPts.push((i === 0 ? 'M' : 'L') + sx(t).toFixed(1) + ',' + sy(v).toFixed(1));
+      }
+      parts.push(`<path d="${diffPts.join(' ')}" class="series-compare"></path>`);
+      parts.push(`<text x="${sx(0.98).toFixed(1)}" y="${(sy(0.50) + 14).toFixed(1)}" text-anchor="end" class="label-compare">RC ceiling (M₁=0)</text>`);
+
+      // Wave ratchet: 5 sprint-and-pause cycles
+      var wavePts = [];
+      var shelf = 0.0;
+      var cycles = 5;
+      var stepGain = 0.19 * (0.35 + 0.85 * m1) * (1.15 - 0.55 * gamma);
+      var decay = (1 - m1) * 0.65 + gamma * 0.25;
+
+      for (var c = 0; c < cycles; c++) {
+        var t0 = c / cycles;
+        var tPeak = (c + 0.45) / cycles;
+        var tEnd = (c + 1) / cycles;
+        var peakVal = Math.min(0.98, shelf + stepGain);
+        var holdVal = Math.max(shelf * 0.8, peakVal - stepGain * Math.min(0.9, decay));
+
+        if (c === 0) wavePts.push(`M${sx(t0).toFixed(1)},${sy(shelf).toFixed(1)}`);
+        wavePts.push(`L${sx(tPeak).toFixed(1)},${sy(peakVal).toFixed(1)}`);
+        wavePts.push(`L${sx(tEnd).toFixed(1)},${sy(holdVal).toFixed(1)}`);
+        shelf = holdVal;
+      }
+      parts.push(`<path d="${wavePts.join(' ')}" class="series-story"></path>`);
+      parts.push(`<circle cx="${sx(1).toFixed(1)}" cy="${sy(shelf).toFixed(1)}" r="3.5" class="series-story-end"></circle>`);
+      parts.push(`<text x="${sx(0.98).toFixed(1)}" y="${Math.max(pT + 12, sy(shelf) - 8).toFixed(1)}" text-anchor="end" class="label-story">Ratchet (M₁&gt;0)</text>`);
+      parts.push(`<text x="${pL + w / 2}" y="${H - 6}" text-anchor="middle" class="tick-label">Time t (Sprints ε_on + Pauses η_off)</text>`);
+
+      svg.innerHTML = parts.join('');
+    }
+
+    function renderDhSpec(df, m1, gamma) {
+      var svg = document.getElementById('svg-dh-spec');
+      if (!svg) return;
+      var W = 320, H = 220, pL = 32, pR = 14, pT = 18, pB = 28;
+      var w = W - pL - pR, h = H - pT - pB;
+
+      function sx(f) { return pL + (f / 2.0) * w; }
+      function sy(v) { return pT + h - Math.min(1.0, Math.max(0, v)) * h; }
+
+      var parts = [];
+      parts.push(`<line x1="${pL}" y1="${sy(0)}" x2="${pL + w}" y2="${sy(0)}" class="baseline"></line>`);
+      parts.push(`<line x1="${pL}" y1="${sy(0.32)}" x2="${pL + w}" y2="${sy(0.32)}" class="crit-guide"></line>`);
+      parts.push(`<text x="${pL + 4}" y="${(sy(0.32) - 4).toFixed(1)}" class="label-anno-muted">I_crit noise floor</text>`);
+
+      // Wideband diffuse trace near floor
+      var diffPts = [];
+      for (var i = 0; i <= 80; i++) {
+        var freq = (i / 80) * 2.0;
+        var val = 0.09 + 0.04 * Math.exp(-Math.pow(freq - 1.0, 2) / 0.8);
+        diffPts.push((i === 0 ? 'M' : 'L') + sx(freq).toFixed(1) + ',' + sy(val).toFixed(1));
+      }
+      parts.push(`<path d="${diffPts.join(' ')}" class="series-compare"></path>`);
+
+      // Narrow resonant Lorentzian peak around f0 = 1.0
+      var peakAmp = Math.min(0.95, 0.22 + (0.14 / (df + 0.06)) * (0.4 + 0.6 * m1) * (1.1 - 0.5 * gamma));
+      var wavePts = [];
+      for (var j = 0; j <= 100; j++) {
+        var fj = (j / 100) * 2.0;
+        var vW = peakAmp / (1 + Math.pow((fj - 1.0) / (df * 0.45), 2));
+        wavePts.push((j === 0 ? 'M' : 'L') + sx(fj).toFixed(1) + ',' + sy(vW).toFixed(1));
+      }
+      parts.push(`<path d="${wavePts.join(' ')}" class="series-story"></path>`);
+      parts.push(`<circle cx="${sx(1.0).toFixed(1)}" cy="${sy(peakAmp).toFixed(1)}" r="3.5" class="series-story-end"></circle>`);
+      parts.push(`<text x="${(sx(1.0) + 8).toFixed(1)}" y="${Math.max(pT + 14, sy(peakAmp) + 4).toFixed(1)}" class="label-story">f₀ peak</text>`);
+      parts.push(`<text x="${pL + w / 2}" y="${H - 6}" text-anchor="middle" class="tick-label">Frequency f (Carrier f₀ = 1.0)</text>`);
+
+      svg.innerHTML = parts.join('');
+    }
+
+    function renderDhPhase(rho, kSlope, xCrit, fCrit) {
+      var svg = document.getElementById('svg-dh-phase');
+      if (!svg) return;
+      var W = 320, H = 220;
+      var cx0 = W / 2, cy0 = H / 2 - 4, scale = 82;
+
+      function sx(x) { return cx0 + x * scale; }
+      function sy(f) { return cy0 - f * scale; }
+
+      var parts = [];
+      // Crosshair axes
+      parts.push(`<line x1="${cx0 - 105}" y1="${cy0}" x2="${cx0 + 105}" y2="${cy0}" class="baseline"></line>`);
+      parts.push(`<line x1="${cx0}" y1="${cy0 - 85}" x2="${cx0}" y2="${cy0 + 85}" class="baseline"></line>`);
+
+      // Symplectic Circle x^2 + f^2 = rho^2
+      var rPx = rho * scale;
+      parts.push(`<circle cx="${cx0}" cy="${cy0}" r="${rPx.toFixed(1)}" class="series-story"></circle>`);
+
+      // Diffuse Ray in Quadrant I: f = k * x
+      var xEnd = 0.95;
+      var fEnd = kSlope * xEnd;
+      parts.push(`<line x1="${cx0}" y1="${cy0}" x2="${sx(xEnd).toFixed(1)}" y2="${sy(fEnd).toFixed(1)}" class="series-compare"></line>`);
+
+      // Intersection dot (x_crit, f_crit)
+      var xP = sx(xCrit), yP = sy(fCrit);
+      parts.push(`<circle cx="${xP.toFixed(1)}" cy="${yP.toFixed(1)}" r="4.5" class="crit-dot"></circle>`);
+      parts.push(`<text x="${(xP + 7).toFixed(1)}" y="${(yP - 5).toFixed(1)}" class="label-anno">(x_c, f_c)</text>`);
+      parts.push(`<text x="${cx0 + 6}" y="${cy0 - rPx - 6}" class="label-story">A→min (f_max)</text>`);
+      parts.push(`<text x="${cx0 - 98}" y="${cy0 + 78}" class="label-anno-muted">360° entry / recovery arcs</text>`);
+      parts.push(`<text x="${cx0 + 100}" y="${cy0 + 14}" text-anchor="end" class="tick-label">Catalyst x</text>`);
+      parts.push(`<text x="${cx0 - 6}" y="${cy0 - 76}" text-anchor="end" class="tick-label">Flow f</text>`);
+
+      svg.innerHTML = parts.join('');
+    }
+
+    // =========================================================================
+    // 4. FIGURE 4: REP ECONOMY — CIRCUIT VS PACKET MULTIPLEXING
+    // =========================================================================
+    var repBaseProfile = [0.15, 0.18, 0.92, 0.22, 0.12, 0.14, 0.85, 0.98, 0.16, 0.10, 0.14, 0.78, 0.18, 0.12, 0.95, 0.20, 0.14, 0.15, 0.88, 0.16, 0.12, 0.15, 0.82, 0.18];
+
+    function updateRepChart() {
+      var sBurst = document.getElementById('rep-slider-burst');
+      var sCoh = document.getElementById('rep-slider-coh');
+      var sFric = document.getElementById('rep-slider-fric');
+      if (!sBurst || !sCoh || !sFric) return;
+
+      var burst = parseFloat(sBurst.value);
+      var coh = parseFloat(sCoh.value);
+      var fric = parseFloat(sFric.value);
+
+      var vBurst = document.getElementById('rep-val-burst');
+      var vCoh = document.getElementById('rep-val-coh');
+      var vFric = document.getElementById('rep-val-fric');
+      if (vBurst) vBurst.textContent = burst.toFixed(2);
+      if (vCoh) vCoh.textContent = coh.toFixed(2);
+      if (vFric) vFric.textContent = fric.toFixed(2);
+
+      // Compute bursty demand values
+      var demands = [];
+      var sumDemand = 0;
+      for (var i = 0; i < repBaseProfile.length; i++) {
+        var d = 0.25 + burst * (repBaseProfile[i] - 0.25);
+        d = Math.max(0.08, Math.min(1.0, d));
+        demands.push(d);
+        sumDemand += d;
+      }
+
+      // Dedicated circuit capacity = fixed high baseline (0.68)
+      var circuitCap = 0.68;
+      var circuitTotal = circuitCap * demands.length;
+      var idleWaste = 0;
+      for (var j = 0; j < demands.length; j++) {
+        if (demands[j] < circuitCap) idleWaste += (circuitCap - demands[j]);
+      }
+      var wastePct = Math.round((idleWaste / circuitTotal) * 100);
+
+      // Packet multiplexing yield scales quadratically with coherence & inversely with friction
+      var packetYield = (coh * coh * 6.2) / (0.4 + fric * 1.6);
+
+      var elWaste = document.getElementById('stat-rep-waste');
+      var elBarWaste = document.getElementById('bar-rep-waste');
+      var elYield = document.getElementById('stat-rep-yield');
+      var elBarYield = document.getElementById('bar-rep-yield');
+      var elCoase = document.getElementById('stat-rep-coase');
+      var elCoaseNote = document.getElementById('stat-rep-coasenote');
+      var elRole = document.getElementById('stat-rep-role');
+      var elRoleNote = document.getElementById('stat-rep-rolenote');
+
+      if (elWaste) elWaste.textContent = wastePct + '%';
+      if (elBarWaste) elBarWaste.style.width = Math.min(100, wastePct) + '%';
+      if (elYield) elYield.textContent = packetYield.toFixed(2) + '×';
+      if (elBarYield) elBarYield.style.width = Math.min(100, (packetYield / 8.0) * 100).toFixed(1) + '%';
+
+      if (elCoase && elCoaseNote) {
+        if (fric <= 0.35) {
+          elCoase.textContent = 'QUIC 0-RTT';
+          elCoaseNote.textContent = 'Flash-swarms replace permanent payroll';
+        } else {
+          elCoase.textContent = 'Monolith Firm';
+          elCoaseNote.textContent = 'High routing cost forces corridor hierarchy';
+        }
+      }
+
+      if (elRole && elRoleNote) {
+        if (coh >= 0.65 && fric <= 0.45) {
+          elRole.textContent = 'Private IXP';
+          elRoleNote.textContent = 'Transit rent harvested across chains';
+          elRoleNote.className = 'stat-delta';
+        } else {
+          elRole.textContent = 'Terminal Socket';
+          elRoleNote.textContent = 'Wideband signal diluted in CGB noise';
+          elRoleNote.className = 'stat-delta compare-delta';
+        }
+      }
+
+      renderRepSvg(demands, circuitCap, coh, fric);
+    }
+
+    function renderRepSvg(demands, circuitCap, coh, fric) {
+      var svg = document.getElementById('svg-rep');
+      if (!svg) return;
+      var W = 760, H = 320;
+      var padL = 56, padR = 128, padT = 28, padB = 46;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      var n = demands.length;
+      var slotW = plotW / n;
+
+      function sx(idx) { return padL + idx * slotW; }
+      function sy(val) { return padT + plotH - Math.min(1.05, Math.max(0, val)) * plotH; }
+
+      var parts = [];
+      for (var g = 0; g <= 4; g++) {
+        var yv = g * 0.25;
+        var yp = sy(yv);
+        parts.push(`<line x1="${padL}" y1="${yp.toFixed(1)}" x2="${padL + plotW}" y2="${yp.toFixed(1)}" class="${g === 0 ? 'baseline' : 'gridline'}"></line>`);
+        parts.push(`<text x="${padL - 8}" y="${(yp + 4).toFixed(1)}" text-anchor="end" class="tick-label">${Math.round(yv * 100)}%</text>`);
+      }
+
+      // Draw circuit fixed overhead line
+      var yCircuit = sy(circuitCap);
+      parts.push(`<rect x="${padL}" y="${yCircuit.toFixed(1)}" width="${plotW}" height="${(sy(0) - yCircuit).toFixed(1)}" fill="var(--blind-zone-fill)"></rect>`);
+      parts.push(`<line x1="${padL}" y1="${yCircuit.toFixed(1)}" x2="${padL + plotW}" y2="${yCircuit.toFixed(1)}" class="series-compare" stroke-dasharray="6 4"></line>`);
+      parts.push(`<text x="${padL + plotW + 8}" y="${(yCircuit + 4).toFixed(1)}" class="label-compare">Circuit Fixed Cost A</text>`);
+
+      // Draw bursty demand bars & coherent packet capture overlay
+      var packetLinePts = [];
+      for (var i = 0; i < n; i++) {
+        var d = demands[i];
+        var bx = sx(i) + 3;
+        var bw = Math.max(4, slotW - 6);
+        var by = sy(d);
+        var bh = sy(0) - by;
+        parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="var(--data-context)"></rect>`);
+
+        // Coherent packet capture level boosted by Q^2 / (1 + fric)
+        var capLevel = Math.min(1.02, d * (0.55 + 0.55 * coh * coh) / (0.8 + 0.6 * fric));
+        var cx = sx(i) + slotW / 2;
+        var cy = sy(capLevel);
+        packetLinePts.push((i === 0 ? 'M' : 'L') + cx.toFixed(1) + ',' + cy.toFixed(1));
+      }
+
+      parts.push(`<path d="${packetLinePts.join(' ')}" class="series-story"></path>`);
+      var lastIdx = n - 1;
+      var lastCap = Math.min(1.02, demands[lastIdx] * (0.55 + 0.55 * coh * coh) / (0.8 + 0.6 * fric));
+      var yWaveLabel = sy(lastCap);
+      if (Math.abs(yWaveLabel - yCircuit) < 16) {
+        yWaveLabel = yWaveLabel <= yCircuit ? yCircuit - 14 : yCircuit + 16;
+      }
+      parts.push(`<circle cx="${(sx(lastIdx) + slotW / 2).toFixed(1)}" cy="${sy(lastCap).toFixed(1)}" r="4.5" class="series-story-end"></circle>`);
+      parts.push(`<text x="${padL + plotW + 8}" y="${yWaveLabel.toFixed(1)}" class="label-story">Coherent Packet REP</text>`);
+
+      parts.push(`<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" class="axis-label">24-Cycle Bursty Market Timeline (Right-Tail Spikes vs. Idle Gaps)</text>`);
+      parts.push(`<text x="14" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + plotH / 2})" class="axis-label">Load &amp; Yield</text>`);
+
+      svg.innerHTML = parts.join('');
+    }
+
+    // =========================================================================
+    // 5. FIGURE 5: FOUR-SHOP RESONANT MACHINE SCHEMATIC
+    // =========================================================================
+    function renderFourShopsSchematic() {
+      var svg = document.getElementById('svg-shops');
+      if (!svg) return;
+
+      var boxes = [
+        { x: 20,  title: '1ST SHOP (Q₁ → U)',     sub: 'Recon = Control',     detail: 'Φz₁ + εoff trims 95% CGB noise',   tone: 'compare' },
+        { x: 230, title: '2ND SHOP (U → Rmin)',  sub: 'Switchboard',         detail: 'Φo₂ packs 5% Atomic Core (AY5)',   tone: 'neutral' },
+        { x: 440, title: '3RD SHOP (R → I)',     sub: 'Phase Trigger',       detail: 'Φz₃ + εon locks Z_L + Z_C = 0',    tone: 'story'   },
+        { x: 650, title: '4TH SHOP (I → Q₂)',    sub: 'Wolff & Spring',      detail: 'Φo₄ + ηoff feeds only live flow',  tone: 'neutral' }
+      ];
+
+      var parts = [];
+      var boxW = 185, boxH = 104, boxY = 48;
+
+      for (var i = 0; i < boxes.length; i++) {
+        var b = boxes[i];
+        var strokeCol = b.tone === 'story' ? 'var(--data-1)' : (b.tone === 'compare' ? 'var(--data-2)' : 'var(--on-surface)');
+        var strokeW = b.tone === 'story' ? '2.5' : '1.5';
+        parts.push(`<rect x="${b.x}" y="${boxY}" width="${boxW}" height="${boxH}" fill="var(--background)" stroke="${strokeCol}" stroke-width="${strokeW}"></rect>`);
+        parts.push(`<text x="${b.x + 12}" y="${boxY + 24}" class="label-anno" style="fill:${strokeCol};">${b.title}</text>`);
+        parts.push(`<text x="${b.x + 12}" y="${boxY + 48}" style="font-family:var(--font-headline);font-weight:700;font-size:15px;fill:var(--on-surface);">${b.sub}</text>`);
+        parts.push(`<text x="${b.x + 12}" y="${boxY + 72}" class="label-anno-muted">${b.detail}</text>`);
+
+        if (i < boxes.length - 1) {
+          var ax1 = b.x + boxW + 4;
+          var ax2 = boxes[i + 1].x - 6;
+          var ay = boxY + boxH / 2;
+          parts.push(`<line x1="${ax1}" y1="${ay}" x2="${ax2}" y2="${ay}" stroke="var(--on-surface)" stroke-width="1.5"></line>`);
+          parts.push(`<polygon points="${ax2},${ay - 4} ${ax2 + 7},${ay} ${ax2},${ay + 4}" fill="var(--on-surface)"></polygon>`);
+        }
+      }
+
+      // Return loop from 4th shop back to 1st shop (Q1' stigmergic spring)
+      var rY = boxY + boxH + 34;
+      parts.push(`<polyline points="742,${boxY + boxH} 742,${rY} 112,${rY} 112,${boxY + boxH + 6}" fill="none" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="5 3"></polyline>`);
+      parts.push(`<polygon points="108,${boxY + boxH + 7} 112,${boxY + boxH} 116,${boxY + boxH + 7}" fill="var(--data-1)"></polygon>`);
+      parts.push(`<text x="430" y="${rY + 18}" text-anchor="middle" class="label-story">Stigmergic Re-cocking Loop (Q₂ → Q₁') · Control offloaded to edge recon; unused nodes pruned</text>`);
+
+      // Top contrast note: Diffuse 2nd Shop bloat
+      parts.push(`<line x1="230" y1="22" x2="415" y2="22" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="2 3"></line>`);
+      parts.push(`<text x="322" y="16" text-anchor="middle" class="label-compare">Diffuse error: piling audit rings onto 2nd Shop bloats A &gt; A_crit</text>`);
+
+      svg.innerHTML = parts.join('');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      updateIqChart();
+      updateIaChart();
+      updateDiracCharts();
+      updateRepChart();
+      renderFourShopsSchematic();
+    });
+  </script>
+</body>
+</html>
