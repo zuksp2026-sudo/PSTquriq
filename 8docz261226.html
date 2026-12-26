@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PST: методологическое руководство по типизированной декомпозиции процессов переноса — редакция 8 | QURIQ — Спартак Чебану</title>
+<meta name="description" content="Исправленная редакция руководства PST (QURIQ): типизированная факторизация генератора, корректность потока, расширенный порт-гамильтонов пучок, квадранты как вычислимые условия, реестр статусов, протокол идентификации. Автономный файл без внешних загрузок.">
+<meta name="author" content="Спартак Чебану">
+<style>
+:root{--bg:#fdfcfa;--surf:#f4f2ec;--card:#fff;--ink:#141619;--mut:#525864;--bd:#d9d5ca;--strong:#1f242c;--acc:#b43c0b;--blue:#1f5fa8;--green:#1b7f62;--warn:#8a5a00;--purple:#6f429c}
+html[data-theme=dark]{--bg:#0a101d;--surf:#111b2e;--card:#152138;--ink:#f2ece1;--mut:#9ba8bf;--bd:#253654;--strong:#dfaa5b;--acc:#dfaa5b;--blue:#7cc4e8;--green:#52d19c;--warn:#e0b45a;--purple:#c29ef0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;overflow-x:clip}
+#pb{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--blue));z-index:1000}
+.top{position:sticky;top:0;z-index:900;background:var(--bg);border-bottom:1px solid var(--bd)}
+.top div.in{max-width:1100px;margin:0 auto;padding:8px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font:600 12px Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{font:600 12.5px Helvetica,Arial,sans-serif;color:var(--mut);text-decoration:none;padding:4px 8px;border-radius:5px}
+.links a:hover,.links a.on{color:var(--ink);background:var(--surf)}
+button.b{font:600 12.5px Helvetica,Arial,sans-serif;padding:6px 12px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+button.b:hover{border-color:var(--acc)}
+main{max-width:1020px;margin:0 auto;padding:40px 22px 80px}
+.kick{font:600 12px Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+h1{font:800 clamp(1.9rem,1.3rem+2.4vw,3rem)/1.1 Helvetica,Arial,sans-serif;letter-spacing:-.02em;margin:.3em 0 .4em;max-width:26ch}
+h2{font:800 clamp(1.4rem,1.1rem+1vw,1.9rem)/1.2 Helvetica,Arial,sans-serif;margin:0 0 18px;padding-top:16px;border-top:2px solid var(--strong)}
+h3{font:700 1.2rem/1.3 Helvetica,Arial,sans-serif;margin:28px 0 10px}
+h4{font:700 1rem Helvetica,Arial,sans-serif;color:var(--blue);margin:20px 0 6px}
+section{margin-bottom:56px;scroll-margin-top:70px}
+p{margin:0 0 14px;max-width:74ch} ul,ol{max-width:74ch;padding-left:24px}li{margin-bottom:7px}
+.deck{font-style:italic;color:var(--mut);max-width:70ch;font-size:1.15rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;font:12px Menlo,Consolas,monospace}
+.pills span{padding:5px 10px;border:1px solid var(--bd);border-radius:4px;background:var(--surf);color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--acc);border-radius:8px;padding:16px 22px;margin:18px 0}
+.box.pr{border-left-color:var(--blue)} .box.df{border-left-color:var(--mut)} .box.cj{border-left-color:var(--warn)} .box.rk{border-left-color:var(--green)}
+.tag{display:block;font:600 11.5px Menlo,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.pr .tag{color:var(--blue)} .cj .tag{color:var(--warn)} .rk .tag{color:var(--green)} .df .tag{color:var(--mut)}
+.proof{border-left:2px solid var(--bd);padding-left:14px;margin:8px 0;color:var(--ink)}
+.proof>.tag{color:var(--mut)}
+.f{background:var(--surf);border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin:12px 0;overflow-x:auto;text-align:center;font:1.02rem/1.9 'Cambria Math','STIX Two Math',Georgia,serif;white-space:nowrap}
+i.v{font-style:italic}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:8px;background:var(--card);margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:620px;font:14.5px/1.45 Helvetica,Arial,sans-serif}
+th{text-align:left;padding:10px 12px;background:var(--surf);border-bottom:2px solid var(--strong);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+.st{font:12px Menlo,Consolas,monospace;padding:1px 7px;border:1px solid;border-radius:3px;white-space:nowrap}
+.st.p{color:var(--green)}.st.s{color:var(--blue)}.st.c{color:var(--warn)}.st.h{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:16px}
+.card h4{margin:0 0 6px;color:var(--ink)} .card p{font-size:.94rem;margin:0 0 7px;line-height:1.5}
+.ct{font:600 11px Menlo,Consolas,monospace;text-transform:uppercase;display:inline-block;padding:2px 8px;border-radius:4px;background:var(--surf);color:var(--acc);margin-bottom:8px}
+.bridge{background:var(--surf);border:1px solid var(--bd);border-radius:8px;padding:12px 18px;margin-top:22px;font-size:.96rem}
+.bridge b{font:700 11.5px Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--green);display:block;margin-bottom:3px}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.sb{fill:var(--card);stroke:var(--strong);stroke-width:1.4}.sa{fill:var(--surf);stroke:var(--acc);stroke-width:1.8}.sc{fill:var(--surf);stroke:var(--blue);stroke-width:1.8}.sg{fill:var(--surf);stroke:var(--green);stroke-width:1.8}
+.st1{fill:var(--ink);font:700 13px Helvetica,Arial,sans-serif}.st2{fill:var(--mut);font:10.5px Menlo,Consolas,monospace}.st3{fill:var(--acc);font:600 10.5px Menlo,Consolas,monospace}
+.ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+.calc label{font:600 12px Menlo,Consolas,monospace;display:block;margin-bottom:3px;color:var(--mut)}
+.calc input{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:14px Menlo,Consolas,monospace}
+.out{font:14px/1.7 Menlo,Consolas,monospace;background:var(--surf);border:1px solid var(--bd);border-radius:8px;padding:12px 16px}
+ul.cl{list-style:none;padding:0}
+.ci{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--bd);border-radius:8px;background:var(--card);margin-bottom:10px}
+.ci.done{border-color:var(--green)} .ci input{width:20px;height:20px;margin-top:4px;accent-color:var(--green)}
+.ci .t{font:700 1rem Helvetica,Arial,sans-serif;cursor:pointer}.ci .d{font-size:.95rem;color:var(--mut)}
+footer{border-top:1px solid var(--bd);margin-top:50px;padding-top:18px;font:12px Menlo,Consolas,monospace;color:var(--mut)}
+@media print{.top,#pb{display:none}body{background:#fff;color:#111;font-size:12pt}.box,.card,.tw{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="pb"></div>
+<nav class="top"><div class="in">
+<div class="brand">PST · QURIQ · ред. 8</div>
+<div class="links">
+<a href="#s0">0 Статусы</a><a href="#s1">1 Ядро</a><a href="#s2">2 Категории</a><a href="#s3">3 Режимы</a><a href="#s4">4 DEC и двери</a><a href="#s5">5 Практика</a><a href="#s6">6 Идентификация</a><a href="#s7">7 Словарь</a><a href="#s8">8 Правки</a>
+</div>
+<div><button class="b" id="th" type="button">Тёмная тема</button> <button class="b" type="button" onclick="window.print()">Печать / PDF</button></div>
+</div></nav>
+<main>
+<header>
+<span class="kick">Спартак Чебану · QURIQ · 26 декабря 2026 · исправленная редакция 8</span>
+<h1>PST: типизированная декомпозиция ориентированных процессов переноса</h1>
+<p class="deck">Локальный консервативный пассивный перенос на примарно-дуальном комплексе раскладывается на типизированные носители x → ∇F → F → F′ → y (алиас Q1 → U → R → I → Q2). Руководство объединяет строгое ядро, прикладную дефектоскопию QURIQ и явный реестр того, что доказано, что стандартно и что остаётся гипотезой.</p>
+<div class="pills"><span><b>5</b> носителей</span><span><b>4</b> оператора</span><span><b>2</b> режима: M₁ = 0 / M₁ ≻ 0</span><span><b>А–Г</b> квадранты как условия</span><span>автономный файл, без загрузок из сети</span></div>
+</header>
+
+<section id="s0">
+<h2>0. Реестр статусов</h2>
+<p>Каждое утверждение документа имеет один из четырёх статусов. Прикладные разделы 5–7 опираются на ядро, но сами по себе остаются методикой и гипотезами.</p>
+<div class="tw"><table>
+<thead><tr><th>Утверждение</th><th>Статус</th><th>Основание</th></tr></thead>
+<tbody>
+<tr><td>Цепочка типизированных операторов, L = BCBᵀ, сетевые уравнения</td><td><span class="st s">стандарт</span></td><td>Диаграммы Тонти, DEC, лапласиан графа</td></tr>
+<tr><td>Лемма 1, Теорема 3 (корректность, диссипация, сходимость)</td><td><span class="st p">доказано</span></td><td>Выпуклая двойственность, монотонный поток, LaSalle</td></tr>
+<tr><td>Предложение 2 (вынужденная типизация)</td><td><span class="st p">доказано</span></td><td>В заданных классах операторов</td></tr>
+<tr><td>Предложение 4 (неидентифицируемость), Предложение 5 (точные и свободные носители)</td><td><span class="st p">доказано</span></td><td>Явный счёт, определение образа, d∘d = 0</td></tr>
+<tr><td>Теорема 6 (расширенный пучок, Q<sub>k</sub> = ω<sub>k</sub>/2γ), Лемма 8</td><td><span class="st p">доказано</span></td><td>Линейная порт-гамильтонова алгебра</td></tr>
+<tr><td>Квадранты А–Г как условия на спектр и пассивность (разд. 3.4)</td><td><span class="st p">доказано</span></td><td>Определения через Теорему 6; метафоры — подписи</td></tr>
+<tr><td>Сопряжение o ⊣ z, комонадный квадрат</td><td><span class="st c">гипотеза C1</span></td><td>Обязательства перечислены в разд. 2</td></tr>
+<tr><td>Дуальный перескок катализатора, 4 типа задач, ТРИЗ-отображение, ловушка ММЧ</td><td><span class="st c">методика</span></td><td>Эвристики; проверяются протоколом разд. 6</td></tr>
+<tr><td>Тот же закон за пределами физики (когнитивные, организационные, продуктовые процессы)</td><td><span class="st h">гипотеза</span></td><td>Нужна проверка аксиом (L), (M), (C), (E) и идентификация Φ, M₀, M₁ в каждом домене</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s1">
+<h2>1. Ядро: аксиомы, факторизация генератора, корректность</h2>
+<h3>1.1. Обозначения</h3>
+<p>Граф G = (V, E) конечный, связный, ориентированный; матрица инцидентности B с B<sub>v,e</sub> = +1 у головы ребра, −1 у хвоста. Тогда d₀ = Bᵀ (разность x<sub>v</sub> − x<sub>u</sub>), d̃ = B (чистый приток), ker Bᵀ = span{1}, 1ᵀB = 0. Конститутивный закон обозначается Φ (линейный случай — проводимость C ≻ 0); сопротивление канала Γ = C⁻¹ (скалярно r); ёмкость M₀ ≻ 0; инерция ребра M₁ ⪰ 0. Буква R остаётся только алиасом носителя F. Q — только добротность модовая Q<sub>k</sub>; заряды называются Q1 и Q2 вместе с индексом; P — только категория проекций.</p>
+<div class="box df"><span class="tag">Аксиомы</span>
+<p><b>(L) Локальность.</b> Драйвер U на ребре (u,v) — линейная функция от (x<sub>u</sub>, x<sub>v</sub>), равная нулю на константах: a<sub>e</sub>(x<sub>v</sub> − x<sub>u</sub>). Вес a<sub>e</sub> — материальные данные, он уходит в Φ; остаётся U = Bᵀx.</p>
+<p><b>(M) Материал.</b> F = −Φ(U), Φ непрерывно, строго монотонно, Φ(0) = 0. Отсюда строгая пассивность ⟨U, Φ(U)⟩ > 0 при U ≠ 0. Вариационная реализация: Ψ ∈ C¹ строго выпукла, суперлинейна, имеет глобальный минимум в нуле, то есть <b>∇Ψ(0) = 0</b> (значение Ψ(0) — лишь нормировка), и Φ(U) = −∇Ψ*(−U).</p>
+<p><b>(C) Баланс.</b> ż = BF. <b>(E) Ёмкость.</b> z = M₀x. Это разные законы: (C) — сохранение, (E) — связь интенсивного и экстенсивного. Вместе: M₀ẋ = BF.</p>
+<p><b>Активный процесс:</b> x(0) ∉ ker Bᵀ.</p></div>
+<div class="box pr"><span class="tag">Лемма 1 · вариационный поток</span>
+<p>При условиях (M) для любого U величина F = argmin<sub>j</sub>{Ψ(j) + ⟨U, j⟩} существует, единственна и задаётся равенствами</p>
+<div class="f">∇Ψ(F) = −U &nbsp;⇔&nbsp; F = ∇Ψ*(−U) = −Φ(U)</div>
+<p>Знак важен: запись ∇Ψ(−F) = −U или F = −∇Ψ*(U) верна лишь для чётной Ψ. Отображение Φ непрерывно, строго монотонно, Φ(0) = 0.</p>
+<div class="proof"><span class="tag">Доказательство</span>
+<p>g<sub>U</sub>(j) = Ψ(j) + ⟨U, j⟩ строго выпукла и коэрцитивна (суперлинейность), поэтому минимизатор существует, единственен и характеризуется ∇Ψ(F) = −U. Ψ* конечна, C¹ и строго выпукла, ∇Ψ* = (∇Ψ)⁻¹. Монотонность: ⟨U₁−U₂, Φ(U₁)−Φ(U₂)⟩ = ⟨(−U₁)−(−U₂), ∇Ψ*(−U₁)−∇Ψ*(−U₂)⟩ > 0 при U₁ ≠ U₂. Φ(0) = −∇Ψ*(0) есть минус точка минимума Ψ; она равна нулю ровно тогда, когда минимум в начале, то есть ∇Ψ(0) = 0. Контрпример к условию «Ψ(0) = 0»: Ψ(j) = j² + j. ∎</p></div></div>
+
+<h3>1.2. Факторизация генератора</h3>
+<div class="box"><span class="tag">Теорема 1 · типизированная факторизация</span>
+<p>При (L), (M), (C), (E) состояние подчиняется уравнению</p>
+<div class="f">ẋ = V(x) := −M₀⁻¹ B Φ(Bᵀx), &nbsp; y(T) = x(0) + ∫₀ᵀ V(x(t)) dt</div>
+<p>Генератор V есть композиция четырёх типизированных операторов</p>
+<div class="f">C⁰(K) —d₀=Bᵀ→ C¹(K) —(−Φ)→ C̃ⁿ⁻¹(K★) —d̃ₙ₋₁=B→ C̃ⁿ(K★) —M₀⁻¹→ C⁰(K)</div>
+<p>на носителях x → U=∇F → F → F′ → ẋ. Пятичленный переход x → ∇F → F → F′ → y получается заменой последней стрелки на замыкающее аффинное отображение F′(·) ↦ x(0) + ∫₀ᵀ M₀⁻¹F′(t)dt.</p></div>
+<div class="box rk"><span class="tag">Замечание 1.1 · что факторизуется</span>
+<p>Первый носитель под интегралом — траектория x(·), которая сама задана замыканием x(t) = x(0) + ∫₀ᵗ M₀⁻¹F′. Поэтому цепочка раскладывает <i>генератор</i> и описывает замкнутую петлю; поток x(0) ↦ y(T) не равен композиции четырёх операторов. В линейном случае Φ = C: V(x) = −M₀⁻¹Lx, L = BCBᵀ, y(T) = exp(−T M₀⁻¹L)x(0). Оператор M₀⁻¹∫ сам даёт лишь приращение y − x(0); x(0) входит как данные замыкания.</p></div>
+<div class="box pr"><span class="tag">Предложение 2 · вынужденная типизация (ролевая неприводимость)</span>
+<p>Пусть V = A₄∘A₃∘A₂∘A₁ проходит через узловое, рёберное, дуально-рёберное, дуально-узловое пространства, причём A₁ и A₃ линейны, локальны и не несут метрических или материальных данных, A₁ гасит константы, A₃ сохраняет суммарное содержимое (1ᵀA₃F = 0 для всех F). Тогда A₁ = Bᵀ и A₃ = B с точностью до рёберных весов, которые материальны и уходят в A₂ = −Φ; A₄ = M₀⁻¹. Следовательно, ни один промежуточный носитель нельзя убрать, не слив операторы разных классов данных (топологического, материального, ёмкостного).</p>
+<div class="proof"><span class="tag">Доказательство</span>
+<p>Локальный линейный A₁: (A₁x)<sub>e</sub> = α<sub>e</sub>x<sub>u</sub> + β<sub>e</sub>x<sub>v</sub>; на константах нуль ⇒ α<sub>e</sub> = −β<sub>e</sub>, A₁ = diag(β)Bᵀ. Локальный линейный A₃: (A₃F)<sub>w</sub> = Σ<sub>e∋w</sub> a<sub>we</sub>F<sub>e</sub>; условие 1ᵀA₃F = Σ<sub>e</sub> F<sub>e</sub>(a<sub>ue</sub> + a<sub>ve</sub>) = 0 для всех F даёт a<sub>ue</sub> = −a<sub>ve</sub> =: b<sub>e</sub>, A₃ = B·diag(b). Диагональные веса переносятся в A₂. Удаление носителя заменяет два соседних фактора одним композитом вроде Φ∘Bᵀ, который зависит от материала и уже не топологичен. ∎</p></div></div>
+<div class="box rk"><span class="tag">Замечание 2.1 · границы «минимальности»</span>
+<p>Минимальность относительна к этой типизации. Это не единственность факторизации внешней карты x(0) ↦ y(T) и не утверждение, что нет более тонкой факторизации. Слова «шестой носитель не нужен» означают лишь, что внутри указанных классов никакой дополнительный оператор не вынужден.</p></div>
+
+<h3>1.3. Корректность и диссипация</h3>
+<div class="box"><span class="tag">Теорема 3 · поток, сжатие, диссипация</span>
+<p>Для любого x₀ уравнение ẋ = V(x) имеет единственное глобальное решение; два решения удовлетворяют ‖x₁(t) − x₂(t)‖<sub>M₀</sub> ≤ ‖x₁(0) − x₂(0)‖<sub>M₀</sub>. Энергия E = ½xᵀM₀x убывает по закону</p>
+<div class="f">dE/dt = ⟨U, F⟩ = −⟨U, Φ(U)⟩ = −⟨∇Ψ(F), F⟩ &lt; 0 &nbsp;(U ≠ 0)</div>
+<p>Суммарное содержимое 1ᵀM₀x сохраняется, и x(t) → x̄·1, где x̄ = 1ᵀM₀x₀ / 1ᵀM₀1.</p>
+<div class="proof"><span class="tag">Доказательство</span>
+<p><i>Существование:</i> V непрерывно, теорема Пеано даёт локальное решение, монотонность E ограничивает траекторию, решение глобально. <i>Единственность и сжатие:</i> при Δ = x₁ − x₂ имеем ½ d/dt‖Δ‖² = −⟨BᵀΔ, Φ(Bᵀx₁) − Φ(Bᵀx₂)⟩ ≤ 0. <i>Диссипация:</i> Ė = xᵀM₀ẋ = xᵀBF = ⟨Bᵀx, F⟩ = ⟨U, F⟩; знак даёт пассивность; с Леммой 1 получаем −⟨∇Ψ(F), F⟩. <i>Сохранение:</i> 1ᵀM₀ẋ = 1ᵀBF = 0. <i>Сходимость:</i> орбита ограничена, E строго убывает вне U = 0, то есть вне ker Bᵀ = span{1}; по принципу LaSalle ω-предельное множество лежит в span{1}, константу фиксирует сохранение. ∎</p></div></div>
+<p>E убывает до энергии среднего состояния, а не до нуля; строгое убывание — вне ядра.</p>
+
+<h3>1.4. Неидентифицируемость внутреннего фактора</h3>
+<div class="box pr"><span class="tag">Предложение 4 · параллельные каналы</span>
+<p>Узлы 1, 2 соединены двумя рёбрами, B = [b b], b = (1, −1)ᵀ, M₀ = I, Φ = diag(c₁, c₂). Сборки (c₁, c₂) и (d₁, d₂) с c₁ + c₂ = d₁ + d₂ = C<sub>eq</sub> дают одну и ту же L = C<sub>eq</sub>bbᵀ и одну внешнюю карту. После отрезания ребра 1 разность потенциалов g = p₁ − p₂ убывает как e<sup>−2c₂T</sup> против e<sup>−2d₂T</sup>.</p>
+<p><b>Числа.</b> (0,8; 0,2) против (0,3; 0,7), g(0) = 1, T = 1: до разреза g = e⁻² ≈ 0,135 в обеих; после разреза e⁻⁰·⁴ ≈ 0,670 против e⁻¹·⁴ ≈ 0,247.</p></div>
+<p>Это утверждение об идентифицируемости: внешняя карта не восстанавливает внутреннюю проводимость, а промежуточный носитель F несёт информацию, которую x ↦ y стирает. Минимальность и категорную неколлапсируемость оно не доказывает.</p>
+
+<h3>1.5. Свободные и точные носители</h3>
+<div class="box pr"><span class="tag">Предложение 5 · альтернация O–P–O–P–O</span>
+<p>Нечётные носители x, F, y — произвольные коцепи; чётные точны: U = d₀x ∈ im d₀ и F′ = d̃ₙ₋₁F ∈ im d̃ₙ₋₁. Поэтому d₁U = 0 (нет циркуляции напряжения по 2-клеткам; на графе пусто) и d̃ₙF′ = 0. U слеп к ker d₀ (калибровочные константы), F′ слеп к ker d̃ₙ₋₁ (соленоидальные потоки). Доказательство: определение образа и d∘d = 0.</p></div>
+<p>Материальный мост −Φ — единственный шаг, не являющийся кограницей, поэтому он переводит из примарного комплекса в дуальный. Одна нильпотентность этот переход не принуждает: его задают аксиомы (L), (C) и метрика.</p>
+<div class="bridge"><b>Мост к разделу 2</b>Строгая альтернация типов (свободные — точные) даёт честный остаток идеи об O–P-цепочке. Следующий раздел отделяет от неё категориальную гипотезу.</div>
+</section>
+
+<section id="s2">
+<h2>2. Категориальный слой (гипотеза) и правило дуального перескока</h2>
+<p>Если o ⊣ z (o: P → O, z: O → P), то G = o∘z — <b>комонада</b> на O с коединицей ε: oz ⇒ Id и коумножением δ = oηz: G ⇒ G²; T = z∘o — <b>монада</b> на P с единицей η и умножением μ = zεo: T² ⇒ T. Естественного морфизма Q1 → GQ1 нет. Последовательность Q1, U, R, I, Q2 — это орбита на уровне объектов (zQ1 = U, oU = R, zR = I, oI = Q2), а не цепочка морфизмов. Привязка ε к z-рёбрам, η к o-рёбрам и полярность on/off — договорённость обозначений.</p>
+<svg viewBox="0 0 880 130" width="880" height="130" role="img" aria-label="Цепочка носителей и операторов">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g color="#888">
+<rect x="10" y="34" width="116" height="58" rx="7" class="sb"/><text x="68" y="59" text-anchor="middle" class="st1">x (Q1)</text><text x="68" y="78" text-anchor="middle" class="st2">C⁰(K) · свободный</text>
+<rect x="196" y="34" width="116" height="58" rx="7" class="sc"/><text x="254" y="59" text-anchor="middle" class="st1">U = ∇F</text><text x="254" y="78" text-anchor="middle" class="st2">C¹(K) · точный</text>
+<rect x="382" y="34" width="116" height="58" rx="7" class="sa"/><text x="440" y="59" text-anchor="middle" class="st1">F (R)</text><text x="440" y="78" text-anchor="middle" class="st2">C̃ⁿ⁻¹ · свободный</text>
+<rect x="568" y="34" width="116" height="58" rx="7" class="sc"/><text x="626" y="59" text-anchor="middle" class="st1">F′ (I)</text><text x="626" y="78" text-anchor="middle" class="st2">C̃ⁿ · точный</text>
+<rect x="754" y="34" width="116" height="58" rx="7" class="sg"/><text x="812" y="59" text-anchor="middle" class="st1">y (Q2)</text><text x="812" y="78" text-anchor="middle" class="st2">C⁰(K) · свободный</text>
+<line x1="126" y1="63" x2="194" y2="63" class="ln" marker-end="url(#m)"/><text x="160" y="26" text-anchor="middle" class="st3">Bᵀ</text>
+<line x1="312" y1="63" x2="380" y2="63" class="ln" marker-end="url(#m)"/><text x="346" y="26" text-anchor="middle" class="st3">−Φ</text>
+<line x1="498" y1="63" x2="566" y2="63" class="ln" marker-end="url(#m)"/><text x="532" y="26" text-anchor="middle" class="st3">B</text>
+<line x1="684" y1="63" x2="752" y2="63" class="ln" marker-end="url(#m)"/><text x="718" y="26" text-anchor="middle" class="st3">x(0) + M₀⁻¹∫dt</text>
+<text x="160" y="112" text-anchor="middle" class="st2">ε_off</text><text x="346" y="112" text-anchor="middle" class="st2">η_on</text><text x="532" y="112" text-anchor="middle" class="st2">ε_on</text><text x="718" y="112" text-anchor="middle" class="st2">η_off</text>
+</g></svg>
+<div class="box cj"><span class="tag">Гипотеза C1</span>
+<p>Существуют категории O, P (объекты — коцепные пространства с метриками, морфизмы — метрически согласованные линейные или монотонные отображения) и функторы o ⊣ z, определённые единообразно на всех объектах, для которых орбита выше воспроизводит цепочку PST.</p>
+<p><b>Открытые обязательства.</b> (1) Задать z и o одной формулой на каждом носителе (сейчас o на U — это −Φ, а на I — M₀⁻¹∫). (2) Проверить биекцию Hom<sub>O</sub>(op, X) ≅ Hom<sub>P</sub>(p, zX) и треугольные тождества; при нынешнем назначении они не выполняются, так как η<sub>U</sub>: U → zoU = I потребовал бы морфизма от напряжения к скорости. (3) Явно вычислить необратимость δ или μ; тест двух каналов этого не даёт. (4) Включить замыкающий datum x(0), так как y ≠ M₀⁻¹∫F′.</p></div>
+<h3>2.1. Правило дуального перескока (методика)</h3>
+<p>Рабочее правило: катализатор для ребра упаковывается в тип, дуальный типу codomain ребра. Это эвристика для постановки задачи, а не следствие сопряжения.</p>
+<div class="grid">
+<div class="card"><span class="ct">Q1 → U (P) ↦ O-тип</span><h4>Инструмент · «бритва»</h4><p>Фильтр, шаблон отсечения, гасящий ker d₀ (фоновые константы).</p></div>
+<div class="card"><span class="ct">U → R (O) ↦ P-тип</span><h4>Протокол · «чертёж»</h4><p>Декларативный закон отклика, который задаёт поток по напряжению поверх существующих связей.</p></div>
+<div class="card"><span class="ct">R → I (P) ↦ O-тип</span><h4>Контейнер · «тренажёр»</h4><p>Закрытый модуль проверки сохранения и пропускной способности на фиксированной структуре.</p></div>
+<div class="card"><span class="ct">I → Q2 (O) ↦ P-тип</span><h4>Интерфейс · «пиропатрон»</h4><p>Открытое граничное условие, которое запускает следующий цикл Q2 → Q1′.</p></div>
+</div>
+<div class="bridge"><b>Мост к разделу 3</b>Типы фиксируют, где ставить инструмент. Физика режима зависит от инерции канала M₁ и демпфирования.</div>
+</section>
+
+<section id="s3">
+<h2>3. Режимы переноса: диффузия и волны</h2>
+<p>При M₁ ≻ 0 поток получает собственную динамику, и аксиома (M) как алгебраический закон уже не выполняется: состояние (x, f), f = −F. Цепочка <b>расширяется</b> (x и F сливаются в один вектор состояния в ℋ = ℋ₀ ⊕ ℋ₁), а диффузия есть сингулярный предел M₁ → 0.</p>
+<div class="box"><span class="tag">Теорема 6 · пучок Дирака–Ходжа</span>
+<p>Пусть ℳ = diag(M₀, M₁), J = [[0, −B],[Bᵀ, 0]] (кососопряжён), R<sub>d</sub> = diag(0, Γ):</p>
+<div class="f">ℳ (ẋ, ḟ)ᵀ = (J − R<sub>d</sub>)(x, f)ᵀ, &nbsp; H = ½xᵀM₀x + ½fᵀM₁f, &nbsp; Ḣ = −fᵀΓf ≤ 0</div>
+<p>(i) <b>Предел M₁ → 0.</b> Быстрая переменная релаксирует на Γf = Bᵀx, откуда M₀ẋ = −BCBᵀx = −Lx и y(T) = exp(−T M₀⁻¹L)x(0) (редукция Тихонова; ненулевые собственные значения вещественны и отрицательны).</p>
+<p>(ii) <b>Волны.</b> При M₁ = ℓI, Γ = rI, γ = r/2ℓ и L<sub>wave</sub> = BM₁⁻¹Bᵀ: M₀ẍ + 2γM₀ẋ + L<sub>wave</sub>x = 0. На моде L<sub>wave</sub>v<sub>k</sub> = ω<sub>k</sub>²M₀v<sub>k</sub> корни</p>
+<div class="f">λ<sub>k</sub><sup>±</sup> = −γ ± √(γ² − ω<sub>k</sub>²), &nbsp; Q<sub>k</sub> = ω<sub>k</sub> / (2γ)</div>
+<p>Q<sub>k</sub> &lt; ½ — передемпфирование (вещественные корни; медленный корень ≈ −ω<sub>k</sub>²/2γ, то есть диффузионная скорость); Q<sub>k</sub> = ½ — критическая точка (ω<sub>k</sub> = γ); Q<sub>k</sub> &gt; ½ — пара −γ ± i√(ω<sub>k</sub>² − γ²). При r → 0 группа exp(tℳ⁻¹J) унитарна в ℳ-скалярном произведении.</p>
+<div class="proof"><span class="tag">Доказательство</span>
+<p>J* = −J, поэтому Ḣ = −⟨x, Bf⟩ + ⟨f, Bᵀx⟩ − ⟨f, Γf⟩, первые два слагаемых сокращаются. Дифференцируя M₀ẋ = −Bf и подставляя M₁ḟ = Bᵀx − Γf, получаем M₀ẍ = −L<sub>wave</sub>x − (r/ℓ)M₀ẋ. На моде λ² + 2γλ + ω<sub>k</sub>² = 0. ∎</p></div></div>
+<div class="box rk"><span class="tag">Замечание 6.1 · режимы по модам</span>
+<p>γ общее, ω<sub>k</sub> разные, поэтому одна сеть может иметь низкие передемпфированные и высокие колебательные моды одновременно. «Q = 0,5» — порог каждой моды, а не переключатель всей системы. Масштаб внешней силы собственные значения не сдвигает.</p></div>
+<div class="box rk"><span class="tag">Замечание 6.2 · резонанс</span>
+<p>Для моды q̈ + 2γq̇ + ω<sub>k</sub>²q = u₀cos Ωt амплитуда равна u₀ / √((ω<sub>k</sub>² − Ω²)² + 4γ²Ω²). При Ω = ω<sub>k</sub> смещение u₀/(2γω<sub>k</sub>) = Q<sub>k</sub>u₀/ω<sub>k</sub>², скорость (потокоподобная) u₀/2γ = Q<sub>k</sub>u₀/ω<sub>k</sub>. Реактивный импеданс исчезает, а полный падает до минимума 2γ, не до нуля. Полуширина по мощности ΔΩ ≈ 2γ = ω<sub>k</sub>/Q<sub>k</sub> при Q<sub>k</sub> ≫ 1.</p></div>
+
+<h3>3.1. Калькулятор моды</h3>
+<div class="calc">
+<div><label>ℓ (инерция M₁)</label><input id="cl" type="number" value="1" step="0.1" min="0.001"></div>
+<div><label>r (сопротивление)</label><input id="cr" type="number" value="0.4" step="0.1" min="0"></div>
+<div><label>ω<sub>k</sub>, рад/с</label><input id="cw" type="number" value="1" step="0.1" min="0"></div>
+<div><label>u₀ (амплитуда силы)</label><input id="cu" type="number" value="1" step="0.1"></div>
+</div>
+<div class="out" id="cout"></div>
+
+<h3>3.2. Числовой пример: цепь из трёх узлов</h3>
+<p>Путь P₃ (1—2—3), M₀ = I, BBᵀ = [[1,−1,0],[−1,2,−1],[0,−1,1]] со спектром 0, 1, 3. При ℓ = 1 моды ω = 1 и ω = √3 ≈ 1,732. Нулевая мода — сохраняемое среднее.</p>
+<div class="tw"><table>
+<thead><tr><th>Случай</th><th>γ</th><th>ω</th><th>Q<sub>k</sub></th><th>Корни λ</th><th>Режим моды</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">r = 0,4 (малое трение)</td><td rowspan="2">0,2</td><td>1</td><td>2,50</td><td>−0,20 ± 0,980 i</td><td>колебательная</td></tr>
+<tr><td>1,732</td><td>4,33</td><td>−0,20 ± 1,720 i</td><td>колебательная</td></tr>
+<tr><td rowspan="2">r = 4 (сильное трение)</td><td rowspan="2">2</td><td>1</td><td>0,25</td><td>−0,268; −3,732</td><td>передемпфирована</td></tr>
+<tr><td>1,732</td><td>0,433</td><td>−1,000; −3,000</td><td>передемпфирована</td></tr>
+</tbody></table></div>
+<p>Диффузионный предел при r = 4 (C = 1/r = 0,25): скорости −Cμ = −0,25 и −0,75. Медленные корни расчёта −0,268 и −1,0 их приближают; расхождение растёт ближе к критической точке.</p>
+
+<h3>3.3. Информационные метрики (определения)</h3>
+<p>Q*<sub>Q2</sub> = f<sub>U</sub>/Δf<sub>y</sub> (входная полоса к разбросу выхода); I(U; I) = H(U) − H(U|I); D<sub>KL</sub>(P‖Q) = ∫P log(P/Q); S(x) = −log₂P(x). В детерминированной линейной модели I = −Lx и U = Bᵀx однозначно определяют друг друга на im Bᵀ, поэтому H(U|I) = 0 выполнено тривиально в дискретном случае, а дифференциальная энтропия для детерминированной связи не определена. Метрики информативны при шуме и измерительных моделях. Их естественный дом — информационная геометрия градиентных потоков на гиперграфах [4].</p>
+
+<h3>3.4. Квадранты А–Г как вычислимые условия</h3>
+<p>Квадрант задаётся тремя проверяемыми величинами: знаком ⟨U, Φ(U)⟩ (пассивность), инерцией M₁ и спектром рабочих мод (Q<sub>k</sub> относительно ½). Метафоры — подписи, см. словарь в разделе 7.</p>
+<div class="tw"><table>
+<thead><tr><th>Квадрант</th><th>Условие</th><th>Что наблюдается</th></tr></thead>
+<tbody>
+<tr><td><b>А</b> · резонансный проход</td><td>⟨U,Φ(U)⟩ &gt; 0 (Γ ≻ 0), M₁ ≻ 0, рабочие моды с Q<sub>k</sub> &gt; ½ возбуждены начальным состоянием</td><td>Комплексные пары, узкая полоса, затухание медленное (скорость γ)</td></tr>
+<tr><td><b>Б</b> · диффузия</td><td>⟨U,Φ(U)⟩ &gt; 0, M₁ = 0 или Q<sub>k</sub> &lt; ½ на всех рабочих модах</td><td>Вещественный отрицательный спектр, широкополосное затухание, поток держится только внешней силой</td></tr>
+<tr><td><b>В</b> · вымывание</td><td>Φ ≈ 0 или U ≈ 0 (x(0) ≈ константа), перенос нулевой</td><td>Ḣ ≈ 0, y(T) ≈ x(0)</td></tr>
+<tr><td><b>Г</b> · паразитная обратная связь</td><td>Нарушена пассивность: ⟨U,Φ(U)⟩ ≤ 0 или R<sub>d</sub> без положительной определённости</td><td>Ḣ &gt; 0 возможно; полюса в правой полуплоскости</td></tr>
+</tbody></table></div>
+<div class="box rk"><span class="tag">Предложение 7 · Б → А</span>
+<p>В системе M₀ẋ = −Lx + A u(t) спектр −M₀⁻¹L не зависит от A, поэтому рост амплитуды внешней силы квадрант Б не покидает. Вход в А требует структурного изменения (M₁ ≻ 0, γ ≪ ω<sub>k</sub> на рабочих модах) и повторного задания x(0) ∈ C⁰(K), возбуждающего нужную моду («сброс в Q1»). Внешняя сила A не есть демпфирование и γ не меняет: γ = r/2ℓ.</p></div>
+<p>Путь реабилитации Г → В → Б → (сброс x(0), смена M₁) → А: отрезать непассивную обратную связь (Г → В), восстановить строго пассивный закон (В → Б), затем изменить структуру и переинициализировать состояние (Б → А).</p>
+</section>
+
+<section id="s4">
+<h2>4. DEC, диаграммы Тонти и двери в смежные теории</h2>
+<p>Основа в стандартной литературе: диаграммы Тонти классифицируют физические теории через топологические и конститутивные законы на паре дуальных коцепных комплексов; конститутивные уравнения связывают переменную на клетке с переменной на дуальной клетке [2][3]. Дискретная звезда Ходжа — изоморфизм примарных и дуальных коцепей. На графе (n = 1) оператор −J² = BBᵀ ⊕ BᵀB даёт Δ₀ ⊕ Δ₁; на комплексе с 2-клетками в Δ₁ добавляется d₁ᵀd₁, поэтому равенство с лапласианом Ходжа верно только для графов. С метриками δ₀ = d₀* = M₀⁻¹BC и Δ₀ = M₀⁻¹L.</p>
+<h3>4.1. Двери, которые открывает R-сборка</h3>
+<ul>
+<li><b>Порт-гамильтоновы системы на графах.</b> Матрица инцидентности порождает структуру Дирака, связывающую потоки и усилия на рёбрах и вершинах; энергосохраняющие и диссипативные связи задаются отдельно [1]. Раздел 3 — линейный случай этой конструкции. Композиция структур Дирака порт-гамильтонова: это строгая форма «фрактальности» (шаг 4 алгоритма: раскрытие ребра в подкомплекс) [1].</li>
+<li><b>Обобщённые градиентные потоки и Онзагер.</b> Ψ и Ψ* — диссипативный потенциал и его лежандров двойник; зависимость сила–поток включает соотношения Онзагера. Обратимая марковская цепь есть градиентный поток относительной энтропии с выбором квадратичного или cosh-потенциала диссипации [4][5]. Отсюда проверяемая дверь: нелинейный Φ в аксиоме (M).</li>
+<li><b>Реакционные сети и большие уклонения.</b> Связь градиентных потоков с принципом больших уклонений для марковских цепей и диффузии показывает, что Ψ может читаться как функция скорости [5].</li>
+<li><b>Информационная геометрия на гиперграфах.</b> Домашний ландшафт для метрик Шеннона и KL раздела 3.3 [4].</li>
+</ul>
+<h3>4.2. Две оговорки, от которых зависят все двери</h3>
+<ul>
+<li>Каждая дверь открывается только после проверки аксиом (L), (M), (C), (E) в данной области; они формулируются заново для её носителей.</li>
+<li>Для нелинейных, нестационарных и нелокальных операторов функториальность и точность остаются открытой программой.</li>
+</ul>
+<div class="bridge"><b>Мост к разделу 5</b>Строгий каркас задаёт, какие вопросы допустимо задавать системе. Раздел 5 переводит их в процедуру разбора реальной задачи.</div>
+</section>
+
+<section id="s5">
+<h2>5. Прикладная методика QURIQ</h2>
+<p>Электродинамический алиас: Q1 — заряд-вход (исходная проблема), U — напряжение (вектор тяги), R — цепь (минимальная структура R<sub>min</sub>), I — ток (рабочий поток), Q2 — новый заряд (автономный результат). Это эвристический слой поверх ядра.</p>
+<h3>5.1. Четыре типа задач с измеримыми проверками</h3>
+<div class="grid">
+<div class="card"><span class="ct">Q1 → U</span><h4>Задача разности</h4><p><b>Диагноз:</b> градиент не проявлен или смешан с константами.</p><p><b>Проверка:</b> ‖U‖ = ‖Bᵀx‖ ≫ шум; x определён по модулю ker d₀.</p></div>
+<div class="card"><span class="ct">U → R</span><h4>Задача отклика</h4><p><b>Диагноз:</b> U есть, а F = −Φ(U) нет.</p><p><b>Проверка:</b> строгая пассивность ⟨U,Φ(U)⟩ &gt; 0, Φ(0) = 0.</p></div>
+<div class="card"><span class="ct">R → I</span><h4>Задача запуска</h4><p><b>Диагноз:</b> структура есть, поток F′ = BF мал или не течёт.</p><p><b>Проверка:</b> по Лемме 8 при (M) BF = 0 влечёт U = 0, значит нулевой поток при U ≠ 0 означает нарушение (M); иначе — передемпфирование (Q<sub>k</sub> &lt; ½).</p></div>
+<div class="card"><span class="ct">I → Q2</span><h4>Задача замыкания</h4><p><b>Диагноз:</b> результат держится только внешней силой.</p><p><b>Проверка:</b> без управления Ḣ ≤ 0 и y(T) остаётся в C⁰(K); результат не обвалился после снятия контроля.</p></div>
+</div>
+<div class="box pr"><span class="tag">Лемма 8 · нет соленоидальной ловушки</span>
+<p>Если F = −Φ(Bᵀx) и BF = 0, то Bᵀx = 0. Доказательство: 0 = ⟨x, BF⟩ = ⟨Bᵀx, F⟩ = −⟨U, Φ(U)⟩, откуда U = 0 по строгой пассивности. ∎</p></div>
+<div class="box pr"><span class="tag">Предложение 9 · калибровочная инвариантность</span>
+<p>Для любого c ∈ ker d₀ верно −Φ(d₀(x + c)) = −Φ(d₀x). Конститутивный закон должен зависеть только от U ∈ im d₀, то есть от класса состояния в C⁰/ker d₀.</p></div>
+<h3>5.2. ТРИЗ-отображение и ловушка ММЧ (эвристики)</h3>
+<ul>
+<li><b>Q1 → U (ε<sub>off</sub>), срез шума:</b> приёмы №1 Дробление, №2 Вынесение, №3 Местное качество, №13 Наоборот, №22 Обратить вред в пользу, №34 Отбрасывание.</li>
+<li><b>U → R (η<sub>on</sub>), сборка структуры:</b> №4 Асимметрия, №8 Антивес, №14 Сфероидальность, №15 Динамичность.</li>
+<li><b>R → I (ε<sub>on</sub>), запуск:</b> №17 Другое измерение, №18 Механические колебания, №19 Периодическое действие, №28 Замена механической схемы.</li>
+<li><b>I → Q2 (η<sub>off</sub>), автономизация:</b> №25 Самообслуживание, №27 Дешёвая недолговечность, №33 Однородность.</li>
+</ul>
+<p>Это эмпирическая раскладка, её проверка — на сериях реальных задач (раздел 6). Метод маленьких человечков имеет смысл на входе в R → I, когда R<sub>min</sub> уже найдена: на этапе U → R он возвращает контекст, срезанный первой операцией. Правило методическое, а не теорема.</p>
+<h3>5.3. Алгоритм разбора (отметки хранятся в браузере)</h3>
+<ul class="cl" id="cl1">
+<li class="ci" data-k="1"><input type="checkbox" id="c1"><div><label class="t" for="c1">Шаг 1. Типизация</label><div class="d">Разнести все шаги процесса по пяти носителям: Q1, U, R, I, Q2.</div></div></li>
+<li class="ci" data-k="2"><input type="checkbox" id="c2"><div><label class="t" for="c2">Шаг 2. Дыры и лишние операции</label><div class="d">Пустой носитель — обрыв цепи. Операция вне четырёх операторов (например, постоянная накачка вместо пассивного закона) — маркер лишней подпорки.</div></div></li>
+<li class="ci" data-k="3"><input type="checkbox" id="c3"><div><label class="t" for="c3">Шаг 3. Вмешательство по типу ребра</label><div class="d">Применить проверку из 5.1 для сломанного ребра и соответствующий тип катализатора из 2.1.</div></div></li>
+<li class="ci" data-k="4"><input type="checkbox" id="c4"><div><label class="t" for="c4">Шаг 4. Уточнение подкомплексом</label><div class="d">Если макроребро не поддаётся, развернуть его в внутренний подкомплекс (K<sub>k</sub>, K<sub>k</sub>★) и повторить шаги 1–3 локально; формально это композиция порт-гамильтоновых подсистем [1].</div></div></li>
+</ul>
+</section>
+
+<section id="s6">
+<h2>6. Протокол идентификации для нефизических доменов</h2>
+<p>Гипотеза переноса закона за физику (раздел 0) становится проверяемой, когда для домена выполнены следующие шаги.</p>
+<ol>
+<li><b>Носители.</b> Выбрать переменные x (состояние в узлах), рёбра (связи) и U = Bᵀx (разности по связям). Проверить, что U инвариантно к общему сдвигу x.</li>
+<li><b>(L) и калибровка.</b> Убедиться, что отклик зависит только от разностей: сдвиг всех x на константу не меняет наблюдаемый поток.</li>
+<li><b>(M).</b> Измерить F как функцию U и проверить строгую монотонность и Φ(0) = 0. Нарушение пассивности — квадрант Г.</li>
+<li><b>(C) и (E).</b> Проверить баланс 1ᵀBF = 0 по узлам и оценить ёмкость M₀ из связи ż = M₀ẋ.</li>
+<li><b>Режим.</b> По отклику на импульс оценить M₁ и γ; вычислить Q<sub>k</sub> по рабочим модам и отнести систему к А, Б, В или Г по разделу 3.4.</li>
+<li><b>Предсказания (фальсификация).</b> (а) Рост амплитуды внешней силы не меняет спектр (Предложение 7). (б) Сумма проводимостей не определяет их распределение (Предложение 4): проверить разрезом канала. (в) Строгий поток при U ≠ 0 не может быть нулевым (Лемма 8). Любое нарушение на реальных данных означает, что аксиомы в этом домене не выполнены.</li>
+</ol>
+<div class="bridge"><b>Мост к разделу 7</b>Метафорический язык рабочих сессий нужно привязать к этим измеримым признакам, иначе внешний читатель не сможет им пользоваться.</div>
+</section>
+
+<section id="s7">
+<h2>7. Словарь: метафора ↔ формальный признак</h2>
+<div class="tw"><table>
+<thead><tr><th>Подпись</th><th>Формальный признак</th></tr></thead>
+<tbody>
+<tr><td>Циклоп (вход А)</td><td>Q1 = x(0) ∉ ker Bᵀ, хорошо отделён от калибровочных констант</td></tr>
+<tr><td>Слепой Циклоп (В)</td><td>x(0) ≈ константа, U ≈ 0</td></tr>
+<tr><td>Чёрный Циклоп (Г)</td><td>Q1 доминирует внешнее смещение; нарушена пассивность дальше по цепи</td></tr>
+<tr><td>Лысый кот (U, А)</td><td>Чистое U ∈ im d₀, ортогональное ker d₀</td></tr>
+<tr><td>Пушистый баран (U, Б)</td><td>U замаскировано широкополосным шумом</td></tr>
+<tr><td>Шуршащая бумажка (R<sub>min</sub>, А)</td><td>Строго пассивный Φ с малым γ на рабочих модах</td></tr>
+<tr><td>Слон (R, Б)</td><td>Φ сильно диссипативный, M₁ = 0 или Q<sub>k</sub> &lt; ½</td></tr>
+<tr><td>Паразитный замок (R, Г)</td><td>⟨U,Φ(U)⟩ ≤ 0</td></tr>
+<tr><td>Прыгающий гепард (I, А)</td><td>Фазово-согласованный поток на моде с Q<sub>k</sub> &gt; ½</td></tr>
+<tr><td>Унылый верблюд под сержантом (I, Б)</td><td>Поток держится только внешней силой A</td></tr>
+<tr><td>Белый орёл (Q2, А)</td><td>Автономная узкополосная орбита при снятом управлении</td></tr>
+<tr><td>Страус под присмотром (Q2, Б)</td><td>Результат исчезает после снятия силы A</td></tr>
+<tr><td>«Контрабанда ситуации»</td><td>Возврат неквотированных контекстных переменных в шаг U → R (нарушение калибровочной инвариантности, Предложение 9)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s8">
+<h2>8. Журнал правок относительно pst_guide_261226</h2>
+<ol>
+<li>Вариационная строка исправлена: ∇Ψ(F) = −U и F = ∇Ψ*(−U); условие Ψ(0) = 0 заменено на ∇Ψ(0) = 0.</li>
+<li>Слово «единственную» убрано; неприводимость доказана в классах операторов (Предложение 2); анти-пример ℛ = 0 не используется как доказательство.</li>
+<li>Теорема переформулирована для генератора с явным замыканием x(0); добавлены корректность, сжатие, сходимость.</li>
+<li>«d² = 0 вынуждает смену типа» заменено на альтернацию свободных и точных носителей.</li>
+<li>Формулы I_дифф и I_волн сняты как не имеющие вывода; из таблицы убрана зависимость «I ∝ Q²f²/A».</li>
+<li>Исправлены физические утверждения: A не меняет γ; поворот не «обнуляет трение»; импеданс на резонансе равен 2γ, а не нулю.</li>
+<li>Режим M₁ ≻ 0 описан как расширение состояния; Q = ½ — порог каждой моды; квадранты заданы условиями, а Курамото и Q_крит убраны.</li>
+<li>Категориальный раздел понижен до Гипотезы C1; исправлены термины монада и комонада.</li>
+<li>Добавлены реестр статусов, числовой пример, калькулятор моды, словарь метафор, протокол идентификации и раздел о стыковках с известными теориями.</li>
+<li>Обозначения разведены (Φ, Γ, Q<sub>k</sub>, категория P); формулы записаны в Unicode, внешние шрифты и CDN не нужны.</li>
+<li>«Доказывают нередуцируемость» и «резонанс гарантирует проводимость» убраны как избыточные гарантии.</li>
+</ol>
+</section>
+
+<footer>
+<p><b>Источники</b></p>
+<p>[1] A. J. van der Schaft, B. M. Maschke. Port-Hamiltonian Systems on Graphs. SIAM J. Control Optim. 51(2), 2013, 906–937. doi:10.1137/110840091; arXiv:1107.2006.<br>
+[2] E. Tonti. On the mathematical structure of a large class of physical theories; Finite Formulation of the Electromagnetic Field (материалы о диаграммах Тонти).<br>
+[3] A. N. Hirani. Discrete Exterior Calculus. PhD thesis, Caltech, 2003; arXiv:math/0508341.<br>
+[4] Информационная геометрия возмущённых градиентных потоков на гиперграфах; обзор «Generalized Gradient Flows» (обратимые марковские цепи как градиентные потоки энтропии).<br>
+[5] A. Mielke, M. A. Peletier, D. R. M. Renger. On the relation between gradient flows and the large-deviation principle, with applications to Markov chains and diffusion. Potential Analysis 41 (2014) 1293–1327.</p>
+<p>Спартак Чебану (2026). PST: методологическое руководство, редакция 8. QURIQ, 26 декабря 2026.</p>
+</footer>
+</main>
+<script>
+(function(){
+var root=document.documentElement,tb=document.getElementById('th');
+var sv=localStorage.getItem('pst8_theme');if(sv==='dark'||sv==='light')root.setAttribute('data-theme',sv);
+function ut(){tb.textContent=root.getAttribute('data-theme')==='dark'?'Светлая тема':'Тёмная тема'}ut();
+tb.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);localStorage.setItem('pst8_theme',n);ut()});
+var bar=document.getElementById('pb');
+window.addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});
+document.querySelectorAll('#cl1 .ci').forEach(function(it){var k='pst8_'+it.dataset.k,cb=it.querySelector('input');
+if(localStorage.getItem(k)==='1'){cb.checked=true;it.classList.add('done')}
+cb.addEventListener('change',function(){it.classList.toggle('done',cb.checked);localStorage.setItem(k,cb.checked?'1':'0')})});
+function f(x,n){return (Math.round(x*Math.pow(10,n))/Math.pow(10,n)).toString().replace('.',',')}
+function calc(){
+var l=parseFloat(document.getElementById('cl').value),r=parseFloat(document.getElementById('cr').value),w=parseFloat(document.getElementById('cw').value),u=parseFloat(document.getElementById('cu').value);
+var o=document.getElementById('cout');
+if(!(l>0)||!(r>=0)||!(w>=0)){o.textContent='Введите ℓ > 0, r ≥ 0, ω ≥ 0.';return}
+var g=r/(2*l),s='γ = r/2ℓ = '+f(g,4)+'\n';
+if(g===0){s+='Q → ∞ (без потерь); λ = ± i·'+f(w,4)+'\nУнитарная группа, энергия сохраняется.';o.innerHTML=s.replace(/\n/g,'<br>');return}
+var Q=w/(2*g),d=g*g-w*w;
+s+='Q = ω/(2γ) = '+f(Q,4)+'\n';
+if(d<0){s+='Режим: колебательная мода (Q > ½)\nλ = −'+f(g,4)+' ± i·'+f(Math.sqrt(-d),4)+'\n'}
+else if(d===0){s+='Режим: критическая точка (Q = ½)\nλ = −'+f(g,4)+' (двойной)\n'}
+else{s+='Режим: передемпфированная мода (Q < ½)\nλ = '+f(-g+Math.sqrt(d),4)+'; '+f(-g-Math.sqrt(d),4)+'\n'+'Диффузионная оценка медленного корня ≈ −ω²/2γ = '+f(-w*w/(2*g),4)+'\n'}
+if(w>0){s+='Резонанс Ω = ω: смещение '+f(u/(2*g*w),4)+', скорость '+f(u/(2*g),4)+'\nПолуширина по мощности ≈ 2γ = '+f(2*g,4)}
+o.innerHTML=s.replace(/\n/g,'<br>')}
+['cl','cr','cw','cu'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+var secs=[].slice.call(document.querySelectorAll('main section[id]')),nl=[].slice.call(document.querySelectorAll('.links a'));
+if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)nl.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-25% 0px -65% 0px'});secs.forEach(function(s){ob.observe(s)})}
+})();
+</script>
+</body></html>
