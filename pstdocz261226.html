@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Wind Theorem — PST Decomposition, TCF Functors, and Dirac–Hodge Space</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne palette: Prussian midnight + warm parchment & celestial brass */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+
+      /* Shared semantic & foundation tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Narrative type scale (adjusted slightly up for EB Garamond x-height) */
+      --display-size: clamp(2.75rem, 1.6rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.85rem, 1.3rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 18ch;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.28rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Asymmetric reading + telemetry split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col {
+      max-width: 65ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Typography */
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2.section-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-header {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    p { margin: 0; }
+    strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Nocturne panels & observation wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Key figures row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.2;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border: 1px solid color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border: 1px solid color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-step[aria-pressed="true"] {
+      background-color: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-danger {
+      background-color: var(--coral-tint);
+      color: var(--data-4);
+      border: 1px solid color-mix(in srgb, var(--data-4) 55%, transparent);
+    }
+    .btn-danger:hover {
+      background-color: color-mix(in srgb, var(--data-4) 24%, transparent);
+    }
+    .btn-danger[aria-pressed="true"] {
+      background-color: var(--data-4);
+      color: var(--on-error);
+      border-color: var(--data-4);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    /* Interactive Stepper Chain */
+    .chain-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .carrier-node {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+      min-width: 96px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .carrier-node.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .carrier-node.is-target {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .carrier-symbol {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .carrier-space {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .transition-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .transition-btn:hover { background: var(--surface-container-high); }
+    .transition-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .transition-btn .op-sub {
+      font-size: 0.68rem;
+      opacity: 0.85;
+    }
+
+    /* Comparison table (Nocturne style: no vertical rules, hairline rows) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      font-weight: 500;
+      background: var(--surface-container-low);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Formula display blocks */
+    .math-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      overflow-x: auto;
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+    .math-block-sky {
+      border-left-color: var(--tertiary);
+    }
+    .math-block-mint {
+      border-left-color: var(--data-3);
+    }
+
+    /* Form controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+      background: transparent;
+    }
+
+    /* Plot containers */
+    .plot-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 2x2 Matrix for TCF Epsilon / Eta */
+    .matrix-2x2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .matrix-cell {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .matrix-cell:hover { background: var(--surface-container-high); }
+    .matrix-cell.is-selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+    }
+
+    /* Fractal sub-chain drawer */
+    .fractal-box {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Collapsible details */
+    details.panel-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.panel-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 36px;
+    }
+    details.panel-details summary::-webkit-details-marker { display: none; }
+    details.panel-details[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Subtle reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: none;
+      transition: opacity var(--dur-medium) var(--ease-out),
+                  transform var(--dur-medium) var(--ease-out);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .split-grid,
+      .split-grid-reverse,
+      .plot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .matrix-2x2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="deck-brass">R–I Operator Framework · Tonti / DEC · TCF Adjunction · Dirac–Hodge Port-Hamiltonian Space</p>
+      <h1 class="hero-title">The <em>Wind</em> Theorem</h1>
+      <p class="hero-lede">
+        How a local, conservative transport process <strong>x → y</strong> decomposes inevitably into five typed carriers and four transitions—why category functors and natural operators alternate across them, and how one ambient mathematical space proves both the chain and its diffusive–resonant bifurcation without an external controller.
+      </p>
+
+      <div class="math-block" aria-label="Master operator composition and five-carrier factorization">
+        $$\dot{x} = -M^{-1} B\,\mathcal{R}(B^\top x) \quad\Longleftrightarrow\quad x \xrightarrow{\;B^\top\;} \nabla F \xrightarrow{\;-\mathcal{R}\;} F \xrightarrow{\;B\;} F' \xrightarrow{\;M^{-1}\!\int dt\;} y$$
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="coord-label">01 · Carriers</span>
+          <span class="kpi-value">5</span>
+          <span class="kpi-note">x → ∇F → F → F' → y (Q₁ → U → R → I → Q₂)</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="coord-label">02 · Transitions</span>
+          <span class="kpi-value">4</span>
+          <span class="kpi-note">Reading right-to-left: Bᵀ, −R, B, M⁻¹∫dt</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="coord-label">03 · TCF Cycle</span>
+          <span class="kpi-value">T² = dHdH</span>
+          <span class="kpi-note">2×2 traversal: ε_off, η_on, ε_on, η_off</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="coord-label">04 · Regimes</span>
+          <span class="kpi-value">2</span>
+          <span class="kpi-note">Diffusive (M₁→0) &amp; Resonant Wave (M₁≻0)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- ================================================================== -->
+    <!-- SECTION I: PROOF BY READING & TWO-CHANNEL TEST -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="sec-proof-title">
+      <div class="section-header">
+        <p class="coord-label">Part I · Proof of PST Process Decomposition</p>
+        <h2 id="sec-proof-title" class="section-heading">Why the five-carrier chain is <em>forced</em> by types, not bolted on</h2>
+      </div>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="prose-col">
+          <p>
+            In the external <strong>U–R</strong> paradigm, an analyst treats a process <strong>x ↦ y</strong> as a black box and bolts lemmas onto it to explain intermediate stages. In the <strong>R–I</strong> paradigm, we embed the process into a medium that already conducts—like placing a geometric problem into an operator space of sines where the identities work for free.
+          </p>
+          <p>
+            Let \(G = (V, E)\) be a finite connected oriented graph with incidence matrix \(B \in \mathbb{R}^{V \times E}\). Four distinct mathematical spaces appear—and physically they cannot be collapsed, because potentials and differences are <em>intensive</em> while fluxes and balances are <em>extensive</em>:
+          </p>
+          <div class="math-block math-block-sky">
+            $$\underbrace{\mathbb{R}^V}_{\text{node values } x, y} \qquad \underbrace{\mathbb{R}^E}_{\text{edge differences } U} \qquad \underbrace{(\mathbb{R}^E)^*}_{\text{edge fluxes } F} \qquad \underbrace{(\mathbb{R}^V)^*}_{\text{node balances } F'}$$
+          </div>
+          <p>
+            Three physical facts hold for every local, conservative transport through a passive medium:
+          </p>
+          <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); color: var(--on-surface-variant);">
+            <li><strong style="color: var(--primary);">(L) Locality &amp; Linearity:</strong> An edge \(e=(u,v)\) sees only \(x_u, x_v\), and a linear map vanishing on constants has the form \(a_e(x_v - x_u)\); the material weight \(a_e\) moves into \(\mathcal{R}\), leaving \(U = B^\top x \in \mathbb{R}^E\).</li>
+            <li><strong style="color: var(--tertiary);">(M) Passive Medium:</strong> The flux is the material's response \(F = -\mathcal{R}(U)\), set by the medium rather than topology, satisfying \(\langle U, \mathcal{R}(U) \rangle > 0\) for \(U \neq 0\).</li>
+            <li><strong style="color: var(--data-3);">(C) Conservation:</strong> The rate of stored quantity at each node equals the net incident flux balance: \(M\dot{x} = F' := BF\), with capacity \(M \succ 0\).</li>
+          </ul>
+          <p>
+            An active process (\(x(0) \notin \ker B^\top\)) is the single composition \(\dot{x} = -M^{-1}B\,\mathcal{R}(B^\top x)\). Read from right to left, each operator maps between distinct spaces, making the five-carrier chain <strong>role-irreducible</strong>: dropping any carrier breaks locality, material response, conservation, or state-space closure, while appending another pair \((B^\top, \mathcal{R})\) acts on the same spaces and adds no new function.
+          </p>
+        </div>
+
+        <!-- Interactive Step-Through Proof Inspector -->
+        <aside class="panel" aria-label="Interactive proof step-through">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="coord-label">Interactive Proof Inspector</span>
+            <span class="badge badge-brass" id="proof-step-badge">Step 1 of 4</span>
+          </div>
+
+          <div class="chain-diagram" role="group" aria-label="Four transitions of the Wind Theorem">
+            <div class="carrier-node is-active" id="node-0">
+              <span class="carrier-symbol">x</span>
+              <span class="carrier-space">ℝ^V · Q₁</span>
+            </div>
+            <button type="button" class="transition-btn" id="tr-btn-0" aria-pressed="true" onclick="selectProofStep(0)">
+              <span>Bᵀ</span>
+              <span class="op-sub">(L)</span>
+            </button>
+            <div class="carrier-node is-target" id="node-1">
+              <span class="carrier-symbol">∇F</span>
+              <span class="carrier-space">ℝ^E · U</span>
+            </div>
+            <button type="button" class="transition-btn" id="tr-btn-1" aria-pressed="false" onclick="selectProofStep(1)">
+              <span>−R</span>
+              <span class="op-sub">(M)</span>
+            </button>
+            <div class="carrier-node" id="node-2">
+              <span class="carrier-symbol">F</span>
+              <span class="carrier-space">(ℝ^E)* · R</span>
+            </div>
+            <button type="button" class="transition-btn" id="tr-btn-2" aria-pressed="false" onclick="selectProofStep(2)">
+              <span>B</span>
+              <span class="op-sub">(C)</span>
+            </button>
+            <div class="carrier-node" id="node-3">
+              <span class="carrier-symbol">F'</span>
+              <span class="carrier-space">(ℝ^V)* · I</span>
+            </div>
+            <button type="button" class="transition-btn" id="tr-btn-3" aria-pressed="false" onclick="selectProofStep(3)">
+              <span>M⁻¹∫</span>
+              <span class="op-sub">(C)</span>
+            </button>
+            <div class="carrier-node" id="node-4">
+              <span class="carrier-symbol">y</span>
+              <span class="carrier-space">ℝ^V · Q₂</span>
+            </div>
+          </div>
+
+          <div class="observation-well" style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <strong id="proof-step-title" style="color: var(--primary); font-family: var(--font-label); font-size: 0.9rem;">Transition 1 · Locality: x → ∇F (U = Bᵀx)</strong>
+              <span class="badge" id="proof-step-type">Topology</span>
+            </div>
+            <p id="proof-step-body" style="font-size: 0.95rem; color: var(--on-surface);">
+              By (L), each edge e=(u,v) evaluates a linear function of its two endpoints that vanishes on constants: aₑ(xᵥ − xᵤ). Absorbing the material weight aₑ into R leaves the pure topological coboundary U = Bᵀx ∈ ℝ^E.
+            </p>
+            <p id="proof-step-anti" style="font-size: 0.88rem; color: var(--data-4); border-top: var(--hairline); padding-top: var(--space-xs);">
+              If omitted: No local difference exists to drive transport; constants stay indistinguishable from active gradients.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Variational Wind + Two-Channel Cut Experiment -->
+      <div class="split-grid-reverse" style="margin-top: var(--space-xl);">
+        <!-- Left: Two-Channel Causal Irreducibility Probe -->
+        <div class="panel" aria-label="Two-channel cut experiment">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <p class="coord-label">Causal Irreducibility Experiment</p>
+              <h3 class="sub-heading">The Two-Channel Cut Test</h3>
+            </div>
+            <button type="button" class="btn btn-danger" id="cut-toggle-btn" aria-pressed="false" onclick="toggleChannelCut()">
+              Sever Channel 1 (c₁ = d₁ = 0)
+            </button>
+          </div>
+
+          <div class="controls-grid" style="margin-bottom: var(--space-md);">
+            <div class="control-field">
+              <div class="control-label-row">
+                <label class="field-label" for="slider-c1">Assembly 1 · c₁</label>
+                <span class="field-readout" id="val-c1">0.80</span>
+              </div>
+              <input type="range" id="slider-c1" min="0.1" max="1.8" step="0.05" value="0.80" oninput="updateCutExperiment()">
+            </div>
+            <div class="control-field">
+              <div class="control-label-row">
+                <label class="field-label" for="slider-c2">Assembly 1 · c₂</label>
+                <span class="field-readout" id="val-c2">1.20</span>
+              </div>
+              <input type="range" id="slider-c2" min="0.1" max="1.8" step="0.05" value="1.20" oninput="updateCutExperiment()">
+            </div>
+            <div class="control-field">
+              <div class="control-label-row">
+                <label class="field-label" for="slider-d1">Assembly 2 · d₁ (d₂ matched)</label>
+                <span class="field-readout" id="val-d1">1.55 (d₂=0.45)</span>
+              </div>
+              <input type="range" id="slider-d1" min="0.1" max="1.9" step="0.05" value="1.55" oninput="updateCutExperiment()">
+            </div>
+          </div>
+
+          <div class="canvas-box" style="min-height: 240px;">
+            <canvas id="cut-canvas" aria-label="Plot comparing Assembly 1 and Assembly 2 trajectories before and after severing Channel 1"></canvas>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-sm); margin-top: var(--space-md);">
+            <div class="observation-well">
+              <span class="coord-label">Total Effective Conductance</span>
+              <div id="cut-readout-total" style="font-family: var(--font-label); font-size: 1rem; color: var(--on-surface); margin-top: var(--space-xs);">c₁+c₂ = d₁+d₂ = 2.00</div>
+            </div>
+            <div class="observation-well">
+              <span class="coord-label">Terminal Difference |y₁(T)−y₂(T)|</span>
+              <div id="cut-readout-diff" style="font-family: var(--font-label); font-size: 1rem; color: var(--data-3); margin-top: var(--space-xs);">0.000 (Indistinguishable)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Variational Self-Flow & Why Middle Carriers Matter -->
+        <div class="prose-col">
+          <h3 class="sub-heading">The Wind: Why no controller is needed</h3>
+          <p>
+            Why does the second transition \(\nabla F \to F\) happen by itself? Equip the edges with a differentiable, strictly convex, <strong>superlinear</strong> dissipation potential \(\Psi : \mathbb{R}^E \to \mathbb{R}\) (\(\Psi(j)/\|j\| \to \infty\) as \(\|j\| \to \infty\)) minimized at \(\Psi(0) = 0\). Superlinearity guarantees existence—without it, functions like \(\sqrt{1+j^2}\) fail to attain a minimum for \(|U| \ge 1\)—and strict convexity guarantees uniqueness:
+          </p>
+          <div class="math-block">
+            $$F = \arg\min_{j \in \mathbb{R}^E} \bigl\{\Psi(j) + \langle U, j \rangle\bigr\} \quad\Longleftrightarrow\quad \nabla\Psi(F) = -U$$
+          </div>
+          <p>
+            Because \(\Psi(0)=0\) is the minimum, \(\nabla\Psi(0) = 0\), and strict monotonicity of \(\nabla\Psi\) yields \(\langle \nabla\Psi(F), F \rangle > 0\) for \(F \neq 0\). Along \(M\dot{x} = BF\), stored energy \(E(x) = \tfrac{1}{2}x^\top M x\) satisfies:
+          </p>
+          <div class="math-block math-block-mint">
+            $$\frac{dE}{dt} = x^\top M\dot{x} = x^\top BF = \langle U, F \rangle = -\langle U, \mathcal{R}(U) \rangle = -\langle \nabla\Psi(F), F \rangle < 0 \quad (U \neq 0)$$
+          </div>
+          <p>
+            <strong>Why the middle carriers are not decorative:</strong> Consider two parallel edges \(B = [\,b\;\;b\,]\) with \(b=(1,-1)^\top\) and conductances \((c_1, c_2)\) versus \((d_1, d_2)\) where \(c_1 + c_2 = d_1 + d_2\). Both assemblies produce the identical Laplacian \(L = (c_1+c_2)bb^\top\) and external map \(x \mapsto y\). Yet severing the first channel leaves \(F_1 = -c_2 U\) vs. \(F_2 = -d_2 U\). The black-box compression \(x \mapsto y\) erases internal structure that the five-carrier chain preserves.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION II: TCF FUNCTORS, EPSILON & ETA, POLARITY, FRACTALITY -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="sec-tcf-title">
+      <div class="section-header">
+        <p class="coord-label">Part II · TCF Category Theory &amp; Operators ε and η</p>
+        <h2 id="sec-tcf-title" class="section-heading">Twice Forget–Free: Why <em>O–P–O–P–O</em> forces ε and η across off–on–on–off</h2>
+      </div>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="prose-col">
+          <p>
+            Wind Theorem I explains <em>how</em> to write the chain. The Theory of Categories and Functors (TCF) layer explains <em>why</em> it has length four and why its carriers strictly alternate between <strong>Objects (\(\mathbf{O}\))</strong>—accumulated states and realized structures (\(Q_1, R, Q_2\))—and <strong>Projections (\(\mathbf{P}\))</strong>—exact coboundary differences and balances (\(U = d_0 x\) and \(I = \widetilde{d}_{n-1} F\)).
+          </p>
+          <p>
+            Write processes as words in the alphabet \(\{d, H\}\), where the <strong>Forgetful functor \(\Phi_z := d\)</strong> (\(\mathbf{O} \to \mathbf{P}\)) strips absolute gauge levels and constants to expose pure boundary tension or balance, and the <strong>Free functor \(\Phi_o := H\)</strong> (\(\mathbf{P} \to \mathbf{O}\)) dresses a bare projection into a physical carrier of the medium:
+          </p>
+          <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); color: var(--on-surface-variant);">
+            <li><strong style="color: var(--on-surface);">1. Nilpotency forbids \(dd\):</strong> Topological identity \(d \circ d = 0\) kills any two consecutive coboundaries.</li>
+            <li><strong style="color: var(--on-surface);">2. Composition collapses \(HH\):</strong> Two constitutive maps in sequence compose into a single material/capacity map, adding no stage.</li>
+            <li><strong style="color: var(--on-surface);">3. Closure demands \(T^2\):</strong> One pair \(T := \Phi_o \circ \Phi_z\) shifts grading by one step (\(C^0 \to \widetilde{C}^{n-1}\)), landing on medium flux \(R\). Closing back onto nodes \(Q_2 \in C^0\) requires \(T^2 = d\,H\,d\,H\)—literally <em>Forget–Free–Forget–Free</em>.</li>
+          </ul>
+          <p>
+            Across this four-edge alternation, two independent axes intersect in a rigid \(2 \times 2\) cycle: <strong>operator type</strong> (\(\varepsilon \leftrightarrow \Phi_z\) strictly on \(\mathbf{O} \to \mathbf{P}\) edges; \(\eta \leftrightarrow \Phi_o\) strictly on \(\mathbf{P} \to \mathbf{O}\) edges) and <strong>polarity</strong> determined by position (boundary edges 1 and 4 are <code>off</code>, interior edges 2 and 3 are <code>on</code>). Every full PST cycle traverses \(\{\varepsilon, \eta\} \times \{\text{off}, \text{on}\}\) exactly once: \(\varepsilon_{\text{off}} \to \eta_{\text{on}} \to \varepsilon_{\text{on}} \to \eta_{\text{off}}\).
+          </p>
+
+          <details class="panel-details">
+            <summary>
+              <span>CKG Rigor Note · Comonad vs. Monad &amp; Rejection of the ε–η–η–ε Palindrome</span>
+              <span class="badge">Proof Status</span>
+            </summary>
+            <div style="display: grid; gap: var(--space-sm); font-size: 0.94rem; color: var(--on-surface-variant);">
+              <p>
+                <strong style="color: var(--on-surface);">Proven algebra vs. formalization:</strong> What is unconditionally proved in linear algebra is the inner-product adjointness \(\langle B^\top x, f \rangle = \langle x, Bf \rangle\) (which the Dirac operator \(J\) encodes). Under a categorical adjunction \(\Phi_o \dashv \Phi_z\) between \(\mathbf{O}\) and \(\mathbf{P}\), the composite \(T = \Phi_o \circ \Phi_z\) on \(\mathbf{O}\) is a <strong>comonad</strong> with counit \(\varepsilon : \Phi_o\Phi_z \Rightarrow \mathrm{Id}_{\mathbf{O}}\), while \(\Phi_z \circ \Phi_o\) on \(\mathbf{P}\) is a <strong>monad</strong> with unit \(\eta : \mathrm{Id}_{\mathbf{P}} \Rightarrow \Phi_z\Phi_o\).
+              </p>
+              <p>
+                <strong style="color: var(--on-surface);">Why ε–η–η–ε was removed from the PST License:</strong> An earlier draft proposed an \(\varepsilon\text{–}\eta\text{–}\eta\text{–}\varepsilon\) "palindrome" across the four edges. That contradicts the rigid functor binding \(\varepsilon \leftrightarrow \Phi_z\) and \(\eta \leftrightarrow \Phi_o\), because edge 3 (\(R \to I\)) is \(\mathbf{O} \to \mathbf{P}\) (\(\Phi_z\)) and edge 4 (\(I \to Q_2\)) is \(\mathbf{P} \to \mathbf{O}\) (\(\Phi_o\)). The consistent law is the alternating \(\varepsilon\text{–}\eta\text{–}\varepsilon\text{–}\eta\) paired with the symmetric <code>off–on–on–off</code> polarity.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Interactive 2x2 TCF Matrix + Fractal Edge Expander -->
+        <aside class="panel" aria-label="Interactive TCF 2x2 Cycle and Fractal Expander">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <p class="coord-label">TCF 2×2 Cycle Explorer</p>
+              <h3 class="sub-heading">Click an edge to inspect Φ, ε/η, polarity &amp; IFR</h3>
+            </div>
+            <button type="button" class="btn btn-secondary" id="fractal-toggle-btn" aria-pressed="false" onclick="toggleFractalZoom()">
+              Fractal Zoom (Level −1)
+            </button>
+          </div>
+
+          <div class="matrix-2x2" role="group" aria-label="Four PST transitions in the 2x2 operator-polarity cycle">
+            <button type="button" class="matrix-cell is-selected" id="tcf-cell-0" onclick="selectTcfEdge(0)">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="coord-label">Edge 1 · Q₁ → U</span>
+                <span class="badge badge-brass">ε_off</span>
+              </div>
+              <strong style="color: var(--on-surface); font-size: 0.98rem;">Φz₁ (O → P) · Stripping</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Template cuts input noise; isolates active GPF difference.</span>
+            </button>
+
+            <button type="button" class="matrix-cell" id="tcf-cell-1" onclick="selectTcfEdge(1)">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="coord-label">Edge 2 · U → R</span>
+                <span class="badge badge-mint">η_on</span>
+              </div>
+              <strong style="color: var(--on-surface); font-size: 0.98rem;">Φo₂ (P → O) · Dressing</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Blueprint connects &amp; assembles minimal conductive form Rmin.</span>
+            </button>
+
+            <button type="button" class="matrix-cell" id="tcf-cell-2" onclick="selectTcfEdge(2)">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="coord-label">Edge 3 · R → I</span>
+                <span class="badge">ε_on</span>
+              </div>
+              <strong style="color: var(--on-surface); font-size: 0.98rem;">Φz₃ (O → P) · Verification</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Trainer tests flow under load; confirms current moves freely.</span>
+            </button>
+
+            <button type="button" class="matrix-cell" id="tcf-cell-3" onclick="selectTcfEdge(3)">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="coord-label">Edge 4 · I → Q₂</span>
+                <span class="badge badge-coral">η_off</span>
+              </div>
+              <strong style="color: var(--on-surface); font-size: 0.98rem;">Φo₄ (P → O) · Autonomy</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Disconnection blueprint; releases system to standalone state.</span>
+            </button>
+          </div>
+
+          <div class="observation-well" style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+              <strong id="tcf-detail-title" style="color: var(--primary); font-family: var(--font-label); font-size: 0.9rem;">Edge 1: Q₁ → U · Functor Φz₁ · Operator ε_off</strong>
+              <span class="badge badge-brass" id="tcf-detail-task">Task Type 1: Difference Problem</span>
+            </div>
+            <p id="tcf-detail-work" style="font-size: 0.94rem;">
+              <strong>Operator Work:</strong> Epsilon (ε) acts as an intake template in <code>off</code> polarity—severing irrelevant degrees of freedom (constants, noise) so only the pure gradient U = d₀x remains.
+            </p>
+            <p id="tcf-detail-ifr" style="font-size: 0.9rem; color: var(--tertiary);">
+              <strong>Ideal Final Result (IFR):</strong> The true difference reveals itself and noise drops away without manual searching.
+            </p>
+            <div id="fractal-container" class="fractal-box" hidden>
+              <span class="coord-label" id="fractal-label">Fractal Unfolding of Edge 1 (Axiom 7 · Q₁' → U' → R' → I' → Q₂')</span>
+              <p id="fractal-desc" style="font-size: 0.88rem; color: var(--on-surface-variant);">
+                Every single edge unfolds into a full five-carrier sub-chain whose internal functor bindings stay invariant (Φz→ε, Φo→η) while polarity resets by local position (off–on–on–off):
+              </p>
+              <div id="fractal-chain-line" style="font-family: var(--font-label); font-size: 0.82rem; color: var(--primary); overflow-x: auto;">
+                Q₁' —[Φz₁' · ε_off]→ U' —[Φo₂' · η_on]→ R' —[Φz₃' · ε_on]→ I' —[Φo₄' · η_off]→ Q₂'
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Summary table of the 4 transitions and 4 problem classes -->
+      <div class="table-wrap" style="margin-top: var(--space-xl);">
+        <table>
+          <thead>
+            <tr>
+              <th>Transition</th>
+              <th>Type Shift</th>
+              <th>DEC / Operator</th>
+              <th>TCF Functor &amp; Op</th>
+              <th>Polarity &amp; Role</th>
+              <th>Problem Class &amp; IFR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family: var(--font-label); color: var(--primary);">1. Q₁ → U</td>
+              <td style="font-family: var(--font-label);">O → P</td>
+              <td style="font-family: var(--font-label);">d₀ = Bᵀ</td>
+              <td style="font-family: var(--font-label);">Φz₁ · ε</td>
+              <td><code>off</code> · Input template</td>
+              <td><strong>Difference task:</strong> Gradient reveals itself; noise falls away.</td>
+            </tr>
+            <tr>
+              <td style="font-family: var(--font-label); color: var(--data-3);">2. U → R</td>
+              <td style="font-family: var(--font-label);">P → O</td>
+              <td style="font-family: var(--font-label);">H₁ = −R</td>
+              <td style="font-family: var(--font-label);">Φo₂ · η</td>
+              <td><code>on</code> · Connection blueprint</td>
+              <td><strong>Response task:</strong> Medium builds minimal conductive structure itself.</td>
+            </tr>
+            <tr>
+              <td style="font-family: var(--font-label); color: var(--tertiary);">3. R → I</td>
+              <td style="font-family: var(--font-label);">O → P</td>
+              <td style="font-family: var(--font-label);">d̃ = B</td>
+              <td style="font-family: var(--font-label);">Φz₃ · ε</td>
+              <td><code>on</code> · Test trainer</td>
+              <td><strong>Launch task:</strong> Flow runs freely ("the wind blows for free").</td>
+            </tr>
+            <tr>
+              <td style="font-family: var(--font-label); color: var(--data-4);">4. I → Q₂</td>
+              <td style="font-family: var(--font-label);">P → O</td>
+              <td style="font-family: var(--font-label);">H₀⁻¹∫dt = M⁻¹∫dt</td>
+              <td style="font-family: var(--font-label);">Φo₄ · η</td>
+              <td><code>off</code> · Release blueprint</td>
+              <td><strong>Closure task:</strong> Function remains while creator/system disappears.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION III: THE DIRAC-HODGE AMBIENT SPACE & LIVE SIMULATOR -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="sec-dirac-title">
+      <div class="section-header">
+        <p class="coord-label">Part III · The Ambient Mathematical Space That Proves Both Regimes</p>
+        <h2 id="sec-dirac-title" class="section-heading">One Dirac–Hodge pencil on <em>ℋ₀ ⊕ ℋ₁</em> governs diffusion and resonance</h2>
+      </div>
+
+      <div class="prose-col" style="margin-top: var(--space-lg); max-width: 72ch;">
+        <p>
+          Embed the entire network into a single graded Port-Hamiltonian Hilbert space \(\mathcal{H} := \mathcal{H}_0 \oplus \mathcal{H}_1 = \mathbb{R}^V \oplus \mathbb{R}^E\) with joint state \(\psi(t) = (x(t), f(t))^\top\), where \(x \in \mathcal{H}_0\) is nodal potential (\(\mathbf{O}\)-carrier), \(f = -F \in \mathcal{H}_1\) is oriented edge flux (\(\mathbf{P}\)-carrier), \(\mathcal{M} = \operatorname{diag}(M_0, M_1)\) holds node storage \(M_0 \succ 0\) and channel inertia \(M_1 \succeq 0\), and \(R_1 = C^{-1} \succ 0\) is channel resistance.
+        </p>
+        <p>
+          The inner-product adjointness between \(B^\top\) and \(B\) crystallizes into one skew-adjoint <strong>Dirac operator</strong> \(J\) whose square is the discrete Hodge Laplacian \(\Delta_0 \oplus \Delta_1\):
+        </p>
+      </div>
+
+      <div class="split-grid" style="margin-top: var(--space-md);">
+        <div class="math-block">
+          $$J := \begin{pmatrix} 0 & -B \\ B^\top & 0 \end{pmatrix}, \qquad J^\top = -J, \qquad -J^2 = \begin{pmatrix} BB^\top & 0 \\ 0 & B^\top B \end{pmatrix} = \Delta_0 \oplus \Delta_1$$
+        </div>
+        <div class="math-block math-block-sky">
+          $$\begin{pmatrix} M_0 & 0 \\ 0 & M_1 \end{pmatrix} \begin{pmatrix} \dot{x} \\ \dot{f} \end{pmatrix} = \begin{pmatrix} 0 & -B \\ B^\top & -R_1 \end{pmatrix} \begin{pmatrix} x \\ f \end{pmatrix}, \qquad F = -\left(R_1 + M_1\frac{d}{dt}\right)^{-1} U$$
+        </div>
+      </div>
+
+      <div class="prose-col" style="margin-top: var(--space-md); max-width: 72ch;">
+        <p>
+          The five-carrier chain never changes—only whether the medium's response \(F = -(R_1 + M_1 \tfrac{d}{dt})^{-1} U\) carries kinetic memory:
+        </p>
+        <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); color: var(--on-surface-variant);">
+          <li><strong style="color: var(--data-4);">Non-Resonant Diffusive Pass (\(M_1 \to 0\), singular limit \(\ell/r \to 0\)):</strong> Memory vanishes, giving \(f = C B^\top x\) and \(M_0 \dot{x} = -Lx\). All nonzero eigenvalues of \(-M_0^{-1}L\) are strictly real negative: a contractive, broadband gradient push (U–R).</li>
+          <li><strong style="color: var(--tertiary);">Resonant Wave Pass (\(M_1 = \ell I \succ 0,\; R_1 = r I,\; \gamma = r/2\ell\)):</strong> Eliminating \(f\) yields \(M_0 \ddot{x} + 2\gamma M_0 \dot{x} + L_{\mathrm{wave}} x = 0\) with \(L_{\mathrm{wave}} = \tfrac{1}{\ell}BB^\top\). Modes split into complex-conjugate poles \(\lambda_k^\pm = -\gamma \pm i\sqrt{\omega_k^2 - \gamma^2}\) with quality factor \(Q_k = \omega_k / 2\gamma\). When \(\gamma = 0\), \(e^{t\mathcal{M}^{-1}J}\) is unitary: energy rotates symplectically between \(\mathcal{H}_0\) and \(\mathcal{H}_1\) (R–I).</li>
+          <li><strong style="color: var(--data-3);">The Continuous Bridge:</strong> In the heavy-damping regime \(\gamma \gg \omega_k\), the slow root of \(\lambda^2 + 2\gamma\lambda + \omega_k^2 = 0\) is \(\lambda_{\text{slow}} \approx -\omega_k^2 / 2\gamma = -\mu_k / r\)—which is <em>identical</em> to the diffusive eigenvalue of \(M_0^{-1}L\)!</li>
+        </ul>
+      </div>
+
+      <!-- Interactive Dirac-Hodge Bifurcation Observatory -->
+      <div class="panel" style="margin-top: var(--space-lg);" aria-label="Interactive Dirac-Hodge Bifurcation Simulator">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <p class="coord-label">Live Operator Observatory</p>
+            <h3 class="sub-heading">Dirac–Hodge Regime Bifurcation Simulator</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Regime presets">
+            <button type="button" class="btn btn-secondary" id="preset-diffusive" aria-pressed="false" onclick="applyRegimePreset('diffusive')">Overdamped Diffusive (ℓ → 0)</button>
+            <button type="button" class="btn btn-secondary" id="preset-critical" aria-pressed="false" onclick="applyRegimePreset('critical')">Critical Boundary (γ = ω)</button>
+            <button type="button" class="btn btn-secondary" id="preset-resonant" aria-pressed="true" onclick="applyRegimePreset('resonant')">Resonant Wave (Q &gt; 2)</button>
+            <button type="button" class="btn btn-secondary" id="preset-unitary" aria-pressed="false" onclick="applyRegimePreset('unitary')">Unitary Rotation (r = 0)</button>
+          </div>
+        </div>
+
+        <div class="controls-grid" style="margin-bottom: var(--space-lg);">
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="field-label" for="slider-ell">Channel Inertia ℓ (M₁)</label>
+              <span class="field-readout" id="readout-ell">1.00</span>
+            </div>
+            <input type="range" id="slider-ell" min="0.05" max="3.00" step="0.05" value="1.00" oninput="onDiracParamChange()">
+          </div>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="field-label" for="slider-r">Channel Resistance r (R₁)</label>
+              <span class="field-readout" id="readout-r">0.45</span>
+            </div>
+            <input type="range" id="slider-r" min="0.00" max="4.50" step="0.05" value="0.45" oninput="onDiracParamChange()">
+          </div>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="field-label" for="slider-mu">Topological Mode μ = bᵀM₀⁻¹b</label>
+              <span class="field-readout" id="readout-mu">2.25</span>
+            </div>
+            <input type="range" id="slider-mu" min="0.50" max="5.00" step="0.05" value="2.25" oninput="onDiracParamChange()">
+          </div>
+        </div>
+
+        <!-- Telemetry strip -->
+        <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+          <div class="observation-well">
+            <span class="coord-label">Active Regime</span>
+            <div id="tel-regime" style="font-family: var(--font-label); font-size: 0.98rem; color: var(--tertiary); margin-top: var(--space-xs);">Underdamped Resonant Pass</div>
+          </div>
+          <div class="observation-well">
+            <span class="coord-label">Damping vs. Frequency (γ / ω)</span>
+            <div id="tel-gamma-omega" style="font-family: var(--font-label); font-size: 0.98rem; color: var(--on-surface); margin-top: var(--space-xs);">γ = 0.225 · ω = 1.500</div>
+          </div>
+          <div class="observation-well">
+            <span class="coord-label">Quality Factor Q_k = ω / 2γ</span>
+            <div id="tel-q" style="font-family: var(--font-label); font-size: 0.98rem; color: var(--primary); margin-top: var(--space-xs);">3.33</div>
+          </div>
+          <div class="observation-well">
+            <span class="coord-label">Eigenvalues λ± (or Slow Root)</span>
+            <div id="tel-poles" style="font-family: var(--font-label); font-size: 0.92rem; color: var(--data-3); margin-top: var(--space-xs);">−0.23 ± 1.48i</div>
+          </div>
+        </div>
+
+        <!-- Plots: Time domain + Phase Portrait / s-Plane -->
+        <div class="plot-grid">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-xs);">
+              <span class="coord-label">Time Evolution: x(t) · f(t) · Total Energy H(t)</span>
+              <span style="font-family: var(--font-label); font-size: 0.72rem; color: var(--on-surface-variant);">Brass: x(t) · Sky: f(t) · Mint: H(t)</span>
+            </div>
+            <div class="canvas-box" style="min-height: 290px;">
+              <canvas id="dirac-time-canvas" aria-label="Time domain simulation of potential x, flux f, and energy H"></canvas>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-xs);">
+              <span class="coord-label">Phase Orbit (x, f) &amp; s-Plane Poles</span>
+              <span style="font-family: var(--font-label); font-size: 0.72rem; color: var(--on-surface-variant);">ℋ₀ ↔ ℋ₁ Rotation</span>
+            </div>
+            <div class="canvas-box" style="min-height: 290px;">
+              <canvas id="dirac-phase-canvas" aria-label="Phase space portrait in H0 times H1 and complex eigenvalue plane"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION IV: SCOPE, BOUNDARIES & SOURCES -->
+    <!-- ================================================================== -->
+    <section aria-labelledby="sec-scope-title">
+      <div class="section-header">
+        <p class="coord-label">Part IV · Scope &amp; Epistemic Boundaries</p>
+        <h2 id="sec-scope-title" class="section-heading">What the mathematics guarantees—and where empirical testing begins</h2>
+      </div>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <article class="panel-low" style="display: grid; gap: var(--space-sm);">
+          <span class="badge badge-mint">Proved by Standard Mathematics</span>
+          <h3 class="sub-heading">Physical &amp; Network Core</h3>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+            For local, conservative, passive transport on a finite graph or cell complex, the chain \(x \to \nabla F \to F \to F' \to y\) coincides with canonical Tonti diagrams and Discrete Exterior Calculus (DEC). Minimality is <strong>role-irreducibility</strong> (preserving distinct operator interfaces), not uniqueness of factorization; \(B \dashv B^\top\) inner-product adjointness, Lyapunov decay under superlinear \(\Psi\) with \(\Psi(0)=0\), and the diffusive–wave pencil limit are rigorously proved.
+          </p>
+        </article>
+
+        <article class="panel-low" style="display: grid; gap: var(--space-sm);">
+          <span class="badge badge-brass">Testable Cross-Domain Hypothesis</span>
+          <h3 class="sub-heading">Beyond Physical Transport</h3>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+            Extending the five-carrier chain to organizational workflows, product design, or psychology—along with assigning \(\varepsilon\) and \(\eta\) to individual transitions and classifying all problems into four IFR types—is a formalization and predictive hypothesis. Its validity outside physics is tested domain by domain via pre-registered predictions: identifying which missing carrier halts a stalled process or which manual steps compensate for an absent \(R\).
+          </p>
+        </article>
+      </div>
+
+      <footer style="margin-top: var(--space-xl); border-top: var(--hairline); padding-top: var(--space-md); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+        <span class="coord-label" style="color: var(--on-surface-variant);">
+          Grounded in: The Wind Theorem (K4) · Wind Theorem II (Twice Forget–Free &amp; Dirac–Hodge Formulation) · PST License TCF (17.11.2026) · TCF Work of Epsilon &amp; Eta
+        </span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // Helper: Resolve Nocturne CSS Tokens dynamically (no hardcoded hex in body)
+    // =========================================================================
+    function getToken(name) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || '#dfaa5b';
+    }
+
+    // =========================================================================
+    // 1. Interactive Proof Stepper (Section I)
+    // =========================================================================
+    const PROOF_STEPS = [
+      {
+        badge: `Step 1 of 4`,
+        title: `Transition 1 · Locality: x → ∇F (U = Bᵀx)`,
+        type: `Topology (L)`,
+        body: `By (L), an edge e = (u, v) sees only xᵤ and xᵥ. Any linear local map vanishing on constants takes the form aₑ(xᵥ − xᵤ). Absorbing material weight aₑ into R leaves the driving difference U = Bᵀx ∈ ℝᴱ, zero iff x is constant.`,
+        anti: `If omitted: No local difference exists to drive transport; equilibrium constants remain indistinguishable from active gradients.`
+      },
+      {
+        badge: `Step 2 of 4`,
+        title: `Transition 2 · Medium Response: ∇F → F (F = −R(U))`,
+        type: `Material (M)`,
+        body: `U lives on edges as an intensive difference, whereas conservation requires an extensive flux F ∈ (ℝᴱ)*. Only the conductive medium bridges these two spaces—via F = argmin{Ψ(j) + ⟨U, j⟩} without any external controller.`,
+        anti: `Anti-example (R = 0): F = 0, F' = 0, ẋ = 0. Without material conductivity, the chain halts at the single non-topological step.`
+      },
+      {
+        badge: `Step 3 of 4`,
+        title: `Transition 3 · Conservation: F → F' (F' = BF)`,
+        type: `Topology (C)`,
+        body: `Conservation sums incident edge fluxes at each node through the dual coboundary B: F' = BF ∈ (ℝⱽ)*. This turns directed channel flow into net local nodal accumulation or depletion rate.`,
+        anti: `If omitted: Flux moves along edges without obeying Kirchhoff balance at nodes; conservation of stored quantity is lost.`
+      },
+      {
+        badge: `Step 4 of 4`,
+        title: `Transition 4 · Capacity Closure: F' → y (M⁻¹∫dt)`,
+        type: `Capacity (C)`,
+        body: `F' is an extensive rate in (ℝⱽ)*, while state y lives as an intensive potential in ℝⱽ. Dividing by nodal capacity M ≻ 0 and integrating over [0, T] closes the trajectory back into the state space.`,
+        anti: `If omitted: The result remains a flux balance rate outside the state space ℝⱽ, failing to produce an updated state y = x(T).`
+      }
+    ];
+
+    function selectProofStep(idx) {
+      const step = PROOF_STEPS[idx];
+      if (!step) return;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`tr-btn-${i}`);
+        if (btn) btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+      for (let n = 0; n < 5; n++) {
+        const node = document.getElementById(`node-${n}`);
+        if (!node) continue;
+        node.classList.remove('is-active', 'is-target');
+        if (n === idx) node.classList.add('is-active');
+        if (n === idx + 1) node.classList.add('is-target');
+      }
+
+      const badge = document.getElementById('proof-step-badge');
+      const title = document.getElementById('proof-step-title');
+      const typeEl = document.getElementById('proof-step-type');
+      const bodyEl = document.getElementById('proof-step-body');
+      const antiEl = document.getElementById('proof-step-anti');
+
+      if (badge) badge.textContent = step.badge;
+      if (title) title.textContent = step.title;
+      if (typeEl) typeEl.textContent = step.type;
+      if (bodyEl) bodyEl.textContent = step.body;
+      if (antiEl) antiEl.textContent = step.anti;
+    }
+
+    // =========================================================================
+    // 2. Two-Channel Cut Experiment (Section I)
+    // =========================================================================
+    let isChannelSevered = false;
+
+    function toggleChannelCut() {
+      isChannelSevered = !isChannelSevered;
+      const btn = document.getElementById('cut-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', isChannelSevered ? 'true' : 'false');
+        btn.textContent = isChannelSevered
+          ? `Restore Channel 1 (Currently Severed)`
+          : `Sever Channel 1 (c₁ = d₁ = 0)`;
+      }
+      updateCutExperiment();
+    }
+
+    function updateCutExperiment() {
+      const sC1 = document.getElementById('slider-c1');
+      const sC2 = document.getElementById('slider-c2');
+      const sD1 = document.getElementById('slider-d1');
+      if (!sC1 || !sC2 || !sD1) return;
+
+      const c1 = parseFloat(sC1.value);
+      const c2 = parseFloat(sC2.value);
+      const total = c1 + c2;
+
+      // Keep d1 strictly <= total - 0.05 so d2 >= 0.05
+      const maxD1 = Math.max(0.1, +(total - 0.05).toFixed(2));
+      sD1.max = String(maxD1);
+      let d1 = parseFloat(sD1.value);
+      if (d1 > maxD1) {
+        d1 = maxD1;
+        sD1.value = String(d1);
+      }
+      const d2 = Math.max(0.05, total - d1);
+
+      const valC1 = document.getElementById('val-c1');
+      const valC2 = document.getElementById('val-c2');
+      const valD1 = document.getElementById('val-d1');
+      if (valC1) valC1.textContent = c1.toFixed(2);
+      if (valC2) valC2.textContent = c2.toFixed(2);
+      if (valD1) valD1.textContent = `${d1.toFixed(2)} (d₂=${d2.toFixed(2)})`;
+
+      const eff1 = isChannelSevered ? c2 : total;
+      const eff2 = isChannelSevered ? d2 : total;
+
+      // Two-node graph with b=(1,-1)^T => eigenvalue of L_unit = 2 * eff
+      const T = 2.0;
+      const y1T = Math.exp(-2 * eff1 * T);
+      const y2T = Math.exp(-2 * eff2 * T);
+      const diff = Math.abs(y1T - y2T);
+
+      const totalEl = document.getElementById('cut-readout-total');
+      const diffEl = document.getElementById('cut-readout-diff');
+      if (totalEl) {
+        totalEl.textContent = isChannelSevered
+          ? `Remaining: c₂ = ${c2.toFixed(2)} vs d₂ = ${d2.toFixed(2)}`
+          : `c₁+c₂ = d₁+d₂ = ${total.toFixed(2)}`;
+      }
+      if (diffEl) {
+        if (!isChannelSevered) {
+          diffEl.style.color = getToken('--data-3');
+          diffEl.textContent = `0.000 (Black-box maps identical)`;
+        } else if (diff < 0.002) {
+          diffEl.style.color = getToken('--primary');
+          diffEl.textContent = `${diff.toFixed(3)} (c₂ ≈ d₂)`;
+        } else {
+          diffEl.style.color = getToken('--data-4');
+          diffEl.textContent = `${diff.toFixed(3)} (Internal assemblies diverged!)`;
+        }
+      }
+
+      drawCutCanvas(eff1, eff2, T);
+    }
+
+    function drawCutCanvas(eff1, eff2, T) {
+      const canvas = document.getElementById('cut-canvas');
+      if (!canvas) return;
+      const box = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const w = box ? box.clientWidth : 480;
+      const h = box ? Math.max(240, box.clientHeight) : 240;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cBg = getToken('--background');
+      const cGrid = getToken('--outline-variant');
+      const cText = getToken('--on-surface-variant');
+      const c1Color = getToken('--data-1');
+      const c2Color = getToken('--data-2');
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46;
+      const padR = 20;
+      const padT = 24;
+      const padB = 34;
+      const pw = w - padL - padR;
+      const ph = h - padT - padB;
+
+      // Grid
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      for (let g = 0; g <= 4; g++) {
+        const gy = padT + (ph * g) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padL, gy);
+        ctx.lineTo(w - padR, gy);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Axes labels
+      ctx.fillStyle = cText;
+      ctx.font = `11px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`1.0`, padL - 8, padT + 4);
+      ctx.fillText(`0.5`, padL - 8, padT + ph * 0.5 + 4);
+      ctx.fillText(`0.0`, padL - 8, padT + ph + 4);
+
+      ctx.textAlign = 'center';
+      ctx.fillText(`t = 0`, padL, h - 10);
+      ctx.fillText(`t = ${(T * 0.5).toFixed(1)}`, padL + pw * 0.5, h - 10);
+      ctx.fillText(`t = ${T.toFixed(1)}`, w - padR, h - 10);
+
+      // Draw Assembly 2 first (dashed sky blue if coincident)
+      function plotDecay(eff, color, dashed) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = dashed ? 2.2 : 2.6;
+        if (dashed) ctx.setLineDash([6, 4]);
+        else ctx.setLineDash([]);
+        ctx.beginPath();
+        const steps = 80;
+        for (let i = 0; i <= steps; i++) {
+          const t = (T * i) / steps;
+          const y = Math.exp(-2 * eff * t);
+          const px = padL + (i / steps) * pw;
+          const py = padT + (1 - y) * ph;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const yEnd = Math.exp(-2 * eff * T);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(padL + pw, padT + (1 - yEnd) * ph, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      plotDecay(eff1, c1Color, false);
+      plotDecay(eff2, c2Color, !isChannelSevered);
+
+      // Legend callout inside plot
+      ctx.font = `11px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = c1Color;
+      ctx.fillText(
+        isChannelSevered
+          ? `— Assembly 1 (c₂=${eff1.toFixed(2)})`
+          : `— Assembly 1 (c₁+c₂=${eff1.toFixed(2)})`,
+        w - padR,
+        padT + 14
+      );
+      ctx.fillStyle = c2Color;
+      ctx.fillText(
+        isChannelSevered
+          ? `— Assembly 2 (d₂=${eff2.toFixed(2)})`
+          : `-- Assembly 2 (d₁+d₂=${eff2.toFixed(2)})`,
+        w - padR,
+        padT + 30
+      );
+    }
+
+    // =========================================================================
+    // 3. TCF 2x2 Matrix & Fractal Expander (Section II)
+    // =========================================================================
+    const TCF_EDGES = [
+      {
+        title: `Edge 1: Q₁ → U · Functor Φz₁ · Operator ε_off`,
+        task: `Task Type 1: Difference Problem`,
+        badgeClass: `badge badge-brass`,
+        work: `Epsilon (ε) acts as an intake template in off polarity—stripping absolute gauge levels, constants, and irrelevant noise so only the active driving tension U = d₀x remains.`,
+        ifr: `Ideal Final Result (IFR): The true discrepancy manifests itself and noise falls away without searching.`,
+        fractalLabel: `Fractal Unfolding of Edge 1 (Axiom 7 · Q₁' → U' → R' → I' → Q₂')`,
+        fractalChain: `Q₁' —[Φz₁' · ε_off]→ U' —[Φo₂' · η_on]→ R' —[Φz₃' · ε_on]→ I' —[Φo₄' · η_off]→ Q₂'`
+      },
+      {
+        title: `Edge 2: U → R · Functor Φo₂ · Operator η_on`,
+        task: `Task Type 2: Response Problem`,
+        badgeClass: `badge badge-mint`,
+        work: `Eta (η) acts as a connection blueprint in on polarity—dressing the bare difference U into a minimal physical structure Rmin that answers the gradient.`,
+        ifr: `Ideal Final Result (IFR): The conductive structure assembles and responds to the difference on its own, without a manager.`,
+        fractalLabel: `Fractal Unfolding of Edge 2 (Axiom 7 · U→R unfolds with invariant ε/η binding)`,
+        fractalChain: `Q₁' —[Φz₁' · ε_off]→ U' —[Φo₂' · η_on]→ R' —[Φz₃' · ε_on]→ I' —[Φo₄' · η_off]→ Q₂'`
+      },
+      {
+        title: `Edge 3: R → I · Functor Φz₃ · Operator ε_on`,
+        task: `Task Type 3: Launch Problem`,
+        badgeClass: `badge`,
+        work: `Epsilon (ε) acts as an active trainer under load in on polarity—projecting the realized structure onto net boundary flow I = d̃F to verify the current actually runs.`,
+        ifr: `Ideal Final Result (IFR): Friction vanishes and the flow moves spontaneously ("the wind blows for free").`,
+        fractalLabel: `Fractal Unfolding of Edge 3 (Axiom 7 · R→I sub-network unfolds identically)`,
+        fractalChain: `Q₁' —[Φz₁' · ε_off]→ U' —[Φo₂' · η_on]→ R' —[Φz₃' · ε_on]→ I' —[Φo₄' · η_off]→ Q₂'`
+      },
+      {
+        title: `Edge 4: I → Q₂ · Functor Φo₄ · Operator η_off`,
+        task: `Task Type 4: Closure / Autonomy Problem`,
+        badgeClass: `badge badge-coral`,
+        work: `Eta (η) acts as a disconnection blueprint in off polarity—integrating balance into standalone state Q₂ and releasing the finished product from its creator.`,
+        ifr: `Ideal Final Result (IFR): The useful function stays active while the external system/controller disappears (Altshuller's classic IFR).`,
+        fractalLabel: `Fractal Unfolding of Edge 4 (Axiom 7 · I→Q₂ closure unfolds with off–on–on–off polarity)`,
+        fractalChain: `Q₁' —[Φz₁' · ε_off]→ U' —[Φo₂' · η_on]→ R' —[Φz₃' · ε_on]→ I' —[Φo₄' · η_off]→ Q₂'`
+      }
+    ];
+
+    let selectedTcfIdx = 0;
+    let isFractalOpen = false;
+
+    function selectTcfEdge(idx) {
+      const edge = TCF_EDGES[idx];
+      if (!edge) return;
+      selectedTcfIdx = idx;
+
+      for (let i = 0; i < 4; i++) {
+        const cell = document.getElementById(`tcf-cell-${i}`);
+        if (cell) cell.classList.toggle('is-selected', i === idx);
+      }
+
+      const title = document.getElementById('tcf-detail-title');
+      const task = document.getElementById('tcf-detail-task');
+      const work = document.getElementById('tcf-detail-work');
+      const ifr = document.getElementById('tcf-detail-ifr');
+      const fLabel = document.getElementById('fractal-label');
+      const fChain = document.getElementById('fractal-chain-line');
+
+      if (title) title.textContent = edge.title;
+      if (task) {
+        task.textContent = edge.task;
+        task.className = edge.badgeClass;
+      }
+      if (work) work.innerHTML = `<strong>Operator Work:</strong> ${edge.work}`;
+      if (ifr) ifr.innerHTML = `<strong>${edge.ifr.split(':')[0]}:</strong>${edge.ifr.slice(edge.ifr.indexOf(':') + 1)}`;
+      if (fLabel) fLabel.textContent = edge.fractalLabel;
+      if (fChain) fChain.textContent = edge.fractalChain;
+    }
+
+    function toggleFractalZoom() {
+      isFractalOpen = !isFractalOpen;
+      const btn = document.getElementById('fractal-toggle-btn');
+      const box = document.getElementById('fractal-container');
+      if (btn) btn.setAttribute('aria-pressed', isFractalOpen ? 'true' : 'false');
+      if (box) box.hidden = !isFractalOpen;
+    }
+
+    // =========================================================================
+    // 4. Dirac-Hodge Bifurcation Simulator (Section III)
+    // =========================================================================
+    function applyRegimePreset(mode) {
+      const sEll = document.getElementById('slider-ell');
+      const sR = document.getElementById('slider-r');
+      const sMu = document.getElementById('slider-mu');
+      if (!sEll || !sR || !sMu) return;
+
+      if (mode === 'diffusive') {
+        sEll.value = '0.05';
+        sR.value = '2.40';
+        sMu.value = '2.25';
+      } else if (mode === 'critical') {
+        sEll.value = '1.00';
+        sR.value = '3.00';
+        sMu.value = '2.25';
+      } else if (mode === 'resonant') {
+        sEll.value = '1.00';
+        sR.value = '0.45';
+        sMu.value = '2.25';
+      } else if (mode === 'unitary') {
+        sEll.value = '1.00';
+        sR.value = '0.00';
+        sMu.value = '2.25';
+      }
+
+      const ids = ['diffusive', 'critical', 'resonant', 'unitary'];
+      ids.forEach(function (id) {
+        const b = document.getElementById(`preset-${id}`);
+        if (b) b.setAttribute('aria-pressed', id === mode ? 'true' : 'false');
+      });
+
+      onDiracParamChange(true);
+    }
+
+    function onDiracParamChange(keepPreset) {
+      if (!keepPreset) {
+        ['diffusive', 'critical', 'resonant', 'unitary'].forEach(function (id) {
+          const b = document.getElementById(`preset-${id}`);
+          if (b) b.setAttribute('aria-pressed', 'false');
+        });
+      }
+
+      const sEll = document.getElementById('slider-ell');
+      const sR = document.getElementById('slider-r');
+      const sMu = document.getElementById('slider-mu');
+      if (!sEll || !sR || !sMu) return;
+
+      const ell = parseFloat(sEll.value);
+      const r = parseFloat(sR.value);
+      const mu = parseFloat(sMu.value);
+
+      const rEll = document.getElementById('readout-ell');
+      const rR = document.getElementById('readout-r');
+      const rMu = document.getElementById('readout-mu');
+      if (rEll) rEll.textContent = ell.toFixed(2);
+      if (rR) rR.textContent = r.toFixed(2);
+      if (rMu) rMu.textContent = mu.toFixed(2);
+
+      // Modal dynamics: x' = -f, f' = (mu/ell)*x - (r/ell)*f  (normalized M0 mode)
+      const omegaSq = mu / ell;
+      const omega = Math.sqrt(omegaSq);
+      const gamma = r / (2 * ell);
+
+      const regimeEl = document.getElementById('tel-regime');
+      const goEl = document.getElementById('tel-gamma-omega');
+      const qEl = document.getElementById('tel-q');
+      const polesEl = document.getElementById('tel-poles');
+
+      if (goEl) goEl.textContent = `γ = ${gamma.toFixed(3)} · ω = ${omega.toFixed(3)}`;
+
+      if (r === 0) {
+        if (regimeEl) {
+          regimeEl.textContent = `Lossless Unitary Rotation (γ = 0)`;
+          regimeEl.style.color = getToken('--data-3');
+        }
+        if (qEl) qEl.textContent = `∞ (No dissipation)`;
+        if (polesEl) polesEl.textContent = `±${omega.toFixed(2)}i (Imaginary axis)`;
+      } else if (gamma < omega - 0.01) {
+        const wd = Math.sqrt(omegaSq - gamma * gamma);
+        const Q = omega / (2 * gamma);
+        if (regimeEl) {
+          regimeEl.textContent = `Resonant Wave Pass (Underdamped)`;
+          regimeEl.style.color = getToken('--tertiary');
+        }
+        if (qEl) qEl.textContent = Q.toFixed(2);
+        if (polesEl) polesEl.textContent = `−${gamma.toFixed(2)} ± ${wd.toFixed(2)}i`;
+      } else if (Math.abs(gamma - omega) <= 0.01) {
+        if (regimeEl) {
+          regimeEl.textContent = `Critical Boundary (γ ≈ ω)`;
+          regimeEl.style.color = getToken('--primary');
+        }
+        if (qEl) qEl.textContent = `0.50`;
+        if (polesEl) polesEl.textContent = `−${gamma.toFixed(2)} (Double real root)`;
+      } else {
+        const rootDiff = Math.sqrt(gamma * gamma - omegaSq);
+        const lamSlow = -gamma + rootDiff;
+        const lamFast = -gamma - rootDiff;
+        const diffApprox = -mu / r;
+        const Q = omega / (2 * gamma);
+        if (regimeEl) {
+          regimeEl.textContent = `Non-Resonant Diffusive Pass (Overdamped)`;
+          regimeEl.style.color = getToken('--data-4');
+        }
+        if (qEl) qEl.textContent = `${Q.toFixed(2)} (< 0.5)`;
+        if (polesEl) polesEl.textContent = `λ₁=${lamSlow.toFixed(2)} (−μ/r=${diffApprox.toFixed(2)}), λ₂=${lamFast.toFixed(1)}`;
+      }
+
+      // Integrate modal Port-Hamiltonian ODE with RK4 from t = 0..10
+      // x' = -sqrt(mu)*f_norm? Keep raw modal coordinates: x' = -f, f' = (mu/ell)*x - (r/ell)*f
+      // Energy H = 0.5 * mu * x^2? Actually in modal projection:
+      // Let B_mode = sqrt(mu), M0 = 1 => x' = -sqrt(mu) f, f' = (sqrt(mu)/ell) x - (r/ell) f
+      // Then H = 0.5 * x^2 + 0.5 * ell * f^2, and dH/dt = -r * f^2 <= 0! Exact!
+      const bMode = Math.sqrt(mu);
+      const tMax = 12.0;
+      const dt = 0.015;
+      const nSteps = Math.floor(tMax / dt);
+
+      const tArr = [];
+      const xArr = [];
+      const fArr = [];
+      const hArr = [];
+
+      let x = 1.0;
+      let f = 0.0;
+      const h0 = 0.5 * x * x + 0.5 * ell * f * f;
+
+      function deriv(xv, fv) {
+        return {
+          dx: -bMode * fv,
+          df: (bMode / ell) * xv - (r / ell) * fv
+        };
+      }
+
+      for (let i = 0; i <= nSteps; i++) {
+        const t = i * dt;
+        tArr.push(t);
+        xArr.push(x);
+        // Scale f slightly by sqrt(ell) for visual comparison if needed, or plot raw f and normalize on chart
+        fArr.push(f);
+        hArr.push((0.5 * x * x + 0.5 * ell * f * f) / h0);
+
+        const k1 = deriv(x, f);
+        const k2 = deriv(x + 0.5 * dt * k1.dx, f + 0.5 * dt * k1.df);
+        const k3 = deriv(x + 0.5 * dt * k2.dx, f + 0.5 * dt * k2.df);
+        const k4 = deriv(x + dt * k3.dx, f + dt * k3.df);
+
+        x += (dt / 6) * (k1.dx + 2 * k2.dx + 2 * k3.dx + k4.dx);
+        f += (dt / 6) * (k1.df + 2 * k2.df + 2 * k3.df + k4.df);
+      }
+
+      drawDiracTimeCanvas(tArr, xArr, fArr, hArr, tMax);
+      drawDiracPhaseCanvas(xArr, fArr, ell, gamma, omega);
+    }
+
+    function drawDiracTimeCanvas(tArr, xArr, fArr, hArr, tMax) {
+      const canvas = document.getElementById('dirac-time-canvas');
+      if (!canvas) return;
+      const box = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const w = box ? box.clientWidth : 520;
+      const h = box ? Math.max(290, box.clientHeight) : 290;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cBg = getToken('--background');
+      const cGrid = getToken('--outline-variant');
+      const cText = getToken('--on-surface-variant');
+      const cX = getToken('--data-1');
+      const cF = getToken('--data-2');
+      const cH = getToken('--data-3');
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 44;
+      const padR = 18;
+      const padT = 24;
+      const padB = 34;
+      const pw = w - padL - padR;
+      const ph = h - padT - padB;
+
+      // Normalize f by its peak so oscillations read cleanly on [-1, 1]
+      let maxF = 0.01;
+      for (let i = 0; i < fArr.length; i++) {
+        if (Math.abs(fArr[i]) > maxF) maxF = Math.abs(fArr[i]);
+      }
+
+      // Grid lines (-1, -0.5, 0, +0.5, +1)
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const gy = padT + (ph * g) / 4;
+        ctx.setLineDash(g === 2 ? [] : [3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(padL, gy);
+        ctx.lineTo(w - padR, gy);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = cText;
+      ctx.font = `11px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`+1.0`, padL - 6, padT + 4);
+      ctx.fillText(`0.0`, padL - 6, padT + ph * 0.5 + 4);
+      ctx.fillText(`−1.0`, padL - 6, padT + ph + 4);
+
+      ctx.textAlign = 'center';
+      ctx.fillText(`0`, padL, h - 10);
+      ctx.fillText(`t = ${(tMax / 2).toFixed(0)}`, padL + pw * 0.5, h - 10);
+      ctx.fillText(`t = ${tMax.toFixed(0)}`, w - padR, h - 10);
+
+      function plotSeries(arr, scale, color, width) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        for (let i = 0; i < arr.length; i++) {
+          const px = padL + (tArr[i] / tMax) * pw;
+          const v = Math.max(-1.05, Math.min(1.05, arr[i] / scale));
+          const py = padT + ph * 0.5 - v * (ph * 0.48);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Soft energy curve H(t) on [0, 1] mapped to upper half
+      plotSeries(hArr, 1.0, cH, 1.7);
+      plotSeries(fArr, maxF, cF, 1.9);
+      plotSeries(xArr, 1.0, cX, 2.5);
+    }
+
+    function drawDiracPhaseCanvas(xArr, fArr, ell, gamma, omega) {
+      const canvas = document.getElementById('dirac-phase-canvas');
+      if (!canvas) return;
+      const box = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const w = box ? box.clientWidth : 340;
+      const h = box ? Math.max(290, box.clientHeight) : 290;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cBg = getToken('--background');
+      const cGrid = getToken('--outline-variant');
+      const cText = getToken('--on-surface-variant');
+      const cBrass = getToken('--data-1');
+      const cSky = getToken('--data-2');
+      const cMint = getToken('--data-3');
+      const cCoral = getToken('--data-4');
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Top 62%: Phase portrait (x, sqrt(ell)*f); Bottom 38%: s-plane poles
+      const splitY = Math.floor(h * 0.62);
+
+      // --- Phase Portrait ---
+      const cx = w * 0.5;
+      const cy = splitY * 0.52;
+      const rPx = Math.min(w * 0.36, splitY * 0.38);
+
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - rPx * 1.15, cy);
+      ctx.lineTo(cx + rPx * 1.15, cy);
+      ctx.moveTo(cx, cy - rPx * 1.15);
+      ctx.lineTo(cx, cy + rPx * 1.15);
+      ctx.stroke();
+
+      // Reference unitary circle
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Plot normalized energy coordinates (x, sqrt(ell)*f)
+      const sqrtEll = Math.sqrt(ell);
+      ctx.strokeStyle = cBrass;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < xArr.length; i++) {
+        const px = cx + xArr[i] * rPx;
+        const py = cy - (sqrtEll * fArr[i]) * rPx;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Start dot
+      ctx.fillStyle = cMint;
+      ctx.beginPath();
+      ctx.arc(cx + xArr[0] * rPx, cy - (sqrtEll * fArr[0]) * rPx, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = cText;
+      ctx.font = `10.5px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`Phase (x ∈ ℋ₀, √ℓ·f ∈ ℋ₁)`, 12, 16);
+
+      // Divider
+      ctx.strokeStyle = cGrid;
+      ctx.beginPath();
+      ctx.moveTo(0, splitY);
+      ctx.lineTo(w, splitY);
+      ctx.stroke();
+
+      // --- Complex s-Plane Poles ---
+      const sPadL = 16;
+      const sPadR = 26;
+      const sTop = splitY + 24;
+      const sH = h - sTop - 16;
+      const sZeroX = w - sPadR - 14;
+      const sMidY = sTop + sH * 0.5;
+      const sSpanX = sZeroX - sPadL;
+      const maxRe = 5.0; // Re(s) in [-5, 0]
+      const maxIm = 4.0;
+
+      ctx.strokeStyle = cGrid;
+      ctx.beginPath();
+      ctx.moveTo(sPadL, sMidY);
+      ctx.lineTo(sZeroX + 10, sMidY);
+      ctx.moveTo(sZeroX, sTop);
+      ctx.lineTo(sZeroX, h - 10);
+      ctx.stroke();
+
+      ctx.fillStyle = cText;
+      ctx.fillText(`Complex s-Plane Poles (Re ≤ 0)`, 12, splitY + 15);
+      ctx.textAlign = 'right';
+      ctx.fillText(`Im`, sZeroX - 4, sTop + 8);
+
+      function mapPole(re, im) {
+        const clampedRe = Math.max(-maxRe, Math.min(0, re));
+        const px = sZeroX + (clampedRe / maxRe) * sSpanX;
+        const py = sMidY - (Math.max(-maxIm, Math.min(maxIm, im)) / maxIm) * (sH * 0.45);
+        return { x: px, y: py };
+      }
+
+      const disc = gamma * gamma - omega * omega;
+      let poles = [];
+      let poleColor = cSky;
+      if (disc < 0) {
+        const im = Math.sqrt(-disc);
+        poles = [mapPole(-gamma, im), mapPole(-gamma, -im)];
+        poleColor = gamma === 0 ? cMint : cSky;
+      } else {
+        const sq = Math.sqrt(disc);
+        poles = [mapPole(-gamma + sq, 0), mapPole(-gamma - sq, 0)];
+        poleColor = cCoral;
+      }
+
+      poles.forEach(function (pt) {
+        ctx.strokeStyle = poleColor;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(pt.x - 5, pt.y - 5);
+        ctx.lineTo(pt.x + 5, pt.y + 5);
+        ctx.moveTo(pt.x + 5, pt.y - 5);
+        ctx.lineTo(pt.x - 5, pt.y + 5);
+        ctx.stroke();
+      });
+    }
+
+    // =========================================================================
+    // Initialize on load + safe KaTeX rendering + resize support
+    // =========================================================================
+    function initArtifact() {
+      selectProofStep(0);
+      updateCutExperiment();
+      selectTcfEdge(0);
+      onDiracParamChange(true);
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initArtifact);
+    window.addEventListener('load', function () {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      updateCutExperiment();
+      onDiracParamChange(true);
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        updateCutExperiment();
+        onDiracParamChange(true);
+      }, 120);
+    });
+  </script>
+</body>
+</html>
