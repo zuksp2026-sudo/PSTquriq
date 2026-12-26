@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Five Carriers, Four Transitions — Operator Geometry of Oriented Transport</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 35%, transparent);
+      --mint-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 35%, transparent);
+
+      /* Shared tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.45rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.625rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 300ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 { font-size: var(--display-size); line-height: 1.06; }
+    h2 { font-size: var(--headline-size); line-height: 1.12; }
+    h3 { font-size: var(--subhead-size); line-height: 1.22; }
+
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0;
+      max-width: 66ch;
+      color: var(--on-surface);
+    }
+    p + p { margin-top: var(--space-md); }
+    strong { font-weight: 600; color: var(--on-surface); }
+
+    .prose-lead {
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.275rem);
+      color: var(--on-surface);
+      line-height: 1.58;
+      max-width: 64ch;
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      max-width: 66ch;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* Nocturne Panels & Wells */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: var(--mint-border);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    /* Section Structure */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .narrative-section:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Anchor TOC strip */
+    .atlas-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .atlas-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .atlas-link:hover {
+      color: var(--tertiary);
+      background-color: var(--sky-tint);
+      border-color: var(--sky-border);
+    }
+
+    /* Card Grids & Asymmetric Layouts */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    .dual-col-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 480px) {
+      .dual-col-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+
+    /* Stat figures */
+    .hero-stat-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Formula Block */
+    .formula-band {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      overflow-x: auto;
+    }
+
+    /* Interactive Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    button:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-active {
+      background-color: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-danger[aria-pressed="true"] {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-val {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      accent-color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Carrier & Edge Interactive Chain */
+    .chain-rail {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, auto));
+      align-items: center;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      padding: var(--space-sm) 0;
+    }
+    .carrier-node {
+      min-width: 106px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      text-align: left;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      color: var(--on-surface);
+    }
+    .carrier-node:hover {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .carrier-node.is-selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      box-shadow: var(--panel-highlight);
+    }
+    .carrier-node.is-broken {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+    .edge-arrow {
+      min-width: 82px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: var(--tertiary);
+    }
+    .edge-arrow:hover {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+    }
+    .edge-arrow.is-selected {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+    }
+    .edge-arrow.is-broken {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* SVG Plot Wells */
+    .chart-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-svg-box {
+      width: 100%;
+      min-height: 240px;
+      position: relative;
+    }
+    .chart-svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      border-top: var(--hairline-strong);
+      border-bottom: var(--hairline-strong);
+    }
+    table.atlas-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    table.atlas-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    table.atlas-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.atlas-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.atlas-table tr.is-highlighted td {
+      background: var(--brass-tint);
+    }
+    table.atlas-table td.col-mono,
+    table.atlas-table th.col-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Details / Progressive Disclosure */
+    details.proof-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.proof-drawer summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.proof-drawer summary::-webkit-details-marker { display: none; }
+    details.proof-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .telemetry-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .telemetry-val {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .hero-header { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); gap: var(--space-xl); }
+      .asymmetric-split,
+      .asymmetric-split-reverse { grid-template-columns: 1fr; }
+      .panel, .panel-low { padding: var(--space-md); }
+      .chain-rail { gap: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">MSC 34D20 · 49N15 · 58A14 · 18A40 · 93B07 · PROCESS STRUCTURE TRANSITION</div>
+      <h1>Five Carriers, Four Transitions: The <em>Operator</em> Geometry of Transport</h1>
+      <p class="prose-lead">
+        Compressing a physical or networked transition \(x \mapsto y\) into a black-box input–output map destroys internal causal observability, mixes intensive potentials with extensive fluxes, and breeds phantom forces. On any oriented cellular complex \(K\) and its dual \(K^\star\), active passive transport admits a minimal, role-irreducible five-carrier factorization uniting Discrete Exterior Calculus, convex duality, categorical adjunction, and Dirac–Hodge dynamics.
+      </p>
+
+      <div class="formula-band">
+        <div class="deck-brass" style="margin-bottom: var(--space-xs);">Canonical Five-Carrier Integral &amp; Graph Closure</div>
+        <div>
+          \[
+            x \;(Q_1) \;\xrightarrow{\;d_0 \,/\, B^\top\;}\; \nabla F \;(U) \;\xrightarrow{\;-\mathcal{H}_1 \,/\, -\mathcal{R}\;}\; F \;(R) \;\xrightarrow{\;\widetilde{d}_{n-1} \,/\, B\;}\; F' \;(I) \;\xrightarrow{\;H_0^{-1}\!\int_0^T dt\;}\; y \;(Q_2)
+          \]
+          \[
+            y(T) = x(0) + \int_0^T H_0^{-1} \widetilde{d}_{n-1}\!\left(-\mathcal{H}_1(d_0 x(t))\right) dt \qquad \Longleftrightarrow \qquad \dot{x}(t) = -M_0^{-1} B\,\mathcal{R}\!\left(B^\top x(t)\right)
+          \]
+        </div>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="panel">
+          <div class="coord-label">Theorem 1 · Role-Irreducibility</div>
+          <div class="hero-stat-value">5 Carriers · 4 Edges</div>
+          <p class="prose-muted">Four distinct typed cochain spaces across primal \(K\) and dual \(K^\star\); removing any intermediate slot halts transport or breaks conservation.</p>
+        </div>
+        <div class="panel">
+          <div class="coord-label">Cohomological Nilpotency</div>
+          <div class="hero-stat-value">\(d_1 \circ d_0 = 0\)</div>
+          <p class="prose-muted">Topology cannot advance past \(U = d_0 x\); crossing into the dual complex via the metric Hodge bridge \(-\mathcal{H}_1\) is the sole non-topological step.</p>
+        </div>
+        <div class="panel">
+          <div class="coord-label">Theorem 3 · Dirac–Hodge Pencil</div>
+          <div class="hero-stat-value">\(M_1 = 0 \;\to\; M_1 \succ 0\)</div>
+          <p class="prose-muted">One skew-adjoint generator \(J = [[0, -B],[B^\top, 0]]\) bifurcates between overdamped diffusion and resonant symplectic wave propagation.</p>
+        </div>
+      </div>
+
+      <nav class="atlas-nav" aria-label="Section index">
+        <a class="atlas-link" href="#sec-tonti">1. Five-Carrier &amp; Cut Test</a>
+        <a class="atlas-link" href="#sec-duality">2. Convex Duality &amp; Cliff</a>
+        <a class="atlas-link" href="#sec-adjunction">3. Categorical Adjunction</a>
+        <a class="atlas-link" href="#sec-dirac">4. Dirac–Hodge Bifurcation</a>
+        <a class="atlas-link" href="#sec-diagnostics">5. Fault Isolation &amp; 5×4 Matrix</a>
+        <a class="atlas-link" href="#sec-isomorphisms">6. Isomorphisms &amp; Scope</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1 -->
+    <section id="sec-tonti" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">Section 01 · Discrete Exterior Calculus &amp; Proposition 3</div>
+        <h2>Black-box compression erases internal conductances until you cut an edge</h2>
+        <p class="prose-muted">
+          Four algebraically distinct spaces carry an oriented transport process: primal 0-cochains \(C^0(K)\) (nodal potentials \(x, y\)), primal 1-cochains \(C^1(K)\) (edge differences \(U = B^\top x\)), dual \((n-1)\)-cochains \(\widetilde{C}^{n-1}(K^\star)\) (extensive edge fluxes \(F\)), and dual \(n\)-cochains \(\widetilde{C}^n(K^\star)\) (nodal balances \(F' = BF\)). Because \(d_1 \circ d_0 = 0\), repeating topological coboundaries annihilates the signal; only the constitutive operator \(-\mathcal{H}_1\) bridges from \(K\) to \(K^\star\).
+        </p>
+      </div>
+
+      <!-- Interactive 5-Carrier Inspector -->
+      <div class="panel">
+        <div class="asymmetric-split">
+          <div>
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Interactive Chain Inspector · Click any carrier or transition</div>
+            <div class="chain-rail" id="chain-inspector-rail" role="group" aria-label="Five-carrier factorization chain">
+              <button type="button" class="carrier-node is-selected" data-slot="q1">
+                <span class="coord-label">Q₁ · x</span>
+                <span style="font-size: 0.85rem;">\(C^0(K)\)</span>
+              </button>
+              <button type="button" class="edge-arrow" data-slot="e1">
+                <span class="coord-label" style="color: var(--tertiary);">d₀ / Bᵀ</span>
+                <span style="font-size: 0.72rem; color: var(--on-surface-variant);">ε_off</span>
+              </button>
+              <button type="button" class="carrier-node" data-slot="u">
+                <span class="coord-label">U · ∇F</span>
+                <span style="font-size: 0.85rem;">\(C^1(K)\)</span>
+              </button>
+              <button type="button" class="edge-arrow" data-slot="e2">
+                <span class="coord-label" style="color: var(--primary);">-ℋ₁ / -ℛ</span>
+                <span style="font-size: 0.72rem; color: var(--on-surface-variant);">η_on</span>
+              </button>
+              <button type="button" class="carrier-node" data-slot="r">
+                <span class="coord-label">R · F</span>
+                <span style="font-size: 0.85rem;">\(\widetilde{C}^{n-1}(K^\star)\)</span>
+              </button>
+              <button type="button" class="edge-arrow" data-slot="e3">
+                <span class="coord-label" style="color: var(--tertiary);">d̃ₙ₋₁ / B</span>
+                <span style="font-size: 0.72rem; color: var(--on-surface-variant);">ε_on</span>
+              </button>
+              <button type="button" class="carrier-node" data-slot="i">
+                <span class="coord-label">I · F′</span>
+                <span style="font-size: 0.85rem;">\(\widetilde{C}^n(K^\star)\)</span>
+              </button>
+              <button type="button" class="edge-arrow" data-slot="e4">
+                <span class="coord-label" style="color: var(--primary);">H₀⁻¹∫dt</span>
+                <span style="font-size: 0.72rem; color: var(--on-surface-variant);">η_off</span>
+              </button>
+              <button type="button" class="carrier-node" data-slot="q2">
+                <span class="coord-label">Q₂ · y</span>
+                <span style="font-size: 0.85rem;">\(C^0(K)\)</span>
+              </button>
+            </div>
+            <div class="observation-well" id="chain-inspector-detail" style="margin-top: var(--space-md);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tonti Contour Diagram SVG -->
+          <div class="chart-well">
+            <div class="coord-label">Tonti Primal–Dual Complex Contour</div>
+            <div class="chart-svg-box" style="min-height: 230px;">
+              <svg viewBox="0 0 380 230" aria-label="Tonti diagram pairing primal complex K and dual complex K-star">
+                <!-- Primal complex column -->
+                <rect x="18" y="16" width="144" height="198" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                <text x="90" y="34" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">PRIMAL K (INTENSIVE)</text>
+
+                <!-- Dual complex column -->
+                <rect x="218" y="16" width="144" height="198" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                <text x="290" y="34" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">DUAL K★ (EXTENSIVE)</text>
+
+                <!-- Nodes -->
+                <rect x="34" y="50" width="112" height="44" rx="4" fill="var(--background)" stroke="var(--tertiary)" />
+                <text x="90" y="69" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">C⁰(K) : x, y</text>
+                <text x="90" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Q₁ / Q₂ Potentials</text>
+
+                <rect x="34" y="152" width="112" height="44" rx="4" fill="var(--background)" stroke="var(--tertiary)" />
+                <text x="90" y="171" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">C¹(K) : U = ∇F</text>
+                <text x="90" y="186" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Edge Differences</text>
+
+                <rect x="234" y="152" width="112" height="44" rx="4" fill="var(--background)" stroke="var(--primary)" />
+                <text x="290" y="171" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">C̃ⁿ⁻¹(K★) : F</text>
+                <text x="290" y="186" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Edge Fluxes (R)</text>
+
+                <rect x="234" y="50" width="112" height="44" rx="4" fill="var(--background)" stroke="var(--primary)" />
+                <text x="290" y="69" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">C̃ⁿ(K★) : F′</text>
+                <text x="290" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Cell Balances (I)</text>
+
+                <!-- Arrows -->
+                <line x1="90" y1="94" x2="90" y2="146" stroke="var(--tertiary)" stroke-width="1.8" />
+                <polygon points="90,151 86,143 94,143" fill="var(--tertiary)" />
+                <text x="98" y="126" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">d₀ = Bᵀ</text>
+
+                <line x1="146" y1="174" x2="228" y2="174" stroke="var(--primary)" stroke-width="2" />
+                <polygon points="233,174 225,170 225,178" fill="var(--primary)" />
+                <text x="190" y="166" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">-ℋ₁ (⋆₁)</text>
+
+                <line x1="290" y1="152" x2="290" y2="100" stroke="var(--tertiary)" stroke-width="1.8" />
+                <polygon points="290,95 286,103 294,103" fill="var(--tertiary)" />
+                <text x="298" y="126" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">d̃ₙ₋₁ = B</text>
+
+                <line x1="234" y1="72" x2="152" y2="72" stroke="var(--data-3)" stroke-width="1.8" />
+                <polygon points="147,72 155,68 155,76" fill="var(--data-3)" />
+                <text x="190" y="64" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="10">H₀⁻¹ ∫ dt</text>
+              </svg>
+            </div>
+            <p class="prose-muted" style="font-size: 0.85rem;">
+              Conservation holds identically: \(\mathbf{1}^\top B F = (B^\top \mathbf{1})^\top F = 0\). Total stored content \(\mathbf{1}^\top M_0 x(t)\) is invariant along every trajectory.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 1: Parallel-Channel Non-Injectivity (Proposition 3) -->
+      <div class="panel-low">
+        <div class="section-header" style="margin-bottom: var(--space-md);">
+          <div class="coord-label">Live Experiment · Proposition 3 (Parallel-Channel Test)</div>
+          <h3>Two different internal networks share the exact same external map \(x \mapsto y\)</h3>
+          <p class="prose-muted">
+            Consider two vertices \(v_1, v_2\) linked by two parallel edges \(e_1, e_2\) with total conductance locked at \(C_{\text{eq}} = c_1 + c_2 = d_1 + d_2 = 1.20\). Adjust how each assembly splits conductance between its two channels, then toggle <strong>Sever Edge \(e_1\)</strong> or test the <strong>\(\mathcal{R} \equiv 0\) Anti-Example</strong>.
+          </p>
+        </div>
+
+        <div class="control-row" style="margin-bottom: var(--space-md);">
+          <div class="control-group">
+            <label class="field-label" for="slider-c1">
+              <span>Assembly A · Edge 1 (\(c_1\))</span>
+              <span class="field-val" id="val-c1">0.90 / 0.30</span>
+            </label>
+            <input type="range" id="slider-c1" min="0.10" max="1.10" step="0.05" value="0.90">
+          </div>
+          <div class="control-group">
+            <label class="field-label" for="slider-d1">
+              <span>Assembly B · Edge 1 (\(d_1\))</span>
+              <span class="field-val" id="val-d1">0.25 / 0.95</span>
+            </label>
+            <input type="range" id="slider-d1" min="0.10" max="1.10" step="0.05" value="0.25">
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary btn-danger" id="btn-cut-edge" aria-pressed="false">Sever Edge e₁ (c₁ = d₁ = 0)</button>
+            <button type="button" class="btn-secondary" id="btn-zero-r" aria-pressed="false">Test Anti-Example (ℛ ≡ 0)</button>
+          </div>
+        </div>
+
+        <div class="asymmetric-split">
+          <div class="chart-well">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="coord-label">Nodal Potential Relaxation \(x_1(t)\) from \(x(0) = (+1, -1)^\top\)</span>
+              <span class="badge badge-brass" id="cut-status-badge">Identical Black-Box Maps</span>
+            </div>
+            <div class="chart-svg-box" style="min-height: 240px;">
+              <svg id="svg-cut-test" viewBox="0 0 560 240" aria-label="Trajectories of Assembly A and Assembly B before and after severing edge 1"></svg>
+            </div>
+          </div>
+
+          <div class="card-wrapper">
+            <div class="telemetry-grid">
+              <div class="telemetry-tile">
+                <div class="telemetry-label">Effective \(L_{\text{local}}\)</div>
+                <div class="telemetry-val" id="tel-leq" style="color: var(--on-surface);">1.20 · b bᵀ</div>
+              </div>
+              <div class="telemetry-tile">
+                <div class="telemetry-label">Flux A · \(F_2(0)\)</div>
+                <div class="telemetry-val" id="tel-fa" style="color: var(--data-1);">+0.60</div>
+              </div>
+              <div class="telemetry-tile">
+                <div class="telemetry-label">Flux B · \(F_2(0)\)</div>
+                <div class="telemetry-val" id="tel-fb" style="color: var(--data-2);">+1.90</div>
+              </div>
+              <div class="telemetry-tile">
+                <div class="telemetry-label">Terminal Gap \(|y_A - y_B|\)</div>
+                <div class="telemetry-val" id="tel-gap" style="color: var(--data-3);">0.000</div>
+              </div>
+            </div>
+            <div class="observation-well" id="cut-interpretation" style="margin-top: var(--space-md); font-size: 0.88rem; line-height: 1.55;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-duality" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">Section 02 · Legendre–Fenchel Duality &amp; Proposition 1</div>
+        <h2>The medium selects its own flux—until sublinear growth hits the \(|U| \ge 1\) cliff</h2>
+        <p class="prose-muted">
+          Transition 2 (\(U \to R\)) requires no external controller. When the dissipation potential \(\Psi : \mathbb{R}^{|E|} \to \mathbb{R}\) is \(C^1\), strictly convex, superlinear (\(\Psi(j)/\|j\| \to +\infty\)), and minimized at the origin (\(\Psi(0) = 0\)), Rockafellar–Legendre–Fenchel duality yields a unique passive flux \(F = \arg\min_j \{\Psi(j) + \langle U, j \rangle\} = \nabla \Psi^*(-U)\) satisfying \(dE/dt = -\langle \nabla \Psi(F), F \rangle &lt; 0\). Remove superlinearity—as in \(\Psi(j) = \sqrt{1+j^2} - 1\)—and the minimum vanishes to infinity once \(|U| \ge 1\).
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="control-row" style="margin-bottom: var(--space-md);">
+          <div class="control-group">
+            <label class="field-label" for="slider-tension-u">
+              <span>Driving Tension \(U = B^\top x\)</span>
+              <span class="field-val" id="val-tension-u">0.70</span>
+            </label>
+            <input type="range" id="slider-tension-u" min="-1.50" max="1.50" step="0.05" value="0.70">
+          </div>
+          <div class="btn-row" role="group" aria-label="Select dissipation potential">
+            <button type="button" class="btn-secondary is-active" data-psi="quadratic" id="btn-psi-quad">Quadratic \(\tfrac{1}{2}j^2\)</button>
+            <button type="button" class="btn-secondary" data-psi="quartic" id="btn-psi-quartic">Superlinear \(\tfrac{1}{2}j^2 + \tfrac{1}{4}j^4\)</button>
+            <button type="button" class="btn-secondary" data-psi="sublinear" id="btn-psi-sub">Sublinear \(\sqrt{1+j^2}-1\)</button>
+          </div>
+        </div>
+
+        <div class="asymmetric-split">
+          <div class="chart-well">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="coord-label">Variational Objective \(g_U(j) = \Psi(j) + U\,j\)</span>
+              <span class="badge badge-mint" id="psi-status-badge">Unique Passive Minimum</span>
+            </div>
+            <div class="chart-svg-box" style="min-height: 250px;">
+              <svg id="svg-duality" viewBox="0 0 560 250" aria-label="Variational objective curve g_U(j) showing unique minimizer or divergence"></svg>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="telemetry-grid">
+              <div class="telemetry-tile">
+                <div class="telemetry-label">Selected Flux \(F\)</div>
+                <div class="telemetry-val" id="tel-flux-f" style="color: var(--primary);">-0.700</div>
+              </div>
+              <div class="telemetry-tile">
+                <div class="telemetry-label">Passivity \(\langle U, \mathcal{R}(U)\rangle\)</div>
+                <div class="telemetry-val" id="tel-passivity" style="color: var(--data-3);">+0.490</div>
+              </div>
+              <div class="telemetry-tile">
+                <div class="telemetry-label">Energy Rate \(dE/dt\)</div>
+                <div class="telemetry-val" id="tel-dedt" style="color: var(--data-2);">-0.490</div>
+              </div>
+            </div>
+            <div class="observation-well" id="psi-detail-text" style="font-size: 0.88rem; line-height: 1.55;">
+              <!-- Populated by JS -->
+            </div>
+            <details class="proof-drawer">
+              <summary>Why \(\Psi(0) = 0\) and superlinearity are non-negotiable</summary>
+              <p class="prose-muted" style="font-size: 0.9rem;">
+                By Cauchy–Schwarz, \(g_U(j) \ge \|j\|(\Psi(j)/\|j\| - \|U\|) \to +\infty\) when \(\Psi\) is superlinear, guaranteeing existence of a global minimizer; strict convexity guarantees uniqueness. Meanwhile, \(\Psi(0) = 0\) ensures \(\nabla\Psi(0) = 0\): without zero-minimization, strict monotonicity gives \(\langle \nabla\Psi(F) - \nabla\Psi(0), F \rangle > 0\), which fails to forbid spontaneous energy generation (\(\langle U, \mathcal{R}(U) \rangle &lt; 0\)) near equilibrium.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-adjunction" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">Section 03 · Categorical Adjunction \(\Phi_o \dashv \Phi_z\) &amp; Polarity Algebra</div>
+        <h2>State-objects and boundary-projections alternate as the unfolded square \(G^2\)</h2>
+        <p class="prose-muted">
+          To prevent category errors that conflate accumulated system states with differential projections, separate State-Objects \(\mathbf{O}\) (\(Q_1, R, Q_2\)) from Boundary-Projections \(\mathbf{P}\) (\(U, I\)) under the adjunction \(\Phi_o \dashv \Phi_z\) (\(\mathrm{Hom}_{\mathbf{O}}(\Phi_o p, X) \cong \mathrm{Hom}_{\mathbf{P}}(p, \Phi_z X)\)). One cycle of \(G = \Phi_o \circ \Phi_z\) builds only the constitutive carrier \(R = G(Q_1)\); reaching \(Q_2\) requires the unfolded square \(G^2\). Every transition pairs a functor with one of the four states of \(\{\varepsilon, \eta\} \times \{\text{off}, \text{on}\}\).
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Select categorical edge">
+          <button type="button" class="btn-secondary is-active" data-cat-edge="0">Edge 1: \(Q_1 \to U\) (\(\varepsilon_{\text{off}}\))</button>
+          <button type="button" class="btn-secondary" data-cat-edge="1">Edge 2: \(U \to R\) (\(\eta_{\text{on}}\))</button>
+          <button type="button" class="btn-secondary" data-cat-edge="2">Edge 3: \(R \to I\) (\(\varepsilon_{\text{on}}\))</button>
+          <button type="button" class="btn-secondary" data-cat-edge="3">Edge 4: \(I \to Q_2\) (\(\eta_{\text{off}}\))</button>
+        </div>
+
+        <div class="asymmetric-split-reverse">
+          <div class="observation-well" id="cat-edge-card" style="display: grid; gap: var(--space-sm);">
+            <!-- Populated by JS -->
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="panel-low" style="border-left: 2px solid var(--tertiary);">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Proposition 4 · Gauge Invariance at Step 2</div>
+              <p class="prose-muted" style="font-size: 0.92rem;">
+                Under Axioms (L) and (M), \(-\mathcal{H}_1(d_0(x + c)) = -\mathcal{H}_1(d_0 x)\) for every constant gauge shift \(c \in \ker(d_0)\). Synthesizing the constitutive law at Step 2 (\(U \to R\)) must depend strictly on \(U \in \operatorname{im}(d_0)\). Re-injecting raw unquotiented state variables or micro-element emulation during Step 2 smuggles back stripped context; micro-simulation belongs strictly at the entry to Step 3 (\(R \to I\)) under \(\varepsilon_{\text{on}}\).
+              </p>
+            </div>
+            <div class="panel-low" style="border-left: 2px solid var(--primary);">
+              <div class="coord-label" style="margin-bottom: var(--space-xs);">Type-Dual Packaging &amp; Fractal Nesting</div>
+              <p class="prose-muted" style="font-size: 0.92rem;">
+                An auxiliary catalyst restoring edge \(\pi_i : X_i \to Y_i\) adopts the category <em>dual</em> to the edge's codomain (\(\mathbf{P}\)-codomain \(\mapsto \mathbf{O}\)-tool; \(\mathbf{O}\)-codomain \(\mapsto \mathbf{P}\)-protocol). Recursively, any stubborn macro-edge \(e_k\) unfolds into a local sub-complex \((K_k, K_k^\star)\) preserving \(\Phi_z \text{–} \Phi_o \text{–} \Phi_z \text{–} \Phi_o\) and \(\varepsilon_{\text{off}} \text{–} \eta_{\text{on}} \text{–} \varepsilon_{\text{on}} \text{–} \eta_{\text{off}}\) at every scale.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-dirac" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">Section 04 · Port-Hamiltonian Dirac–Hodge Dynamics (Theorem 3)</div>
+        <h2>Channel inertia \(M_1\) splits one operator pencil into diffusion and resonant waves</h2>
+        <p class="prose-muted">
+          Embedding the network in the graded Hilbert space \(\mathcal{H} = \mathcal{H}_0 \oplus \mathcal{H}_1\) with state \((x, f)^\top\), block mass \(\mathcal{M} = \operatorname{diag}(M_0, M_1)\), skew-adjoint Dirac–Hodge operator \(J = [[0, -B],[B^\top, 0]]\), and dissipation \(\mathcal{R}_d = \operatorname{diag}(0, R_1)\) yields exact power balance \(dH/dt = -\langle f, R_1 f \rangle \le 0\). Watch a 3-node path graph (\(P_3\), eigenvalues \(\omega_1^2 = 1/\ell,\; \omega_2^2 = 3/\ell\)) bifurcate in real time as you vary inertia \(\ell\) and resistance \(r\).
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Dirac-Hodge regime presets">
+          <button type="button" class="btn-secondary" data-dh-preset="diffusive">Overdamped Diffusion (\(M_1 = 0\))</button>
+          <button type="button" class="btn-secondary" data-dh-preset="critical">Near-Critical (\(\gamma \approx \omega_1\))</button>
+          <button type="button" class="btn-secondary is-active" data-dh-preset="wave">Underdamped Wave (\(M_1 \succ 0\))</button>
+          <button type="button" class="btn-secondary" data-dh-preset="unitary">Lossless Unitary (\(r = 0\))</button>
+        </div>
+
+        <div class="control-row" style="margin-bottom: var(--space-md);">
+          <div class="control-group">
+            <label class="field-label" for="slider-ell">
+              <span>Channel Inertia \(\ell\) (\(M_1 = \ell I\))</span>
+              <span class="field-val" id="val-ell">1.00</span>
+            </label>
+            <input type="range" id="slider-ell" min="0.00" max="2.00" step="0.05" value="1.00">
+          </div>
+          <div class="control-group">
+            <label class="field-label" for="slider-res">
+              <span>Channel Resistance \(r\) (\(R_1 = r I\))</span>
+              <span class="field-val" id="val-res">0.18</span>
+            </label>
+            <input type="range" id="slider-res" min="0.00" max="2.40" step="0.04" value="0.18">
+          </div>
+          <div class="control-group">
+            <label class="field-label" for="slider-omega-drive">
+              <span>Harmonic Drive \(\omega_{\text{drive}}\) (0 = Autonomous)</span>
+              <span class="field-val" id="val-omega-drive">0.00</span>
+            </label>
+            <input type="range" id="slider-omega-drive" min="0.00" max="2.20" step="0.05" value="0.00">
+          </div>
+        </div>
+
+        <div class="telemetry-grid" style="margin-bottom: var(--space-md);">
+          <div class="telemetry-tile">
+            <div class="telemetry-label">Active Regime</div>
+            <div class="telemetry-val" id="dh-regime" style="color: var(--primary);">Underdamped Wave</div>
+          </div>
+          <div class="telemetry-tile">
+            <div class="telemetry-label">Damping Rate \(\gamma = r/(2\ell)\)</div>
+            <div class="telemetry-val" id="dh-gamma" style="color: var(--tertiary);">0.090</div>
+          </div>
+          <div class="telemetry-tile">
+            <div class="telemetry-label">Mode 1 Freq \(\omega_1\)</div>
+            <div class="telemetry-val" id="dh-omega1" style="color: var(--on-surface);">1.000</div>
+          </div>
+          <div class="telemetry-tile">
+            <div class="telemetry-label">Quality Factor \(Q_1 = \omega_1/(2\gamma)\)</div>
+            <div class="telemetry-val" id="dh-q1" style="color: var(--data-3);">5.56</div>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="chart-well">
+            <div class="coord-label">Eigenvalue Spectrum in the Complex \(\lambda\)-Plane</div>
+            <div class="chart-svg-box" style="min-height: 250px;">
+              <svg id="svg-spectrum" viewBox="0 0 480 250" aria-label="Complex eigenvalue plane showing real diffusive poles or complex-conjugate resonant wave poles"></svg>
+            </div>
+          </div>
+          <div class="chart-well">
+            <div class="coord-label">Nodal Potential \(x_1(t)\) &amp; Energy Partition (\(\mathcal{H}_0\) vs \(\mathcal{H}_1\))</div>
+            <div class="chart-svg-box" style="min-height: 250px;">
+              <svg id="svg-wave-time" viewBox="0 0 480 250" aria-label="Time evolution of potential x1 and Hamiltonian energy partition between nodes and edges"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative Table -->
+      <div class="data-table-wrap">
+        <table class="atlas-table">
+          <thead>
+            <tr>
+              <th>Structural Feature</th>
+              <th>Overdamped Diffusive (\(M_1 = 0\))</th>
+              <th>Underdamped Wave (\(M_1 \succ 0, \gamma &lt; \omega_k\))</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Channel Inertia</strong></td>
+              <td>Degenerate (\(M_1 = 0\)); algebraic law \(f = C B^\top x\)</td>
+              <td>Non-degenerate (\(M_1 \succ 0\)); stores kinetic energy \(\tfrac{1}{2}\langle f, M_1 f \rangle\)</td>
+            </tr>
+            <tr>
+              <td><strong>Governing Operator</strong></td>
+              <td>Parabolic: \(M_0 \dot{x} = -Lx\); semigroup \(\exp(-t M_0^{-1} L)\)</td>
+              <td>Hyperbolic: \(M_0 \ddot{x} + 2\gamma M_0 \dot{x} + L_{\text{wave}} x = 0\); unitary group \(\exp(t \mathcal{M}^{-1} J)\)</td>
+            </tr>
+            <tr>
+              <td><strong>Spectral Geometry</strong></td>
+              <td>Strictly real negative \(\lambda_k \in \mathbb{R}_{&lt;0}\) on \(\ker(B^\top)^\perp\)</td>
+              <td>Complex-conjugate \(\lambda_k^\pm = -\gamma \pm i\sqrt{\omega_k^2 - \gamma^2}\); modes \(\omega_k\)</td>
+            </tr>
+            <tr>
+              <td><strong>Energy &amp; Scaling</strong></td>
+              <td>Monotonic Lyapunov burn; steady flux scales linearly with external force \(A/(QR)\)</td>
+              <td>Symplectic \(\mathcal{H}_0 \leftrightarrow \mathcal{H}_1\) rotation; resonant flux scales with \(Q_k = \omega_k / (2\gamma)\)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-diagnostics" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">Section 05 · Fault Isolation, 5×4 Phase Matrix &amp; Information Metrics</div>
+        <h2>Algebraic fault isolation replaces trial-and-error across 4 edges and 20 states</h2>
+        <p class="prose-muted">
+          Combining the five carriers with coupling sign (\(+/-\)) and inertia (\(M_1 = 0\) vs \(M_1 \succ 0\)) defines a complete 20-state diagnostic matrix. Crucially, scaling external forcing amplitude \(A\) in Quadrant II cannot change the real eigenvalues of \(-M_0^{-1} L\)—reaching Quadrant I requires structural redesign (\(M_1 \succ 0, \gamma &lt; \omega_k\)) and state re-initialization in \(C^0(K)\).
+        </p>
+      </div>
+
+      <!-- Interactive 4-Step Fault-Isolation Console -->
+      <div class="panel">
+        <div class="coord-label" style="margin-bottom: var(--space-xs);">Interactive 4-Step Structural Fault-Isolation Console</div>
+        <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Select defective system scenario">
+          <button type="button" class="btn-secondary is-active" data-diag="mode1">Mode 1: Gauge Noise</button>
+          <button type="button" class="btn-secondary" data-diag="mode2">Mode 2: Context Smuggling</button>
+          <button type="button" class="btn-secondary" data-diag="mode3">Mode 3: Solenoidal Trap / \(M_1=0\)</button>
+          <button type="button" class="btn-secondary" data-diag="mode4">Mode 4: Control-Dependent</button>
+          <button type="button" class="btn-secondary" data-diag="einstein">Case: Entwurf (1913)</button>
+          <button type="button" class="btn-secondary" data-diag="packet">Case: Circuit vs. Packet RUP</button>
+        </div>
+
+        <div id="diag-console-output" class="asymmetric-split">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Information-Theoretic Throughput & 15% Phase Valve -->
+      <div class="card-grid-3">
+        <div class="panel-low">
+          <div class="coord-label">Channel Fidelity &amp; Null Criterion</div>
+          <div class="hero-stat-value" style="font-size: 1.65rem;">\(I(U; I) = H(U) - H(U \mid I)\)</div>
+          <p class="prose-muted" style="font-size: 0.9rem;">
+            Full transmission demands \(H(U \mid I) \to 0\) and high spectral concentration \(Q_y^* = f_U / \Delta f_y\). Conversely, \(x = y \implies H(x \mid y) = 0\) with zero transformation.
+          </p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">KL Divergence &amp; Surprisal</div>
+          <div class="hero-stat-value" style="font-size: 1.65rem;">\(D_{\text{KL}}(P_\varepsilon \parallel Q)\)</div>
+          <p class="prose-muted" style="font-size: 0.9rem;">
+            Concentration of a broad prior \(Q(x)\) onto a narrowband resonant posterior \(P_\varepsilon(x)\) around \(\mu^* = x_1\) yields non-negative gain \(D_{\text{KL}}\) and surprisal \(S(x) = -\log_2 P(x)\).
+          </p>
+        </div>
+        <div class="panel-low">
+          <div class="coord-label">15% Phase Valve &amp; 5/15/80 Lever</div>
+          <div class="hero-stat-value" style="font-size: 1.65rem;">\(z^* = 1 \;\to\; 15.87\%\)</div>
+          <p class="prose-muted" style="font-size: 0.9rem;">
+            Learning speed \(p(z) + z p'(z) = 0\) peaks at \(1\sigma\) (\(15.87\%\) Gaussian, \(18.39\%\) Laplace, \(25\%\) Cauchy). A \(5\%\) atomic core drives \(80\%\) utility (\(16\times\) leverage), vs \(1\times\) at \(15\%\) and \(1/16\times\) at \(80\%\).
+          </p>
+        </div>
+      </div>
+
+      <!-- 5x4 Matrix Explorer -->
+      <div class="panel-low">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">20-State Diagnostic Matrix (5 Carriers × 4 Quadrants)</div>
+            <h3 style="margin-top: 2px;">Canonical Stabilization Pathway: IV → III → II → Re-init \(C^0(K)\) → I</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Highlight dynamical quadrant">
+            <button type="button" class="btn-secondary is-active" data-quad="all">All Quadrants</button>
+            <button type="button" class="btn-secondary" data-quad="q1">I (+, \(M_1 \succ 0\))</button>
+            <button type="button" class="btn-secondary" data-quad="q2">II (+, \(M_1 = 0\))</button>
+            <button type="button" class="btn-secondary" data-quad="q3">III (−, \(M_1 = 0\))</button>
+            <button type="button" class="btn-secondary" data-quad="q4">IV (−, \(M_1 \succ 0\))</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="atlas-table" id="matrix-5x4-table">
+            <thead>
+              <tr>
+                <th>Carrier</th>
+                <th data-col="q1">Quadrant I (+, \(M_1 \succ 0\)) · Coherent Resonant</th>
+                <th data-col="q2">Quadrant II (+, \(M_1 = 0\)) · Overdamped Diffusive</th>
+                <th data-col="q3">Quadrant III (−, \(M_1 = 0\)) · Degenerate Quiescent</th>
+                <th data-col="q4">Quadrant IV (−, \(M_1 \succ 0\)) · Parasitic Feedback</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-mono"><strong>Q₁</strong><br>\(x \in C^0(K)\)</td>
+                <td data-col="q1">Non-constant \(x(0) \notin \ker(d_0)\) cleanly separated from gauge noise</td>
+                <td data-col="q2">High-variance initial state coupled with unquotiented background</td>
+                <td data-col="q3">Unobservable or flat initial state (\(x(0) \approx \text{const} \in \ker(d_0)\))</td>
+                <td data-col="q4">Initial state dominated by spurious bias or misaligned boundaries</td>
+              </tr>
+              <tr>
+                <td class="col-mono"><strong>U</strong><br>\(\nabla F \in C^1(K)\)</td>
+                <td data-col="q1">Pure exact coboundary \(U = d_0 x \in \operatorname{im}(d_0)\)</td>
+                <td data-col="q2">\(U\) masked by broadband noise and unmodeled perturbations</td>
+                <td data-col="q3">Vanishing gradient \(U \approx 0\); coboundary operator inactive</td>
+                <td data-col="q4">Inverted or destabilizing gradient inducing non-passive injection</td>
+              </tr>
+              <tr>
+                <td class="col-mono"><strong>R</strong><br>\(F \in \widetilde{C}^{n-1}(K^\star)\)</td>
+                <td data-col="q1">Minimal passive inertial medium (\(M_1 \succ 0\), low \(\gamma\))</td>
+                <td data-col="q2">Heavily resistive, over-parameterized passive medium (\(M_1 = 0\))</td>
+                <td data-col="q3">Severed or null constitutive operator (\(\mathcal{H}_1 \approx 0; F \approx 0\))</td>
+                <td data-col="q4">Non-passive coupling (\(\langle U, \mathcal{R}(U) \rangle \le 0\)) draining into sinks</td>
+              </tr>
+              <tr>
+                <td class="col-mono"><strong>I</strong><br>\(F' \in \widetilde{C}^n(K^\star)\)</td>
+                <td data-col="q1">High-\(Q_k\) phase-locked coherent flux; \(H(U \mid I) \to 0\)</td>
+                <td data-col="q2">Monotonically decaying viscous flux requiring continuous forcing \(A\)</td>
+                <td data-col="q3">Dormant zero-throughput flow (\(F' \approx 0\); solenoidal trap)</td>
+                <td data-col="q4">Unstable attractor or entrapped limit cycle draining energy</td>
+              </tr>
+              <tr>
+                <td class="col-mono"><strong>Q₂</strong><br>\(y \in C^0(K)\)</td>
+                <td data-col="q1">Autonomous narrowband equilibrium / stable periodic orbit</td>
+                <td data-col="q2">Fragile quasi-equilibrium collapsing when forcing \(A\) stops</td>
+                <td data-col="q3">Degenerate identity outcome \(y(T) \approx x(0)\)</td>
+                <td data-col="q4">Runaway instability or parasitic oscillation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec-isomorphisms" class="narrative-section reveal">
+      <div class="section-header">
+        <div class="deck-brass">Section 06 · Applied Isomorphisms &amp; Mathematical Boundaries</div>
+        <h2>From General Relativity to packet-switched skill architectures—and exact scope limits</h2>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="panel">
+          <div class="coord-label" style="margin-bottom: var(--space-xs);">Historical Isomorphism · 1912–1915</div>
+          <h3 style="margin-bottom: var(--space-sm);">Einstein &amp; Grossmann as Edge-2 Synthesis</h3>
+          <p class="prose-muted">
+            Einstein’s freely falling elevator acted as \(\Phi_{z,1}\) (\(\varepsilon_{\text{off}}\)), stripping Newtonian force down to a pure geometric gradient \(U\) (breaking flat Euclidean geometry on the rotating Ehrenfest disk). The break sat precisely at Edge 2 (\(U \to R\)). Grossmann supplied the 4-level Riemannian cartridge—metric \(g_{\mu\nu}\), Christoffel connection \(\Gamma^\lambda_{\mu\nu}\), covariant derivative \(\nabla_\mu\), and curvature \(R_{\mu\nu}\)—as a declarative \(\mathbf{P}\)-type bridge. When Einstein initially hedged with non-covariant <em>Entwurf</em> coordinate crutches (1913–1915), Mercury’s perihelion fell to ~\(18''\)/century; dropping the crutches in November 1915 let the Bianchi identity close the system automatically to \(43''\)/century and \(1.75''\) light deflection.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="coord-label" style="margin-bottom: var(--space-xs);">Network Isomorphism · 2005–2026</div>
+          <h3 style="margin-bottom: var(--space-sm);">Circuit-Switched Labor vs. Packet-Switched RUP Chains</h3>
+          <p class="prose-muted">
+            Dedicated circuit-switched hiring locks an entire channel into one line, obeying diffusive drag \(I_{\text{diff}} \propto A / (Q \cdot R)\) and failing under bursty traffic. Packaging capabilities into stateless, interface-matched Resonant Units (RUPs) with \(Q_{2,i} = Q_{1,i+1}\) flips the physics: each unit behaves like a field-effect transistor gate whose cascade gain multiplies across nodes, \(K_{\text{total}}(s) = \prod_i K_p^{(i)}(s)\), eliminating redundant "acknowledgement-on-acknowledgement" management loops while pulling energy from shared platform reservoirs.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel-low">
+        <div class="coord-label" style="margin-bottom: var(--space-sm);">Mathematical Candor · Domain of Validity &amp; Open Programs</div>
+        <div class="card-grid-2">
+          <div>
+            <p class="prose-muted" style="font-size: 0.92rem;">
+              <strong>Rigorous Domain:</strong> Theorems 1 and 3 and Propositions 1, 3, and 4 hold strictly for active, local, conservative, passive transport processes on finite oriented graphs and cellular complexes (and their linear Dirac–Hodge extensions). They do not claim every arbitrary dynamical or stochastic process admits a passive five-carrier factorization.
+            </p>
+            <p class="prose-muted" style="font-size: 0.92rem;">
+              <strong>Role-Irreducibility vs. Uniqueness:</strong> Theorem 1 proves minimality relative to preserving the four typed interfaces \((d_0, -\mathcal{H}_1, \widetilde{d}_{n-1}, H_0^{-1}\int dt)\), not uniqueness of factorization for an arbitrary compressed map \(x \mapsto y\).
+            </p>
+          </div>
+          <div>
+            <p class="prose-muted" style="font-size: 0.92rem;">
+              <strong>Non-Injectivity vs. Identifiability:</strong> Proposition 3 proves black-box compression discards internal conductance structure; full inverse identifiability requires edge-level probing or targeted structural cuts.
+            </p>
+            <p class="prose-muted" style="font-size: 0.92rem;">
+              <strong>Categorical &amp; Non-Physical Extensions:</strong> Proving concrete functorial exactness of \(\Phi_o \dashv \Phi_z\) for general nonlinear or time-varying constitutive maps remains an open program, and extending the five-carrier chain beyond physical conservation laws is a falsifiable hypothesis requiring independent verification of Axioms (L), (M), (C), and (E).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer style="border-top: var(--hairline); padding-top: var(--space-lg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+        <div class="coord-label" style="color: var(--on-surface-variant);">
+          Synthesized from the PST Operator Framework corpus: Canonical Five-Carrier Factorization, The Wind Theorem I &amp; II, TCF License &amp; Polarity Algebra, and Applied Fault-Isolation Guidelines.
+        </div>
+        <div class="coord-label" style="color: var(--primary);">DEC · Tonti Complexes · \(\Phi_o \dashv \Phi_z\) · \(\mathcal{H}_0 \oplus \mathcal{H}_1\)</div>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+         1. Five-Carrier Inspector Data & Logic
+      ------------------------------------------------------------------ */
+      const chainSlots = {
+        q1: {
+          badge: `Carrier 1 · Primal 0-Cochain`,
+          title: `x ≡ Q₁ ∈ C⁰(K) ≅ ℝ^{|V|}`,
+          body: `Intensive nodal potential at t = 0. Carries raw spatial heterogeneity and gauge constants ker(d₀). For an active process, x(0) ∉ ker(Bᵀ). Removing Q₁ eliminates the initial state of the system.`
+        },
+        e1: {
+          badge: `Transition 1 · Axiom (L) · Φ_{z,1}`,
+          title: `d₀ = Bᵀ : C⁰(K) → C¹(K)  [Polarity: ε_off — The Razor]`,
+          body: `Extracts local edge potential differences (Bᵀx)_e = x_v − x_u while annihilating constant gauge modes ker(Bᵀ) = span{1}. Purely topological step; material weights are deferred to Transition 2.`
+        },
+        u: {
+          badge: `Carrier 2 · Primal 1-Cochain`,
+          title: `∇F ≡ U ∈ im(d₀) ⊆ C¹(K) ≅ ℝ^{|E|}`,
+          body: `Intensive driving gradient across oriented edges. Because d₁ ∘ d₀ = 0 (cohomological nilpotency), no further primal exterior derivative can extract transport—the chain must cross to the dual complex. Removing U destroys the driving difference.`
+        },
+        e2: {
+          badge: `Transition 2 · Axiom (M) · Φ_{o,2}`,
+          title: `−ℋ₁ = −ℛ : C¹(K) → C̃ⁿ⁻¹(K★)  [Polarity: η_on — The Blueprint]`,
+          body: `The sole non-topological (metric/constitutive) bridge in the chain, governed by Rockafellar–Legendre–Fenchel duality F = ∇Ψ*(−U) with ⟨U, ℛ(U)⟩ > 0 for U ≠ 0. Setting ℛ ≡ 0 halts all transport immediately.`
+        },
+        r: {
+          badge: `Carrier 3 · Dual (n−1)-Cochain`,
+          title: `F ≡ R ∈ C̃ⁿ⁻¹(K★) ≅ (ℝ^{|E|})*`,
+          body: `Extensive edge flux realized by the responding medium. Preserves internal channel multiplicity hidden from the compressed external map x ↦ y (Proposition 3). Removing F severs material response.`
+        },
+        e3: {
+          badge: `Transition 3 · Axiom (C) · Φ_{z,3}`,
+          title: `d̃ₙ₋₁ = B : C̃ⁿ⁻¹(K★) → C̃ⁿ(K★)  [Polarity: ε_on — The Trainer]`,
+          body: `Evaluates net incident flux balance at each dual cell: (BF)_w = ∑_{in} F_e − ∑_{out} F_e, enforcing exact global conservation 1ᵀBF = 0 and verifying channel throughput H(U | I) → 0.`
+        },
+        i: {
+          badge: `Carrier 4 · Dual n-Cochain`,
+          title: `F′ ≡ I ∈ im(d̃ₙ₋₁) ⊆ C̃ⁿ(K★) ≅ (ℝ^{|V|})*`,
+          body: `Extensive rate of change of stored nodal quantity ż(t) = F′(t). Quantifies dynamic inflow rate. Removing F′ breaks differential conservation.`
+        },
+        e4: {
+          badge: `Transition 4 · Axiom (E) · Φ_{o,4}`,
+          title: `H₀⁻¹ ∫₀ᵀ dt : C̃ⁿ(K★) → C⁰(K)  [Polarity: η_off — Autonomous Release]`,
+          body: `Inverts symmetric positive-definite capacity M₀ ≻ 0 and integrates over [0, T] while decoupling exogenous control effort (∂E_ctrl/∂t → 0), returning to primal intensive space C⁰(K).`
+        },
+        q2: {
+          badge: `Carrier 5 · Primal 0-Cochain`,
+          title: `y ≡ Q₂ ∈ C⁰(K) ≅ ℝ^{|V|}`,
+          body: `Closed terminal intensive state y(T) = x(0) + ∫₀ᵀ ẋ(t) dt. Autonomous equilibrium or stable periodic orbit (in the underdamped wave regime). Removing Q₂ leaves output outside the state space.`
+        }
+      };
+
+      function renderChainSlot(slotKey) {
+        const rail = document.getElementById('chain-inspector-rail');
+        const detail = document.getElementById('chain-inspector-detail');
+        if (!rail || !detail) return;
+        const item = chainSlots[slotKey];
+        if (!item) return;
+
+        const buttons = rail.querySelectorAll('button[data-slot]');
+        buttons.forEach(function (btn) {
+          btn.classList.toggle('is-selected', btn.getAttribute('data-slot') === slotKey);
+        });
+
+        detail.innerHTML =
+          '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">' +
+            '<span class="badge badge-brass">' + item.badge + '</span>' +
+          '</div>' +
+          '<div style="font-size:0.95rem; font-weight:600; color:var(--on-surface); margin-bottom:var(--space-xs);">' + item.title + '</div>' +
+          '<div style="font-family:var(--font-body); font-size:0.92rem; color:var(--on-surface-variant); line-height:1.55;">' + item.body + '</div>';
+      }
+
+      const railEl = document.getElementById('chain-inspector-rail');
+      if (railEl) {
+        railEl.addEventListener('click', function (ev) {
+          const btn = ev.target.closest('button[data-slot]');
+          if (!btn) return;
+          renderChainSlot(btn.getAttribute('data-slot'));
+        });
+      }
+      renderChainSlot('q1');
+
+      /* ------------------------------------------------------------------
+         2. Lab 1: Parallel-Channel Cut Test (Proposition 3)
+      ------------------------------------------------------------------ */
+      const CEQ = 1.20;
+      let cutState = { c1: 0.90, d1: 0.25, severed: false, zeroR: false };
+
+      function updateCutTest() {
+        const c1 = cutState.c1;
+        const c2 = +(CEQ - c1).toFixed(2);
+        const d1 = cutState.d1;
+        const d2 = +(CEQ - d1).toFixed(2);
+
+        const lblC1 = document.getElementById('val-c1');
+        const lblD1 = document.getElementById('val-d1');
+        if (lblC1) lblC1.textContent = c1.toFixed(2) + ' / ' + c2.toFixed(2);
+        if (lblD1) lblD1.textContent = d1.toFixed(2) + ' / ' + d2.toFixed(2);
+
+        let effA = cutState.severed ? c2 : CEQ;
+        let effB = cutState.severed ? d2 : CEQ;
+        if (cutState.zeroR) {
+          effA = 0;
+          effB = 0;
+        }
+
+        // x(0) = (+1, -1)^T, U(0) = x2 - x1 = -2.0
+        const U0 = -2.0;
+        const F2A = cutState.zeroR ? 0 : -(c2 * U0);
+        const F2B = cutState.zeroR ? 0 : -(d2 * U0);
+        const T = 2.0;
+        const yAT = Math.exp(-2 * effA * T);
+        const yBT = Math.exp(-2 * effB * T);
+        const gap = Math.abs(yAT - yBT);
+
+        const telLeq = document.getElementById('tel-leq');
+        const telFa = document.getElementById('tel-fa');
+        const telFb = document.getElementById('tel-fb');
+        const telGap = document.getElementById('tel-gap');
+        const badge = document.getElementById('cut-status-badge');
+        const interp = document.getElementById('cut-interpretation');
+
+        if (telLeq) telLeq.textContent = cutState.zeroR ? '0.00 · b bᵀ' : (cutState.severed ? c2.toFixed(2) + ' vs ' + d2.toFixed(2) : CEQ.toFixed(2) + ' · b bᵀ');
+        if (telFa) telFa.textContent = (F2A >= 0 ? '+' : '') + F2A.toFixed(2);
+        if (telFb) telFb.textContent = (F2B >= 0 ? '+' : '') + F2B.toFixed(2);
+        if (telGap) telGap.textContent = gap.toFixed(3);
+
+        if (badge && interp) {
+          if (cutState.zeroR) {
+            badge.className = 'badge badge-error';
+            badge.textContent = 'Transport Halted (ℛ ≡ 0)';
+            interp.textContent = `Anti-example active: setting ℛ ≡ 0 eliminates the constitutive bridge (U → R). Hence F = 0 ⇒ F′ = 0 ⇒ ẋ(t) = 0, freezing the state at y(T) = x(0) = +1.00 forever.`;
+          } else if (!cutState.severed) {
+            badge.className = 'badge badge-brass';
+            badge.textContent = 'Identical Black-Box Maps';
+            interp.textContent = `Both assemblies share L_local = 1.20·bbᵀ, producing identical external curves x₁(t). Yet internal edge-2 fluxes already differ (${F2A.toFixed(2)} vs ${F2B.toFixed(2)})—information invisible to the compressed map x ↦ y.`;
+          } else if (Math.abs(c2 - d2) < 0.01) {
+            badge.className = 'badge badge-sky';
+            badge.textContent = 'Symmetric Split (c₂ = d₂)';
+            interp.textContent = `Because c₂ ≈ d₂ (${c2.toFixed(2)}), severing edge e₁ leaves equal surviving capacities and overlapping relaxation curves.`;
+          } else {
+            badge.className = 'badge badge-mint';
+            badge.textContent = 'Hidden Conductance Revealed';
+            interp.textContent = `Severing edge e₁ exposes the hidden split: surviving edge e₂ carries F₁ = ${F2A.toFixed(2)} vs F₂ = ${F2B.toFixed(2)}, splitting the terminal state by |y_A(2) − y_B(2)| = ${gap.toFixed(3)}.`;
+          }
+        }
+
+        // Draw SVG
+        const svg = document.getElementById('svg-cut-test');
+        if (!svg) return;
+        const W = 560, H = 240, padL = 48, padR = 24, padT = 20, padB = 34;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const tMax = 2.5;
+
+        function sx(t) { return padL + (t / tMax) * plotW; }
+        function sy(y) { return padT + (1 - y) * plotH; }
+
+        let pathA = '', pathB = '';
+        const steps = 60;
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * tMax;
+          const yA = Math.exp(-2 * effA * t);
+          const yB = Math.exp(-2 * effB * t);
+          pathA += (i === 0 ? 'M' : 'L') + sx(t).toFixed(1) + ',' + sy(yA).toFixed(1) + ' ';
+          pathB += (i === 0 ? 'M' : 'L') + sx(t).toFixed(1) + ',' + sy(yB).toFixed(1) + ' ';
+        }
+
+        let gridSvg = '';
+        [0, 0.25, 0.5, 0.75, 1.0].forEach(function (yv) {
+          const yy = sy(yv).toFixed(1);
+          gridSvg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--outline-variant)" stroke-dasharray="3 3" />`;
+          gridSvg += `<text x="${padL - 8}" y="${+yy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${yv.toFixed(2)}</text>`;
+        });
+        [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(function (tv) {
+          const xx = sx(tv).toFixed(1);
+          gridSvg += `<text x="${xx}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">t=${tv.toFixed(1)}</text>`;
+        });
+
+        const endYA = Math.exp(-2 * effA * tMax);
+        const endYB = Math.exp(-2 * effB * tMax);
+
+        svg.innerHTML =
+          gridSvg +
+          `<line x1="${padL}" y1="${sy(0)}" x2="${W - padR}" y2="${sy(0)}" stroke="var(--outline)" />` +
+          `<path d="${pathB}" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="${cutState.severed ? 'none' : '6 4'}" />` +
+          `<path d="${pathA}" fill="none" stroke="var(--data-1)" stroke-width="2.5" />` +
+          `<circle cx="${sx(tMax)}" cy="${sy(endYA)}" r="4" fill="var(--data-1)" />` +
+          `<circle cx="${sx(tMax)}" cy="${sy(endYB)}" r="4" fill="var(--data-2)" />` +
+          `<text x="${sx(tMax) - 6}" y="${sy(endYA) - 8}" text-anchor="end" fill="var(--data-1)" font-family="var(--font-label)" font-size="10">Assembly A (c₂=${c2.toFixed(2)})</text>` +
+          `<text x="${sx(tMax) - 6}" y="${sy(endYB) + 14}" text-anchor="end" fill="var(--data-2)" font-family="var(--font-label)" font-size="10">Assembly B (d₂=${d2.toFixed(2)})</text>`;
+      }
+
+      const slC1 = document.getElementById('slider-c1');
+      const slD1 = document.getElementById('slider-d1');
+      const btnCut = document.getElementById('btn-cut-edge');
+      const btnZeroR = document.getElementById('btn-zero-r');
+
+      if (slC1) slC1.addEventListener('input', function (e) { cutState.c1 = parseFloat(e.target.value); updateCutTest(); });
+      if (slD1) slD1.addEventListener('input', function (e) { cutState.d1 = parseFloat(e.target.value); updateCutTest(); });
+      if (btnCut) btnCut.addEventListener('click', function () {
+        cutState.severed = !cutState.severed;
+        btnCut.setAttribute('aria-pressed', String(cutState.severed));
+        updateCutTest();
+      });
+      if (btnZeroR) btnZeroR.addEventListener('click', function () {
+        cutState.zeroR = !cutState.zeroR;
+        btnZeroR.setAttribute('aria-pressed', String(cutState.zeroR));
+        updateCutTest();
+      });
+      updateCutTest();
+
+      /* ------------------------------------------------------------------
+         3. Lab 2: Legendre-Fenchel Duality Explorer
+      ------------------------------------------------------------------ */
+      let dualityState = { psi: 'quadratic', u: 0.70 };
+
+      function evalPsi(type, j) {
+        if (type === 'quadratic') return 0.5 * j * j;
+        if (type === 'quartic') return 0.5 * j * j + 0.25 * j * j * j * j;
+        return Math.sqrt(1 + j * j) - 1;
+      }
+
+      function solveMinimizer(type, u) {
+        if (type === 'quadratic') return { exists: true, f: -u };
+        if (type === 'quartic') {
+          // Solve j + j^3 = -u via Newton
+          let j = -u;
+          for (let k = 0; k < 25; k++) {
+            const val = j + j * j * j + u;
+            const deriv = 1 + 3 * j * j;
+            j -= val / deriv;
+          }
+          return { exists: true, f: j };
+        }
+        // sublinear: j / sqrt(1 + j^2) = -u => exists iff |u| < 1
+        if (Math.abs(u) >= 0.999) return { exists: false, f: u > 0 ? -Infinity : Infinity };
+        const f = -u / Math.sqrt(1 - u * u);
+        return { exists: true, f: f };
+      }
+
+      function updateDuality() {
+        const u = dualityState.u;
+        const type = dualityState.psi;
+        const lblU = document.getElementById('val-tension-u');
+        if (lblU) lblU.textContent = (u >= 0 ? '+' : '') + u.toFixed(2);
+
+        const sol = solveMinimizer(type, u);
+        const telF = document.getElementById('tel-flux-f');
+        const telP = document.getElementById('tel-passivity');
+        const telE = document.getElementById('tel-dedt');
+        const badge = document.getElementById('psi-status-badge');
+        const detail = document.getElementById('psi-detail-text');
+
+        if (sol.exists) {
+          const rVal = -sol.f;
+          const passivity = u * rVal;
+          if (telF) telF.textContent = (sol.f >= 0 ? '+' : '') + sol.f.toFixed(3);
+          if (telP) telP.textContent = '+' + passivity.toFixed(3);
+          if (telE) telE.textContent = (-passivity).toFixed(3);
+          if (badge) {
+            badge.className = 'badge badge-mint';
+            badge.textContent = 'Unique Passive Minimum';
+          }
+          if (detail) {
+            detail.textContent = `Because Ψ is strictly convex with Ψ(0) = 0, the first-order condition ∇Ψ(F) = −U selects a unique passive flux F = ${sol.f.toFixed(3)}. Along the trajectory, stored energy burns monotonically at dE/dt = −⟨U, ℛ(U)⟩ = ${(-passivity).toFixed(3)}.`;
+          }
+        } else {
+          if (telF) telF.textContent = u > 0 ? '−∞' : '+∞';
+          if (telP) telP.textContent = 'Diverges';
+          if (telE) telE.textContent = 'No Equilibrium';
+          if (badge) {
+            badge.className = 'badge badge-error';
+            badge.textContent = 'Sublinear Cliff (|U| ≥ 1)';
+          }
+          if (detail) {
+            detail.textContent = `Collapse of sublinear support: Ψ(j) = √(1 + j²) − 1 grows only linearly as |j| → ∞ (slope bounded by ±1). Once external tension crosses |U| ≥ 1, g_U(j) = Ψ(j) + U·j decreases without bound—no finite equilibrium exists inside the model.`;
+          }
+        }
+
+        const svg = document.getElementById('svg-duality');
+        if (!svg) return;
+        const W = 560, H = 250, padL = 48, padR = 24, padT = 20, padB = 34;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const jMin = -2.5, jMax = 2.5;
+        const yMin = -1.5, yMax = 3.2;
+
+        function sx(j) { return padL + ((j - jMin) / (jMax - jMin)) * plotW; }
+        function sy(y) {
+          const clamped = Math.max(yMin - 0.3, Math.min(yMax + 0.3, y));
+          return padT + ((yMax - clamped) / (yMax - yMin)) * plotH;
+        }
+
+        let gridSvg = '';
+        [-1, 0, 1, 2, 3].forEach(function (yv) {
+          const yy = sy(yv).toFixed(1);
+          gridSvg += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--outline-variant)" stroke-dasharray="3 3" />`;
+          gridSvg += `<text x="${padL - 8}" y="${+yy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${yv.toFixed(0)}</text>`;
+        });
+        [-2, -1, 0, 1, 2].forEach(function (jv) {
+          const xx = sx(jv).toFixed(1);
+          gridSvg += `<text x="${xx}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">j=${jv}</text>`;
+        });
+
+        let pathPsi = '', pathG = '';
+        const steps = 100;
+        for (let i = 0; i <= steps; i++) {
+          const j = jMin + (i / steps) * (jMax - jMin);
+          const p = evalPsi(type, j);
+          const g = p + u * j;
+          pathPsi += (i === 0 ? 'M' : 'L') + sx(j).toFixed(1) + ',' + sy(p).toFixed(1) + ' ';
+          pathG += (i === 0 ? 'M' : 'L') + sx(j).toFixed(1) + ',' + sy(g).toFixed(1) + ' ';
+        }
+
+        let markerSvg = '';
+        if (sol.exists && Math.abs(sol.f) <= jMax) {
+          const gMin = evalPsi(type, sol.f) + u * sol.f;
+          const cx = sx(sol.f).toFixed(1);
+          const cy = sy(gMin).toFixed(1);
+          markerSvg =
+            `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H - padB}" stroke="var(--primary)" stroke-dasharray="4 3" />` +
+            `<circle cx="${cx}" cy="${cy}" r="5.5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5" />` +
+            `<text x="${Math.min(W - 110, +cx + 10)}" y="${Math.max(padT + 14, +cy - 8)}" fill="var(--primary)" font-family="var(--font-label)" font-size="10">argmin F = ${sol.f.toFixed(2)}</text>`;
+        } else if (!sol.exists) {
+          markerSvg = `<text x="${W / 2}" y="${padT + 20}" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11">g_U(j) → −∞ (NO FINITE MINIMIZER)</text>`;
+        }
+
+        svg.innerHTML =
+          gridSvg +
+          `<line x1="${padL}" y1="${sy(0)}" x2="${W - padR}" y2="${sy(0)}" stroke="var(--outline)" />` +
+          `<line x1="${sx(0)}" y1="${padT}" x2="${sx(0)}" y2="${H - padB}" stroke="var(--outline-variant)" />` +
+          `<path d="${pathPsi}" fill="none" stroke="var(--data-context)" stroke-width="1.6" stroke-dasharray="4 3" />` +
+          `<path d="${pathG}" fill="none" stroke="${sol.exists ? 'var(--data-2)' : 'var(--error)'}" stroke-width="2.5" />` +
+          markerSvg +
+          `<text x="${W - padR - 4}" y="${padT + 14}" text-anchor="end" fill="var(--data-context)" font-family="var(--font-label)" font-size="10">dashed: Ψ(j) at U=0</text>`;
+      }
+
+      const slU = document.getElementById('slider-tension-u');
+      if (slU) slU.addEventListener('input', function (e) { dualityState.u = parseFloat(e.target.value); updateDuality(); });
+      document.querySelectorAll('button[data-psi]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dualityState.psi = btn.getAttribute('data-psi');
+          document.querySelectorAll('button[data-psi]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          updateDuality();
+        });
+      });
+      updateDuality();
+
+      /* ------------------------------------------------------------------
+         4. Section 3: Categorical Adjunction Edge Explorer
+      ------------------------------------------------------------------ */
+      const catEdges = [
+        {
+          title: `Edge 1: Q₁ (O) → U (P)`,
+          functor: `Φ_{z,1} = d₀ (Bᵀ) · Forgetful / Boundary Extraction`,
+          polarity: `ε_off — Quotient Annihilation ("The Razor")`,
+          dualPkg: `O-Typed Intervention (Tool / Matrix Filter)`,
+          homNote: `Strips away constant gauge elements ker(d₀) = span{1}, isolating pure coboundary tension U ∈ im(d₀) without altering material parameters.`
+        },
+        {
+          title: `Edge 2: U (P) → R (O)`,
+          functor: `Φ_{o,2} = −ℋ₁ (−ℛ) · Free / Constitutive Realization`,
+          polarity: `η_on — Constitutive Coupling ("The Blueprint")`,
+          dualPkg: `P-Typed Intervention (Declarative Routing / Constitutive Law)`,
+          homNote: `Dresses the bare tension U into its minimal passive realization R = −ℛ(U) ∈ C̃ⁿ⁻¹(K★) obeying ⟨U, ℛ(U)⟩ > 0 and gauge invariance modulo ker(d₀).`
+        },
+        {
+          title: `Edge 3: R (O) → I (P)`,
+          functor: `Φ_{z,3} = d̃ₙ₋₁ (B) · Forgetful / Conservation Projection`,
+          polarity: `ε_on — Conservation Verification ("The Trainer")`,
+          dualPkg: `O-Typed Intervention (Encapsulated Verification Module)`,
+          homNote: `Evaluates net cell divergence I = d̃ₙ₋₁ F while quotienting solenoidal cycles ker(d̃ₙ₋₁). Valid placement for micro-simulation tests checking H(U | I) → 0.`
+        },
+        {
+          title: `Edge 4: I (P) → Q₂ (O)`,
+          functor: `Φ_{o,4} = H₀⁻¹ ∫₀ᵀ dt · Free / Evolutionary Closure`,
+          polarity: `η_off — Autonomous Release ("Pyro-Release")`,
+          dualPkg: `P-Typed Intervention (Boundary / Initial-Condition Interface)`,
+          homNote: `Integrates H₀ẋ = I back into C⁰(K) while extinguishing exogenous control effort (∂E_ctrl/∂t → 0), handing off Q₂ as a self-sustaining equilibrium.`
+        }
+      ];
+
+      function renderCatEdge(idx) {
+        const card = document.getElementById('cat-edge-card');
+        if (!card) return;
+        const item = catEdges[idx] || catEdges[0];
+        document.querySelectorAll('button[data-cat-edge]').forEach(function (b, i) {
+          b.classList.toggle('is-active', i === idx);
+        });
+        card.innerHTML =
+          `<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-xs);">` +
+            `<span class="badge badge-brass">${item.polarity}</span>` +
+            `<span class="badge">${item.dualPkg}</span>` +
+          `</div>` +
+          `<div style="font-size:1.05rem; font-weight:600; color:var(--on-surface);">${item.title}</div>` +
+          `<div style="font-size:0.86rem; color:var(--tertiary);">${item.functor}</div>` +
+          `<div style="font-family:var(--font-body); font-size:0.93rem; color:var(--on-surface-variant); line-height:1.55;">${item.homNote}</div>`;
+      }
+
+      document.querySelectorAll('button[data-cat-edge]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderCatEdge(parseInt(btn.getAttribute('data-cat-edge'), 10));
+        });
+      });
+      renderCatEdge(0);
+
+      /* ------------------------------------------------------------------
+         5. Lab 3: Dirac-Hodge Bifurcation Simulator (Theorem 3)
+      ------------------------------------------------------------------ */
+      let dhState = { ell: 1.00, r: 0.18, omegaDrive: 0.00 };
+
+      function computePoles(ell, r) {
+        // 3-node path graph P3: B eigenvalues (B B^T) are mu0 = 0, mu1 = 1, mu2 = 3
+        const poles = [];
+        if (ell <= 0.001) {
+          const rEff = Math.max(0.08, r);
+          poles.push({ re: -1 / rEff, im: 0, mode: 1 });
+          poles.push({ re: -3 / rEff, im: 0, mode: 2 });
+          return { overdampedLimit: true, gamma: Infinity, w1: Infinity, q1: 0, poles: poles };
+        }
+        const gamma = r / (2 * ell);
+        const w1 = 1 / Math.sqrt(ell);
+        const w2 = Math.sqrt(3 / ell);
+        [w1, w2].forEach(function (wk, idx) {
+          const disc = gamma * gamma - wk * wk;
+          if (disc >= 0) {
+            const s = Math.sqrt(disc);
+            poles.push({ re: -gamma + s, im: 0, mode: idx + 1 });
+            poles.push({ re: -gamma - s, im: 0, mode: idx + 1 });
+          } else {
+            const wd = Math.sqrt(-disc);
+            poles.push({ re: -gamma, im: wd, mode: idx + 1 });
+            poles.push({ re: -gamma, im: -wd, mode: idx + 1 });
+          }
+        });
+        const q1 = gamma > 1e-6 ? w1 / (2 * gamma) : Infinity;
+        return { overdampedLimit: false, gamma: gamma, w1: w1, q1: q1, poles: poles };
+      }
+
+      function simulateDiracHodge(ell, r, omegaDrive) {
+        const dt = 0.025;
+        const steps = 640; // T = 16.0
+        const ts = [];
+        const x1s = [];
+        const h0s = [];
+        const h1s = [];
+
+        // Initial state: pure antisymmetric mode x(0) = [1, 0, -1], f(0) = [0, 0]
+        let x1 = 1.0, x2 = 0.0, x3 = -1.0;
+        let f1 = 0.0, f2 = 0.0;
+
+        if (ell <= 0.001) {
+          // Overdamped algebraic reduction: M0 dx/dt = -(1/r) B B^T x + drive
+          const rEff = Math.max(0.08, r);
+          const c = 1 / rEff;
+          for (let i = 0; i <= steps; i++) {
+            const t = i * dt;
+            const uDrv = omegaDrive > 0 ? 0.35 * Math.cos(omegaDrive * t) : 0;
+            ts.push(t);
+            x1s.push(x1);
+            h0s.push(0.5 * (x1 * x1 + x2 * x2 + x3 * x3));
+            h1s.push(0);
+
+            function derivDiff(a1, a2, a3, tt) {
+              const drv = omegaDrive > 0 ? 0.35 * Math.cos(omegaDrive * tt) : 0;
+              const fa = c * (a2 - a1);
+              const fb = c * (a3 - a2);
+              return [fa + drv, fb - fa, -fb - drv];
+            }
+            const k1 = derivDiff(x1, x2, x3, t);
+            const k2 = derivDiff(x1 + 0.5 * dt * k1[0], x2 + 0.5 * dt * k1[1], x3 + 0.5 * dt * k1[2], t + 0.5 * dt);
+            const k3 = derivDiff(x1 + 0.5 * dt * k2[0], x2 + 0.5 * dt * k2[1], x3 + 0.5 * dt * k2[2], t + 0.5 * dt);
+            const k4 = derivDiff(x1 + dt * k3[0], x2 + dt * k3[1], x3 + dt * k3[2], t + dt);
+            x1 += (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+            x2 += (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+            x3 += (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+          }
+          return { ts: ts, x1s: x1s, h0s: h0s, h1s: h1s };
+        }
+
+        // Full 5D Dirac-Hodge RK4
+        function derivDH(a1, a2, a3, g1, g2, tt) {
+          const drv = omegaDrive > 0 ? 0.35 * Math.cos(omegaDrive * tt) : 0;
+          // M0 dx = -B f => dx1 = g1, dx2 = g2 - g1, dx3 = -g2
+          const dx1 = g1 + drv;
+          const dx2 = g2 - g1;
+          const dx3 = -g2 - drv;
+          // M1 df = B^T x - R1 f
+          const df1 = ((a2 - a1) - r * g1) / ell;
+          const df2 = ((a3 - a2) - r * g2) / ell;
+          return [dx1, dx2, dx3, df1, df2];
+        }
+
+        for (let i = 0; i <= steps; i++) {
+          const t = i * dt;
+          ts.push(t);
+          x1s.push(x1);
+          h0s.push(0.5 * (x1 * x1 + x2 * x2 + x3 * x3));
+          h1s.push(0.5 * ell * (f1 * f1 + f2 * f2));
+
+          const k1 = derivDH(x1, x2, x3, f1, f2, t);
+          const k2 = derivDH(x1 + 0.5 * dt * k1[0], x2 + 0.5 * dt * k1[1], x3 + 0.5 * dt * k1[2], f1 + 0.5 * dt * k1[3], f2 + 0.5 * dt * k1[4], t + 0.5 * dt);
+          const k3 = derivDH(x1 + 0.5 * dt * k2[0], x2 + 0.5 * dt * k2[1], x3 + 0.5 * dt * k2[2], f1 + 0.5 * dt * k2[3], f2 + 0.5 * dt * k2[4], t + 0.5 * dt);
+          const k4 = derivDH(x1 + dt * k3[0], x2 + dt * k3[1], x3 + dt * k3[2], f1 + dt * k3[3], f2 + dt * k3[4], t + dt);
+
+          x1 += (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+          x2 += (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+          x3 += (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+          f1 += (dt / 6) * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
+          f2 += (dt / 6) * (k1[4] + 2 * k2[4] + 2 * k3[4] + k4[4]);
+        }
+        return { ts: ts, x1s: x1s, h0s: h0s, h1s: h1s };
+      }
+
+      function updateDiracHodge() {
+        const ell = dhState.ell;
+        const r = dhState.r;
+        const wDrv = dhState.omegaDrive;
+
+        const lblEll = document.getElementById('val-ell');
+        const lblRes = document.getElementById('val-res');
+        const lblDrv = document.getElementById('val-omega-drive');
+        if (lblEll) lblEll.textContent = ell.toFixed(2);
+        if (lblRes) lblRes.textContent = r.toFixed(2);
+        if (lblDrv) lblDrv.textContent = wDrv.toFixed(2);
+
+        const spec = computePoles(ell, r);
+        const elReg = document.getElementById('dh-regime');
+        const elGam = document.getElementById('dh-gamma');
+        const elW1 = document.getElementById('dh-omega1');
+        const elQ1 = document.getElementById('dh-q1');
+
+        if (elReg) {
+          if (spec.overdampedLimit) {
+            elReg.textContent = 'Parabolic Diffusion (M₁=0)';
+            elReg.style.color = 'var(--data-2)';
+          } else if (spec.gamma < 0.005) {
+            elReg.textContent = 'Unitary Wave (γ → 0)';
+            elReg.style.color = 'var(--data-3)';
+          } else if (spec.gamma < spec.w1) {
+            elReg.textContent = 'Resonant Wave (ω₁ > γ)';
+            elReg.style.color = 'var(--primary)';
+          } else {
+            elReg.textContent = 'Overdamped Inertial (γ ≥ ω₁)';
+            elReg.style.color = 'var(--data-4)';
+          }
+        }
+        if (elGam) elGam.textContent = spec.overdampedLimit ? '∞ (Algebraic)' : spec.gamma.toFixed(3);
+        if (elW1) elW1.textContent = spec.overdampedLimit ? 'None' : spec.w1.toFixed(3);
+        if (elQ1) elQ1.textContent = spec.overdampedLimit ? '0.00' : (spec.q1 === Infinity ? '∞' : spec.q1.toFixed(2));
+
+        // 1. Render Complex Spectrum SVG
+        const svgSpec = document.getElementById('svg-spectrum');
+        if (svgSpec) {
+          const W = 480, H = 250, padL = 44, padR = 24, padT = 20, padB = 30;
+          const plotW = W - padL - padR, plotH = H - padT - padB;
+          const reMin = -4.0, reMax = 0.6;
+          const imMax = 2.6;
+
+          function sx(re) {
+            const c = Math.max(reMin, Math.min(reMax, re));
+            return padL + ((c - reMin) / (reMax - reMin)) * plotW;
+          }
+          function sy(im) {
+            const c = Math.max(-imMax, Math.min(imMax, im));
+            return padT + ((imMax - c) / (2 * imMax)) * plotH;
+          }
+
+          let grid = '';
+          [-3, -2, -1, 0].forEach(function (rv) {
+            const xx = sx(rv).toFixed(1);
+            grid += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H - padB}" stroke="${rv === 0 ? 'var(--outline)' : 'var(--outline-variant)'}" stroke-dasharray="${rv === 0 ? 'none' : '3 3'}" />`;
+            grid += `<text x="${xx}" y="${H - 10}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${rv}</text>`;
+          });
+          [-2, -1, 0, 1, 2].forEach(function (iv) {
+            const yy = sy(iv).toFixed(1);
+            grid += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="${iv === 0 ? 'var(--outline)' : 'var(--outline-variant)'}" stroke-dasharray="${iv === 0 ? 'none' : '3 3'}" />`;
+            grid += `<text x="${padL - 8}" y="${+yy + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${iv === 0 ? '0' : iv + 'i'}</text>`;
+          });
+
+          let poleDots = `<circle cx="${sx(0)}" cy="${sy(0)}" r="4" fill="var(--data-context)" />`;
+          spec.poles.forEach(function (p) {
+            const px = sx(p.re).toFixed(1);
+            const py = sy(p.im).toFixed(1);
+            const col = p.mode === 1 ? 'var(--data-1)' : 'var(--data-2)';
+            poleDots += `<circle cx="${px}" cy="${py}" r="5.5" fill="${col}" stroke="var(--background)" stroke-width="1.5" />`;
+          });
+
+          svgSpec.innerHTML =
+            grid +
+            `<rect x="${sx(0)}" y="${padT}" width="${W - padR - sx(0)}" height="${plotH}" fill="var(--error-tint)" opacity="0.45" />` +
+            `<text x="${sx(0) + 6}" y="${padT + 14}" fill="var(--error)" font-family="var(--font-label)" font-size="9">UNSTABLE Re(λ)&gt;0</text>` +
+            poleDots +
+            `<text x="${padL + 6}" y="${padT + 14}" fill="var(--primary)" font-family="var(--font-label)" font-size="10">● Mode 1 (ω₁)  </text>` +
+            `<text x="${padL + 105}" y="${padT + 14}" fill="var(--data-2)" font-family="var(--font-label)" font-size="10">● Mode 2 (ω₂)</text>`;
+        }
+
+        // 2. Render Time-Domain Waveform & Energy Partition SVG
+        const sim = simulateDiracHodge(ell, r, wDrv);
+        const svgTime = document.getElementById('svg-wave-time');
+        if (svgTime) {
+          const W = 480, H = 250, padL = 44, padR = 18, padT = 20, padB = 30;
+          const plotW = W - padL - padR, plotH = H - padT - padB;
+          const tMax = sim.ts[sim.ts.length - 1];
+
+          let maxAmp = 1.25;
+          for (let i = 0; i < sim.x1s.length; i++) {
+            const a = Math.abs(sim.x1s[i]);
+            if (a > maxAmp) maxAmp = a * 1.1;
+          }
+
+          function sx(t) { return padL + (t / tMax) * plotW; }
+          function sy(v) { return padT + ((maxAmp - v) / (2 * maxAmp)) * plotH; }
+          function syE(e) { return H - padB - Math.min(1.0, Math.max(0, e / 1.4)) * plotH; }
+
+          let pathX = '', pathH0 = '', pathH1 = '';
+          const stride = 2;
+          for (let i = 0; i < sim.ts.length; i += stride) {
+            const cmd = i === 0 ? 'M' : 'L';
+            pathX += cmd + sx(sim.ts[i]).toFixed(1) + ',' + sy(sim.x1s[i]).toFixed(1) + ' ';
+            pathH0 += cmd + sx(sim.ts[i]).toFixed(1) + ',' + syE(sim.h0s[i]).toFixed(1) + ' ';
+            pathH1 += cmd + sx(sim.ts[i]).toFixed(1) + ',' + syE(sim.h1s[i]).toFixed(1) + ' ';
+          }
+
+          let grid = '';
+          [0, 4, 8, 12, 16].forEach(function (tv) {
+            const xx = sx(tv).toFixed(1);
+            grid += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H - padB}" stroke="var(--outline-variant)" stroke-dasharray="3 3" />`;
+            grid += `<text x="${xx}" y="${H - 10}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${tv}s</text>`;
+          });
+
+          svgTime.innerHTML =
+            grid +
+            `<line x1="${padL}" y1="${sy(0)}" x2="${W - padR}" y2="${sy(0)}" stroke="var(--outline)" />` +
+            `<path d="${pathH0}" fill="none" stroke="var(--data-3)" stroke-width="1.3" opacity="0.7" />` +
+            `<path d="${pathH1}" fill="none" stroke="var(--data-2)" stroke-width="1.3" opacity="0.7" stroke-dasharray="4 3" />` +
+            `<path d="${pathX}" fill="none" stroke="var(--data-1)" stroke-width="2.2" />` +
+            `<text x="${padL + 6}" y="${padT + 14}" fill="var(--data-1)" font-family="var(--font-label)" font-size="10">— x₁(t)</text>` +
+            `<text x="${padL + 64}" y="${padT + 14}" fill="var(--data-3)" font-family="var(--font-label)" font-size="10">— ½⟨x,M₀x⟩</text>` +
+            `<text x="${padL + 150}" y="${padT + 14}" fill="var(--data-2)" font-family="var(--font-label)" font-size="10">-- ½⟨f,M₁f⟩</text>`;
+        }
+      }
+
+      const slEll = document.getElementById('slider-ell');
+      const slRes = document.getElementById('slider-res');
+      const slDrv = document.getElementById('slider-omega-drive');
+
+      if (slEll) slEll.addEventListener('input', function (e) { dhState.ell = parseFloat(e.target.value); updateDiracHodge(); });
+      if (slRes) slRes.addEventListener('input', function (e) { dhState.r = parseFloat(e.target.value); updateDiracHodge(); });
+      if (slDrv) slDrv.addEventListener('input', function (e) { dhState.omegaDrive = parseFloat(e.target.value); updateDiracHodge(); });
+
+      document.querySelectorAll('button[data-dh-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const p = btn.getAttribute('data-dh-preset');
+          document.querySelectorAll('button[data-dh-preset]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          if (p === 'diffusive') { dhState.ell = 0.00; dhState.r = 1.20; dhState.omegaDrive = 0.00; }
+          else if (p === 'critical') { dhState.ell = 1.00; dhState.r = 2.00; dhState.omegaDrive = 0.00; }
+          else if (p === 'wave') { dhState.ell = 1.00; dhState.r = 0.18; dhState.omegaDrive = 0.00; }
+          else if (p === 'unitary') { dhState.ell = 1.20; dhState.r = 0.00; dhState.omegaDrive = 0.00; }
+
+          if (slEll) slEll.value = dhState.ell;
+          if (slRes) slRes.value = dhState.r;
+          if (slDrv) slDrv.value = dhState.omegaDrive;
+          updateDiracHodge();
+        });
+      });
+      updateDiracHodge();
+
+      /* ------------------------------------------------------------------
+         6. Lab 4: Fault-Isolation Console & 5x4 Quadrant Highlight
+      ------------------------------------------------------------------ */
+      const diagPresets = {
+        mode1: {
+          brokenEdge: `Edge 1 (Q₁ → U)`,
+          operator: `d₀ (Bᵀ) · Φ_{z,1} · ε_off`,
+          step1: `Observed state x(0) contains high-amplitude ambient drift or constant offset c ∈ ker(d₀).`,
+          step2: `Carrier U = ∇F is empty or drowned in constant gauge noise (U ≈ 0 or dominated by ker(d₀)).`,
+          step3: `Apply quotient projection π : C⁰(K) → C⁰(K)/ker(d₀) via ε_off ("The Razor") to isolate pure U ∈ im(d₀) ≠ 0.`,
+          step4: `If bias persists inside a node, refine that vertex into sub-complex K_k to isolate internal gradient leaks.`
+        },
+        mode2: {
+          brokenEdge: `Edge 2 (U → R)`,
+          operator: `−ℋ₁ (−ℛ) · Φ_{o,2} · η_on`,
+          step1: `Driving difference U ≠ 0 is present, yet F ≈ 0 or constitutive map varies under gauge shift x ↦ x + c.`,
+          step2: `Violation of Proposition 4: unquotiented context x₀ or premature micro-emulation was smuggled into Step 2.`,
+          step3: `Enforce gauge invariance ℛ_err(x+c) = ℛ(d₀x) and synthesize minimal strictly passive ℛ satisfying ⟨U, ℛ(U)⟩ > 0 and Ψ(0)=0.`,
+          step4: `Defer agent/micro-element verification strictly to Step 3 (R → I) once the constitutive law is fixed.`
+        },
+        mode3: {
+          brokenEdge: `Edge 3 (R → I)`,
+          operator: `d̃ₙ₋₁ (B) · Φ_{z,3} · ε_on`,
+          step1: `Edge flux F is instantiated on C̃ⁿ⁻¹(K★), yet net nodal balance F′ = d̃ₙ₋₁ F ≈ 0.`,
+          step2: `Solenoidal trap F ∈ ker(d̃ₙ₋₁) or severe overdamping (M₁ = 0, high R₁) collapses mutual information I(U; I).`,
+          step3: `Re-align F outside ker(d̃ₙ₋₁), introduce non-degenerate channel inertia M₁ ≻ 0 with γ < ω_k, and drive H(U | I) → 0.`,
+          step4: `Run sub-complex verification K_k★ to locate closed circulating loops blocking net cell throughput.`
+        },
+        mode4: {
+          brokenEdge: `Edge 4 (I → Q₂)`,
+          operator: `H₀⁻¹ ∫₀ᵀ dt · Φ_{o,4} · η_off`,
+          step1: `Flux I flows only while exogenous forcing A / u_ctrl(t) is actively supplied.`,
+          step2: `Missing closure slot Q₂: output collapses immediately upon release (∂E_ctrl/∂t ≠ 0).`,
+          step3: `Verify capacity-weighted closure H₀ẋ = F′ in C⁰(K) and decouple control effort (η_off) onto an autonomous equilibrium or periodic orbit.`,
+          step4: `Check capacity matrix H₀ ≻ 0 at sub-complex boundaries for unmodeled storage leaks.`
+        },
+        einstein: {
+          brokenEdge: `Edge 2 (U → R) · Historical Case`,
+          operator: `Metric & Curvature Bridge (g_{μν}, Γ, ∇_μ, R_{μν}) · η_on`,
+          step1: `Falling elevator (Φ_{z,1}) isolated local equivalence gradient U; rotating disk proved Euclidean metric broken.`,
+          step2: `Entwurf theory (1913–1915) added non-covariant coordinate crutches at Step 2, yielding 18″ instead of 43″ Mercury precession.`,
+          step3: `Removing coordinate crutches restored full diffeomorphism invariance; Bianchi identity closed Step 3 automatically in Nov 1915.`,
+          step4: `Empty metric slots immediately predicted Schwarzschild black holes and Friedmann expansion.`
+        },
+        packet: {
+          brokenEdge: `Edge 2 & Edge 3 · Network Architecture`,
+          operator: `Stateless RUP Gate (K_total = ∏ K_p^(i)) · η_on / ε_on`,
+          step1: `Circuit-switched hiring binds an entire channel to one line, suffering diffusive drag I_diff ∝ A / (Q·R).`,
+          step2: `Redundant "ACK-on-ACK" management loops act as off-chain viscous resistance inside the cascade.`,
+          step3: `Compress capability into a 5% atomic core RUP with strict interface match Q_{2,i} = Q_{1,i+1}; confirm only via real environment contact.`,
+          step4: `Each RUP acts as a field-effect gate unlocking shared platform reservoirs at minimal control energy.`
+        }
+      };
+
+      function renderDiag(key) {
+        const out = document.getElementById('diag-console-output');
+        if (!out) return;
+        const d = diagPresets[key] || diagPresets.mode1;
+        document.querySelectorAll('button[data-diag]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-diag') === key);
+        });
+
+        out.innerHTML =
+          `<div class="observation-well" style="display:grid; gap:var(--space-sm);">` +
+            `<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-xs);">` +
+              `<span class="badge badge-error">${d.brokenEdge}</span>` +
+              `<span class="badge badge-brass">${d.operator}</span>` +
+            `</div>` +
+            `<div><span class="coord-label">Step 1 · Carrier Typing:</span><div style="font-family:var(--font-body); font-size:0.92rem; color:var(--on-surface-variant); margin-top:2px;">${d.step1}</div></div>` +
+            `<div><span class="coord-label">Step 2 · Gap &amp; Redundancy Audit:</span><div style="font-family:var(--font-body); font-size:0.92rem; color:var(--on-surface-variant); margin-top:2px;">${d.step2}</div></div>` +
+          `</div>` +
+          `<div class="observation-well" style="display:grid; gap:var(--space-sm);">` +
+            `<div><span class="coord-label" style="color:var(--data-3);">Step 3 · Operator Remediation:</span><div style="font-family:var(--font-body); font-size:0.92rem; color:var(--on-surface); margin-top:2px;">${d.step3}</div></div>` +
+            `<div><span class="coord-label" style="color:var(--primary);">Step 4 · Sub-Complex Refinement:</span><div style="font-family:var(--font-body); font-size:0.92rem; color:var(--on-surface-variant); margin-top:2px;">${d.step4}</div></div>` +
+          `</div>`;
+      }
+
+      document.querySelectorAll('button[data-diag]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderDiag(btn.getAttribute('data-diag'));
+        });
+      });
+      renderDiag('mode1');
+
+      // 5x4 Matrix Quadrant Filter
+      document.querySelectorAll('button[data-quad]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const q = btn.getAttribute('data-quad');
+          document.querySelectorAll('button[data-quad]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          const table = document.getElementById('matrix-5x4-table');
+          if (!table) return;
+          table.querySelectorAll('[data-col]').forEach(function (cell) {
+            const col = cell.getAttribute('data-col');
+            if (q === 'all') {
+              cell.style.opacity = '1';
+              cell.style.backgroundColor = '';
+            } else if (col === q) {
+              cell.style.opacity = '1';
+              cell.style.backgroundColor = 'var(--brass-tint)';
+            } else {
+              cell.style.opacity = '0.35';
+              cell.style.backgroundColor = '';
+            }
+          });
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         7. IntersectionObserver Scroll Reveal & KaTeX Render
+      ------------------------------------------------------------------ */
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '\\[', right: '\\]', display: true },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
