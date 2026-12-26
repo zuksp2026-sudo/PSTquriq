@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Уход из центра колокола: от продажи времени (U–R) к резонансному узлу проводимости (R–I)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure Light) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents — strictly orange, blue, and neutral ink */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;      /* text-safe blue */
+      --tertiary: #b43c0b;       /* text-safe orange */
+      --error: #b43c0b;          /* harmonized to story orange */
+      --on-error: #ffffff;
+
+      /* Data series — strictly orange, blue, gray context */
+      --data-1: #e8590c;         /* story orange: R-I / СБИ / РУП */
+      --data-2: #2f6db5;         /* comparison blue: U-R / ЦКГ / ЧШИ */
+      --data-context: #c4c4c4;   /* neutral gray context */
+
+      /* Semantic tokens harmonized to orange & blue */
+      --positive: #1f5fa8;
+      --warning: #b43c0b;
+      --focus: #1f5fa8;
+
+      /* Fonts */
+      --font-headline: 'Inter', sans-serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.45rem, 1.12rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Effects, stripes & borders (strictly orange and blue) */
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --stripe-orange: 4px solid var(--data-1);
+      --stripe-blue: 4px solid var(--data-2);
+      --border-orange: 1px solid var(--data-1);
+      --border-blue: 1px solid var(--data-2);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 58%);
+      --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
+      --tint-orange: color-mix(in srgb, var(--data-1) 5%, var(--background));
+      --tint-blue: color-mix(in srgb, var(--data-2) 5%, var(--background));
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Editorial prose column */
+    .prose {
+      max-width: 68ch;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Typography roles */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+      display: inline-block;
+    }
+    .kicker-blue {
+      color: var(--secondary);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      max-width: 34ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Color-keyed text highlights matching plotted series */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    /* Mono figures & metadata */
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Header & section nav */
+    .masthead {
+      border-top: var(--stripe-orange);
+      border-bottom: var(--ink-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-lg);
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .nav-strip a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-strip a:hover {
+      color: var(--tertiary);
+      border-bottom-color: var(--data-1);
+    }
+
+    /* Ink-ruled KPI stat strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+    }
+    .stat.is-orange { border-top: var(--stripe-orange); }
+    .stat.is-blue { border-top: var(--stripe-blue); }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-number {
+      font-family: var(--font-label);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+      color: var(--tertiary);
+    }
+    .stat-delta.is-blue {
+      color: var(--secondary);
+    }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+    }
+    .stat-bar.is-blue > span {
+      background: var(--data-2);
+    }
+
+    /* Section header */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Contrast 2-column grid (U-R vs R-I) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .compare-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border: var(--hairline);
+    }
+    .compare-panel.panel-blue {
+      border-top: var(--stripe-blue);
+      border-left: var(--border-blue);
+      background: var(--tint-blue);
+    }
+    .compare-panel.panel-orange {
+      border-top: var(--stripe-orange);
+      border-left: var(--border-orange);
+      background: var(--tint-orange);
+    }
+    .compare-panel ul {
+      margin: var(--space-md) 0 0 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .compare-panel li {
+      line-height: 1.5;
+    }
+
+    /* Formula callout ribbon */
+    .formula-band {
+      background: var(--surface-container-low);
+      border-left: var(--stripe-orange);
+      border-right: var(--border-blue);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .formula-band .katex-display {
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+
+    /* Charts & interactive figure layout */
+    .figure-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-lg) 0;
+      border-top: var(--ink-rule);
+    }
+    .figure-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chart-box {
+      width: 100%;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      min-height: 290px;
+      display: block;
+      overflow: visible;
+    }
+    .chart-controls {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--stripe-blue);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chart-controls.is-orange-border {
+      border-left: var(--stripe-orange);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .control-val.is-blue {
+      color: var(--secondary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--data-1);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    input[type="range"].range-blue {
+      accent-color: var(--data-2);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .readout-cell {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border-left: var(--stripe-orange);
+    }
+    .readout-cell.is-blue {
+      border-left: var(--stripe-blue);
+    }
+    .readout-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .readout-num {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons (Figure style + orange/blue borders) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--border-blue);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-low);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-orange.is-active {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn.is-blue.is-active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* SVG classes */
+    .gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .baseline { stroke: var(--on-surface); stroke-width: 1; }
+    .axis-tick { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant); }
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); stroke-dasharray: 4 3; fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; stroke-linejoin: round; }
+    .series-story { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-end { fill: var(--data-2); }
+    .label-story { fill: var(--tertiary); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .label-compare { fill: var(--secondary); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .label-context { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; }
+    .anno-line { stroke: var(--on-surface); stroke-width: 1; }
+    .anno-text { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface); }
+    .zone-shade-orange { fill: color-mix(in srgb, var(--data-1) 8%, transparent); }
+    .zone-shade-blue { fill: color-mix(in srgb, var(--data-2) 8%, transparent); }
+
+    /* Cards / Insight rows */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: var(--stripe-orange);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .card.is-blue {
+      border-left: var(--stripe-blue);
+    }
+    .card.is-framed-orange {
+      border: var(--border-orange);
+      border-left: var(--stripe-orange);
+    }
+    .card.is-framed-blue {
+      border: var(--border-blue);
+      border-left: var(--stripe-blue);
+    }
+    .card-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+    .card.is-blue .card-tag,
+    .card.is-framed-blue .card-tag {
+      color: var(--secondary);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Interactive 5-step PST / R-I Protocol */
+    .protocol-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      text-align: left;
+      font-family: var(--font-headline);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: var(--stripe-blue);
+      cursor: pointer;
+      min-height: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container);
+    }
+    .step-btn.is-active {
+      background: var(--tint-orange);
+      border-color: var(--data-1);
+      border-left: var(--stripe-orange);
+    }
+    .step-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .step-btn.is-active .step-code {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .step-detail {
+      background: var(--background);
+      border: var(--border-orange);
+      border-top: var(--stripe-orange);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Tables (Figure style: no vertical lines, mono headers & numbers) */
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-rule);
+      color: var(--on-surface-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    td.num, th.num {
+      font-family: var(--font-label);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tr.row-orange td:first-child {
+      border-left: var(--stripe-orange);
+    }
+    tr.row-blue td:first-child {
+      border-left: var(--stripe-blue);
+    }
+
+    /* Checklist diagnostician */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: var(--stripe-blue);
+      cursor: pointer;
+      min-height: 48px;
+      user-select: none;
+    }
+    .check-item.is-checked {
+      background: var(--tint-orange);
+      border-color: var(--data-1);
+      border-left: var(--stripe-orange);
+    }
+    .check-item input {
+      margin-top: 0.25rem;
+      accent-color: var(--data-1);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .diag-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--stripe-orange);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      background: var(--surface-container-low);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      border: var(--hairline);
+      border-left: var(--stripe-blue);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+    }
+    details.inline-drawer summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.inline-drawer summary::after {
+      content: '+';
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: 1.25rem;
+    }
+    details.inline-drawer[open] summary::after {
+      content: '−';
+      color: var(--tertiary);
+    }
+    details.inline-drawer[open] {
+      border-left: var(--stripe-orange);
+    }
+
+    /* Conclusions */
+    .conclusion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .conclusion-item {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--hairline);
+      border-left: var(--stripe-orange);
+      align-items: start;
+    }
+    .conclusion-item.is-blue {
+      border-left: var(--stripe-blue);
+    }
+    .conclusion-num {
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+    .conclusion-item.is-blue .conclusion-num {
+      color: var(--secondary);
+    }
+
+    /* Footer & subtle blue download link */
+    footer.page-footer {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sources-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+    .bottom-download-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    #download-html-link {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      opacity: 0.72;
+      transition: opacity var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    #download-html-link:hover,
+    #download-html-link:focus-visible {
+      opacity: 1;
+    }
+    .download-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .figure-grid,
+      .protocol-wrap,
+      .compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .conclusion-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD & THESIS -->
+    <header class="masthead">
+      <span class="kicker">Аналитический разбор архитектуры PST · 2-й цех U–R против 3-го цеха R–I</span>
+      <h1>Уход из центра колокола: от продажи времени к резонансному узлу проводимости</h1>
+      <p class="deck">
+        Почему автоматизация и ИИ сжимают рынок типовых услуг в «красном океане» середины, как устроена физика перехода от <span class="hl-2">напорной модели U–R</span> к <span class="hl-1">узкополосному кристаллу РУП в режиме R–I</span>, где проходят критические пороги и что делать автору на базе собственных бездонных интересов.
+      </p>
+
+      <nav class="nav-strip" aria-label="Разделы материала">
+        <a href="#themes">01. Темы и физика</a>
+        <a href="#charts">02. Графики и критические точки</a>
+        <a href="#insights">03. Инсайты</a>
+        <a href="#principles">04. Принципы и решения</a>
+        <a href="#cases">05. Кейсы</a>
+        <a href="#consequences">06. Следствия и уходы</a>
+        <a href="#conclusions">07. Главные выводы</a>
+      </nav>
+
+      <div class="stats-row">
+        <div class="stat is-blue">
+          <div class="stat-label">Эрозия фриланс-рынка (ЦКГ)</div>
+          <div class="stat-number">0.66% → 0.14%</div>
+          <div class="stat-delta is-blue">доли ВВП после запуска ChatGPT (сжатие ~4.7×)</div>
+          <div class="stat-bar is-blue"><span style="width: 21%;"></span></div>
+        </div>
+        <div class="stat is-orange">
+          <div class="stat-label">Цикл архитектуры PST</div>
+          <div class="stat-number">4 перехода</div>
+          <div class="stat-delta">Q1 → U → R → I → Q2 (О–П–О–П–О)</div>
+          <div class="stat-bar"><span style="width: 80%;"></span></div>
+        </div>
+        <div class="stat is-orange">
+          <div class="stat-label">Эффективность ядра (АЯ5)</div>
+          <div class="stat-number">5% → 80%</div>
+          <div class="stat-delta">минимальная сборка R_min даёт основной проход</div>
+          <div class="stat-bar"><span style="width: 80%;"></span></div>
+        </div>
+        <div class="stat is-blue">
+          <div class="stat-label">Хвост ответственности в ЦКГ</div>
+          <div class="stat-number">6–15 лет</div>
+          <div class="stat-delta is-blue">юридическая тень услуг против конечного риска РУП</div>
+          <div class="stat-bar is-blue"><span style="width: 65%;"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: MAIN THEMES & PHYSICS -->
+    <section id="themes" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">01 · Основные темы</span>
+        <h2>Два несовместимых экономических режима: продавливание в середине против проводимости на хвосте</h2>
+      </div>
+
+      <div class="prose">
+        <p>
+          Центральная проблема текущего момента — не локальное «охлаждение спроса», а фазовый сдвиг экономики. В <span class="hl-2">центре колокола Гаусса (ЦКГ)</span>, где продаются время, часы и предсказуемые типовые услуги под чужие ширпотребные интересы (ЧШИ), автоматизация, чипизация и нейросети обнуляют стоимость «достаточно хорошего» исполнения. Попытка остаться или зайти заново в эту зону — особенно в зрелом возрасте — превращается в строительство дорогой внешней «шкурки», которую рынок и алгоритмы обесценивают быстрее, чем окупается вход.
+        </p>
+        <p>
+          Альтернатива описана в системе <strong>PST (Process–Structure–Transition)</strong> как переход из 2-го цеха (<span class="hl-2">U–R: сборка и напор</span>) в 3-й цех (<span class="hl-1">R–I: управляемый резонанс и проводимость</span>). Ставка делается на создание <strong>РУП (Резонансного Узла Проводимости)</strong> — автономного узкополосного кристалла ($Q_{\text{аук}}$) на правом жирном хвосте (ПЖХ), выросшего из собственных бездонных интересов автора (СБИ).
+        </p>
+      </div>
+
+      <div class="formula-band">
+        <span class="kicker">Стык физики и категорий: контраст формул</span>
+        <div>
+          $$\text{2-й цех (U–R, ЦКГ):}\quad I_{\text{напор}} \sim \frac{U_{\text{чши}}}{R} = \frac{Q}{\Delta t} \qquad\text{против}\qquad \text{3-й цех (R–I, ПЖХ):}\quad I = U_{\text{сби}} \cdot G_{\text{ая5}} = Q_{\text{аук}} \cdot f$$
+        </div>
+        <div class="chart-sub">
+          Добротность прохода: $Q^* = \frac{f_0}{\Delta f} = \frac{\omega L}{R_{\text{loss}}}$, закон динамики накопления: $\frac{dy}{dx} = F(x, y)$, информационный критерий: $H(U|I) \to 0$.
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-panel panel-blue">
+          <span class="kicker kicker-blue">2-й цех · U–R · Центр колокола</span>
+          <h3>Логика деления, найма и «пушистого барана»</h3>
+          <ul>
+            <li><strong>Отношения «хозяин — инструмент»:</strong> работа под чужое ТЗ и «безумные идеи пьяного парикмахера» с размыванием собственной оси.</li>
+            <li><strong>Накопление обязательств:</strong> каждый час привязан к физическому присутствию ($Q/\Delta t$); остановка тела обнуляет доход, но оставляет акты и 6–15 лет претензий.</li>
+            <li><strong>Искусственная универсальность:</strong> широкая полоса пропускания ($\Delta f \to \infty$) по теореме Шеннона математически опускает добротность $Q^* \to 0$.</li>
+            <li><strong>Тяжёлый корпус $R_{\max}$:</strong> регламенты, допуски, пересдачи, бюрократия, зависимость от лайков, сертификатов и внешних комиссий.</li>
+          </ul>
+        </div>
+
+        <div class="compare-panel panel-orange">
+          <span class="kicker">3-й цех · R–I · Правый жирный хвост</span>
+          <h3>Логика умножения, СБИ и минимального паруса $R_{\min}$</h3>
+          <ul>
+            <li><strong>Отношения «партнёр — партнёр»:</strong> среда не продавливается рекламой, а подхватывает согласованный сигнал как бесплатный лоукостер.</li>
+            <li><strong>Отчуждаемый актив $Q_2$:</strong> накопленные годы опыта, стиля и иронии ($\Omega L$) кристаллизуются в носитель, работающий $24/7$ без автора.</li>
+            <li><strong>Узкий пик проводимости:</strong> высокая селективность ($Q^* \gg 1$) отсеивает шум среды и превращает массу ИИ-контента в бесплатный фильтр.</li>
+            <li><strong>Самозаказ в режиме СЧИ:</strong> автор — первый клиент и измеритель тока; единственное доказательство качества — бинарный Hom-тест («ток пошёл или нет»).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CHARTS OF REGULARITIES & CRITICAL POINTS -->
+    <section id="charts" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">02 · Закономерности и критические точки</span>
+        <h2>Три математических закона перехода: сжатие середины, пик добротности и двухфазный порог</h2>
+      </div>
+
+      <!-- CHART 1 -->
+      <div class="figure-wrap">
+        <div>
+          <h3>Закономерность 1. Коллапс центра колокола и инверсия шума на правом хвосте</h3>
+          <div class="chart-sub">Плотность экономической отдачи по шкале специфичности: влияние давления ИИ и автоматизации на ЦКГ vs ПЖХ</div>
+        </div>
+        <div class="figure-grid">
+          <div class="chart-box">
+            <svg id="svg-chart-1" class="chart-svg" viewBox="0 0 640 310" role="img" aria-label="График сжатия центра колокола Гаусса и роста правого жирного хвоста"></svg>
+            <div class="source">Модель по материалам PST/ЦКГ–ПЖХ: серая пунктирная линия — колокол до ИИ; синяя — текущее сжатие середины (0.66% → 0.14% ВВП); оранжевая — узкополосный РУП.</div>
+          </div>
+          <div class="chart-controls">
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-ai">Давление ИИ и автоматизации</label>
+                <span class="control-val is-blue" id="val-ai">75%</span>
+              </div>
+              <input type="range" id="slider-ai" class="range-blue" min="0" max="100" value="75" oninput="updateChart1(this.value)">
+              <div class="chart-sub">0% — рынок до генеративных моделей; 75–100% — текущее и прогнозное вытеснение среднего слоя.</div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-cell is-blue">
+                <div class="readout-key">Высота пика ЦКГ</div>
+                <div class="readout-num" id="readout-ckg-peak">0.28</div>
+              </div>
+              <div class="readout-cell">
+                <div class="readout-key">Порог разрыва X_crit</div>
+                <div class="readout-num" id="readout-xcrit">54</div>
+              </div>
+            </div>
+            <div class="prose" style="font-size: 0.94rem;">
+              <p id="chart1-note">
+                <strong>Критическая точка X_crit:</strong> левее этой границы стоимость входа (сертификации, отклики на биржах, борьба с шаблонами) превышает отдачу. Правее включается <em>расхождение признаков</em>: продукт становится единственным в своей щели, а ИИ-шум работает как полосовой фильтр.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART 2 -->
+      <div class="figure-wrap">
+        <div>
+          <h3>Закономерность 2. Добротность $Q^* = f_0 / \Delta f$ и порог перегрузки канала</h3>
+          <div class="chart-sub">Зависимость проводимости $G$ от ширины полосы $\Delta f$, индуктивного запаса $\Omega L$, потерь $R_{\text{loss}}$ и частоты подключений $f$</div>
+        </div>
+        <div class="figure-grid">
+          <div class="chart-box">
+            <svg id="svg-chart-2" class="chart-svg" viewBox="0 0 640 310" role="img" aria-label="График кривой добротности Q* для узкого РУП и широкополосной услуги"></svg>
+            <div class="source">Модель 3-го цеха: $Q^* = \omega L / R_{\text{loss}} = f_0 / \Delta f$. Добавление лишних стандартов («пушистый баран») и перегрузка $f$ без усиления носителя обрушивают резонанс.</div>
+          </div>
+          <div class="chart-controls is-orange-border">
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-df">Ширина полосы Δf (СБИ → ЧШИ «для всех»)</label>
+                <span class="control-val is-blue" id="val-df">12</span>
+              </div>
+              <input type="range" id="slider-df" class="range-blue" min="6" max="55" value="12" oninput="updateChart2()">
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-ol">Накопленный запас ΩL (опыт, стиль y)</label>
+                <span class="control-val" id="val-ol">78</span>
+              </div>
+              <input type="range" id="slider-ol" min="20" max="100" value="78" oninput="updateChart2()">
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-rloss">Потери R_loss (R_min → «пушистый баран»)</label>
+                <span class="control-val is-blue" id="val-rloss">2.0</span>
+              </div>
+              <input type="range" id="slider-rloss" class="range-blue" min="1" max="10" step="0.5" value="2" oninput="updateChart2()">
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-freq">Частота подключений f (нагрузка)</label>
+                <span class="control-val" id="val-freq">45</span>
+              </div>
+              <input type="range" id="slider-freq" min="10" max="100" value="45" oninput="updateChart2()">
+            </div>
+            <div class="readout-grid">
+              <div class="readout-cell">
+                <div class="readout-key">Добротность Q*</div>
+                <div class="readout-num" id="readout-qstar">16.3</div>
+              </div>
+              <div class="readout-cell is-blue">
+                <div class="readout-key">Потери смысла H(U|I)</div>
+                <div class="readout-num" id="readout-hui">6%</div>
+              </div>
+            </div>
+            <div class="chart-sub" id="chart2-status">Режим: устойчивый узкополосный резонанс (R–I).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART 3 -->
+      <div class="figure-wrap">
+        <div>
+          <h3>Закономерность 3. Двухфазная кривая накопления $y$ и критические точки $y_{\text{крит}}$ и $N_{\text{крит}}$</h3>
+          <div class="chart-sub">Траектория отдачи во времени: линейная услуга / поздний вход против РУП с порогами запуска и асимметричным дном</div>
+        </div>
+        <div class="figure-grid">
+          <div class="chart-box">
+            <svg id="svg-chart-3" class="chart-svg" viewBox="0 0 640 310" role="img" aria-label="График двухфазной траектории и критических порогов y_крит и N_крит"></svg>
+            <div class="source">Синтез динамики $dy/dx = F(x, y)$: до $y_{\text{крит}}$ легитимен толчок 2-го цеха (домотка); после $y_{\text{крит}}$ работает проверка током; при $N \ge N_{\text{крит}}$ включается каскад.</div>
+          </div>
+          <div class="chart-controls">
+            <div class="control-label">Выберите проверяемый сценарий траектории</div>
+            <div class="btn-row">
+              <button type="button" class="btn is-orange is-active" id="btn-scen-a" onclick="setScenario('a')">А. Сборка РУП до каскада</button>
+              <button type="button" class="btn is-blue" id="btn-scen-b" onclick="setScenario('b')">Б. Поздний вход (58 лет, ЦКГ)</button>
+              <button type="button" class="btn is-orange" id="btn-scen-c" onclick="setScenario('c')">В. Непопадание первого РУП</button>
+            </div>
+            <div class="prose" style="font-size: 0.94rem;">
+              <p id="chart3-note">
+                <strong>Фаза 1 ($y &lt; y_{\text{крит}}$):</strong> узел ещё не существует как канал — здесь черновики и дисциплина 2-го цеха законны. <strong>Критическая точка $y_{\text{крит}}$:</strong> парус $R_{\min}$ собран, продавливание становится ошибкой — включается Hom-тест. <strong>Критическая точка $N_{\text{крит}}$:</strong> критическая плотность живых резонаторов запускает самораспространение среды.
+              </p>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-cell">
+                <div class="readout-key">Нижняя граница (риск)</div>
+                <div class="readout-num" id="readout-floor">Актив Q2 / ядро</div>
+              </div>
+              <div class="readout-cell is-blue">
+                <div class="readout-key">Потолок сверху</div>
+                <div class="readout-num" id="readout-ceiling">Не ограничен (×f)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INSIGHTS -->
+    <section id="insights" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">03 · Ключевые инсайты</span>
+        <h2>Семь структурных сдвигов, которые не видит классический маркетинг</h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="card is-framed-orange">
+          <span class="card-tag">Инсайт 01 · Категориальная ошибка ИИ</span>
+          <h3>Неверная классификация ситуации</h3>
+          <p>ИИ и советчики принимают норму ЦКГ за универсальный закон и советуют «проверить спрос до сборки». Для ЧШИ это разумно, но для РУП внешняя оценка на старте разрушает $U_{\text{сби}}$. Нужно переходить от вероятности $P(\text{успех})$ по средней выборке к проверке существования конкретного морфизма $h \in \mathrm{Hom}_{\mathbf P}(u, \Phi_z X)$.</p>
+        </article>
+
+        <article class="card is-framed-orange">
+          <span class="card-tag">Инсайт 02 · Биологический датчик ОР</span>
+          <h3>СБИ как точный прибор, а не каприз</h3>
+          <p>Устойчивый, возвращающийся интерес к узости соответствует эффекту Голдилокс (зона ещё не до конца декодированной, но декодируемой структуры) и состоянию потока. Впрыск внешней оплаты до кристаллизации ядра (Overjustification Effect) загрязняет сигнал шумом и убивает оригинальность.</p>
+        </article>
+
+        <article class="card is-framed-orange">
+          <span class="card-tag">Инсайт 03 · Полосовой фильтр</span>
+          <h3>Шум ИИ работает на узкий сигнал</h3>
+          <p>Чем больше генеративного «достаточно хорошего» контента заливает середину колокола, тем острее среда учится искать редкий, прожитый, точный человеческий голос. ИИ обнуляет цену структуры $F(x)$, поэтому вся дефицитная ценность перетекает в $\mathrm{grad}\,F$ — способность видеть напряжение и ставить живую задачу.</p>
+        </article>
+
+        <article class="card is-framed-orange">
+          <span class="card-tag">Инсайт 04 · Инверсия возраста</span>
+          <h3>Возраст меняет знак с минуса на плюс</h3>
+          <p>В найме и физических профессиях 58 лет — это налог на тело и сомнительный ROI переобучения. В 3-м цехе прожитые 30–40 лет опыта, ошибок, языка и иронии становятся толщиной индуктивного набора $\Omega L$ — запасом резонанса, который невозможно быстро купить по часовой ставке.</p>
+        </article>
+
+        <article class="card is-framed-blue">
+          <span class="card-tag">Инсайт 05 · Ловушка «репутации»</span>
+          <h3>Проводимость заменяет дипломы</h3>
+          <p>Репутация, сертификаты и статусы — термины эпохи владения в «красном океане». В режиме доступа побеждает не имя и не согласие фокус-группы, а физический факт: узел проводит ток или сгорает. Перельман 5 лет проверял теорему внутренней задачей, а не опросами рынка.</p>
+        </article>
+
+        <article class="card is-framed-blue">
+          <span class="card-tag">Инсайт 06 · Парадокс упаковки</span>
+          <h3>НИДБИБ не спасает пустоту</h3>
+          <p>Перевод «Войны и мира» ускоряет частоту подключений $f$ за счёт доступности, но не создаёт само Вау-ядро $Q_{\text{аук}}$. Упаковка без резонансного кристалла упаковывает пустоту — именно поэтому ширпотреб приходится непрерывно толкать платным маркетингом.</p>
+        </article>
+
+        <article class="card is-framed-orange">
+          <span class="card-tag">Инсайт 07 · Асимметричная ставка</span>
+          <h3>Неудача не равна нулю казино</h3>
+          <p>Даже если первый РУП не вызывает внешнего каскада, у автора не происходит обнуление: остаются дистиллированное ядро $U$, минимальный носитель $R_{\min}$, новый язык различений, навык сборки и точный список несоответствий для следующего пуска.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PRINCIPLES & SOLUTIONS -->
+    <section id="principles" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">04 · Принципы и решения</span>
+        <h2>Протокол настройки паруса: от внутреннего резонанса до автономного кристалла $Q_2$</h2>
+      </div>
+
+      <div class="prose">
+        <p>
+          Главная дисциплина производителя 3-го цеха — <strong>менять парус, а не ветер и не собственную частоту</strong>. Накопленное ядро $y$ нельзя выбрасывать ради мимолётного спроса; меняются только геометрия входа, носитель, первый жест и точка сцепления со средой. Ниже — интерактивный протокол из пяти шагов и свод операционных правил.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE PROTOCOL STEPPER -->
+      <div class="protocol-wrap">
+        <div class="step-list" role="group" aria-label="Шаги протокола 3-го цеха">
+          <button type="button" class="step-btn is-active" id="pstep-0" onclick="selectStep(0)">
+            <span>0. Фиксация ГПФ</span>
+            <span class="step-code">ДО СТАРТА</span>
+          </button>
+          <button type="button" class="step-btn" id="pstep-1" onclick="selectStep(1)">
+            <span>1. Дешифрация узости</span>
+            <span class="step-code">Q1 → U_сби</span>
+          </button>
+          <button type="button" class="step-btn" id="pstep-2" onclick="selectStep(2)">
+            <span>2. Сборка паруса от первых принципов</span>
+            <span class="step-code">U → R_min</span>
+          </button>
+          <button type="button" class="step-btn" id="pstep-3" onclick="selectStep(3)">
+            <span>3. Поток и верификация без рынка</span>
+            <span class="step-code">R → I_счи</span>
+          </button>
+          <button type="button" class="step-btn" id="pstep-4" onclick="selectStep(4)">
+            <span>4. Кристалл, НИДБИБ и передача среде</span>
+            <span class="step-code">I → Q2</span>
+          </button>
+        </div>
+
+        <div class="step-detail" id="protocol-detail">
+          <span class="kicker" id="pdetail-kicker">Шаг 0 · Базовое условие категории</span>
+          <h3 id="pdetail-title">Зафиксировать Главную Полезную Функцию (ГПФ) до теста</h3>
+          <p id="pdetail-body" style="margin: 0; line-height: 1.6;">
+            Без зафиксированной ГПФ нет категории — тест на проводимость теряет смысл. ГПФ РУП: включить собственный резонансный набор $y$ в поток Своей Честной Игры (СЧИ) через катализатор минимальной сборки, не заменяя собственную игру обслуживанием чужого сигнала.
+          </p>
+          <div class="formula-band" style="margin-top: var(--space-xs);">
+            <span class="control-label" id="pdetail-formula-label">Инвариант этапа</span>
+            <div class="figure-value" id="pdetail-formula">Без ГПФ система сползает в U–R риторику и сравнение с эталонами.</div>
+          </div>
+          <div class="chart-sub" id="pdetail-guard">Ловушка этапа: подмена задачи внешним одобрением или попытка понравиться широкому залу.</div>
+        </div>
+      </div>
+
+      <!-- EIGHT PRINCIPLES -->
+      <div class="card-grid" style="margin-top: var(--space-md);">
+        <div class="card">
+          <span class="card-tag">Принцип 01 · Тождество ядра</span>
+          <h3>ШБСИ = РУП = $R_{\min}$</h3>
+          <p>Не три товара, а один узел: «шуршащая бумажка» для вовлечения, функция проводимости и минимальная достаточная сборка. Должен не убеждать словами, а запускать первый ход.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Принцип 02 · Двухфазная этика усилия</span>
+          <h3>Толкать до $y_{\text{крит}}$, проверять после</h3>
+          <p>Пока узел не собран ($y &lt; y_{\text{крит}}$), дисциплина и «домотка» 2-го цеха законны. После порога продавливание запрещено: если ток не пошёл, неверен адрес или форма паруса.</p>
+        </div>
+        <div class="card is-blue">
+          <span class="card-tag">Принцип 03 · Стратегия ИНППВ</span>
+          <h3>Скрипач спиной к витрине</h3>
+          <p>Площадка — побочный след игры ($\text{Витрина} = f(\text{Площадь})$). Не выпрашивать одобрения рекламой, но и не уходить в полную изоляцию: подключаться к местам, где в среде уже есть градиент проводимости.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Принцип 04 · Автономия и On/Off</span>
+          <h3>Свободный вход и выход</h3>
+          <p>Сильный РУП не сажает пользователя на зависимость: позволяет войти добровольно, получить свой законченный инкремент, отключиться без штрафа и вернуться по собственному импульсу.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Принцип 05 · Мульти-оболочечность</span>
+          <h3>Один инвариант $U$ — разные носители</h3>
+          <p>Книга, тренажёр, интерактивная модель, бот, аудио, курс или софт — сменные оболочки вокруг одного проверенного кристалла $U$, позволяющие собирать веер ставок на одной частоте.</p>
+        </div>
+        <div class="card is-blue">
+          <span class="card-tag">Принцип 06 · ИИ внутри паруса</span>
+          <h3>Автоматизировать рутину, не ядро</h3>
+          <p>ИИ, no-code, Print-on-Demand и автоматическая вёрстка удешевляют сборку оболочки до минимума. Автор удерживает за собой частоту, вкус, отбор, физику зацепления и критерий тока.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICAL INFRASTRUCTURE & TAX/BOOK DECISIONS -->
+      <details class="inline-drawer">
+        <summary>Практические решения по формату носителя и налоговому контуру для цифрового РУП</summary>
+        <div style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="prose">
+            <p>
+              <strong>Книга как гибкий $\eta$-контейнер:</strong> в 2025–2026 гг. бумажные объёмы стагнируют, но Print-on-Demand (POD) снимает складские риски, а алгоритмы вроде BookTok усиливают узкий органический сигнал. Выигрывает не разовая энциклопедия, а <em>серийная гирлянда узких узлов</em> на одной частоте.
+            </p>
+          </div>
+          <div class="data-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Юрисдикция</th>
+                  <th>Профиль модели</th>
+                  <th class="num">Ключевая ставка</th>
+                  <th class="num">НДС на e-books</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-orange">
+                  <td><strong>Эстония</strong></td>
+                  <td>Удалённое микро-издательство (e-Residency), реинвестирование без вывода прибыли</td>
+                  <td class="num">0% нераспред. КПН</td>
+                  <td class="num">уточнять отдельно</td>
+                </tr>
+                <tr class="row-orange">
+                  <td><strong>Румыния</strong></td>
+                  <td>Одиночный автор, лёгкий старт по independent activities</td>
+                  <td class="num">10% подоходный</td>
+                  <td class="num">19%</td>
+                </tr>
+                <tr class="row-blue">
+                  <td><strong>Ирландия</strong></td>
+                  <td>Англоязычная компания (выше личная нагрузка автора)</td>
+                  <td class="num">12.5% trading CIT</td>
+                  <td class="num">9%</td>
+                </tr>
+                <tr class="row-blue">
+                  <td><strong>Швеция / Нидерланды / Финляндия</strong></td>
+                  <td>Высокая личная налоговая нагрузка, но льготный книжный НДС</td>
+                  <td class="num">высокий личный</td>
+                  <td class="num">6% / 9% / 10%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 5: CASES -->
+    <section id="cases" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">05 · Кейсы из источников</span>
+        <h2>Шесть эмпирических проверок: где система ломается в U–R и как держит ток в R–I</h2>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Фильтр кейсов">
+        <button type="button" class="btn is-active" id="cf-all" onclick="filterCases('all')">Все кейсы (6)</button>
+        <button type="button" class="btn is-blue" id="cf-ur" onclick="filterCases('ur')">Ловушки U–R / ЦКГ (3)</button>
+        <button type="button" class="btn is-orange" id="cf-ri" onclick="filterCases('ri')">Проходимость R–I / РУП (3)</button>
+      </div>
+
+      <div class="card-grid" id="cases-grid">
+        <article class="card is-blue" data-case="ur">
+          <span class="card-tag">Кейс 01 · Платформенное сжатие</span>
+          <h3>Upwork 2026: обвал воронки при высоком рейтинге</h3>
+          <p>До 60% откликов не открываются даже у сильных профилей, connects сгорают, бюджеты падают, а общие расходы на маркетплейсы сжались с 0.66% до 0.14% ВВП. Проблема не в качестве мастера, а в исчезновении среднего слоя в иллюстрации и типовом контенте.</p>
+        </article>
+
+        <article class="card is-blue" data-case="ur">
+          <span class="card-tag">Кейс 02 · Крайняя продажа времени</span>
+          <h3>Инженер 58 лет → обучение на электрика с нуля</h3>
+          <p>Высокий порог входа (годы и локальные сертификаты), 8–12 часов на ногах, 6–15 лет юридического/страхового хвоста ответственности и отсутствие отчуждаемого актива. Двойной риск: правила и спрос меняются быстрее, чем окупается вход.</p>
+        </article>
+
+        <article class="card is-blue" data-case="ur">
+          <span class="card-tag">Кейс 03 · Подмена сигнала</span>
+          <h3>Скрипач, ушедший играть Моцарта по спросу</h3>
+          <p>Мастер, заметивший спрос на Моцарта и бросивший свою игру ради обслуживания чужого ЧШИ-сигнала, не находит «узкую нишу» — он теряет добротность, деквалифицирует специфичный капитал и получает эффект шрама на траектории.</p>
+        </article>
+
+        <article class="card" data-case="ri">
+          <span class="card-tag">Кейс 04 · Дверь в игру вместо трактата</span>
+          <h3>Книга JPB и инструмент QURIQ</h3>
+          <p>Первая же секунда контакта с обложкой уже образует мини-PST ($Q1_{\text{сомнение}} \to U_{\text{тяга}} \to R_{\text{книга}} \to I_{\text{отклик}} \to Q2$). Книга работает как «пластмассовый самолетик» и тренажёр, где неопределённость — не угроза, а ветер для паруса.</p>
+        </article>
+
+        <article class="card" data-case="ri">
+          <span class="card-tag">Кейс 05 · Верификация и геометрия</span>
+          <h3>Перельман против «рулетки» Талеба</h3>
+          <p>Перельман 5 лет доказывал гипотезу через внутреннюю физику задачи без оглядки на внешнее одобрение. Напротив, «штанга Талеба» задала верную геометрию хвоста, но без механизма проводимости выродилась в ожидание редкого случая — форму без проверки на ток.</p>
+        </article>
+
+        <article class="card" data-case="ri">
+          <span class="card-tag">Кейс 06 · Переключение режима на верстаке</span>
+          <h3>«Война и мир» (язык $f$) и кейс ИИ-ассистента</h3>
+          <p>Толстой пробил бы дорогу и на русском за счёт кристалла $Q_{\text{аук}}$ (перевод лишь растит $f$). А ИИ-собеседник (Клод) перестал убаюкивать риторикой и стал полезен лишь в момент, когда его вернули на верстак через жёсткую фиксацию ГПФ и проверку нагрузкой.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONSEQUENCES, EXITS & OPPORTUNITIES -->
+    <section id="consequences" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">06 · Следствия, уходы и возможности</span>
+        <h2>От каких проблем освобождает РУП, где ломается прогноз и какие возможности открываются</h2>
+      </div>
+
+      <!-- INTERACTIVE EXIT REGISTRY (FROM 50-POINT CORPUS) -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <h3>Реестр уходов из проблем центра колокола (классификация A / B / C)</h3>
+        <div class="btn-row" role="group" aria-label="Группы проблем для ухода">
+          <button type="button" class="btn is-blue is-active" id="ex-a" onclick="selectExitGroup('a')">Группа A · 3 макро-катастрофы</button>
+          <button type="button" class="btn is-blue" id="ex-b" onclick="selectExitGroup('b')">Группа B · 9 системных тупиков</button>
+          <button type="button" class="btn is-blue" id="ex-c" onclick="selectExitGroup('c')">Группа C · Операционный износ</button>
+        </div>
+        <div class="card-grid" id="exit-list"></div>
+      </div>
+
+      <!-- OPPORTUNITIES VS BOUNDARY RISKS -->
+      <div class="compare-grid">
+        <div class="compare-panel panel-orange">
+          <span class="kicker">Возможности нового режима</span>
+          <h3>Что становится доступным на правом хвосте</h3>
+          <ul>
+            <li><strong>Ортогональный рост:</strong> цифровые сети позволяют увеличивать частоту подключений $f$ через слабые связи без расширения и усреднения полосы $\Delta f$.</li>
+            <li><strong>Бесплатный лоукостер среды:</strong> измеренно более сильный сарафан (WOM) именно в узких нишах берёт на себя 95% энергии распространения при $N \ge N_{\text{крит}}$.</li>
+            <li><strong>Оптимум согласования вместо гонки объёма:</strong> рост дохода идёт за счёт точности накрытия пика СБИ и серийности узлов, а не часов тела.</li>
+            <li><strong>Архитектура резонансных сред:</strong> за горизонтом «своего продукта» автор превращается в конструктора узлов, порождающих новые честные игры.</li>
+          </ul>
+        </div>
+
+        <div class="compare-panel panel-blue">
+          <span class="kicker kicker-blue">Где прогноз ломается · Предохранители</span>
+          <h3>Семь ловушек ложного R–I</h3>
+          <ul>
+            <li><strong>Ложная домотка:</strong> прятаться за «я ещё не готов», когда тест на резонанс уже провалился.</li>
+            <li><strong>Интерес ≠ проводимость:</strong> привычка или интеллектуальное самолюбование без новой функции не дают тока.</li>
+            <li><strong>Не всякое внешнее замечание — шум U–R:</strong> указание на физическую или логическую поломку — прямой контакт с реальностью $X$.</li>
+            <li><strong>Перегрузка и изоляция:</strong> рост $f$ без усиления канала сжигает $Q^*$, а путаница «не просить разрешения» с отказом от градиента среды обнуляет передачу.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONCLUSIONS & READINESS CHECK -->
+    <section id="conclusions" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">07 · Главные выводы</span>
+        <h2>Пять опорных тезисов перехода и тест готовности к подключению среды</h2>
+      </div>
+
+      <div class="conclusion-list">
+        <div class="conclusion-item is-blue">
+          <div class="conclusion-num">01</div>
+          <div>
+            <strong>«Безопасная гавань» найма и типового фриланса перестала быть нулевым риском.</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">Сжатие воронки ЧШИ и ускорение автоматизации делают поздний заход в центр колокола Гаусса структурно более опасным, чем сборка собственного узкополосного продукта на уже накопленном материале ($\Delta Q \approx 0$).</p>
+          </div>
+        </div>
+
+        <div class="conclusion-item">
+          <div class="conclusion-num">02</div>
+          <div>
+            <strong>Самоигра (СЧИ) — единственный незагрязнённый вход в узкий Вау-продукт.</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">Проверка внешним спросом до кристаллизации ядра вводит шум ЧШИ и убивает добротность. Единственный рабочий компас до $R_{\min}$: «мне это нужно настолько, что я не могу не собрать».</p>
+          </div>
+        </div>
+
+        <div class="conclusion-item">
+          <div class="conclusion-num">03</div>
+          <div>
+            <strong>РУП проверяется проводимостью ($R_{\min} \to I$), а не средним мнением рынка.</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">Ключевой вопрос не «какой процент стартапов выживает», а «течёт ли ток в этой конкретной сборке». Метрика живого контура — спонтанное желание вернуться и сделать следующий ход.</p>
+          </div>
+        </div>
+
+        <div class="conclusion-item">
+          <div class="conclusion-num">04</div>
+          <div>
+            <strong>Возраст и прошлый опыт в 3-м цехе работают как капитал $\Omega L$.</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">Их не нужно обнулять или пересдавать чужим комиссиям: достаточно упаковать в минимальный парус $R_{\min}$ (НИДБИБ) и выпустить в асинхронный цикл, где продукт работает без присутствия тела.</p>
+          </div>
+        </div>
+
+        <div class="conclusion-item is-blue">
+          <div class="conclusion-num">05</div>
+          <div>
+            <strong>Внутренний резонанс необходим, но недостаточен без проводящего интерфейса.</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">После самоигры форма должна обрести ясный носитель, возможность передачи и точность адреса для преодоления критической плотности резонаторов $N_{\text{крит}}$.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 6-CONDITION READINESS CHECK -->
+      <div class="figure-wrap" style="border-top: var(--ink-rule); padding-bottom: 0;">
+        <div>
+          <h3>Диагностика перехода: 6 условий проводимого узла после самоигры</h3>
+          <div class="chart-sub">Отметьте собранные элементы вашей конструкции, чтобы проверить готовность к запуску внешнего каскада ($N_{\text{крит}}$)</div>
+        </div>
+
+        <div class="checklist-grid" id="readiness-checklist">
+          <label class="check-item" for="chk-1">
+            <input type="checkbox" id="chk-1" onchange="updateReadiness()">
+            <span><strong>1. Минимальная форма ($R_{\min}$):</strong> отсечено лишнее «мясо», оставлены 5% ядра, дающие 80% прохода.</span>
+          </label>
+          <label class="check-item" for="chk-2">
+            <input type="checkbox" id="chk-2" onchange="updateReadiness()">
+            <span><strong>2. Ясный носитель (ШБСИ):</strong> узел упакован в осязаемую оболочку (книга, тренажёр, интерфейс первого хода).</span>
+          </label>
+          <label class="check-item" for="chk-3">
+            <input type="checkbox" id="chk-3" onchange="updateReadiness()">
+            <span><strong>3. Возможность передачи:</strong> человек на близкой частоте может войти и воспроизвести ход без автора рядом.</span>
+          </label>
+          <label class="check-item" for="chk-4">
+            <input type="checkbox" id="chk-4" onchange="updateReadiness()">
+            <span><strong>4. Точность адреса (SNR):</strong> чётко задана граница применимости — понятно, для кого это и кому это не нужно.</span>
+          </label>
+          <label class="check-item" for="chk-5">
+            <input type="checkbox" id="chk-5" onchange="updateReadiness()">
+            <span><strong>5. Плотность резонаторов ($N_{\text{крит}}$):</strong> адрес не настолько герметичен, чтобы не осталось живых приёмников для каскада.</span>
+          </label>
+          <label class="check-item" for="chk-6">
+            <input type="checkbox" id="chk-6" onchange="updateReadiness()">
+            <span><strong>6. Детектор подключений:</strong> есть способ фиксировать первичный ток ($H(U|I) \to 0$) и возврат пользователей в игру.</span>
+          </label>
+        </div>
+
+        <div class="diag-banner" id="readiness-banner">
+          <div>
+            <div class="stat-label" style="margin-bottom: 2px;">Статус узла</div>
+            <div class="figure-value" id="readiness-score" style="font-size: 1.25rem;">0 / 6 условий собрано</div>
+          </div>
+          <div class="prose" style="max-width: 56ch; font-size: 0.96rem;" id="readiness-verdict">
+            Игра пока остаётся во внутреннем состоянии. Соберите минимальный носитель и интерфейс входа, не меняя саму частоту $U_{\text{сби}}$.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER: SOURCES & SUBTLE BLUE DOWNLOAD LINK -->
+    <footer class="page-footer">
+      <div class="sources-note">
+        <strong>Источники синтеза (материалы проекта):</strong> 2прплкстПрмщствУход180826; клодРУПпрмщствУход060826.md; klodIIoshibkaVstrbvnnstSIP180826-1.pdf; Glavnaia_oshibka_II_protiv_RUP.md; 2прплкстСрвннСИПиУслугиПрмщствУходОтПрблм030826.md; прплкстКнигаПрмщств310726.pdf; ПреимуществаУходОтпроблемКнгКлод020826.pdf; pstFormuly2tsekhaTKlaplasa260726.md; pstFormuly3tsekhaTKlaplasa260726.md; JPB-R-I-парадигмаКнгПрплкст010826.md; R-I-парадигмаКнгклод010826.md; ДобротностьРУПуслугиСвойПрдкт030826.md; РУП_Преимущества_и_Уходы_ПОЛНЫЙ_070826 (1).md; клодПрдктЗЧЭК290726.md; прплкстПрдктЗЧЭК290726.md; прплкстПрдктРУП3цх290726.md; прплкстПрмщствУход180826; вандализм_добротность120826.pdf; прплкстСвёдПрмщствКнигаНалоги290726.md.
+      </div>
+      <div class="bottom-download-row">
+        <span class="chart-sub">Аналитический обзор · Светлая редакция (оранжевый / синий)</span>
+        <div>
+          <a href="#download-html" id="download-html-link" download="rup-ri-strategy.html" onclick="return downloadPageHtml(event);">Скачать HTML-файл страницы</a>
+          <span class="download-status" id="download-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* --- DATA STORES (BACKTICK LITERALS ONLY) --- */
+    const protocolSteps = [
+      {
+        kicker: `Шаг 0 · Базовое условие категории`,
+        title: `Зафиксировать Главную Полезную Функцию (ГПФ) до теста`,
+        body: `Без зафиксированной ГПФ нет категории — тест на проводимость теряет смысл. ГПФ РУП: включить собственный резонансный набор $y$ в поток Своей Честной Игры (СЧИ) через катализатор минимальной сборки, не заменяя собственную игру обслуживанием чужого сигнала.`,
+        formulaLabel: `Инвариант этапа`,
+        formula: `Без ГПФ система сползает в U–R риторику и сравнение с эталонами.`,
+        guard: `Ловушка этапа: подмена задачи внешним одобрением или попытка понравиться широкому залу.`
+      },
+      {
+        kicker: `Шаг 1 · Цех Q1 → U_сби`,
+        title: `Извлечь узкую тему без оглядки на рынок`,
+        body: `Тяга $U_{\\text{сби}} = A / (Q1' - Q2')$ рождается не из диагноза чужой боли, а из точного снайперского попадания в собственный бездонный интерес. На этом этапе убирается весь шум чужих ожиданий: $H(U) \\le H(Q1)$, а узкий вход звенит только на тонкой полосе.`,
+        formulaLabel: `Алгебра среза Q1 → U`,
+        formula: `U_сби = A / (Q1' − Q2'),   Δf_U → min`,
+        guard: `Ловушка этапа: ранняя оглядка на спрос и синдром «внутреннего клиента» обнуляют U_сби.`
+      },
+      {
+        kicker: `Шаг 2 · Цех U → R_min`,
+        title: `Собрать минимальный парус от первых принципов`,
+        body: `На базе $U_{\\text{сби}}$ строится наименьший катализатор $R_{\\min} = \\text{ШБСИ} = \\text{РУП}$ — не энциклопедия и не броня, а «пластмассовый самолетик», дающий 80% функции при 5% конструкции. До порога $y_{\\text{крит}}$ легитимны черновики и дисциплина домотки.`,
+        formulaLabel: `Начальный объект`,
+        formula: `R = K_p(s) = Φ_o(U) = R_min[u]   (без «пушистого барана»)`,
+        guard: `Ловушка этапа: раздувание конструкции лишними стандартами (R_max) и бесконечное откладывание («я ещё не готов»).`
+      },
+      {
+        kicker: `Шаг 3 · Цех R → I_счи`,
+        title: `Проверить проводимость в потоке и на реальной нагрузке`,
+        body: `Начинается Своя Честная Игра: узел вводится в верификационную среду (как математика у Перельмана или физика у Маска — присутствие толпы необязательно). Единственный тест: есть ли $Y = K_p \\cdot X$, падает ли неопределённость $H(U|I) \\to 0$ и хочется ли возвращаться в игру.`,
+        formulaLabel: `Hom-биекция и динамика`,
+        formula: `I = U_сби · G_ая5,   dy/dx = F(x, y),   H(U|I) → 0`,
+        guard: `Ловушка этапа: защищать непроводящую конструкцию словами вместо пересборки паруса.`
+      },
+      {
+        kicker: `Шаг 4 · Цех I → Q2`,
+        title: `Упаковать автономный кристалл (НИДБИБ) и отпустить в среду`,
+        body: `Подтверждённый резонанс фиксируется в Необходимом, Достаточном, Безошибочном и Безызбыточном комплекте ($Q_2$) с режимом свободного входа и выхода (on/off). При плотности резонаторов $N \\ge N_{\\text{крит}}$ среда сама берёт 95% энергии распространения.`,
+        formulaLabel: `Антихрупкость частоты`,
+        formula: `I = Q_аук · f   (малый чистый Q при высокой частоте f бьёт разовый импульс)`,
+        guard: `Ловушка этапа: перегрузка канала при росте f без усиления несущей или полная изоляция от градиента среды.`
+      }
+    ];
+
+    const exitGroups = {
+      a: [
+        {
+          tag: `Группа A · Макро-катастрофа 01`,
+          title: `Бессрочный юридический и гарантийный хвост`,
+          body: `Уход от тени прошлых услуг, когда акты, схемы, фото монтажа и претензии преследуют автора 6–15 лет. В РУП риск конечен и ограничен ценой сборки.`
+        },
+        {
+          tag: `Группа A · Макро-катастрофа 02`,
+          title: `Бессмысленность позднего входа в чужие системы`,
+          body: `Уход от двойного риска входа в новую профессию в зрелом возрасте, когда время на обучение и допуски окупается медленнее, чем обесценивается сама отрасль.`
+        },
+        {
+          tag: `Группа A · Макро-катастрофа 03`,
+          title: `Лобовое столкновение с автоматизацией и ИИ`,
+          body: `Уход от заведомо проигрышной гонки объёма, скорости и себестоимости в массовом среднесегментном контенте, где алгоритмы вытесняют человека первым.`
+        }
+      ],
+      b: [
+        {
+          tag: `Группа B · Тупик 01`,
+          title: `Аренда настоящего без капитала`,
+          body: `Отказ от модели $Q/\\Delta t$, где каждый рубль требует нового часа присутствия и за спиной не остаётся автономного актива.`
+        },
+        {
+          tag: `Группа B · Тупик 02`,
+          title: `Диктатура чужого ТЗ («пьяный парикмахер»)`,
+          body: `Освобождение от правки своей оси под безумные хот-фиксы заказчиков и необходимости убеждать клиента не делать барахло.`
+        },
+        {
+          tag: `Группа B · Тупик 03`,
+          title: `Комиссии легитимации и пересдачи`,
+          body: `Замена бесконечного подтверждения сертификатов и допуска по чужим правилам прямым тестом объективной реальности ($R_{\\min} \\to I$).`
+        },
+        {
+          tag: `Группа B · Тупик 04`,
+          title: `Разрушение мотивации (Overjustification)`,
+          body: `Защита от впрыска внешней оплаты до кристаллизации интереса, измеримо убивающего оригинальность работы.`
+        },
+        {
+          tag: `Группа B · Тупик 05`,
+          title: `Искажение целей по закону Гудхарта`,
+          body: `Отказ от искусственных KPI (часы, отклики, лайки, отчёты), маскирующих отсутствие реального тока.`
+        },
+        {
+          tag: `Группа B · Тупик 06`,
+          title: `Недостижимость качества в широкой полосе`,
+          body: `Выход из ловушки теоремы Шеннона: попытка угодить всем ($\\Delta f \\to \\infty$) математически обнуляет добротность ($Q^* \\to 0$).`
+        },
+        {
+          tag: `Группа B · Тупик 07`,
+          title: `Зависимость от продавливания маркетингом`,
+          body: `Переход от вечного питчинга и доказывания TAM к самораспространению через близких по частоте резонаторов.`
+        },
+        {
+          tag: `Группа B · Тупик 08`,
+          title: `Парадигма «Хозяин — Инструмент»`,
+          body: `Выход из роли заменяемого ресурса в режим «Партнёр — Партнёр» со средой.`
+        },
+        {
+          tag: `Группа B · Тупик 09`,
+          title: `Обмеление воронки ЧШИ`,
+          body: `Уход из высыхающего красного океана типовых фриланс-заказов и гонки цен вниз (Race to the Bottom).`
+        }
+      ],
+      c: [
+        {
+          tag: `Группа C · Износ и психогигиена 01`,
+          title: `Физический износ тела и простои`,
+          body: `Доход перестаёт обнуляться при болезни, паузе или в 58+ лет; опыт работает как толщина $\\Omega L$, а не ресурс мышц.`
+        },
+        {
+          tag: `Группа C · Износ и психогигиена 02`,
+          title: `Синдром «внутреннего клиента» и Audience Capture`,
+          body: `Снятие автоцензуры под средний рынок до старта и освобождение от плена ожиданий случайной публики.`
+        },
+        {
+          tag: `Группа C · Износ и психогигиена 03`,
+          title: `Невидимый налог внутреннего сопротивления`,
+          body: `Экономия энергии, которая в ЧШИ тратилась на принуждение себя делать неинтересные задачи и бесконечные перезапуски с нуля.`
+        },
+        {
+          tag: `Группа C · Износ и психогигиена 04`,
+          title: `Уязвимость перед правилами платформ`,
+          body: `Снижение зависимости от смены комиссий, алгоритмов бирж (Upwork) и локальной привязки к объекту или запчастям.`
+        },
+        {
+          tag: `Группа C · Износ и психогигиена 05`,
+          title: `Подмена ядра красивой обёрткой (R_max)`,
+          body: `Отказ от дорогого первого запуска тяжёлой инфраструктуры до проверки живого зацепления на $R_{\\min}$.`
+        },
+        {
+          tag: `Группа C · Износ и психогигиена 06`,
+          title: `«Театр узости» и распыление внимания`,
+          body: `Отказ от фальшивой маркетинговой сегментации без собственного СБИ и переключения между десятками чужих задач.`
+        }
+      ]
+    };
+
+    const scenarioDescriptions = {
+      a: `<strong>Фаза 1 ($y &lt; y_{\\text{крит}}$):</strong> узел ещё не существует как канал — здесь черновики и дисциплина 2-го цеха законны. <strong>Точка $y_{\\text{крит}}$:</strong> парус $R_{\\min}$ собран, включается Hom-тест. <strong>Точка $N_{\\text{крит}}$:</strong> плотность живых резонаторов запускает каскад среды ($I = Q_{\\text{аук}} \\cdot f$).`,
+      b: `<strong>Поздний вход в ЦКГ (58 лет, наём/электрика):</strong> кривая проваливается в многолетнюю яму затрат на допуски и пересдачи, затем упирается в потолок часов тела ($Q/\\Delta t$), причём параллельно растёт бессрочный хвост ответственности (6–15 лет). РУП опирается на уже выкупленный опыт $y$.`,
+      c: `<strong>Асимметричная ставка при непопадании первого РУП:</strong> если первый кристалл не набрал $N_{\\text{крит}}$ для каскада, траектория не обнуляется как ставка в казино. Остаётся дистиллированный актив: ядро $U$, носитель $R_{\\min}$, язык и точная карта несоответствий для 2-го пуска.`
+    };
+
+    /* --- CHART 1: BELL CURVE COLLAPSE VS FAT TAIL --- */
+    function updateChart1(rawVal) {
+      const ai = Number(rawVal);
+      const valEl = document.getElementById('val-ai');
+      if (valEl) valEl.textContent = ai + '%';
+
+      const svg = document.getElementById('svg-chart-1');
+      if (!svg) return;
+
+      const W = 640, H = 310;
+      const padL = 44, padR = 24, padT = 28, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      function xPx(x) { return padL + (x / 100) * plotW; }
+      function yPx(y) { return padT + plotH - y * plotH; }
+
+      // Pre-AI baseline bell curve (centered at x=30, sigma=16)
+      function bellBase(x) {
+        return 0.78 * Math.exp(-Math.pow((x - 30) / 17, 2));
+      }
+      // Compressed bell curve under AI pressure
+      const compression = 1 - (ai / 100) * 0.72; // 1.0 -> 0.28
+      const sigmaNow = 17 - (ai / 100) * 5.5;
+      function bellNow(x) {
+        return 0.78 * compression * Math.exp(-Math.pow((x - 30) / sigmaNow, 2));
+      }
+      // Fat tail / R-I payoff potential (rising in narrow right tail)
+      const filterBoost = 1 + (ai / 100) * 0.28;
+      function fatTail(x) {
+        if (x < 25) return 0.03;
+        const t = (x - 25) / 75;
+        return Math.min(0.92, (0.04 + 0.68 * Math.pow(t, 2.35)) * filterBoost);
+      }
+
+      let pathBase = '';
+      let pathBlue = '';
+      let pathOrange = '';
+      let xCrit = 54;
+      let minDiff = 999;
+
+      for (let x = 0; x <= 100; x += 2) {
+        const px = xPx(x).toFixed(1);
+        const yB = yPx(bellBase(x)).toFixed(1);
+        const yN = yPx(bellNow(x)).toFixed(1);
+        const yO = yPx(fatTail(x)).toFixed(1);
+        pathBase += (x === 0 ? 'M' : 'L') + px + ' ' + yB + ' ';
+        pathBlue += (x === 0 ? 'M' : 'L') + px + ' ' + yN + ' ';
+        pathOrange += (x === 0 ? 'M' : 'L') + px + ' ' + yO + ' ';
+
+        if (x >= 28 && x <= 75) {
+          const diff = Math.abs(bellNow(x) - fatTail(x));
+          if (diff < minDiff) {
+            minDiff = diff;
+            xCrit = x;
+          }
+        }
+      }
+
+      const critY = yPx(fatTail(xCrit)).toFixed(1);
+      const critX = xPx(xCrit).toFixed(1);
+      const endOrangeY = yPx(fatTail(100)).toFixed(1);
+      const endBlueY = yPx(bellNow(100)).toFixed(1);
+      const peakBlue = (0.78 * compression).toFixed(2);
+
+      const peakEl = document.getElementById('readout-ckg-peak');
+      if (peakEl) peakEl.textContent = peakBlue;
+      const xcritEl = document.getElementById('readout-xcrit');
+      if (xcritEl) xcritEl.textContent = xCrit + ' ед.';
+
+      svg.innerHTML = `
+        <rect x="${xPx(xCrit).toFixed(1)}" y="${padT}" width="${(xPx(100) - xPx(xCrit)).toFixed(1)}" height="${plotH}" class="zone-shade-orange"></rect>
+        <line x1="${padL}" y1="${yPx(0.25).toFixed(1)}" x2="${W - padR}" y2="${yPx(0.25).toFixed(1)}" class="gridline"></line>
+        <line x1="${padL}" y1="${yPx(0.50).toFixed(1)}" x2="${W - padR}" y2="${yPx(0.50).toFixed(1)}" class="gridline"></line>
+        <line x1="${padL}" y1="${yPx(0.75).toFixed(1)}" x2="${W - padR}" y2="${yPx(0.75).toFixed(1)}" class="gridline"></line>
+        <line x1="${padL}" y1="${yPx(0).toFixed(1)}" x2="${W - padR}" y2="${yPx(0).toFixed(1)}" class="baseline"></line>
+
+        <path d="${pathBase}" class="series-context"></path>
+        <path d="${pathBlue}" class="series-compare"></path>
+        <path d="${pathOrange}" class="series-story"></path>
+
+        <line x1="${critX}" y1="${padT + 14}" x2="${critX}" y2="${yPx(0).toFixed(1)}" class="anno-line" stroke-dasharray="3 3"></line>
+        <circle cx="${critX}" cy="${critY}" r="5" class="series-story-end"></circle>
+        <text x="${Number(critX) + 7}" y="${padT + 22}" class="anno-text">X_crit (${xCrit}): точка вытеснения</text>
+
+        <circle cx="${xPx(100).toFixed(1)}" cy="${endOrangeY}" r="4.5" class="series-story-end"></circle>
+        <text x="${xPx(100) - 4}" y="${Number(endOrangeY) - 10}" text-anchor="end" class="label-story">РУП / R–I (ПЖХ)</text>
+
+        <text x="${xPx(30).toFixed(1)}" y="${yPx(bellBase(30)) - 7}" text-anchor="middle" class="label-context">ЦКГ до ИИ</text>
+        <text x="${xPx(30).toFixed(1)}" y="${yPx(bellNow(30)) - 8}" text-anchor="middle" class="label-compare">ЦКГ сейчас (U–R)</text>
+        <circle cx="${xPx(100).toFixed(1)}" cy="${endBlueY}" r="3" class="series-compare-end"></circle>
+
+        <text x="${padL}" y="${H - 12}" class="axis-tick">0 · Ширпотреб (ЧШИ для всех)</text>
+        <text x="${W - padR}" y="${H - 12}" text-anchor="end" class="axis-tick">100 · Узкая полоса СБИ (ПЖХ)</text>
+        <text x="${padL - 8}" y="${yPx(0.75) + 4}" text-anchor="end" class="axis-tick">0.75</text>
+        <text x="${padL - 8}" y="${yPx(0.50) + 4}" text-anchor="end" class="axis-tick">0.50</text>
+        <text x="${padL - 8}" y="${yPx(0.25) + 4}" text-anchor="end" class="axis-tick">0.25</text>
+      `;
+    }
+
+    /* --- CHART 2: Q* RESONANCE & CHANNEL OVERLOAD --- */
+    function updateChart2() {
+      const dfEl = document.getElementById('slider-df');
+      const olEl = document.getElementById('slider-ol');
+      const rlEl = document.getElementById('slider-rloss');
+      const frEl = document.getElementById('slider-freq');
+      const svg = document.getElementById('svg-chart-2');
+      if (!dfEl || !olEl || !rlEl || !frEl || !svg) return;
+
+      const df = Number(dfEl.value);
+      const ol = Number(olEl.value);
+      const rLoss = Number(rlEl.value);
+      const freq = Number(frEl.value);
+
+      const valDf = document.getElementById('val-df');
+      const valOl = document.getElementById('val-ol');
+      const valRl = document.getElementById('val-rloss');
+      const valFr = document.getElementById('val-freq');
+      if (valDf) valDf.textContent = df;
+      if (valOl) valOl.textContent = ol;
+      if (valRl) valRl.textContent = rLoss.toFixed(1);
+      if (valFr) valFr.textContent = freq;
+
+      // Raw Q* scales with omega*L / rLoss and narrows with df
+      const rawQ = (ol / (rLoss * 2.2)) * (14 / df);
+      // Overload threshold: high frequency without low R_loss / scaling collapses Q*
+      const overloadThreshold = 68;
+      let overloadFactor = 1;
+      let isOverloaded = false;
+      if (freq > overloadThreshold && rLoss > 1.5) {
+        overloadFactor = Math.max(0.28, 1 - ((freq - overloadThreshold) / 35) * (rLoss / 8));
+        isOverloaded = overloadFactor < 0.85;
+      }
+
+      const qStar = Math.max(0.4, rawQ * overloadFactor);
+      const hLoss = Math.min(96, Math.max(3, Math.round(100 * (1 / (1 + qStar * 0.65)))));
+
+      const qEl = document.getElementById('readout-qstar');
+      const hEl = document.getElementById('readout-hui');
+      const stEl = document.getElementById('chart2-status');
+      if (qEl) qEl.textContent = qStar.toFixed(1);
+      if (hEl) hEl.textContent = hLoss + '%';
+
+      if (stEl) {
+        if (isOverloaded) {
+          stEl.textContent = `Критическая точка: перегрузка канала при f=${freq}. Высокая частота без усиления носителя обрушивает Q*!`;
+        } else if (df > 32 || rLoss > 6) {
+          stEl.textContent = `Сползание в U–R: широкая полоса или «пушистый баран» размывают пик проводимости.`;
+        } else {
+          stEl.textContent = `Устойчивый резонанс R–I: узкий пик отсекает шум, H(U|I) стремится к нулю.`;
+        }
+      }
+
+      const W = 640, H = 310;
+      const padL = 44, padR = 24, padT = 28, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const f0 = 50;
+
+      function xPx(f) { return padL + (f / 100) * plotW; }
+      function yPx(y) { return padT + plotH - y * plotH; }
+
+      // Resonance curve Lorentzian shape
+      const peakAmp = Math.min(0.92, 0.14 + 0.78 * (1 - Math.exp(-qStar / 5.5)));
+      const gamma = Math.max(4, df * 0.65);
+
+      function respOrange(f) {
+        return peakAmp / (1 + Math.pow((f - f0) / gamma, 2));
+      }
+      // Broadband U-R push baseline
+      function respBlue(f) {
+        return 0.19 / (1 + Math.pow((f - f0) / 42, 2));
+      }
+
+      let pathO = '';
+      let pathB = '';
+      for (let f = 0; f <= 100; f += 1.5) {
+        const px = xPx(f).toFixed(1);
+        const yO = yPx(respOrange(f)).toFixed(1);
+        const yB = yPx(respBlue(f)).toFixed(1);
+        pathO += (f === 0 ? 'M' : 'L') + px + ' ' + yO + ' ';
+        pathB += (f === 0 ? 'M' : 'L') + px + ' ' + yB + ' ';
+      }
+
+      const peakX = xPx(f0).toFixed(1);
+      const peakY = yPx(respOrange(f0)).toFixed(1);
+      const halfY = yPx(respOrange(f0) * 0.5).toFixed(1);
+      const leftHalfX = xPx(Math.max(2, f0 - gamma)).toFixed(1);
+      const rightHalfX = xPx(Math.min(98, f0 + gamma)).toFixed(1);
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${yPx(0.3).toFixed(1)}" x2="${W - padR}" y2="${yPx(0.3).toFixed(1)}" class="gridline"></line>
+        <line x1="${padL}" y1="${yPx(0.6).toFixed(1)}" x2="${W - padR}" y2="${yPx(0.6).toFixed(1)}" class="gridline"></line>
+        <line x1="${padL}" y1="${yPx(0.9).toFixed(1)}" x2="${W - padR}" y2="${yPx(0.9).toFixed(1)}" class="gridline"></line>
+        <line x1="${padL}" y1="${yPx(0).toFixed(1)}" x2="${W - padR}" y2="${yPx(0).toFixed(1)}" class="baseline"></line>
+
+        <path d="${pathB}" class="series-compare"></path>
+        <path d="${pathO}" class="series-story"></path>
+
+        <line x1="${leftHalfX}" y1="${halfY}" x2="${rightHalfX}" y2="${halfY}" class="anno-line" stroke-dasharray="2 2"></line>
+        <text x="${peakX}" y="${Number(halfY) + 14}" text-anchor="middle" class="anno-text">Δf = ${df}</text>
+
+        <circle cx="${peakX}" cy="${peakY}" r="5" class="series-story-end"></circle>
+        <text x="${Number(peakX) + 10}" y="${Math.max(padT + 14, Number(peakY) - 4)}" class="label-story">Пик Q* = ${qStar.toFixed(1)}</text>
+
+        <text x="${xPx(88).toFixed(1)}" y="${yPx(respBlue(88)) - 8}" text-anchor="end" class="label-compare">Широкая полоса U/R</text>
+
+        <text x="${padL}" y="${H - 12}" class="axis-tick">Частота f →</text>
+        <text x="${peakX}" y="${H - 12}" text-anchor="middle" class="axis-tick">f₀ (своя частота СБИ)</text>
+        <text x="${padL - 8}" y="${yPx(0.9) + 4}" text-anchor="end" class="axis-tick">0.9</text>
+        <text x="${padL - 8}" y="${yPx(0.6) + 4}" text-anchor="end" class="axis-tick">0.6</text>
+        <text x="${padL - 8}" y="${yPx(0.3) + 4}" text-anchor="end" class="axis-tick">0.3</text>
+      `;
+    }
+
+    /* --- CHART 3: TWO-PHASE THRESHOLD & ASYMMETRY --- */
+    let currentScenario = 'a';
+    function setScenario(scen) {
+      currentScenario = scen;
+      const ids = ['a', 'b', 'c'];
+      for (let i = 0; i < ids.length; i++) {
+        const b = document.getElementById('btn-scen-' + ids[i]);
+        if (b) {
+          if (ids[i] === scen) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+      const noteEl = document.getElementById('chart3-note');
+      if (noteEl && scenarioDescriptions[scen]) {
+        noteEl.innerHTML = scenarioDescriptions[scen];
+      }
+
+      const floorEl = document.getElementById('readout-floor');
+      const ceilEl = document.getElementById('readout-ceiling');
+      if (floorEl && ceilEl) {
+        if (scen === 'a') {
+          floorEl.textContent = `Актив Q2 / ядро`;
+          ceilEl.textContent = `Не ограничен (×f)`;
+        } else if (scen === 'b') {
+          floorEl.textContent = `Долг входа + 6–15 лет риска`;
+          ceilEl.textContent = `Жёсткий потолок часов`;
+        } else {
+          floorEl.textContent = `Остаётся ядро U, R_min`;
+          ceilEl.textContent = `Старт следующей итерации`;
+        }
+      }
+      renderChart3(scen);
+    }
+
+    function renderChart3(scen) {
+      const svg = document.getElementById('svg-chart-3');
+      if (!svg) return;
+
+      const W = 640, H = 310;
+      const padL = 44, padR = 24, padT = 28, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // y range: -0.25 to +1.0
+      function xPx(t) { return padL + (t / 12) * plotW; }
+      function yPx(v) {
+        const norm = (v + 0.25) / 1.25;
+        return padT + plotH - norm * plotH;
+      }
+
+      let pathBlue = '';
+      let pathOrange = '';
+      let markers = '';
+
+      for (let t = 0; t <= 12; t += 0.25) {
+        let vB = 0;
+        let vO = 0;
+
+        if (scen === 'b') {
+          // Late entry at 58 into service trade: entry cost pit then capped linear climb
+          if (t < 3.5) vB = -0.18 * (t / 3.5) - 0.04;
+          else vB = Math.min(0.36, -0.22 + 0.12 * (t - 3.5));
+          // R-I uses already paid y
+          vO = t < 3.5 ? 0.04 + 0.05 * (t / 3.5) : 0.09 + 0.80 * Math.pow((t - 3.5) / 8.5, 1.85);
+        } else if (scen === 'c') {
+          // Linear service baseline
+          vB = 0.05 + 0.03 * t;
+          // RUP misses N_crit cascade, levels at positive asset floor
+          if (t < 3.5) vO = 0.02 + 0.04 * (t / 3.5);
+          else if (t < 6.5) vO = 0.06 + 0.16 * ((t - 3.5) / 3.0);
+          else vO = 0.22 + 0.05 * (1 - Math.exp(-(t - 6.5) / 2));
+        } else {
+          // Scenario A: normal RUP build to cascade vs linear service
+          vB = 0.04 + 0.032 * t;
+          if (t < 3.5) vO = 0.02 + 0.05 * (t / 3.5);
+          else if (t < 6.5) vO = 0.07 + 0.18 * Math.pow((t - 3.5) / 3.0, 1.25);
+          else vO = 0.25 + 0.68 * Math.pow((t - 6.5) / 5.5, 1.55);
+        }
+
+        const px = xPx(t).toFixed(1);
+        pathBlue += (t === 0 ? 'M' : 'L') + px + ' ' + yPx(vB).toFixed(1) + ' ';
+        pathOrange += (t === 0 ? 'M' : 'L') + px + ' ' + yPx(vO).toFixed(1) + ' ';
+      }
+
+      const xYcrit = xPx(3.5).toFixed(1);
+      const xNcrit = xPx(6.5).toFixed(1);
+      const y0 = yPx(0).toFixed(1);
+
+      if (scen === 'a') {
+        const y1 = yPx(0.07).toFixed(1);
+        const y2 = yPx(0.25).toFixed(1);
+        const yEnd = yPx(0.93).toFixed(1);
+        markers = `
+          <rect x="${padL}" y="${padT}" width="${(xPx(3.5) - padL).toFixed(1)}" height="${plotH}" class="zone-shade-blue"></rect>
+          <text x="${((padL + Number(xYcrit)) / 2).toFixed(1)}" y="${padT + 16}" text-anchor="middle" class="label-compare">Фаза 1: домотка</text>
+
+          <line x1="${xYcrit}" y1="${padT + 24}" x2="${xYcrit}" y2="${y0}" class="anno-line" stroke-dasharray="3 3"></line>
+          <circle cx="${xYcrit}" cy="${y1}" r="4.5" class="series-story-end"></circle>
+          <text x="${Number(xYcrit) + 5}" y="${Number(y1) - 10}" class="anno-text">y_крит (порог R_min)</text>
+
+          <line x1="${xNcrit}" y1="${padT + 24}" x2="${xNcrit}" y2="${y0}" class="anno-line" stroke-dasharray="3 3"></line>
+          <circle cx="${xNcrit}" cy="${y2}" r="4.5" class="series-story-end"></circle>
+          <text x="${Number(xNcrit) + 5}" y="${Number(y2) - 10}" class="anno-text">N_крит (каскад среды)</text>
+
+          <circle cx="${xPx(12).toFixed(1)}" cy="${yEnd}" r="4.5" class="series-story-end"></circle>
+          <text x="${xPx(12) - 4}" y="${Number(yEnd) - 10}" text-anchor="end" class="label-story">РУП (Q_аук · f)</text>
+          <text x="${xPx(12) - 4}" y="${yPx(0.424) - 8}" text-anchor="end" class="label-compare">Услуга (Q / Δt)</text>
+        `;
+      } else if (scen === 'b') {
+        const yEndO = yPx(0.89).toFixed(1);
+        const yEndB = yPx(0.36).toFixed(1);
+        markers = `
+          <circle cx="${xPx(3.5).toFixed(1)}" cy="${yPx(-0.22).toFixed(1)}" r="4" class="series-compare-end"></circle>
+          <text x="${xPx(3.5) + 6}" y="${yPx(-0.22) + 4}" class="label-compare">Яма входа (серты/время)</text>
+          <circle cx="${xPx(12).toFixed(1)}" cy="${yEndO}" r="4.5" class="series-story-end"></circle>
+          <text x="${xPx(12) - 4}" y="${Number(yEndO) - 10}" text-anchor="end" class="label-story">РУП на опыте ΩL</text>
+          <circle cx="${xPx(12).toFixed(1)}" cy="${yEndB}" r="4" class="series-compare-end"></circle>
+          <text x="${xPx(12) - 4}" y="${Number(yEndB) - 10}" text-anchor="end" class="label-compare">Потолок часов + 6–15 лет риска</text>
+        `;
+      } else {
+        const yEndO = yPx(0.27).toFixed(1);
+        markers = `
+          <line x1="${xNcrit}" y1="${padT + 20}" x2="${xNcrit}" y2="${y0}" class="anno-line" stroke-dasharray="3 3"></line>
+          <text x="${Number(xNcrit) + 6}" y="${padT + 30}" class="anno-text">Каскад не случился (N &lt; N_крит)</text>
+          <circle cx="${xPx(12).toFixed(1)}" cy="${yEndO}" r="4.5" class="series-story-end"></circle>
+          <text x="${xPx(12) - 4}" y="${Number(yEndO) - 10}" text-anchor="end" class="label-story">Остаётся актив (U, R_min, язык)</text>
+          <text x="${xPx(12) - 4}" y="${yPx(0.41) - 8}" text-anchor="end" class="label-compare">Услуга (пока работаешь)</text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${yPx(0.5).toFixed(1)}" x2="${W - padR}" y2="${yPx(0.5).toFixed(1)}" class="gridline"></line>
+        <line x1="${padL}" y1="${yPx(0.9).toFixed(1)}" x2="${W - padR}" y2="${yPx(0.9).toFixed(1)}" class="gridline"></line>
+        <line x1="${padL}" y1="${y0}" x2="${W - padR}" y2="${y0}" class="baseline"></line>
+
+        <path d="${pathBlue}" class="series-compare"></path>
+        <path d="${pathOrange}" class="series-story"></path>
+        ${markers}
+
+        <text x="${padL}" y="${H - 12}" class="axis-tick">t = 0</text>
+        <text x="${W - padR}" y="${H - 12}" text-anchor="end" class="axis-tick">Циклы и время →</text>
+        <text x="${padL - 8}" y="${Number(y0) + 4}" text-anchor="end" class="axis-tick">0</text>
+        <text x="${padL - 8}" y="${yPx(0.5) + 4}" text-anchor="end" class="axis-tick">+0.5</text>
+        <text x="${padL - 8}" y="${yPx(-0.2) + 4}" text-anchor="end" class="axis-tick">−0.2</text>
+      `;
+    }
+
+    /* --- PROTOCOL STEPPER --- */
+    function selectStep(idx) {
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById('pstep-' + i);
+        if (btn) {
+          if (i === idx) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+      const data = protocolSteps[idx];
+      if (!data) return;
+      const kEl = document.getElementById('pdetail-kicker');
+      const tEl = document.getElementById('pdetail-title');
+      const bEl = document.getElementById('pdetail-body');
+      const flEl = document.getElementById('pdetail-formula-label');
+      const fEl = document.getElementById('pdetail-formula');
+      const gEl = document.getElementById('pdetail-guard');
+
+      if (kEl) kEl.textContent = data.kicker;
+      if (tEl) tEl.textContent = data.title;
+      if (bEl) bEl.innerHTML = data.body;
+      if (flEl) flEl.textContent = data.formulaLabel;
+      if (fEl) fEl.textContent = data.formula;
+      if (gEl) gEl.textContent = data.guard;
+
+      const detailBox = document.getElementById('protocol-detail');
+      if (detailBox && typeof renderMathInElement === 'function') {
+        renderMathInElement(detailBox, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* --- CASE FILTER --- */
+    function filterCases(cat) {
+      const btnIds = ['all', 'ur', 'ri'];
+      for (let i = 0; i < btnIds.length; i++) {
+        const btn = document.getElementById('cf-' + btnIds[i]);
+        if (btn) {
+          if (btnIds[i] === cat) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+      const grid = document.getElementById('cases-grid');
+      if (!grid) return;
+      const cards = grid.querySelectorAll('[data-case]');
+      cards.forEach(function (card) {
+        if (cat === 'all' || card.getAttribute('data-case') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    /* --- EXIT REGISTRY --- */
+    function selectExitGroup(grp) {
+      const keys = ['a', 'b', 'c'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById('ex-' + keys[i]);
+        if (btn) {
+          if (keys[i] === grp) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+      const container = document.getElementById('exit-list');
+      const items = exitGroups[grp];
+      if (!container || !items) return;
+
+      let html = '';
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        html += `<article class="card is-blue">
+          <span class="card-tag">${it.tag}</span>
+          <h3>${it.title}</h3>
+          <p>${it.body}</p>
+        </article>`;
+      }
+      container.innerHTML = html;
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* --- 6-CONDITION READINESS CHECKLIST --- */
+    function updateReadiness() {
+      let checked = 0;
+      for (let i = 1; i <= 6; i++) {
+        const cb = document.getElementById('chk-' + i);
+        if (cb) {
+          const parent = cb.closest('.check-item');
+          if (cb.checked) {
+            checked++;
+            if (parent) parent.classList.add('is-checked');
+          } else {
+            if (parent) parent.classList.remove('is-checked');
+          }
+        }
+      }
+      const scoreEl = document.getElementById('readiness-score');
+      const verdictEl = document.getElementById('readiness-verdict');
+      if (scoreEl) scoreEl.textContent = checked + ' / 6 условий собрано';
+      if (verdictEl) {
+        if (checked === 0) {
+          verdictEl.textContent = `Игра пока остаётся во внутреннем состоянии. Соберите минимальный носитель и интерфейс входа, не меняя саму частоту U_сби.`;
+        } else if (checked < 4) {
+          verdictEl.textContent = `Стадия домотки (y < y_крит): ядро или носитель ещё неполные. Продолжайте уплотнять R_min и проверять работу узла на себе.`;
+        } else if (checked < 6) {
+          verdictEl.textContent = `Порог y_крит пройден: форма почти готова к передаче. Проверьте плотность адресов (N_крит) и способ фиксации первичного тока.`;
+        } else {
+          verdictEl.textContent = `Узел готов к фазе R → I → Q2: форма минимальна, адрес точен, подключённые резонаторы способны запустить каскад без вашего постоянного присутствия.`;
+        }
+      }
+    }
+
+    /* --- SUBTLE BLUE HTML DOWNLOAD LINK --- */
+    function downloadPageHtml(event) {
+      if (event) event.preventDefault();
+      const statusEl = document.getElementById('download-status');
+      try {
+        const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const tempLink = document.createElement('a');
+        tempLink.href = url;
+        tempLink.download = 'rup-ri-strategy.html';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1500);
+        if (statusEl) statusEl.textContent = 'Файл сохранён (rup-ri-strategy.html)';
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Сохранение заблокировано средой просмотра';
+      }
+      return false;
+    }
+
+    /* --- INITIALIZATION & SCROLL REVEAL --- */
+    document.addEventListener('DOMContentLoaded', function () {
+      updateChart1(75);
+      updateChart2();
+      setScenario('a');
+      selectExitGroup('a');
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
