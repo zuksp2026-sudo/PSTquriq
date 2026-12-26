@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Structure Transition (PST): Typed Factorization of Oriented Transport — Corrected Edition 6 | QURIQ — Spartac Cebanu</title>
+<meta name="description" content="Corrected edition of the PST / Process Structure Decomposition framework by Spartac Cebanu (QURIQ): typed factorization of the transport generator, monotone well-posedness, extended port-Hamiltonian pencil, exactness alternation, and an explicit status ledger.">
+<meta name="author" content="Spartac Cebanu">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Process Structure Transition (PST): Typed Factorization of Oriented Transport — Corrected Edition","author":{"@type":"Person","name":"Spartac Cebanu"},"publisher":{"@type":"Organization","name":"QURIQ"},"datePublished":"2026-12-26","inLanguage":"en","keywords":["Process Structure Decomposition","PST","QURIQ","Discrete Exterior Calculus","Tonti diagram","port-Hamiltonian","Dirac-Hodge","Legendre-Fenchel"]}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+<style>
+:root{--bg:#fff;--ink:#121212;--mut:#5a5a5a;--rule:#e0e0e0;--acc:#b43c0b;--blue:#1f5fa8;--ok:#1b7a5a;--box:#f6f6f4;--warn:#8a5a00}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.62}
+main{max-width:980px;margin:0 auto;padding:32px 22px 80px}
+h1{font-family:Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:.2em 0}
+h2{font-family:Helvetica,Arial,sans-serif;font-size:1.65rem;margin:2.2em 0 .5em;padding-top:1em;border-top:2px solid var(--ink)}
+h3{font-family:Helvetica,Arial,sans-serif;font-size:1.15rem;margin:1.5em 0 .3em}
+.kick{font-family:Menlo,Consolas,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.deck{font-style:italic;color:var(--mut);max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:Menlo,Consolas,monospace;font-size:.78rem}
+nav a{color:var(--blue)}
+.th,.pr,.df,.rk,.cj{border-left:4px solid var(--ink);background:var(--box);padding:12px 18px;margin:18px 0}
+.th{border-color:var(--acc)} .pr{border-color:var(--blue)} .df{border-color:#777} .rk{border-color:var(--ok)} .cj{border-color:var(--warn)}
+.tag{font-family:Menlo,Consolas,monospace;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;display:block;margin-bottom:4px}
+.th .tag{color:var(--acc)} .pr .tag{color:var(--blue)} .rk .tag{color:var(--ok)} .cj .tag{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem}
+th{font-family:Menlo,Consolas,monospace;font-size:.74rem;text-transform:uppercase;text-align:left;border-bottom:2px solid var(--ink);padding:6px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:6px 10px 6px 0;vertical-align:top}
+.wrap{overflow-x:auto}
+.proof{margin:8px 0 8px 0;padding-left:14px;border-left:2px solid var(--rule)}
+.proof>.tag{color:var(--mut);font-family:Menlo,Consolas,monospace;font-size:.74rem;text-transform:uppercase}
+.st{font-family:Menlo,Consolas,monospace;font-size:.75rem;padding:1px 7px;border:1px solid;border-radius:3px;white-space:nowrap}
+.st.p{color:var(--ok)} .st.s{color:var(--blue)} .st.c{color:var(--warn)} .st.h{color:var(--acc)}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+footer{margin-top:60px;padding-top:16px;border-top:2px solid var(--ink);font-family:Menlo,Consolas,monospace;font-size:.78rem;color:var(--mut)}
+</style>
+</head>
+<body><main>
+<header>
+<div class="kick">QURIQ · PST framework · Corrected Edition 6 · 26 Dec 2026</div>
+<h1>Process Structure Transition (PST) &amp; Process Structure Decomposition: Typed Factorization of Oriented Transport</h1>
+<p class="deck">Local, conservative, passive transport on a primal–dual cell complex factors into typed carriers <em>x → ∇F → F → F′ → y</em> (alias Q₁ → U → R → I → Q₂). This edition states exactly what is proved, what is standard, and what remains a conjecture.</p>
+<p><span class="kick">Author</span> Spartac Cebanu (QURIQ) &nbsp;·&nbsp; <span class="kick">Supersedes</span> editions 2 (“Wind Theorem”) and 5 (“QURIQ formal”)</p>
+<nav>
+<a href="#s0">0 Abstract</a><a href="#s1">1 Setting</a><a href="#s2">2 Factorization</a><a href="#s3">3 Well-posedness</a><a href="#s4">4 Non-identifiability</a><a href="#s5">5 Exactness</a><a href="#s6">6 Inertial pencil</a><a href="#s7">7 Categories</a><a href="#s8">8 Faults</a><a href="#s9">9 Status ledger</a><a href="#s10">10 Corrections</a>
+</nav>
+</header>
+
+<section id="s0">
+<h2>0. Abstract</h2>
+<p>We consider active transport \(x\mapsto y\) through a passive medium on a finite connected oriented graph \(G=(V,E)\) with incidence matrix \(B\), and more generally on an oriented complex \(K\) with dual \(K^\star\). Four laws are imposed: locality (L), strictly monotone material response (M), balance (C) and capacity (E). We prove that (i) the generator of the process is the typed composite \(V=M_0^{-1}\circ B\circ(-\Phi)\circ B^{\top}\); (ii) the flow exists, is unique, is an \(M_0\)-contraction, strictly dissipates energy, and converges to the capacity-weighted mean; (iii) inside the stated classes of operators, the topological factors \(B^\top\) and \(B\) are forced and the material and capacity factors are the only places where data enter, which is the precise sense of “role-irreducible”; (iv) the external map \(x(0)\mapsto y(T)\) does not determine the internal factors; (v) the odd carriers are free cochains while the even carriers are exact, hence closed, which is where \(d\circ d=0\) enters; (vi) adding channel inertia extends the state to \((x,f)\) and yields, in a single skew-adjoint pencil, diffusion as a singular limit and damped waves with mode-wise quality factor \(Q_k=\omega_k/2\gamma\). Categorical statements are separated and marked as conjecture.</p>
+</section>
+
+<section id="s1">
+<h2>1. Setting, notation, axioms</h2>
+<p>Orient each edge \(e=(u,v)\); set \(B_{v,e}=+1\), \(B_{u,e}=-1\), zero otherwise. Then \(d_0=B^\top:\mathbb R^V\to\mathbb R^E\) with \((B^\top x)_e=x_v-x_u\), and \(\tilde d=B:\mathbb R^E\to\mathbb R^V\) is net inflow. For connected \(G\): \(\ker B^\top=\mathrm{span}\{\mathbf 1\}\) and \(\mathbf 1^\top B=0\).</p>
+<p><strong>Notation fixed in this edition.</strong> The constitutive law is \(\Phi\) (never “R”); its linear form is the conductance matrix \(C\succ0\); the channel resistance is \(\Gamma:=C^{-1}\) (scalar \(r\) in the uniform case); “R” survives only as the alias of the carrier \(F\). Nodal capacity is \(M_0\succ0\), edge inertia \(M_1\succeq0\). Node potentials of the two-node example are \(p_1,p_2\); \(y_1,y_2\) never denote them.</p>
+<div class="df"><span class="tag">Axioms</span>
+<p><strong>(L) Locality.</strong> The driving quantity \(U\) on edge \((u,v)\) is a linear function of \((x_u,x_v)\) vanishing on constants. Hence \(U_e=a_e(x_v-x_u)\); a weight \(a_e\) is material data and is absorbed into \(\Phi\), leaving \(U=B^\top x\).</p>
+<p><strong>(M) Material response.</strong> \(F=-\Phi(U)\) with \(\Phi:\mathbb R^E\to\mathbb R^E\) continuous, strictly monotone, \(\Phi(0)=0\). Strict monotonicity gives strict passivity \(\langle U,\Phi(U)\rangle>0\) for \(U\ne0\). Variational realization: \(\Psi\in C^1\) strictly convex, superlinear, with <em>\(\nabla\Psi(0)=0\)</em> (global minimum at 0), and \(\Phi(U)=-\nabla\Psi^*(-U)\).</p>
+<p><strong>(C) Balance.</strong> Stored content \(z\) satisfies \(\dot z=BF\).</p>
+<p><strong>(E) Capacity.</strong> \(z=M_0x\). Combined with (C): \(M_0\dot x=BF\). (C) and (E) are different laws: (C) is the conservation balance, (E) is the constitutive relation between intensive and extensive state.</p>
+<p><strong>Active process.</strong> \(x(0)\notin\ker B^\top\).</p></div>
+<div class="pr"><span class="tag">Lemma 1 · variational flux</span>
+<p>For \(\Psi\) as in (M) and every \(U\), \(F=\arg\min_j\{\Psi(j)+\langle U,j\rangle\}\) exists, is unique, and satisfies \(\nabla\Psi(F)=-U\iff F=\nabla\Psi^*(-U)=-\Phi(U)\). The map \(\Phi\) is continuous, strictly monotone, and \(\Phi(0)=0\).</p>
+<div class="proof"><span class="tag">Proof</span>
+<p>\(g_U(j)=\Psi(j)+\langle U,j\rangle\) is strictly convex and coercive (superlinearity), so it has a unique minimizer, characterized by \(\nabla\Psi(F)=-U\). Since \(\Psi\) is \(C^1\) and strictly convex, \(\Psi^*\) is finite everywhere, \(C^1\) and strictly convex, and \(\nabla\Psi^*(v)=(\nabla\Psi)^{-1}(v)\). Monotonicity: \(\langle U_1-U_2,\Phi(U_1)-\Phi(U_2)\rangle=\langle(-U_1)-(-U_2),\nabla\Psi^*(-U_1)-\nabla\Psi^*(-U_2)\rangle>0\) for \(U_1\neq U_2\). Finally \(\Phi(0)=-\nabla\Psi^*(0)\) is minus the minimizer of \(\Psi\), which is 0 exactly when the minimum is at the origin, i.e. \(\nabla\Psi(0)=0\). The value \(\Psi(0)=0\) is only a normalization; it does not by itself give \(\nabla\Psi(0)=0\) (counter-example \(\Psi(j)=j^2+j\)). ∎</p></div></div>
+</section>
+
+<section id="s2">
+<h2>2. Typed factorization of the generator</h2>
+<div class="th"><span class="tag">Theorem 1 · Typed factorization</span>
+<p>Under (L), (M), (C), (E), the state obeys
+$$\dot x=V(x):=-M_0^{-1}B\,\Phi(B^\top x),\qquad y(T)=x(0)+\int_0^T V(x(t))\,dt .$$
+The generator \(V\) is the composite of four typed operators
+$$C^0(K)\xrightarrow{\;d_0=B^\top\;}C^1(K)\xrightarrow{\;-\Phi\;}\tilde C^{\,n-1}(K^\star)\xrightarrow{\;\tilde d_{n-1}=B\;}\tilde C^{\,n}(K^\star)\xrightarrow{\;M_0^{-1}\;}C^0(K),$$
+carrying \(x\to U{=}\nabla F\to F\to F'\to\dot x\). The five-carrier transition \(x\to\nabla F\to F\to F'\to y\) is this chain with the last arrow replaced by the closing affine map \(F'(\cdot)\mapsto x(0)+\int_0^T M_0^{-1}F'(t)\,dt\).</p></div>
+<div class="rk"><span class="tag">Remark 2.1 · what is and is not factored</span>
+<p>The first carrier in the integral is the trajectory \(x(\cdot)\), which itself is fixed by the closure \(x(t)=x(0)+\int_0^t M_0^{-1}F'\). Hence the chain factors the <em>generator</em> and describes the closed loop; the flow map \(x(0)\mapsto y(T)\) is not the composite of the four maps. In the linear case \(\Phi=C\): \(V(x)=-M_0^{-1}Lx\), \(L=BCB^\top\succeq0\), \(y(T)=e^{-TM_0^{-1}L}x(0)\). The last arrow is affine and uses \(x(0)\) as a datum; \(M_0^{-1}\int\) alone returns \(y-x(0)\).</p></div>
+<div class="pr"><span class="tag">Proposition 2 · Forced typing (role-irreducibility)</span>
+<p>Let \(V=A_4\circ A_3\circ A_2\circ A_1\) be a factorization through nodal, edge, dual-edge, dual-node spaces in which (a) \(A_1\) and \(A_3\) are linear, local and carry no metric or material data; (b) \(A_1\) annihilates constants; (c) \(A_3\) conserves total content (\(\mathbf 1^\top A_3F=0\) for all \(F\)). Then \(A_1=B^\top\) and \(A_3=B\) up to edge weights, which are material data and are absorbed into \(A_2=-\Phi\); \(A_4\) is the capacity inversion \(M_0^{-1}\). Consequently no intermediate carrier can be deleted without merging operators of different data classes (topological, material, capacity).</p>
+<div class="proof"><span class="tag">Proof</span>
+<p>Local linear \(A_1\): \((A_1x)_e=\alpha_ex_u+\beta_ex_v\); vanishing on constants gives \(\alpha_e=-\beta_e\), so \(A_1=\mathrm{diag}(\beta)B^\top\). Local linear \(A_3\): \((A_3F)_w=\sum_{e\ni w}a_{we}F_e\); \(\mathbf 1^\top A_3F=\sum_eF_e(a_{ue}+a_{ve})=0\) for all \(F\) forces \(a_{ue}=-a_{ve}=:b_e\), so \(A_3=B\,\mathrm{diag}(b)\). Diagonal weights commute into \(A_2\). Deleting a carrier replaces two adjacent factors by one composite such as \(\Phi\circ B^\top\), which depends on material data and is no longer a topological operator; the typing T–Mat–T–Cap collapses. ∎</p></div></div>
+<div class="rk"><span class="tag">Remark 2.2 · scope of “minimal”</span>
+<p>Minimality is relative to this typing. It is not uniqueness of the factorization of the external map \(x(0)\mapsto y(T)\), and it is not a claim that no finer factorization exists. “No sixth carrier” means only that, inside the classes above, no further operator is forced.</p></div>
+</section>
+
+<section id="s3">
+<h2>3. Well-posedness and dissipation</h2>
+<div class="th"><span class="tag">Theorem 3 · Flow, contraction, dissipation</span>
+<p>For every \(x_0\) the equation \(\dot x=V(x)\) has a unique global solution. Two solutions satisfy \(\|x_1(t)-x_2(t)\|_{M_0}\le\|x_1(0)-x_2(0)\|_{M_0}\). The energy \(E=\tfrac12x^\top M_0x\) obeys
+$$\frac{dE}{dt}=\langle U,F\rangle=-\langle U,\Phi(U)\rangle=-\langle\nabla\Psi(F),F\rangle<0\quad(U\ne0),$$
+total content \(\mathbf 1^\top M_0x\) is conserved, and \(x(t)\to\bar x\mathbf 1\) with \(\bar x=\mathbf 1^\top M_0x_0/\mathbf 1^\top M_0\mathbf 1\).</p>
+<div class="proof"><span class="tag">Proof</span>
+<p><em>Existence.</em> \(V\) is continuous; Peano gives a local solution, and \(E\) non-increasing keeps it bounded, so it is global. <em>Uniqueness and contraction.</em> For two solutions with \(\Delta=x_1-x_2\): \(\tfrac12\tfrac{d}{dt}\|\Delta\|_{M_0}^2=-\langle B^\top\Delta,\Phi(B^\top x_1)-\Phi(B^\top x_2)\rangle\le0\) by monotonicity. <em>Dissipation.</em> \(\dot E=x^\top M_0\dot x=x^\top BF=\langle B^\top x,F\rangle=\langle U,F\rangle\), and passivity gives the sign; with Lemma 1, \(\langle U,F\rangle=-\langle\nabla\Psi(F),F\rangle\). <em>Conservation.</em> \(\mathbf 1^\top M_0\dot x=\mathbf 1^\top BF=0\). <em>Convergence.</em> The orbit is bounded and \(E\) strictly decreases unless \(U=0\), i.e. \(x\in\ker B^\top=\mathrm{span}\{\mathbf1\}\) (connected \(G\)); by LaSalle the \(\omega\)-limit lies in \(\mathrm{span}\{\mathbf1\}\), and conservation fixes the constant. ∎</p></div></div>
+<p>Note that \(E\) decreases to the energy of the mean state, not to zero; strict decrease holds off the kernel only.</p>
+</section>
+
+<section id="s4">
+<h2>4. Non-identifiability of the internal factor</h2>
+<div class="pr"><span class="tag">Proposition 4 · Parallel-channel non-identifiability</span>
+<p>Let \(V=\{1,2\}\) be joined by two parallel edges, \(B=[b\;\,b]\), \(b=(1,-1)^\top\), \(M_0=I\), \(\Phi=\mathrm{diag}(c_1,c_2)\). Assemblies \((c_1,c_2)\) and \((d_1,d_2)\) with \(c_1+c_2=d_1+d_2=C_{eq}\) have the same Laplacian \(L=C_{eq}bb^\top\), hence the same external map \(x(0)\mapsto y(T)\). Cutting edge 1 leaves \(L'=c_2bb^\top\) versus \(d_2bb^\top\); with gap \(g=p_1-p_2\), \(g(T)=g(0)e^{-2c_2T}\) versus \(g(0)e^{-2d_2T}\), which differ whenever \(c_2\ne d_2\).</p>
+<p><strong>Numbers.</strong> \((0.8,0.2)\) versus \((0.3,0.7)\), \(g(0)=1\), \(T=1\): intact \(g=e^{-2}\approx0.135\) in both; after the cut \(e^{-0.4}\approx0.670\) versus \(e^{-1.4}\approx0.247\).</p></div>
+<div class="rk"><span class="tag">Reading</span>
+<p>The external map does not determine the internal conductance structure; the middle carrier \(F\) carries information that \(x\mapsto y\) discards. This is a statement about identifiability. It supports typed bookkeeping of intermediate carriers; it does not prove minimality (Remark 2.2) and says nothing about categorical non-collapse (Section 7).</p></div>
+</section>
+
+<section id="s5">
+<h2>5. Exactness alternation (where \(d\circ d=0\) enters)</h2>
+<div class="pr"><span class="tag">Proposition 5 · Free versus exact carriers</span>
+<p>Along the chain \(x\to U\to F\to F'\to y\), the odd carriers \(x,F,y\) are arbitrary cochains in their spaces, while the even carriers are exact: \(U=d_0x\in\mathrm{im}\,d_0\) and \(F'=\tilde d_{n-1}F\in\mathrm{im}\,\tilde d_{n-1}\). Consequently \(d_1U=0\) (no circulation of tension on any 2-cell; vacuous on a graph) and \(\tilde d_nF'=0\) (top degree). Moreover \(U\) is blind to \(\ker d_0\) (gauge constants) and \(F'\) is blind to \(\ker\tilde d_{n-1}\) (solenoidal flux).</p>
+<div class="proof"><span class="tag">Proof</span><p>Exactness is the definition of the image; \(d_1d_0=0\) and \(\tilde d_n\tilde d_{n-1}=0\) give closedness. ∎</p></div></div>
+<p>This is the exact content of the O–P–O–P–O alternation: free carriers (state-objects) alternate with exact ones (boundary projections). The material bridge \(-\Phi\) is the only step that is not a coboundary, which is why it crosses from the primal to the dual complex. Nilpotency alone does not force that crossing; the axioms (L), (C) and the metric do.</p>
+<h3>Hodge structure</h3>
+<p>With \(J=\begin{pmatrix}0&-B\\ B^\top&0\end{pmatrix}\) we have \(-J^2=BB^\top\oplus B^\top B\). On a graph (\(n=1\)) this is \(\Delta_0\oplus\Delta_1\). On a complex with 2-cells the Hodge Laplacian on 1-cochains also contains \(d_1^\top d_1\), so \(-J^2\) equals the Hodge Laplacian only for graphs. With metrics, \(\delta_0=d_0^{*}=M_0^{-1}BC\) and \(\Delta_0=\delta_0d_0=M_0^{-1}L\), so diffusion reads \(\dot x=-\Delta_0x\).</p>
+</section>
+
+<section id="s6">
+<h2>6. Inertial extension: one pencil, mode-wise regimes</h2>
+<p>Channel inertia changes the model class. With \(M_1\succ0\) the flux acquires its own dynamics and (M) no longer holds as an algebraic law: the state is \((x,f)\), \(f=-F\). The five-carrier chain is therefore <em>extended</em>, not preserved: \(x\) and \(F\) merge into one state vector in \(\mathcal H=\mathcal H_0\oplus\mathcal H_1\).</p>
+<div class="th"><span class="tag">Theorem 6 · Dirac–Hodge pencil</span>
+<p>Let \(\mathcal M=\mathrm{diag}(M_0,M_1)\), \(J\) as above (skew-adjoint), \(R_d=\mathrm{diag}(0,\Gamma)\), \(\Gamma=C^{-1}\succ0\):
+$$\mathcal M\begin{pmatrix}\dot x\\ \dot f\end{pmatrix}=(J-R_d)\begin{pmatrix}x\\ f\end{pmatrix},\qquad H=\tfrac12x^\top M_0x+\tfrac12f^\top M_1f,\qquad \dot H=-f^\top\Gamma f\le0 .$$
+(i) <em>Singular limit.</em> As \(M_1\to0\) the fast variable relaxes onto \(\Gamma f=B^\top x\), giving \(M_0\dot x=-BCB^\top x=-Lx\) and \(y(T)=e^{-TM_0^{-1}L}x(0)\) (Tikhonov reduction; all non-zero eigenvalues real and negative). (ii) <em>Waves.</em> For \(M_1=\ell I\), \(\Gamma=rI\), \(\gamma=r/2\ell\): \(M_0\ddot x+2\gamma M_0\dot x+L_{\rm wave}x=0\), \(L_{\rm wave}=BM_1^{-1}B^\top\). On \(L_{\rm wave}v_k=\omega_k^2M_0v_k\) the roots are
+$$\lambda_k^{\pm}=-\gamma\pm\sqrt{\gamma^2-\omega_k^2},\qquad Q_k=\frac{\omega_k}{2\gamma}.$$
+Modes with \(Q_k<\tfrac12\) are overdamped (real roots, slow root \(\approx-\omega_k^2/2\gamma\), the diffusive rate); \(Q_k=\tfrac12\) is critical (\(\omega_k=\gamma\)); \(Q_k>\tfrac12\) give \(-\gamma\pm i\sqrt{\omega_k^2-\gamma^2}\). As \(r\to0\), the group \(e^{t\mathcal M^{-1}J}\) is unitary in the \(\mathcal M\)-inner product.</p>
+<div class="proof"><span class="tag">Proof</span>
+<p>\(J^*=-J\) gives \(\dot H=\langle x,-Bf\rangle+\langle f,B^\top x\rangle-\langle f,\Gamma f\rangle\), and the first two terms cancel. Differentiating \(M_0\dot x=-Bf\) and substituting \(M_1\dot f=B^\top x-\Gamma f\) gives \(M_0\ddot x=-BM_1^{-1}B^\top x+BM_1^{-1}\Gamma f=-L_{\rm wave}x-(r/\ell)M_0\dot x\). The characteristic equation per mode is \(\lambda^2+2\gamma\lambda+\omega_k^2=0\). ∎</p></div></div>
+<div class="rk"><span class="tag">Remark 6.1 · regimes are mode-wise</span>
+<p>Because \(\gamma\) is common and \(\omega_k\) varies, one network can have overdamped low modes and oscillating high modes at once. “\(Q=0.5\)” is a per-mode threshold, not a single switch for the whole system. Rescaling an external forcing amplitude does not move eigenvalues; entering the oscillatory regime requires structural change (\(M_1\succ0\), small \(\gamma\) relative to \(\omega_k\)).</p></div>
+<div class="rk"><span class="tag">Remark 6.2 · resonance, exact form</span>
+<p>For a mode driven as \(\ddot q+2\gamma\dot q+\omega_k^2q=u_0\cos\Omega t\), the steady amplitude is \(u_0/\sqrt{(\omega_k^2-\Omega^2)^2+4\gamma^2\Omega^2}\). At \(\Omega=\omega_k\) the displacement amplitude is \(u_0/(2\gamma\omega_k)=Q_ku_0/\omega_k^2\) and the velocity (flux-like) amplitude is \(u_0/2\gamma=Q_ku_0/\omega_k\). The reactive impedance vanishes, but the total impedance falls to its minimum \(2\gamma\), not to zero. The half-power bandwidth is \(\Delta\Omega\approx2\gamma=\omega_k/Q_k\) for \(Q_k\gg1\).</p></div>
+<p><strong>Removed from earlier editions.</strong> The throughput laws \(I_{\rm diff}=A/(QR)\) and \(I_{\rm wave}=(U/P)Q^2f^2\) had no derivation and an undefined \(Q\) in the overdamped regime; they are withdrawn. The statement that Kuramoto synchronization above critical coupling gives \(r\to1\) is withdrawn: the order parameter grows continuously from zero above \(K_c\) and approaches 1 only as \(K\to\infty\).</p>
+<h3>Information-theoretic metrics (definitions only)</h3>
+<p>Define \(Q_{Q2}=f_U/f_y\) (input bandwidth over output dispersion), \(I(U;I)=H(U)-H(U|I)\) and \(D_{KL}(P\|Q)\). In the deterministic linear model \(I=-Lx\) and \(U=B^\top x\) determine each other on \(\mathrm{im}\,B^\top\), so \(H(U|I)=0\) holds trivially in the discrete case and differential entropy is not defined for a deterministic relation. These metrics become informative only with noise or measurement models; they are not part of the proved core.</p>
+</section>
+
+<section id="s7">
+<h2>7. Categorical layer (status: conjecture)</h2>
+<p>The earlier “Theorem 2” (comonad square) is demoted. What can be said correctly:</p>
+<ul>
+<li>If \(o\dashv z\) with \(o:\mathbf P\to\mathbf O\) and \(z:\mathbf O\to\mathbf P\), then \(G=o\circ z\) is a <em>comonad</em> on \(\mathbf O\) with counit \(\varepsilon:oz\Rightarrow\mathrm{Id}_{\mathbf O}\) and comultiplication \(\delta=o\eta z:G\Rightarrow G^2\); \(T=z\circ o\) is a <em>monad</em> on \(\mathbf P\) with unit \(\eta\) and multiplication \(\mu=z\varepsilon o:T^2\Rightarrow T\). There is no natural morphism \(Q_1\to GQ_1\).</li>
+<li>The sequence \(Q_1,U,R,I,Q_2\) is an object-level orbit \(zQ_1=U,\;oU=R,\;zR=I,\;oI=Q_2\), not a chain of morphisms. The labels “ε bound to z-edges, η bound to o-edges” and the on/off polarity are bookkeeping conventions, not consequences of the adjunction.</li>
+</ul>
+<div class="cj"><span class="tag">Conjecture C1</span>
+<p>There exist categories \(\mathbf O,\mathbf P\) (objects: cochain spaces with metrics; morphisms: metric-compatible linear or monotone maps) and functors \(o\dashv z\) defined uniformly on all objects, such that the orbit above reproduces the PST chain.</p>
+<p><strong>Open obligations.</strong> (1) Define \(z\) and \(o\) by one formula on every carrier rather than case by case (\(o\) currently means \(-\Phi\) on \(U\) and \(M_0^{-1}\int\) on \(I\)). (2) Verify the hom-set bijection \(\mathrm{Hom}_{\mathbf O}(op,X)\cong\mathrm{Hom}_{\mathbf P}(p,zX)\) and the triangle identities; with the current assignments they fail, since \(\eta_U:U\to zoU=I\) would require a morphism from tension to rate. (3) Show non-idempotency (\(\delta\) or \(\mu\) not invertible) by explicit computation; the two-channel example of Section 4 does not establish it. (4) Incorporate the closing datum \(x(0)\), since \(y\neq M_0^{-1}\int F'\).</p></div>
+<p>Until C1 is settled, the rigorous content of the alternation is Proposition 5.</p>
+</section>
+
+<section id="s8">
+<h2>8. Fault isolation</h2>
+<div class="pr"><span class="tag">Proposition 7 · Gauge invariance</span>
+<p>For every \(c\in\ker d_0\): \(-\Phi(d_0(x+c))=-\Phi(d_0x)\). Hence \(x\) is determined by \(U\) only modulo \(\ker d_0\), and modelling must be done on the quotient \(C^0/\ker d_0\). ∎</p></div>
+<div class="pr"><span class="tag">Lemma 8 · No solenoidal trap under (M)</span>
+<p>If \(F=-\Phi(B^\top x)\) and \(BF=0\), then \(B^\top x=0\). Proof: \(0=\langle x,BF\rangle=\langle B^\top x,F\rangle=-\langle U,\Phi(U)\rangle\), which forces \(U=0\) by strict passivity. ∎</p></div>
+<div class="wrap"><table>
+<thead><tr><th>Mode</th><th>Edge</th><th>Signature</th><th>Correct reading</th></tr></thead>
+<tbody>
+<tr><td>1 Gradient deficit</td><td>x→U</td><td>\(U\approx0\) or dominated by \(\ker d_0\) offsets</td><td>Work modulo \(\ker d_0\); extract \(U\in\mathrm{im}\,d_0\)</td></tr>
+<tr><td>2 Constitutive deficit</td><td>U→F</td><td>\(U\ne0\) but \(F=0\), or \(\langle U,\Phi(U)\rangle\le0\)</td><td>(M) fails: supply a strictly monotone \(\Phi\), \(\Phi(0)=0\)</td></tr>
+<tr><td>3 Balance deficit</td><td>F→F′</td><td>\(F\ne0\) with \(BF=0\), or heavy overdamping</td><td>Impossible while (M) holds (Lemma 8); means flux is injected or circulating independently of \(\Phi(U)\), i.e. (M) is violated; or modes are overdamped (\(Q_k<\tfrac12\))</td></tr>
+<tr><td>4 Closure deficit</td><td>F′→y</td><td>\(y\) collapses when external drive stops</td><td>Process needs forcing; check autonomy (no control term, \(\dot H\le0\))</td></tr>
+</tbody></table></div>
+<p><strong>Four-step procedure.</strong> (1) Assign each observed variable to \(C^0,C^1,\tilde C^{n-1},\tilde C^{n}\), or \(C^0\). (2) Flag empty carrier slots and off-chain redundant operations. (3) Apply the matching intervention. (4) Refine a resistant macro-edge into a sub-complex and repeat. The earlier corollary that micro-simulation must not be applied at step 2 is not a consequence of Proposition 7 and is withdrawn as a theorem; as a working heuristic it states that context variables should enter only after gauge offsets are quotiented out.</p>
+</section>
+
+<section id="s9">
+<h2>9. Status ledger</h2>
+<div class="wrap"><table>
+<thead><tr><th>Statement</th><th>Status</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td>Chain of typed operators; \(L=BCB^\top\); network equations</td><td><span class="st s">standard</span></td><td>Tonti diagrams, DEC, graph Laplacian</td></tr>
+<tr><td>Lemma 1, Theorem 3 (well-posedness, dissipation, convergence)</td><td><span class="st p">proved</span></td><td>Convex duality, monotone flow, LaSalle</td></tr>
+<tr><td>Proposition 2 (forced typing)</td><td><span class="st p">proved</span></td><td>Relative to stated operator classes</td></tr>
+<tr><td>Proposition 4 (non-identifiability)</td><td><span class="st p">proved</span></td><td>Explicit computation</td></tr>
+<tr><td>Proposition 5 (free vs exact carriers)</td><td><span class="st p">proved</span></td><td>Definition of image, \(d\circ d=0\)</td></tr>
+<tr><td>Theorem 6 (inertial pencil, \(Q_k=\omega_k/2\gamma\))</td><td><span class="st p">proved</span></td><td>Linear port-Hamiltonian algebra</td></tr>
+<tr><td>Lemma 8, Proposition 7</td><td><span class="st p">proved</span></td><td>Passivity, gauge</td></tr>
+<tr><td>Adjunction \(o\dashv z\), comonad square (C1)</td><td><span class="st c">conjecture</span></td><td>Obligations listed in Section 7</td></tr>
+<tr><td>Same five-carrier law outside physics (cognitive, social, product processes)</td><td><span class="st h">hypothesis</span></td><td>Needs independent verification of (L), (M), (C), (E) and identification of \(\Phi,M_0,M_1\) in each domain</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s10">
+<h2>10. Corrections relative to editions 2 and 5</h2>
+<ol>
+<li>Factorization restated for the generator, with the closing affine map and \(x(0)\) made explicit (Theorem 1, Remark 2.1).</li>
+<li>Axioms (C) and (E) separated; (M) strengthened to strict monotonicity with \(\Phi(0)=0\); condition \(\Psi(0)=0\) replaced by \(\nabla\Psi(0)=0\).</li>
+<li>Uniqueness and contraction proved by monotonicity; convergence by LaSalle.</li>
+<li>Irreducibility proved relative to operator classes (Proposition 2) instead of by definition; the \(\Phi=0\) anti-example is no longer used as proof.</li>
+<li>The two-channel test is stated as non-identifiability only.</li>
+<li>“\(d^2=0\) forces the dual crossing” replaced by exactness alternation (Proposition 5).</li>
+<li>Inertial regime stated as an extension of the state to \((x,f)\); diffusion is the singular limit; \(Q_k\) threshold is mode-wise.</li>
+<li>Resonance amplitudes and impedance corrected; unproved throughput laws and the Kuramoto \(r\to1\) claim withdrawn.</li>
+<li>\(-J^2=\) Hodge Laplacian restricted to graphs.</li>
+<li>Monad/comonad terminology fixed; Theorem 2 demoted to Conjecture C1 with explicit obligations.</li>
+<li>Mode 3 reinterpreted via Lemma 8; the micro-simulation corollary withdrawn as a theorem.</li>
+<li>Notation unified (\(\Phi\), \(C\), \(\Gamma\), \(p_1,p_2\)).</li>
+</ol>
+</section>
+
+<footer>
+Cebanu, Spartac (2026). Process Structure Transition (PST) and Process Structure Decomposition: Typed Factorization of Oriented Transport, Corrected Edition 6. QURIQ, 26 December 2026. Source manuscripts: 5pstdocz and 2pstdocz (26 Dec 2026).<br>
+Keywords: process structure decomposition, PST, QURIQ, discrete exterior calculus, Tonti diagram, graph Laplacian, Legendre–Fenchel duality, port-Hamiltonian, Dirac–Hodge, quality factor.
+</footer>
+</main></body></html>
