@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="methodology">
+  <title>Методологическое руководство по PST-декомпозиции ориентированных процессов переноса</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fdfcfa;
+      --surface: #f4f2ec;
+      --surface-elevated: #ffffff;
+      --surface-soft: #eae7df;
+      --ink: #141619;
+      --ink-muted: #525864;
+      --border: #d9d5ca;
+      --border-strong: #1f242c;
+      --accent: #b43c0b;
+      --accent-soft: rgba(180, 60, 11, 0.08);
+      --accent-2: #1f5fa8;
+      --accent-2-soft: rgba(31, 95, 168, 0.08);
+      --accent-3: #1b7f62;
+      --accent-3-soft: rgba(27, 127, 98, 0.09);
+      --accent-4: #6f429c;
+      --font-display: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --shadow: 0 2px 10px rgba(20, 22, 25, 0.05);
+      --radius: 8px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0a101d;
+      --surface: #111b2e;
+      --surface-elevated: #152138;
+      --surface-soft: #1b2a46;
+      --ink: #f2ece1;
+      --ink-muted: #9ba8bf;
+      --border: #253654;
+      --border-strong: #dfaa5b;
+      --accent: #dfaa5b;
+      --accent-soft: rgba(223, 170, 91, 0.12);
+      --accent-2: #7cc4e8;
+      --accent-2-soft: rgba(124, 196, 232, 0.12);
+      --accent-3: #52d19c;
+      --accent-3-soft: rgba(82, 209, 156, 0.11);
+      --accent-4: #c29ef0;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* Progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 1000;
+      transition: width 80ms linear;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 5px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Main Container */
+    .shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 48px 22px 84px;
+    }
+
+    /* Hero */
+    .hero {
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 34px;
+      margin-bottom: 48px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      max-width: 24ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .meta-pill {
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+    }
+
+    .meta-pill strong { color: var(--ink); }
+
+    /* Sections & Typography */
+    section {
+      margin-bottom: 58px;
+      scroll-margin-top: 76px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.45rem, 1.15rem + 1.1vw, 1.95rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border-strong);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    h2 .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.72em;
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.24rem;
+      line-height: 1.28;
+      margin: 30px 0 12px;
+      color: var(--ink);
+    }
+
+    h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.03rem;
+      margin: 22px 0 8px;
+      color: var(--accent-2);
+    }
+
+    p {
+      margin: 0 0 15px;
+      max-width: 72ch;
+    }
+
+    ul, ol {
+      margin: 0 0 18px;
+      padding-left: 24px;
+      max-width: 72ch;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong { font-weight: 700; }
+
+    /* Callouts, Theorems, Formula cards */
+    .theorem-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin: 22px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .theorem-box .box-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .proof-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-2);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 18px 0 24px;
+    }
+
+    .proof-box .box-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .bridge-box {
+      background: var(--accent-3-soft);
+      border: 1px solid color-mix(in srgb, var(--accent-3) 35%, transparent);
+      border-radius: var(--radius);
+      padding: 15px 20px;
+      margin: 26px 0 0;
+      font-size: 0.96rem;
+    }
+
+    .bridge-box strong {
+      font-family: var(--font-display);
+      color: var(--accent-3);
+      text-transform: uppercase;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .formula-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .formula-block .katex-display { margin: 0.35em 0; }
+
+    /* Diagrams */
+    .diagram-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px 14px;
+      margin: 22px 0;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .diagram-card svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-elevated);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      line-height: 1.45;
+      min-width: 640px;
+    }
+
+    thead {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 45%, transparent); }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .tag-orange { background: var(--accent-soft); color: var(--accent); }
+    .tag-blue { background: var(--accent-2-soft); color: var(--accent-2); }
+    .tag-green { background: var(--accent-3-soft); color: var(--accent-3); }
+    .tag-purple { background: rgba(111, 66, 156, 0.12); color: var(--accent-4); }
+
+    .card h4 { margin: 0 0 8px; color: var(--ink); font-size: 1.05rem; }
+    .card p { font-size: 0.94rem; margin: 0 0 8px; line-height: 1.5; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Interactive Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      max-width: 100%;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-elevated);
+      margin-bottom: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .check-item.done {
+      border-color: var(--accent-3);
+      background: var(--accent-3-soft);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 4px;
+      accent-color: var(--accent-3);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-body { flex: 1; }
+    .check-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    .check-desc { font-size: 0.95rem; color: var(--ink-muted); }
+    .check-desc ul { margin-top: 6px; margin-bottom: 0; font-size: 0.93rem; }
+
+    /* Summary */
+    .summary-box {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-top: 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      margin-top: 64px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .katex { font-size: 1.03em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+    /* SVG theme helpers */
+    .svg-box { fill: var(--surface-elevated); stroke: var(--border-strong); stroke-width: 1.5; }
+    .svg-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; }
+    .svg-box-blue { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 1.8; }
+    .svg-box-green { fill: var(--accent-3-soft); stroke: var(--accent-3); stroke-width: 1.8; }
+    .svg-title { fill: var(--ink); font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 13px; }
+    .svg-sub { fill: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+    .svg-op { fill: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 10.5px; }
+    .svg-op-blue { fill: var(--accent-2); font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 10.5px; }
+    .svg-line { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+    .svg-line-accent { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .svg-line-blue { stroke: var(--accent-2); stroke-width: 1.8; fill: none; }
+    .svg-line-green { stroke: var(--accent-3); stroke-width: 1.8; fill: none; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4; }
+    .svg-axis { stroke: var(--ink-muted); stroke-width: 1.3; }
+    .svg-arrow { fill: var(--ink); }
+    .svg-arrow-accent { fill: var(--accent); }
+    .svg-arrow-blue { fill: var(--accent-2); }
+    .svg-arrow-green { fill: var(--accent-3); }
+
+    @media print {
+      .topbar, #progress-bar { display: none !important; }
+      body { background: #ffffff; color: #111111; font-size: 12pt; }
+      .shell { max-width: 100%; padding: 0; }
+      .theorem-box, .proof-box, .diagram-card, .table-wrap, .card, .summary-box {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      section { break-inside: auto; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <nav class="topbar" aria-label="Навигация по разделам">
+    <div class="topbar-inner">
+      <div class="brand">PST · QURIQ · R→I</div>
+      <div class="nav-links">
+        <a href="#sec-1">1. Теорема переноса</a>
+        <a href="#sec-2">2. Базис ТКФ</a>
+        <a href="#sec-3">3. Режимы и 5×4</a>
+        <a href="#sec-4">4. DEC и Тонти</a>
+        <a href="#sec-5">5. QURIQ и ТРИЗ</a>
+        <a href="#summary">Резюме</a>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn" id="themeToggle" type="button" title="Сменить тему">Тёмная тема</button>
+        <button class="btn" type="button" onclick="window.print()">Печать / PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <header class="hero">
+      <span class="kicker">ГАРАЖ 01 · Операторное руководство · 26 декабря 2026</span>
+      <h1>Методологическое руководство по PST-декомпозиции ориентированных процессов переноса в операторных пространствах</h1>
+      <p class="deck">Каноническая 5-носителевая факторизация, категориальное сопряжение $\Phi_o \dashv \Phi_z$, динамическая бифуркация «диффузия ↔ волна», клеточные комплексы DEC и диаграммы Тонти, прикладная матрица QURIQ и дефектоскопия систем.</p>
+      <div class="meta-strip">
+        <span class="meta-pill"><strong>5</strong> носителей: $Q1 \to U \to R \to I \to Q2$</span>
+        <span class="meta-pill"><strong>4</strong> перехода: $\varepsilon_{\text{off}} \to \eta_{\text{on}} \to \varepsilon_{\text{on}} \to \eta_{\text{off}}$</span>
+        <span class="meta-pill"><strong>2</strong> режима: $M_1 = 0$ / $M_1 \succ 0$</span>
+        <span class="meta-pill"><strong>20</strong> состояний: матрица 5×4</span>
+        <span class="meta-pill"><strong>Формат:</strong> автономный Single-File HTML</span>
+      </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section id="sec-1">
+      <h2><span class="sec-num">01</span> Математические основания теоремы переноса: канонический 5-кортеж носителей и 4 операторных перехода</h2>
+
+      <h3>1.1. Контекст и стратегическая важность</h3>
+      <p>Моделирование сложных физических, информационных и организационно-структурных систем неизбежно сталкивается с фундаментальным методологическим барьером: утратой детерминизма, верифицируемости и наблюдаемости при описании непрерывной динамики переноса. Традиционные подходы склонны трактовать трансформацию состояния объекта из начальной фазы $x$ в конечную $y$ ($x \to y$) либо через феноменологическую парадигму «чёрного ящика», либо с помощью монолитного интегрирования систем дифференциальных уравнений без учёта функционального и топологического расслоения несущего пространства. Подобное упрощение закономерно порождает вычислительные и физические артефакты — фантомные силы, нефизичную диссипацию, фиктивные источники энергии и системные сбои в точках фазовых переходов.</p>
+      <p>Строгое математическое описание ориентированного процесса переноса через реагирующую среду требует явного, роле-сохраняющего выделения промежуточных операторных носителей. Теорема переноса (PST — Process Structure Transition) решает эту задачу путём канонического расслоения траектории процесса на строго нередуцируемую последовательность функциональных пространств (цепных комплексов) и направленных операторных переходов. Явная формализация цепочки $x \to y$ обеспечивает полную наблюдаемость и квантифицируемость каждого этапа, гарантируя математическую воспроизводимость, точность алгебраической дефектоскопии и строгое соблюдение законов сохранения инвариантов переноса.</p>
+
+      <h3>1.2. Теорема о роли-неприводимой факторизации (Canonical Five-Carrier Factorization)</h3>
+      <p>Для любого активного, локального, консервативного процесса переноса с пассивным откликом среды справедлива фундаментальная теорема о пятиэлементном операторном расслоении.</p>
+
+      <div class="theorem-box">
+        <span class="box-label">Теорема · Каноническая 5-носителевая факторизация PST</span>
+        <p>Всякий активный локальный консервативный процесс переноса с пассивным откликом среды, удовлетворяющий условиям локальности, пассивной проводимости, дифференциального сохранения и эволюционного замыкания, допускает единственную роле-сохраняющую факторизацию через 5 носителей и 4 операторных перехода. В единой операторной строке интегральная кривая процесса имеет вид:</p>
+        <div class="formula-block">
+          $$y(T) = x(0) + \int_0^T H_0^{-1}\,\widetilde{d}_{n-1}\!\left(-\mathcal{H}_1(d_0 x(t))\right) dt$$
+        </div>
+        <p>где $H_0$ — метрический оператор (оператор массы) на 0-цепях прямого комплекса $C^0(K)$, связывающий непрерывный операторный интеграл с его дискретным матричным аналогом $M^{-1}$.</p>
+        <p>В эквивалентной векторно-матричной форме для динамической системы сетевого переноса интегральная кривая принимает вид:</p>
+        <div class="formula-block">
+          $$\dot{x}(t) = -M^{-1} B\,\mathcal{R}\!\left(B^\top x(t)\right), \qquad y(T) = x(0) + \int_0^T \dot{x}(t)\,dt$$
+        </div>
+        <p>Каноническая цепочка переноса разворачивается справа налево по схеме операторной композиции:</p>
+        <div class="formula-block">
+          $$x \xrightarrow{d_0\,(B^\top)} \nabla F \xrightarrow{-\mathcal{H}_1\,(-\mathcal{R})} F \xrightarrow{\widetilde{d}_{n-1}\,(B)} F' \xrightarrow{H_0^{-1}\int dt\,(M^{-1}\int dt)} y$$
+        </div>
+        <p>где $\nabla F \equiv U = d_0 x = B^\top x$ — градиент напряжения невписанности, $F = -\mathcal{H}_1(U) = -\mathcal{R}(U)$ — потенциал отклика среды, $F' = \widetilde{d}_{n-1} F = B F$ — динамический поток скорости.</p>
+      </div>
+
+      <figure class="diagram-card">
+        <svg viewBox="0 0 880 128" width="880" height="128" role="img" aria-label="Каноническая цепочка 5 носителей и 4 переходов PST">
+          <defs>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="svg-arrow"/>
+            </marker>
+          </defs>
+          <!-- Nodes -->
+          <rect x="10" y="34" width="112" height="58" rx="7" class="svg-box"/>
+          <text x="66" y="59" text-anchor="middle" class="svg-title">x (Q1)</text>
+          <text x="66" y="78" text-anchor="middle" class="svg-sub">C⁰(K) · вход</text>
+
+          <rect x="197" y="34" width="112" height="58" rx="7" class="svg-box-blue"/>
+          <text x="253" y="59" text-anchor="middle" class="svg-title">∇F (U)</text>
+          <text x="253" y="78" text-anchor="middle" class="svg-sub">C¹(K) · градиент</text>
+
+          <rect x="384" y="34" width="112" height="58" rx="7" class="svg-box-accent"/>
+          <text x="440" y="59" text-anchor="middle" class="svg-title">F (R)</text>
+          <text x="440" y="78" text-anchor="middle" class="svg-sub">C̃ⁿ⁻¹(K*) · отклик</text>
+
+          <rect x="571" y="34" width="112" height="58" rx="7" class="svg-box-blue"/>
+          <text x="627" y="59" text-anchor="middle" class="svg-title">F′ (I)</text>
+          <text x="627" y="78" text-anchor="middle" class="svg-sub">C̃ⁿ(K*) · поток</text>
+
+          <rect x="758" y="34" width="112" height="58" rx="7" class="svg-box-green"/>
+          <text x="814" y="59" text-anchor="middle" class="svg-title">y (Q2)</text>
+          <text x="814" y="78" text-anchor="middle" class="svg-sub">C⁰(K) · кристалл</text>
+
+          <!-- Arrows -->
+          <line x1="122" y1="63" x2="195" y2="63" class="svg-line" marker-end="url(#arr-dark)"/>
+          <text x="159" y="25" text-anchor="middle" class="svg-op">d₀ / Bᵀ</text>
+          <text x="159" y="109" text-anchor="middle" class="svg-sub">ε_off</text>
+
+          <line x1="309" y1="63" x2="382" y2="63" class="svg-line" marker-end="url(#arr-dark)"/>
+          <text x="346" y="25" text-anchor="middle" class="svg-op">−ℋ₁ / −ℛ</text>
+          <text x="346" y="109" text-anchor="middle" class="svg-sub">η_on</text>
+
+          <line x1="496" y1="63" x2="569" y2="63" class="svg-line" marker-end="url(#arr-dark)"/>
+          <text x="533" y="25" text-anchor="middle" class="svg-op">d̃ₙ₋₁ / B</text>
+          <text x="533" y="109" text-anchor="middle" class="svg-sub">ε_on</text>
+
+          <line x1="683" y1="63" x2="756" y2="63" class="svg-line" marker-end="url(#arr-dark)"/>
+          <text x="720" y="25" text-anchor="middle" class="svg-op">H₀⁻¹ ∫ dt</text>
+          <text x="720" y="109" text-anchor="middle" class="svg-sub">η_off</text>
+        </svg>
+        <figcaption class="diagram-caption">Рис. 1. Каноническая 5-носителевая цепочка факторизации PST и 4 операторных перехода.</figcaption>
+      </figure>
+
+      <div class="proof-box">
+        <span class="box-label">Доказательство ролевой неприводимости (Role-Irreducibility)</span>
+        <p>Факторизация является <strong>роле-неприводимой</strong>: исключение любого из пяти носителей или четырёх операторных переходов неизбежно разрушает цепочку детерминированного переноса, поскольку каждый носитель выступает строгим входом или выходом уникального дифференциально-геометрического оператора.</p>
+        <p><em>Контрпример (анти-пример):</em> Положим конститутивный оператор отклика среды тождественно равным нулю: $\mathcal{R} = 0$ (или $\mathcal{H}_1 = 0$). В этом случае последовательно получаем:</p>
+        <div class="formula-block">
+          $$F = -\mathcal{R}(U) = 0 \implies F' = B(0) = 0 \implies \dot{x}(t) = 0 \implies y(T) = x(0)$$
+        </div>
+        <p>При $\mathcal{R} = 0$ процесс переноса мгновенно и полностью блокируется. Носитель накопленной структуры $F$ не является декоративной фикцией: без материального отклика среды цепочка рвётся на единственном шаге, не имеющем чисто топологической природы. Аналогично, обнуление $d_0$ ($B^\top$) уничтожает напряжение ($\nabla F = 0$), обнуление $\widetilde{d}_{n-1}$ ($B$) исключает формирование динамического тока ($F' = 0$), а отсутствие $H_0^{-1}\int dt$ делает невозможным фазовый скачок и кристаллизацию результата $y(T)$. Следовательно, 5-кортеж носителей минимален и алгебраически нередуцируем.</p>
+      </div>
+
+      <h3>1.3. Топологический и функциональный анализ пяти носителей (Carriers)</h3>
+      <p>Для математического описания процесса переноса используется двумерное градуированное представление носителей на прямом ($K$) и двойственном ($K^\star$) ориентированных клеточных комплексах DEC.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PST</th>
+              <th>QURIQ</th>
+              <th>Операторное пространство / DEC-градуировка</th>
+              <th>Функциональная роль в переносе</th>
+              <th>Физический / системный изоморфизм</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>$x$</td>
+              <td>$Q1$</td>
+              <td>$C^0(K)$ (0-цепи / узлы прямого комплекса)</td>
+              <td>Исходное состояние / сырьё с избыточной энтропией</td>
+              <td>Начальный заряд / исходный объект / входной потенциал</td>
+            </tr>
+            <tr>
+              <td>$\nabla F$</td>
+              <td>$U$</td>
+              <td>$C^1(K)$ (1-коцепи / рёбра прямого комплекса)</td>
+              <td>Локальное поле напряжения / градиент невписанности</td>
+              <td>Электрическое напряжение / вектор тяги СБИ / разность</td>
+            </tr>
+            <tr>
+              <td>$F$</td>
+              <td>$R$</td>
+              <td>$\widetilde{C}^{n-1}(K^\star)$ ($(n-1)$-коцепи / двойственные рёбра)</td>
+              <td>Накопленная структура / потенциал отклика среды</td>
+              <td>Проводимость цепи / структурный парус $R_{\min}$</td>
+            </tr>
+            <tr>
+              <td>$F'$</td>
+              <td>$I$</td>
+              <td>$\widetilde{C}^n(K^\star)$ ($n$-коцепи / двойственные клетки)</td>
+              <td>Динамический поток во времени / скорость процесса</td>
+              <td>Электрический ток / живой внедрённый поток / Rate</td>
+            </tr>
+            <tr>
+              <td>$y$</td>
+              <td>$Q2$</td>
+              <td>$C^0(K)$ (0-цепи / узлы прямого комплекса)</td>
+              <td>Конечное автономное состояние / узкополосный кристалл</td>
+              <td>Новый заряд / замороженный результат / ИКР</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol>
+        <li><strong>$x$ ($Q1 \in C^0(K)$):</strong> Исходная временная конфигурация материи (ВКМ). Характеризуется пространственной неоднородностью, высокой энтропией и избыточными степенями свободы. Служит первичным сырьём процесса.</li>
+        <li><strong>$\nabla F$ ($U \in C^1(K)$):</strong> Градиент напряжения невписанности ($U = d_0 x$). Локальное операторное поле, получаемое путём отсечения пространственных констант ($\ker(d_0)$). Выделяет чистое напряжение и задаёт вектор направления переноса.</li>
+        <li><strong>$F$ ($R \in \widetilde{C}^{n-1}(K^\star)$):</strong> Накопленная структура и вариационный потенциал среды. Фиксирует физические параметры канала, преобразующие топологическое напряжение в распределённый пространственный отклик.</li>
+        <li><strong>$F'$ ($I \in \widetilde{C}^n(K^\star)$):</strong> Динамический поток во времени ($F' = \widetilde{d}_{n-1} F = \dot{z}(t)$). Плотность скорости изменения состояния, квантифицируемая на двойственных клетках (объёмах) пространства.</li>
+        <li><strong>$y$ ($Q2 \in C^0(K)$):</strong> Замкнутая интегральная кривая $y(T)$. Автономный узкополосный кристалл, сохраняющий новую конфигурацию и не требующий постоянного внешнего удерживающего потенциала.</li>
+      </ol>
+
+      <h3>1.4. Строгое распределение четырёх операторных переходов</h3>
+      <p>Каждый из четырёх последовательных направленных подпроцессов характеризуется строгой дифференциально-геометрической и вариационной природой.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-tag tag-orange">Переход 1 · $Q1 \to U$</span>
+          <h4>Дифференцирование и срез констант</h4>
+          <p><strong>Оператор:</strong> внешний дифференциал $d_0$ (в матричном базисе — $B^\top$).</p>
+          <p>$d_0: C^0(K) \to C^1(K)$, $U(t) = d_0 x(t) = B^\top x$.</p>
+          <p>Ядро $\ker(d_0)$ совпадает с пространственно постоянными состояниями. Срезает фоновый энтропийный шум $Q1$ и выделяет «голый» инвариант тяги $U$.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag tag-blue">Переход 2 · $U \to R$</span>
+          <h4>Конститутивный отклик и Лежандр–Фенхель</h4>
+          <p><strong>Оператор:</strong> $-\mathcal{H}_1$ (материальный закон $-\mathcal{R}$ или звезда Ходжа $\star$).</p>
+          <p>Нетопологический метрический оператор $-\mathcal{H}_1: C^1(K) \to \widetilde{C}^{n-1}(K^\star)$, переводящий локальное напряжение $U$ в структуру отклика $F$.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag tag-green">Переход 3 · $R \to I$</span>
+          <h4>Внешняя граница и законы сохранения</h4>
+          <p><strong>Оператор:</strong> дивергенция $\widetilde{d}_{n-1}$ (матрица инцидентности $B$).</p>
+          <p>$\widetilde{d}_{n-1}: \widetilde{C}^{n-1}(K^\star) \to \widetilde{C}^n(K^\star)$, $F'(t) = \widetilde{d}_{n-1} F(t) = BF$.</p>
+          <p>Обеспечивает законы сохранения (Кирхгоф, Гаусс–Остроградский) и переводит структуру $F$ во временную скорость заряда.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag tag-purple">Переход 4 · $I \to Q2$</span>
+          <h4>Временная интеграция и фазовый переход</h4>
+          <p><strong>Оператор:</strong> $H_0^{-1}\int_0^T dt$ (в линейном матричном случае — $M^{-1}\int dt$).</p>
+          <p>Дифференциальное замыкание $H_0 \dot{x}(t) = F'(t)$. Преобразует поток $F'$ в автономный кристалл $y(T) = x(0) + \int_0^T H_0^{-1} F'(t)\,dt$.</p>
+        </div>
+      </div>
+
+      <h4>Вариационный базис перехода 2 и теорема Рокафеллара</h4>
+      <p>Отклик среды определяется через вариационный минимум диссипативного потенциала $\Psi(j)$:</p>
+      <div class="formula-block">
+        $$F = \arg\min_j \left\{ \Psi(j) + \langle U, j \rangle \right\} \iff \nabla\Psi(-F) = -U$$
+      </div>
+      <p>Пусть $\Psi: \mathbb{R}^E \to \mathbb{R}$ — дифференцируемая, строго выпуклая функция с условием нулевого минимума $\Psi(0) = 0$. Её <strong>суперлинейный рост</strong> ($\lim_{\|j\|\to\infty} \frac{\Psi(j)}{\|j\|} = +\infty$) по теореме Рокафеллара для выпуклых сопряжённых функций гарантирует существование и единственность точки минимума для любого напряжения $U$. Эквивалентным образом отклик выражается через двойственный потенциал Лежандра–Фенхеля $\Psi^*(U) = \sup_j \{ \langle U, j \rangle - \Psi(j) \}$:</p>
+      <div class="formula-block">
+        $$F = -\nabla\Psi^*(U) \equiv -\mathcal{R}(U)$$
+      </div>
+
+      <h4>Частный линейный случай ($\mathcal{R}(U) = CU,\; C \succ 0$)</h4>
+      <p>Если отклик среды описывается линейным материальным законом с положительно определённой матрицей проводимости $C \succ 0$, то $F = -CU$ и $F' = BF = -BCU = -BCB^\top x$. Подстановка в эволюционное уравнение даёт сетевое уравнение переноса:</p>
+      <div class="formula-block">
+        $$M\dot{x}(t) = -BCB^\top x(t) = -Lx(t), \qquad y(T) = e^{-TM^{-1}L}\,x(0)$$
+      </div>
+      <p>где $L = BCB^\top$ — самосопряжённый положительно полуопределённый оператор Лапласа на клеточном комплексе.</p>
+
+      <div class="bridge-box">
+        <strong>Связующее звено к разделу 2</strong>
+        Каноническое 5-носителевое описание фиксирует дифференциально-геометрическую и вариационную динамику переноса. Чтобы строго описать категориальную смену типов носителей и фазовые преобразования объектов, перейдём к языку теории категорий (ТКФ), где переходы трактуются как сопряжённые функторы.
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-2">
+      <h2><span class="sec-num">02</span> Категориальный базис (ТКФ) и дуальная алгебра переходов</h2>
+
+      <h3>2.1. Контекст и стратегическая важность</h3>
+      <p>Анализ системных процессов часто страдает от фундаментальной категориальной ошибки — смешения статических системных объектов и динамических проективных процессов. Рассмотрение PST-декомпозиции в рамках теории категорий (ТКФ) устраняет эту путаницу путём жёсткого разделения операторного пространства на <strong>категорию объектов</strong> ($\mathbf{O}$) и <strong>категорию проекций</strong> ($\mathbf{P}$). Это позволяет представить перенос не как аморфную непрерывность, а как строго детерминированную последовательность фазовых переходов, управляемых сопряжёнными функториальными парами.</p>
+
+      <h3>2.2. Законы канонической цепочки $\mathbf{O}\text{--}\mathbf{P}\text{--}\mathbf{O}\text{--}\mathbf{P}\text{--}\mathbf{O}$ и сопряжение функторов</h3>
+      <div class="formula-block">
+        $$\mathbf{O}_1 \xrightarrow{\Phi_{z1}} \mathbf{P}_1 \xrightarrow{\Phi_{o2}} \mathbf{O}_2 \xrightarrow{\Phi_{z3}} \mathbf{P}_2 \xrightarrow{\Phi_{o4}} \mathbf{O}_3$$
+      </div>
+      <p>где $\mathbf{O}$ — категория статических объектов (состояний, структур, кристаллов), а $\mathbf{P}$ — категория динамических проекций (градиентов, полей, потоков). Переход осуществляется парой сопряжённых функторов $\Phi_o \dashv \Phi_z$:</p>
+      <ul>
+        <li>$\Phi_z: \mathbf{O} \to \mathbf{P}$ — забывающий функтор (декомпозиция, «раздевание» объекта до функциональной проекции с отсечением ядра $\ker(d_0)$).</li>
+        <li>$\Phi_o: \mathbf{P} \to \mathbf{O}$ — свободный функтор сборки/одевания (материализация проекции в объектную форму).</li>
+      </ul>
+      <p>Отношение сопряжения задаёт естественную биекцию множеств морфизмов по обоим аргументам $u \in \mathbf{P}$ и $X \in \mathbf{O}$:</p>
+      <div class="formula-block">
+        $$\mathrm{Hom}_{\mathbf{P}}(u, \Phi_z X) \cong \mathrm{Hom}_{\mathbf{O}}(\Phi_o u, X)$$
+      </div>
+      <p><strong>Эффект естественного Hom-изоморфизма:</strong> проверка соответствия морфизмов в абстрактной категории моделей и проекций ($\mathbf{P}$) алгебраически эквивалентна тесту проводимости и физического подключения сборки в реальной категории объектов ($\mathbf{O}$). Успешный резонанс в проекциях математически гарантирует проводимость в реальной среде.</p>
+
+      <h3>2.3. Операторы $\varepsilon$ (коединица) и $\eta$ (единица) в фазовых переходах</h3>
+      <p>Сопряжение $\Phi_o \dashv \Phi_z$ индуцирует два канонических естественных преобразования: <strong>коединицу</strong> $\varepsilon: \Phi_o \circ \Phi_z \Rightarrow \mathrm{Id}_{\mathbf{O}}$ и <strong>единицу</strong> $\eta: \mathrm{Id}_{\mathbf{P}} \Rightarrow \Phi_z \circ \Phi_o$. Фазовые переходы на 4 рёбрах определяются переключением полярностей:</p>
+      <div class="formula-block">
+        $$\varepsilon_{\text{off}} \longrightarrow \eta_{\text{on}} \longrightarrow \varepsilon_{\text{on}} \longrightarrow \eta_{\text{off}}$$
+      </div>
+
+      <figure class="diagram-card">
+        <svg viewBox="0 0 760 210" width="760" height="210" role="img" aria-label="Цикл переключения операторов ε и η в ТКФ">
+          <defs>
+            <marker id="arr-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="svg-arrow-accent"/>
+            </marker>
+          </defs>
+          <!-- Row 1 -->
+          <rect x="20" y="20" width="160" height="58" rx="8" class="svg-box"/>
+          <text x="100" y="45" text-anchor="middle" class="svg-title">Q1 : O</text>
+          <text x="100" y="64" text-anchor="middle" class="svg-sub">Исходный объект</text>
+
+          <rect x="300" y="20" width="160" height="58" rx="8" class="svg-box-blue"/>
+          <text x="380" y="45" text-anchor="middle" class="svg-title">U : P</text>
+          <text x="380" y="64" text-anchor="middle" class="svg-sub">Чистый градиент</text>
+
+          <rect x="580" y="20" width="160" height="58" rx="8" class="svg-box-accent"/>
+          <text x="660" y="45" text-anchor="middle" class="svg-title">R : O</text>
+          <text x="660" y="64" text-anchor="middle" class="svg-sub">Структура R_min</text>
+
+          <!-- Row 2 -->
+          <rect x="300" y="132" width="160" height="58" rx="8" class="svg-box-blue"/>
+          <text x="380" y="157" text-anchor="middle" class="svg-title">I : P</text>
+          <text x="380" y="176" text-anchor="middle" class="svg-sub">Живой поток</text>
+
+          <rect x="20" y="132" width="160" height="58" rx="8" class="svg-box-green"/>
+          <text x="100" y="157" text-anchor="middle" class="svg-title">Q2 : O</text>
+          <text x="100" y="176" text-anchor="middle" class="svg-sub">Автономный кристалл</text>
+
+          <!-- Arrows -->
+          <line x1="180" y1="49" x2="298" y2="49" class="svg-line-accent" marker-end="url(#arr-o)"/>
+          <text x="239" y="38" text-anchor="middle" class="svg-op">Φz1 · ε_off</text>
+          <text x="239" y="66" text-anchor="middle" class="svg-sub">«Бритва»</text>
+
+          <line x1="460" y1="49" x2="578" y2="49" class="svg-line-accent" marker-end="url(#arr-o)"/>
+          <text x="519" y="38" text-anchor="middle" class="svg-op">Φo2 · η_on</text>
+          <text x="519" y="66" text-anchor="middle" class="svg-sub">«Чертёж»</text>
+
+          <path d="M 660 78 L 660 161 L 462 161" class="svg-line-accent" marker-end="url(#arr-o)"/>
+          <text x="562" y="150" text-anchor="middle" class="svg-op">Φz3 · ε_on</text>
+          <text x="562" y="178" text-anchor="middle" class="svg-sub">«Тренажёр»</text>
+
+          <line x1="300" y1="161" x2="182" y2="161" class="svg-line-accent" marker-end="url(#arr-o)"/>
+          <text x="241" y="150" text-anchor="middle" class="svg-op">Φo4 · η_off</text>
+          <text x="241" y="178" text-anchor="middle" class="svg-sub">«Пиропатрон»</text>
+        </svg>
+        <figcaption class="diagram-caption">Рис. 2. Обход сопряжённых функторов Φz и Φo с полным циклом 2×2 {ε, η} × {off, on}.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Ребро 1 ($Q1 \to U$ / $\Phi_{z1}$, режим $\varepsilon_{\text{off}}$ — «Бритва»):</strong> забывающий функтор $\Phi_{z1}: \mathbf{O} \to \mathbf{P}$. Коединица $\varepsilon$ в режиме отсечения сбрасывает ядро $\ker(d_0)$, «стрижёт» объект до чистого градиента $U$ и адиабатически изолирует инвариант напряжения.</li>
+        <li><strong>Ребро 2 ($U \to R$ / $\Phi_{o2}$, режим $\eta_{\text{on}}$ — «Чертёж»):</strong> свободный функтор $\Phi_{o2}: \mathbf{P} \to \mathbf{O}$. Единица $\eta$ подключает градиент $U$ к минимальной рабочей структуре $R_{\min}$ (перемычке/парусу) под лоукостер среды.</li>
+        <li><strong>Ребро 3 ($R \to I$ / $\Phi_{z3}$, режим $\varepsilon_{\text{on}}$ — «Тренажёр»):</strong> забывающий функтор $\Phi_{z3}: \mathbf{O} \to \mathbf{P}$. Контрольный запуск $R$ в среде с измерением взаимной информации Шеннона $I(U;I) = H(U) - H(U|I)$. При идеальной проводимости $H(U|I) \to 0$.</li>
+        <li><strong>Ребро 4 ($I \to Q2$ / $\Phi_{o4}$, режим $\eta_{\text{off}}$ — «Пиропатрон отпускания»):</strong> свободный функтор $\Phi_{o4}: \mathbf{P} \to \mathbf{O}$, морфизм $\pi_4 = \eta^{\text{off}} \circ \Phi_o$. Полное снятие ручного контроля ($\frac{\partial E_{\text{контроля}}}{\partial t} \to 0$): поток $I$ кристаллизуется в автономный объект $y = Q2$.</li>
+      </ul>
+
+      <h3>2.4. Дуальный перескок категорий при упаковке катализатора (Закон ПОРЗ)</h3>
+      <p>Согласно Пакету Законов Объективной Реальности (ПОРЗ), катализатор решения системной задачи опережает ребро конфликта ровно на $+1$ шаг. В пространстве ТКФ это порождает <strong>дуальный категориальный перескок</strong> ($\mathbf{O} \leftrightarrow \mathbf{P}$): форма упаковки катализатора принимает тип, дуальный типу текущего ребра.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-tag tag-orange">Q1 → U (P) ↦ O</span>
+          <h4>Инструмент / Бритва</h4>
+          <p>Голая догадка отливается в твёрдую тестовую матрицу (шаблон отсечения шума), физически сбривающую нерезонансные степени свободы.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-blue">U → R (O) ↦ P</span>
+          <h4>Софт / Протокол</h4>
+          <p>Катализатор материализуется как декларативный алгоритм, код перемаршрутизации или протокол, управляющий уже существующими связями среды.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-green">R → I (P) ↦ O</span>
+          <h4>Кристалл / Контейнер</h4>
+          <p>Защёлкивается в герметичный автономный модуль (партитуру, скомпилированный бандл), функционирующий без участия создателя.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-purple">I → Q2 (O) ↦ P</span>
+          <h4>Гипотеза / Символ</h4>
+          <p>Выходит в форме открытого символа-детонатора ($Q2 \to Q1_{\text{next}}$) с нулевым внутренним объёмом ответов ($m = 0$), активирующего энергию приёмника.</p>
+        </div>
+      </div>
+
+      <div class="bridge-box">
+        <strong>Связующее звено к разделу 3</strong>
+        Категориальный анализ задаёт алгебраическую смену типов и функториальные сопряжения. Однако физическая реализация этих переходов зависит от динамического режима среды — вязкого диффузного (без инерции) или когерентного волнового (с фазовой памятью).
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-3">
+      <h2><span class="sec-num">03</span> Динамические режимы переноса: диффузное приближение vs волновой когерентный проход</h2>
+
+      <h3>3.1. Контекст и стратегическая важность</h3>
+      <p>Физико-динамическая эффективность переноса определяется оператором инерционности канала $M_1$. Попытка решить волновую задачу в вязком диффузном приближении ($M_1 = 0$) порождает «кризис эпициклов» — экспоненциальный рост паразитных оговорок, катастрофическую диссипацию энергии и необходимость вечного внешнего принуждения со стороны контролёра.</p>
+
+      <h3>3.2. Сравнительный анализ физических уравнений динамики</h3>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-tag tag-orange">Вязкая ветка · M₁ = 0</span>
+          <h4>Диффузный режим</h4>
+          <div class="formula-block">$$I_{\text{дифф}} = \frac{A}{Q \cdot R}$$</div>
+          <p>где $A$ — внешний накачиваемый бюджет/энергия, $Q$ — сопротивляющийся заряд/масса, $R$ — диссипативное трение среды.</p>
+          <p>Сигнал затухает экспоненциально; динамика живёт только пока расходуется внешний ресурс $A$ (режим «Воли Солдата» / Сержанта). Рост потока требует квадратичного роста затрат.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag tag-green">Когерентная ветка · M₁ ≻ 0</span>
+          <h4>Волновой / Резонансный режим</h4>
+          <div class="formula-block">$$I_{\text{волн}} = \frac{U}{P}\cdot Q^2\cdot f^2 = U_{\text{СБИ}}\cdot G_{\text{АЯ5}} = Q_{\text{АУК}}\cdot f$$</div>
+          <p>где $U_{\text{СБИ}}$ — напряжение внутреннего инварианта, $G_{\text{АЯ5}}$ — проводимость минимальной сборки (АЯ5), $Q_{\text{АУК}}$ — заряд автономного узкополосного кристалла, $P$ — импеданс, $Q$ — добротность, $f$ — несущая частота.</p>
+          <p>В пространстве Дирака–Ходжа $\mathcal{H}_0 \oplus \mathcal{H}_1$ кососимметричный поворот на $90^\circ$ обнуляет трение; при $Q^* \ge Q_{\text{крит}}$ ансамбль осцилляторов (модель Курамото) входит в режим сверхпроводимости («белые поезда»).</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Диффузный режим ($M_1 = 0$)</th>
+              <th>Волновой режим ($M_1 \succ 0$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Инерционность канала</strong></td>
+              <td>Нулевая ($M_1 = 0$, мгновенная диссипация)</td>
+              <td>Высокая ($M_1 \succ 0$, фазовая память сохраняется)</td>
+            </tr>
+            <tr>
+              <td><strong>Зависимость от бюджета $A$</strong></td>
+              <td>Прямая линейная ($I \propto A$), затухает без накачки</td>
+              <td>Обратная ($I \propto Q^2 f^2 / A$), ресурс в знаменателе</td>
+            </tr>
+            <tr>
+              <td><strong>Добротность ($Q^*$)</strong></td>
+              <td>Низкая ($Q^* \to 0$), широкополосный шум</td>
+              <td>Высокая ($Q^* \gg 1$), игольчатый резонансный луч</td>
+            </tr>
+            <tr>
+              <td><strong>Предельный спектр</strong></td>
+              <td>Размытый шум (гауссов колокол)</td>
+              <td>Узкополосный когерентный сигнал</td>
+            </tr>
+            <tr>
+              <td><strong>Устойчивость результата</strong></td>
+              <td>Хрупкая (требует постоянного контроля)</td>
+              <td>Автономная (кристаллизация $Q2$)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.3. Добротность кристаллизации и информационные метрики</h3>
+      <p>Добротность автономного кристалла $Q2$ определяется отношением полезной полосы смысла $f_U$, прошедшей через поток $I$, к временной размытости (дисперсии) отклика $\Delta f_y$:</p>
+      <div class="formula-block">
+        $$Q^*_{Q2} = \frac{f_U}{\Delta f_y}$$
+      </div>
+      <ul>
+        <li><strong>Критерий успеха (полная проводимость):</strong> $I(U;I) = H(U) - H(U|I) \to H(U) \iff H(U|I) \to 0$.</li>
+        <li><strong>Анти-критерий (смерть процесса / фиктивный перенос):</strong> $H(Q1|Q2) \to 0$ и $Q2 \equiv Q1 \implies x = y$.</li>
+        <li><strong>Дивергенция Кульбака–Лейблера и сюрпризность:</strong> редкий резонансный пробой на узкой частоте $x_1$ (апостериорный центр $\mu^* = x_1$) перестраивает широкополосную модель $Q(x)$ в узкую регуляризованную модель $P_\varepsilon(x)$:</li>
+      </ul>
+      <div class="formula-block">
+        $$D_{\text{KL}}(P_\varepsilon \parallel Q) = \int P_\varepsilon(x)\log\frac{P_\varepsilon(x)}{Q(x)}\,dx, \qquad S(x) = -\log_2 P(x)$$
+      </div>
+
+      <h3>3.4. Квадрантная диагностика режимов и операторная динамика (Матрица 5×4)</h3>
+      <p>Сочетание 5 носителей PST ($Q1, U, R, I, Q2$) и 4 динамических режимов образует диагностическую <strong>матрицу 5×4 (20 состояний)</strong>, разделённую по знаку развития и наличию инерции $M_1$.</p>
+
+      <figure class="diagram-card">
+        <svg viewBox="0 0 640 310" width="640" height="310" role="img" aria-label="Квадранты динамических режимов А, Б, В, Г и маршруты переходов">
+          <defs>
+            <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="svg-arrow-green"/>
+            </marker>
+            <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="svg-arrow-blue"/>
+            </marker>
+          </defs>
+          <!-- Quadrant backgrounds -->
+          <rect x="40" y="34" width="275" height="118" rx="8" class="svg-box"/>
+          <rect x="325" y="34" width="275" height="118" rx="8" class="svg-box-green"/>
+          <rect x="40" y="160" width="275" height="118" rx="8" class="svg-box"/>
+          <rect x="325" y="160" width="275" height="118" rx="8" class="svg-box-accent"/>
+
+          <!-- Axes -->
+          <line x1="320" y1="16" x2="320" y2="294" class="svg-axis"/>
+          <line x1="20" y1="156" x2="620" y2="156" class="svg-axis"/>
+          <text x="320" y="12" text-anchor="middle" class="svg-sub">Знак (+) · Развитие</text>
+          <text x="320" y="306" text-anchor="middle" class="svg-sub">Знак (−) · Деградация</text>
+          <text x="615" y="148" text-anchor="end" class="svg-sub">M₁ ≻ 0 · Инерция</text>
+          <text x="26" y="148" text-anchor="start" class="svg-sub">M₁ = 0</text>
+
+          <!-- Labels -->
+          <text x="177" y="70" text-anchor="middle" class="svg-title">Квадрант Б</text>
+          <text x="177" y="90" text-anchor="middle" class="svg-sub">Унылая диффузия</text>
+          <text x="177" y="109" text-anchor="middle" class="svg-sub">M₁ = 0 · γ высокое</text>
+
+          <text x="462" y="70" text-anchor="middle" class="svg-title">Квадрант А</text>
+          <text x="462" y="90" text-anchor="middle" class="svg-sub">Белые поезда (резонанс)</text>
+          <text x="462" y="109" text-anchor="middle" class="svg-sub">M₁ ≻ 0 · γ мало</text>
+
+          <text x="177" y="198" text-anchor="middle" class="svg-title">Квадрант В</text>
+          <text x="177" y="218" text-anchor="middle" class="svg-sub">Вымывание / Атрофия</text>
+          <text x="177" y="237" text-anchor="middle" class="svg-sub">Спящие операторы</text>
+
+          <text x="462" y="198" text-anchor="middle" class="svg-title">Квадрант Г</text>
+          <text x="462" y="218" text-anchor="middle" class="svg-sub">Чёрный дофаминовый откат</text>
+          <text x="462" y="237" text-anchor="middle" class="svg-sub">Подставные операторы</text>
+
+          <!-- Rehab path: Г -> В -> Б -->
+          <path d="M 355 256 Q 320 272 285 256" class="svg-line-blue" marker-end="url(#arr-b)"/>
+          <line x1="120" y1="178" x2="120" y2="126" class="svg-line-blue" marker-end="url(#arr-b)"/>
+          <text x="108" y="150" text-anchor="end" class="svg-op-blue">ритуал</text>
+          <text x="320" y="274" text-anchor="middle" class="svg-op-blue">срез триггера</text>
+
+          <!-- Forbidden Б -> А -->
+          <line x1="286" y1="54" x2="354" y2="54" stroke="#b42318" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="320" y="48" text-anchor="middle" style="fill:#b42318;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">✕ нет прямого Б→А</text>
+        </svg>
+        <figcaption class="diagram-caption">Рис. 3. Квадранты динамики (А, Б, В, Г) и закон реабилитации Г → В → Б → сброс в Q1 → А.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Носитель PST</th>
+              <th>Квадрант А (Белые поезда)</th>
+              <th>Квадрант Б (Унылая диффузия)</th>
+              <th>Квадрант В (Вымывание)</th>
+              <th>Квадрант Г (Дофаминовый откат)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>$Q1$</strong> (вход)</td>
+              <td>Циклоп (проявленная неизвестность)</td>
+              <td>Циклоп с попугаем</td>
+              <td>Слепой Циклоп</td>
+              <td>Чёрный Циклоп</td>
+            </tr>
+            <tr>
+              <td><strong>$U$</strong> (градиент)</td>
+              <td>Лысый кот (чистый вектор СБИ)</td>
+              <td>Пушистый баран</td>
+              <td>Вымывающийся кот на подоконнике</td>
+              <td>Чёрный дофаминовый кот</td>
+            </tr>
+            <tr>
+              <td><strong>$R$</strong> (структура)</td>
+              <td>Шуршащая бумажка ($R_{\min}$)</td>
+              <td>Слон</td>
+              <td>Изъеденный парус</td>
+              <td>Паразитный замок</td>
+            </tr>
+            <tr>
+              <td><strong>$I$</strong> (поток)</td>
+              <td>Прыгающий Гепард (самоток)</td>
+              <td>Унылый верблюд под Сержантом</td>
+              <td>Спящий Гепард</td>
+              <td>Велоцераптор / Чёрный поезд</td>
+            </tr>
+            <tr>
+              <td><strong>$Q2$</strong> (кристалл)</td>
+              <td>Белый Орёл (автономный кристалл)</td>
+              <td>Страус под присмотром</td>
+              <td>Вымытый орёл</td>
+              <td>Чёрный Козёл</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong>Невозвращаемость Б $\to$ А:</strong> прямой переход из унылой диффузии в волновой режим математически невозможен. Рост бюджета $A$ лишь увеличивает трение $\gamma$. Вход в А доступен <strong>только через полный сброс системы в исходный $Q1$</strong> и пересборку входа.</li>
+        <li><strong>Траектория реабилитации (Г $\to$ В $\to$ Б $\to$ А):</strong> отсечение триггера (Г $\to$ В), заполнение пустоты ритуалом на силе воли (В $\to$ Б), затем сброс в $Q1$ и пересборка под внутренний резонанс (Б $\to$ А).</li>
+        <li><strong>Спящие и подставные операторы:</strong> в квадранте В операторы переходят в спящий режим (отсутствие вызова); в квадранте Г включаются фальшивые операторы, имитирующие $\eta_{\text{off}}$ для слива тока в чужую цепь.</li>
+      </ul>
+
+      <div class="bridge-box">
+        <strong>Связующее звено к разделу 4</strong>
+        Физика волнового переноса находит прямое геометрическое воплощение в аппарате дискретного внешнего исчисления (DEC) и диаграммах Тонти, где топологические операторы опираются на строгую алгебраическую топологию клеточных комплексов.
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-4">
+      <h2><span class="sec-num">04</span> Интеграция с диаграммами Тонти и дискретным внешним исчислением (DEC)</h2>
+
+      <h3>4.1. Контекст и стратегическая важность</h3>
+      <p>Дискретное внешнее исчисление (DEC) и диаграммы Тонти предоставляют доказанный алгебраический фундамент для построения детерминированных моделей переноса, исключая возникновение фантомных сил и фиктивных источников за счёт строгого разделения прямого ($K$) и двойственного ($K^\star$) комплексов.</p>
+
+      <h3>4.2. Изоморфизм PST, клеточных комплексов DEC и роль $d^2 = 0$</h3>
+      <figure class="diagram-card">
+        <svg viewBox="0 0 700 220" width="700" height="220" role="img" aria-label="Диаграмма Тонти и переход через звезду Ходжа">
+          <defs>
+            <marker id="arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="svg-arrow"/>
+            </marker>
+            <marker id="arr-ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="svg-arrow-accent"/>
+            </marker>
+          </defs>
+          <text x="150" y="22" text-anchor="middle" class="svg-sub">ПРЯМОЙ КОМПЛЕКС K</text>
+          <text x="550" y="22" text-anchor="middle" class="svg-sub">ДВОЙСТВЕННЫЙ КОМПЛЕКС K★</text>
+
+          <rect x="40" y="42" width="220" height="58" rx="8" class="svg-box"/>
+          <text x="150" y="67" text-anchor="middle" class="svg-title">C⁰(K) · x / Q1, y / Q2</text>
+          <text x="150" y="86" text-anchor="middle" class="svg-sub">0-коцепи (узлы)</text>
+
+          <rect x="40" y="142" width="220" height="58" rx="8" class="svg-box-blue"/>
+          <text x="150" y="167" text-anchor="middle" class="svg-title">C¹(K) · ∇F / U</text>
+          <text x="150" y="186" text-anchor="middle" class="svg-sub">1-коцепи (рёбра)</text>
+
+          <rect x="440" y="142" width="220" height="58" rx="8" class="svg-box-accent"/>
+          <text x="550" y="167" text-anchor="middle" class="svg-title">C̃ⁿ⁻¹(K★) · F / R</text>
+          <text x="550" y="186" text-anchor="middle" class="svg-sub">(n−1)-коцепи (двойств. рёбра)</text>
+
+          <rect x="440" y="42" width="220" height="58" rx="8" class="svg-box-green"/>
+          <text x="550" y="67" text-anchor="middle" class="svg-title">C̃ⁿ(K★) · F′ / I</text>
+          <text x="550" y="86" text-anchor="middle" class="svg-sub">n-коцепи (двойств. клетки)</text>
+
+          <!-- Vertical and horizontal arrows -->
+          <line x1="150" y1="100" x2="150" y2="140" class="svg-line" marker-end="url(#arr-t)"/>
+          <text x="162" y="124" class="svg-op">d₀ = Bᵀ (градиент)</text>
+
+          <line x1="260" y1="171" x2="438" y2="171" class="svg-line-accent" marker-end="url(#arr-ta)"/>
+          <text x="350" y="160" text-anchor="middle" class="svg-op">−ℋ₁ / Звезда Ходжа ★</text>
+          <text x="350" y="188" text-anchor="middle" class="svg-sub">(материальный закон)</text>
+
+          <line x1="550" y1="142" x2="550" y2="102" class="svg-line" marker-end="url(#arr-t)"/>
+          <text x="538" y="124" text-anchor="end" class="svg-op">d̃ₙ₋₁ = B (дивергенция)</text>
+
+          <line x1="440" y1="71" x2="262" y2="71" class="svg-line" marker-end="url(#arr-t)"/>
+          <text x="350" y="60" text-anchor="middle" class="svg-op">H₀⁻¹ ∫ dt (интеграция)</text>
+        </svg>
+        <figcaption class="diagram-caption">Рис. 4. Замкнутый контур диаграммы Тонти: обход даёт оператор Лапласа–Бельтрами L = BCBᵀ.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Узлы $C^0(K) \longleftrightarrow x\,(Q1),\; y\,(Q2)$:</strong> скалярный потенциал состояния и замыкание интегральной кривой.</li>
+        <li><strong>Рёбра $C^1(K) \longleftrightarrow \nabla F\,(U)$:</strong> циркуляция поля, градиент напряжения $d_0 x$.</li>
+        <li><strong>Двойственные рёбра $\widetilde{C}^{n-1}(K^\star) \longleftrightarrow F\,(R)$:</strong> потоки через поперечные сечения, физический отклик среды.</li>
+        <li><strong>Двойственные клетки $\widetilde{C}^n(K^\star) \longleftrightarrow F'\,(I)$:</strong> динамический поток $\widetilde{d}_{n-1} F$.</li>
+      </ul>
+
+      <p><strong>Роль тождества $d \circ d = 0$ ($d^2 = 0$):</strong> повторное применение внешнего дифференциала даёт тождественный ноль ($d_1(d_0 x) \equiv 0$). Это <strong>вынуждает смену категориального типа носителя</strong>: невозможно оставаться на прямом комплексе $K$, поэтому для продолжения цепи необходим материальный оператор — звезда Ходжа ($\star$ или $-\mathcal{H}_1$), переводящая $C^1(K)$ в $\widetilde{C}^{n-1}(K^\star)$.</p>
+
+      <h3>4.3. Оператор Лапласа–Бельтрами</h3>
+      <div class="formula-block">
+        $$L = d^\star d + d d^\star \implies L = B C B^\top$$
+      </div>
+      <p>где $B^\top$ — градиент ($d_0$), $C$ — конститутивный оператор отклика среды ($\star$), $B$ — дивергенция ($\widetilde{d}_{n-1}$).</p>
+
+      <h3>4.4. Двухканальный тест и каноничность декомпозиции</h3>
+      <p>Пусть два узла соединены двумя параллельными каналами с проводимостями $c_1$ и $c_2$ и локальным вектором инцидентности $b \in \mathbb{R}^V$. Внешняя матрица Лапласиана равна:</p>
+      <div class="formula-block">
+        $$L_{\text{local}} = (c_1 + c_2)\,b b^\top, \qquad C_{\text{eq}} = c_1 + c_2$$
+      </div>
+      <p>Внешнее наблюдение видит только сумму $C_{\text{eq}}$ и неспособно различить внутреннее расщепление каналов. Оно вскрывается исключительно при развёртывании системы в 5-узловую цепь PST, где каждый канал $c_i$ получает собственный носитель отклика $F_i$.</p>
+
+      <div class="bridge-box">
+        <strong>Связующее звено к разделу 5</strong>
+        Формализм DEC и диаграммы Тонти доказывают математическую нередуцируемость переноса. Для прикладной системной инженерии этот аппарат конвертируется в матрицу QURIQ и инструментарий разрешения системных конфликтов ТРИЗ.
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-5">
+      <h2><span class="sec-num">05</span> Прикладная методология системного анализа: матрица QURIQ и классификация конфликтов</h2>
+
+      <h3>5.1. Контекст и матрица QURIQ (Q1–U–R–I–Q2)</h3>
+      <p>Применение PST-декомпозиции заменяет хаотичный Метод Проб и Ошибок (МПО) детерминированной дефектоскопией конкретного разорванного ребра. Закон $x \to \nabla F \to F \to F' \to y$ переводится в электродинамическую матрицу <strong>Заряд — Напряжение — Цепь — Ток — Новый Заряд</strong>:</p>
+      <ol>
+        <li><strong>$Q1$ (Исходный заряд / $x$):</strong> исходная проблема, сырьё с высокой энтропией.</li>
+        <li><strong>$U$ (Напряжение / $\nabla F$):</strong> напряжение невписанности, вектор тяги СБИ (связанный внутренний инвариант).</li>
+        <li><strong>$R$ (Цепь / Структура / $F$):</strong> минимальная структура $R_{\min}$, парус-крючок под лоукостер среды.</li>
+        <li><strong>$I$ (Ток / Внедрение / $F'$):</strong> динамический поток, рабочий процесс, проводимость сигнала.</li>
+        <li><strong>$Q2$ (Конечный заряд / $y$):</strong> идеальный конечный результат (ИКР), автономный узкополосный кристалл (АУК).</li>
+      </ol>
+
+      <h3>5.2. Классификация 4 типов системных задач</h3>
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-tag tag-orange">Задача 1 · Q1 → U</span>
+          <h4>Задача разности ($\varepsilon_{\text{off}}$ / «Бритва»)</h4>
+          <p><strong>Диагноз:</strong> не проявлен градиент $U$, высокий шум, нет вектора цели.</p>
+          <p><strong>ИКР:</strong> разность проявляется сама, шум отсечён срезом $\ker(d_0)$.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-blue">Задача 2 · U → R</span>
+          <h4>Задача отклика ($\eta_{\text{on}}$ / «Чертёж»)</h4>
+          <p><strong>Диагноз:</strong> градиент $U$ есть, среда не отвечает, отсутствует $R_{\min}$.</p>
+          <p><strong>ИКР:</strong> структура $R_{\min}$ подхватывает вектор за счёт ресурсов среды.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-green">Задача 3 · R → I</span>
+          <h4>Задача запуска ($\varepsilon_{\text{on}}$ / «Тренажёр»)</h4>
+          <p><strong>Диагноз:</strong> структура $R$ есть, поток $I$ не течёт; высокое трение, $M_1 = 0$.</p>
+          <p><strong>ИКР:</strong> поток $I$ идёт сам («ветер дует сам»), проверка $H(U|I) \to 0$.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-purple">Задача 4 · I → Q2</span>
+          <h4>Задача замыкания ($\eta_{\text{off}}$ / «Пиропатрон»)</h4>
+          <p><strong>Диагноз:</strong> поток $I$ идёт, но не кристаллизуется и требует вечного контроля.</p>
+          <p><strong>ИКР:</strong> $\frac{\partial E_{\text{контроля}}}{\partial t} \to 0$, заморозка автономии.</p>
+        </div>
+      </div>
+
+      <h3>5.3. Редукция каталогов ТРИЗ и ловушка «контрабанды ситуации» в ММЧ</h3>
+      <p>Классические 40 приёмов ТРИЗ строго распределяются по 4 переходам PST и 4 операторам $\{\varepsilon, \eta\} \times \{\text{off}, \text{on}\}$:</p>
+      <ul>
+        <li><strong>$Q1 \to U$ ($\varepsilon_{\text{off}}$):</strong> приёмы отсечения шума — №1 Дробление, №2 Вынесение, №3 Местное качество, №13 Наоборот, №22 Обратить вред в пользу, №34 Отбрасывание.</li>
+        <li><strong>$U \to R$ ($\eta_{\text{on}}$):</strong> сборка структуры под лоукостер — №4 Асимметрия, №8 Компенсация веса, №14 Сфероидальность, №15 Динамичность.</li>
+        <li><strong>$R \to I$ ($\varepsilon_{\text{on}}$):</strong> фазовый запуск — №17 Переход в другое измерение, №18 Механические колебания, №19 Периодическое действие, №28 Замена схемы.</li>
+        <li><strong>$I \to Q2$ ($\eta_{\text{off}}$):</strong> автономизация — №25 Самообслуживание, №27 Дешёвая недолговечность, №33 Принцип самовыравнивания.</li>
+      </ul>
+
+      <div class="theorem-box">
+        <span class="box-label">Предостережение · Ловушка ММЧ («контрабанда ситуации»)</span>
+        <p>Метод Моделирования Маленькими Человечками (ММЧ) — это вепольный эмулятор категории $\varepsilon_{\text{on}}$ (подключатель-тренажёр). Применять его на 2-м этапе ($U \to R$) — системная ошибка: занос человечков осуществляет <strong>контрабанду ситуации</strong>, тайно возвращая контекст и детали, срезанные «Бритвой» $\varepsilon_{\text{off}}$ в 1-м цехе. Это сковывает чистую формулу $R_{\min}$. Единственное законное место ММЧ — на входе в 3-й цех ($R \to I$), когда $R_{\min}$ <em>уже найдена</em> и нужно снять страх сложности перед первым тестовым прогоном.</p>
+      </div>
+
+      <h3>5.4. Чек-лист и алгоритм дефектоскопии системного процесса</h3>
+      <p>Отметки сохраняются локально в браузере (localStorage) — можно прогонять любой процесс прямо по шагам.</p>
+      <ul class="checklist" id="defectChecklist">
+        <li class="check-item" data-key="step1">
+          <input type="checkbox" id="chk1">
+          <div class="check-body">
+            <label class="check-title" for="chk1">Шаг 1. Разметка 5 носителей</label>
+            <div class="check-desc">Выписать все текущие шаги процесса и сопоставить каждый строго с одним из пяти носителей PST ($Q1, U, R, I, Q2$).</div>
+          </div>
+        </li>
+        <li class="check-item" data-key="step2">
+          <input type="checkbox" id="chk2">
+          <div class="check-body">
+            <label class="check-title" for="chk2">Шаг 2. Выявление дыр и избыточности</label>
+            <div class="check-desc">
+              <ul>
+                <li><em>Пустые носители (дыры в цепи):</em> носитель без единого шага означает обрыв переноса.</li>
+                <li><em>Избыточные шаги:</em> шаги вне входов/выходов 4 канонических операторов (ручные подпорки, изображающие отклик среды).</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="check-item" data-key="step3">
+          <input type="checkbox" id="chk3">
+          <div class="check-body">
+            <label class="check-title" for="chk3">Шаг 3. Назначение точного катализатора</label>
+            <div class="check-desc">
+              <ul>
+                <li>Слом на $Q1 \to U \implies \varepsilon_{\text{off}}$ (срез шума, изоляция градиента).</li>
+                <li>Слом на $U \to R \implies \eta_{\text{on}}$ (чертёж $R_{\min}$ под лоукостер).</li>
+                <li>Слом на $R \to I \implies \varepsilon_{\text{on}}$ (тренажёр проводимости, $H(U|I) \to 0$).</li>
+                <li>Слом на $I \to Q2 \implies \eta_{\text{off}}$ (отстрел контроля, запуск автономии).</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="check-item" data-key="step4">
+          <input type="checkbox" id="chk4">
+          <div class="check-body">
+            <label class="check-title" for="chk4">Шаг 4. Проверка фрактальной вложенности</label>
+            <div class="check-desc">Развернуть сломанное ребро как подсистему следующего уровня и проверить выполнение 5-узловой цепочки PST внутри него.</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="summary">
+      <div class="summary-box">
+        <span class="kicker">Аналитическое резюме</span>
+        <p>PST-декомпозиция ориентированных процессов переноса в операторных пространствах представляет собой математический аппарат, связывающий дискретное внешнее исчисление (DEC), категориальный анализ (ТКФ) и прикладную инженерию систем (QURIQ / ТРИЗ).</p>
+        <p style="margin-bottom:0;">Представление процессов через канонический 5-кортеж носителей и 4 операторных перехода гарантирует сохранение детерминизма, исключает появление нефизичных фантомных сил и переводит проектирование систем с эмпирического поиска на уровень алгебраической дефектоскопии.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>pst_guide_261226.html · Single-File HTML (Zero-Folder Ready)</span>
+      <span>Источник: Методологическое руководство по PST-декомпозиции · 26.12.2026</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('pst_guide_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        root.setAttribute('data-theme', savedTheme);
+      }
+      function updateThemeBtn() {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+      }
+      updateThemeBtn();
+      themeBtn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('pst_guide_theme', next);
+        updateThemeBtn();
+      });
+
+      const bar = document.getElementById('progress-bar');
+      window.addEventListener('scroll', function () {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+        bar.style.width = pct.toFixed(1) + '%';
+      }, { passive: true });
+
+      document.querySelectorAll('#defectChecklist .check-item').forEach(function (item) {
+        const key = 'pst_guide_' + item.dataset.key;
+        const cb = item.querySelector('input[type="checkbox"]');
+        if (localStorage.getItem(key) === '1') {
+          cb.checked = true;
+          item.classList.add('done');
+        }
+        cb.addEventListener('change', function () {
+          item.classList.toggle('done', cb.checked);
+          localStorage.setItem(key, cb.checked ? '1' : '0');
+        });
+      });
+
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              navLinks.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        sections.forEach(function (s) { observer.observe(s); });
+      }
+
+      window.addEventListener('load', function () {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
