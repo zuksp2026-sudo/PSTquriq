@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Резонансный проход: стратегия и тактика узкополосной книги</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — white broadsheet paper per request */
+      --background: #ffffff;
+      --surface-container-low: #f7f6f2;
+      --surface-container: #efede6;
+      --surface-container-high: #e6e3da;
+
+      /* Ink */
+      --on-surface: #181716;
+      --on-surface-variant: #4f4b47;
+
+      /* Rules */
+      --outline: #262422;
+      --outline-variant: #d6d2c8;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #7a0c31;
+      --on-primary: #ffffff;
+      --primary-container: #f7e4e9;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #9e998e;
+
+      /* Fonts */
+      --font-headline: 'Bitter', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-label: 'Source Sans 3', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-primary: 2px solid var(--primary);
+      --rule-spine: 3px solid var(--primary);
+      --rule-spine-teal: 3px solid var(--secondary);
+      --rule-spine-ink: 3px solid var(--outline);
+
+      /* Semantic */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale — Narrative */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.22;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-wide p {
+      max-width: none;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92em;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 3.4em;
+      line-height: 0.84;
+      padding-top: var(--space-xs);
+      padding-right: var(--space-sm);
+      color: var(--primary);
+    }
+
+    /* Masthead & Navigation */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+
+    .masthead-nav a:hover,
+    .masthead-nav a:focus-visible {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .masthead {
+      padding: var(--space-lg) 0 var(--space-xl);
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Hairline columns — NO box frames */
+    .columns {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .columns > * {
+      flex: 1 1 0;
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    /* Key figures strip */
+    .kpi-strip {
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-column);
+    }
+
+    .kpi-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 1.1rem + 0.9vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-delta {
+      margin-top: var(--space-xs);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section openings */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      max-width: 72ch;
+    }
+
+    .section-header h2 {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Frameless newspaper block highlights */
+    .editorial-band {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-column);
+    }
+
+    .editorial-band-accent {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-primary);
+      border-bottom: var(--rule-column);
+    }
+
+    .left-spine {
+      border-left: var(--rule-spine);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      background: transparent;
+    }
+
+    .left-spine-teal {
+      border-left: var(--rule-spine-teal);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      background: transparent;
+    }
+
+    .left-spine-ink {
+      border-left: var(--rule-spine-ink);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      background-color: var(--surface-container-low);
+      padding-right: var(--space-lg);
+    }
+
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 1.05rem + 0.65vw, 1.55rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+      max-width: 58ch;
+    }
+
+    .pull-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Formula display strip (frameless) */
+    .formula-band {
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      overflow-x: auto;
+    }
+
+    .formula-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Broadsheet tables — top & bottom rules, hairlines between rows, no vertical borders */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.95rem;
+    }
+
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+
+    .broadsheet-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+
+    .broadsheet-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .broadsheet-table th.num,
+    .broadsheet-table td.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      padding-right: 0;
+    }
+
+    /* Two-column editorial split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Interactive Controls — Broadsheet square, no rounded corners, no shadows */
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md) var(--space-lg);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-column);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .control-hint {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    button {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      border: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-secondary.is-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .btn-tab {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-sm);
+    }
+
+    .btn-tab:hover {
+      color: var(--on-surface);
+    }
+
+    .btn-tab.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Charts */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+
+    .chart-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+
+    .chart-standfirst {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.38;
+      margin-bottom: var(--space-xs);
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      min-height: 250px;
+      background: var(--background);
+    }
+
+    .chart-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-column);
+      padding-top: var(--space-xs);
+    }
+
+    /* Pipeline 5-stage selector */
+    .pipeline-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      overflow-x: auto;
+    }
+
+    .pipeline-btn {
+      flex: 1 1 0;
+      min-width: 145px;
+      min-height: 68px;
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .pipeline-btn:first-child {
+      border-left: 0;
+    }
+
+    .pipeline-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .pipeline-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .pipe-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .pipe-name {
+      font-family: var(--font-headline);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .pipe-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .pipeline-btn.active .pipe-sub {
+      color: var(--on-primary-container);
+    }
+
+    /* Shot lab & frameless inputs */
+    .shot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      border-bottom: var(--rule-column);
+      margin-bottom: var(--space-md);
+    }
+
+    .shot-paragraph {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.62;
+      margin-bottom: var(--space-md);
+      max-width: 64ch;
+    }
+
+    .shot-gap-marker {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .shot-gap-marker::before,
+    .shot-gap-marker::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed var(--outline-variant);
+    }
+
+    .shot-input-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    textarea.frameless-input {
+      width: 100%;
+      min-height: 108px;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: none;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-section);
+      border-radius: var(--rounded);
+      resize: vertical;
+    }
+
+    textarea.frameless-input:focus {
+      background-color: var(--background);
+      border-bottom-color: var(--primary);
+    }
+
+    /* 70/20/10 bar */
+    .ratio-bar {
+      display: flex;
+      width: 100%;
+      height: 34px;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+
+    .ratio-seg-white {
+      width: 70%;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      border-right: var(--rule-ink);
+    }
+
+    .ratio-seg-grey {
+      width: 20%;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      border-right: var(--rule-ink);
+    }
+
+    .ratio-seg-black {
+      width: 10%;
+      background-color: var(--on-surface);
+      color: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* Interactive Checklist (frameless, rule-separated) */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      cursor: pointer;
+    }
+
+    .checklist-item:last-child {
+      border-bottom: 0;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: var(--space-xs);
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checklist-text {
+      flex: 1;
+    }
+
+    .checklist-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .checklist-item.done .checklist-title {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+
+    .checklist-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Audit list */
+    .audit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .audit-list li {
+      padding: var(--space-xs) 0;
+      border-bottom: var(--rule-column);
+      font-size: 0.95rem;
+      line-height: 1.48;
+    }
+
+    .audit-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .status-ok {
+      font-family: var(--font-label);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      color: var(--positive);
+      margin-right: var(--space-sm);
+    }
+
+    .status-warn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-right: var(--space-sm);
+    }
+
+    /* Colophon */
+    .colophon {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .split-grid,
+      .split-equal,
+      .chart-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .columns {
+        flex-direction: column;
+      }
+
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+
+      .editorial-band,
+      .editorial-band-accent {
+        padding: var(--space-md);
+      }
+
+      .ratio-seg-white,
+      .ratio-seg-grey,
+      .ratio-seg-black {
+        font-size: 0.68rem;
+        padding: 0 var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Инженерный вестник ПЖХ · Теория и практика АУК-издательства</span>
+        <span>Методология PST / QURIQ · Выпуск 2026</span>
+      </div>
+      <nav class="masthead-nav" aria-label="Разделы выпуска">
+        <a href="#sec-physics">I. Физика прохода</a>
+        <a href="#sec-strategy">II. Стратегия штанги и серии</a>
+        <a href="#sec-shots">III. Анатомия квантового шота</a>
+        <a href="#sec-launch">IV. Драматургия 70/20/10 и KDP</a>
+      </nav>
+      <div class="masthead">
+        <span class="section-label">Редакционное досье</span>
+        <h1>Резонансный проход: стратегия и тактика узкополосной книги</h1>
+        <p class="standfirst">
+          Почему классические 400-страничные «книги-кирпичи» тонут в формуле вязкой диффузии и превращаются в сырьё для 10-секундного ИИ-пересказа, а тонкий кристалл из автономных двух-абзацных шотов на единой несущей частоте запускает квадратичный самоток на витрине при нулевом бюджете на рекламу.
+        </p>
+      </div>
+
+      <!-- KEY FIGURES STRIP (hairline columns, no borders) -->
+      <section class="kpi-strip" aria-label="Ключевые параметры АУК-книги">
+        <div class="columns">
+          <div>
+            <span class="kpi-label">Калибр кристалла</span>
+            <div class="kpi-value">60–120 стр.</div>
+            <div class="kpi-delta">10–15 тыс. слов и дудлы · 5% ядра АЯ5 дают 80% проводимости</div>
+          </div>
+          <div>
+            <span class="kpi-label">Квант текста (шот)</span>
+            <div class="kpi-value">2 абзаца</div>
+            <div class="kpi-delta">20–35 сек на такт · пустая строка работает как туннельный диод</div>
+          </div>
+          <div>
+            <span class="kpi-label">Усиление серии</span>
+            <div class="kpi-value">Q² · f²</div>
+            <div class="kpi-delta">Квадрат когерентных пакетов × квадрат частоты возвратов</div>
+          </div>
+          <div>
+            <span class="kpi-label">Бюджет рекламы</span>
+            <div class="kpi-value">A = 0</div>
+            <div class="kpi-delta">Вес сборки и смета стоят в знаменателе тока и под квадратом порога</div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- SECTION I: PHYSICS OF TWO REGIMES -->
+    <section id="sec-physics" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Раздел I · Математический фундамент</span>
+        <h2>Столкновение двух физик: гипербола диффузии против параболы резонанса</h2>
+      </div>
+
+      <div class="split-equal prose-wide">
+        <div>
+          <p class="dropcap">
+            Книжный рынок в 2026 году окончательно раскололся на два несовместимых физических режима. В 2-м цехе (Центр Колокола Гаусса, $M_1 = 0$) книга проектируется как склад лекций и объяснений на 300–500 страниц. Здесь действует закон вязкой диффузии: $I_{\text{дифф}} = \frac{U_{\text{ЧШИ}}}{R} = \frac{A}{Q \cdot R}$. Обратите внимание на место объёма $Q$: чем толще книга и чем больше автор пытается «доложить материала для солидности», тем сильнее растёт знаменатель $Q \cdot R$. Поток падает, читатель вязнет на пятнадцатой странице и нажимает встроенную в читалку кнопку ИИ-пересказа (<em>Ask this Book</em> или <em>Recaps</em>). Нейросеть мгновенно сбривает 95% академической воды, выдаёт плоский конспект $Y(s)$ без полюсов в среде ($y(t) = 0$) — и книга умирает в алгоритмах удержания.
+          </p>
+          <p>
+            Чтобы выйти из этой ловушки, книга должна сменить физику и перейти в 3–4-й цехи (Правый Жирный Хвост, $M_1 > 0$). Когда автор решает собственную задачу на топливе Своих Бездонных Интересов ($U_{\text{л=СБИ}}$) и сжимает конструкцию до минимального катализатора АЯ5, ёмкость узла принимает вид $C = \frac{Q^2}{A}$, а проводимость описывается настольной формулой волнового прохода:
+          </p>
+          <div class="formula-band">
+            <div class="formula-caption">Настольная формула волнового прохода и пороги бифуркации</div>
+            $$I_{\text{волн}} = \frac{U_{\text{л=СБИ}}}{P} \cdot Q^2 \cdot f^2 \qquad\Big|\qquad Q_{\text{крит}} = \sqrt[3]{\frac{A^2}{U_{\text{л=СБИ}} \cdot R \cdot f}} \qquad\Big|\qquad A_{\text{крит}} = \sqrt{U_{\text{л=СБИ}} \cdot Q^3 \cdot R \cdot f}$$
+          </div>
+          <p style="margin-top: var(--space-md);">
+            Перестановка переменных в дроби диктует безжалостную инженерную дисциплину. В знаменателе сидит не объём работы, а мгновенная мощность когнитивного напряжения $P = \frac{A}{\Delta t}$, которую читатель тратит на расшифровку фразы, и вес сборки $A$. В числителе в квадрате стоят число когерентных пакетов $Q$ на одной несущей частоте $f_0$ и частота касаний $f$. Это означает, что <strong>увеличение длины одного шота всего в три раза — с 20 до 60 секунд — роняет резонансный ток $f^2$ в девять раз</strong>.
+          </p>
+        </div>
+
+        <div>
+          <div class="left-spine">
+            <span class="tag">Оптический обман старта</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Слепая зона до порога Q<sub>крит</sub></h3>
+            <p>
+              На старте, при $0 < Q < Q_{\text{крит}}$, парабола $I_{\text{волн}} \propto Q^2$ выходит из нуля с горизонтальной касательной, тогда как диффузная гипербола $I_{\text{дифф}} = \frac{A}{QR}$ устремляется вверх за счёт грубого напора бюджета $A$.
+            </p>
+            <p>
+              Первые одна-две тонкие книги неизбежно попадают в этот «левый карман» маскировки шумом. Большинство авторов срываются именно здесь: видят скромные первые цифры, пугаются и начинают «надувать объём» до 300 страниц или заливать платный трафик $A$. Тем самым они увеличивают числитель порога $Q_{\text{крит}} \propto A^{2/3}$ и добровольно пересаживаются обратно на тонущую гиперболу 2-го цеха.
+            </p>
+          </div>
+
+          <div class="table-wrap" style="margin-top: var(--space-lg);">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>Элемент дроби</th>
+                  <th>Физика 3–4-го цеха</th>
+                  <th>Закон конструкции книги</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Знаменатель $P$</strong></td>
+                  <td>Ваттаж декодирования в секунду</td>
+                  <td>Запрет на «оперативную память»: каждый разворот автономен, как UDP-пакет.</td>
+                </tr>
+                <tr>
+                  <td><strong>Квадрат $Q^2$</strong></td>
+                  <td>Когерентное сложение на одной $f_0$</td>
+                  <td>Сквозные 5 фигурок и единый глоссарий во всех шотах и книгах серии.</td>
+                </tr>
+                <tr>
+                  <td><strong>Квадрат $f^2$</strong></td>
+                  <td>Ритм сборки × ритм возврата</td>
+                  <td>Книга-оракул с произвольным входом с любой страницы за 30 секунд.</td>
+                </tr>
+                <tr>
+                  <td><strong>Числитель $U_{\text{СБИ}}$</strong></td>
+                  <td>Дуга авторского азарта</td>
+                  <td>Запрет на учительское «разжёвывание для новичков», гасящее ток к нулю.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR #1: PHASE SIMULATOR -->
+      <div class="editorial-band" id="sim-container">
+        <span class="tag">Интерактивный полигон № 1</span>
+        <h3 style="margin-top: var(--space-xs);">Симулятор пробоя витрины $(Q_{\text{крит}})$ и храповика памяти $x(t)$</h3>
+        <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); max-width: 72ch;">
+          Изменяйте вес и рекламный бюджет сборки $A$, заряд авторского интереса $U_{\text{СБИ}}$, частоту тактов $f$ и шум витрины $R$. Наблюдайте, как смещается точка пробоя и как разводятся кривые памяти с затуханием ($M_1 = 0$) и волнового храповика ($M_1 > 0$).
+        </p>
+
+        <div class="control-row">
+          <div class="control-group">
+            <label class="control-label" for="slider-A">
+              <span>Вес и бюджет $A$</span>
+              <span class="control-val" id="val-A">2.0</span>
+            </label>
+            <input type="range" id="slider-A" min="1" max="10" step="0.5" value="2" oninput="updatePhysicsSim()">
+            <span class="control-hint">1 — невесомая АЯ5 ($A \to \min$); 10 — «кирпич» с рекламой</span>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="slider-U">
+              <span>Заряд $U_{\text{СБИ}}$</span>
+              <span class="control-val" id="val-U">7.0</span>
+            </label>
+            <input type="range" id="slider-U" min="1" max="10" step="0.5" value="7" oninput="updatePhysicsSim()">
+            <span class="control-hint">От пресной конъюнктуры ЧШИ к личной одержимости</span>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="slider-f">
+              <span>Частота касаний $f$</span>
+              <span class="control-val" id="val-f">3.5</span>
+            </label>
+            <input type="range" id="slider-f" min="1" max="6" step="0.5" value="3.5" oninput="updatePhysicsSim()">
+            <span class="control-hint">Ритм выкладки серии и возвратов читателя</span>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="slider-R">
+              <span>Шум витрины $R$</span>
+              <span class="control-val" id="val-R">2.5</span>
+            </label>
+            <input type="range" id="slider-R" min="1" max="10" step="0.5" value="2.5" oninput="updatePhysicsSim()">
+            <span class="control-hint">Плотность «слопа» и трение в Центральном Колоколе</span>
+          </div>
+        </div>
+
+        <div class="columns kpi-strip" style="padding-bottom: var(--space-sm);">
+          <div>
+            <span class="kpi-label">Порог пробоя Q<sub>крит</sub></span>
+            <div class="kpi-value mono-val" id="out-qcrit">—</div>
+            <div class="kpi-delta">Кристаллов (книг/пакетов) до отрыва от шума</div>
+          </div>
+          <div>
+            <span class="kpi-label">Порог потока I<sub>крит</sub></span>
+            <div class="kpi-value mono-val" id="out-icrit">—</div>
+            <div class="kpi-delta">Уровень резонансного лифта платформы</div>
+          </div>
+          <div>
+            <span class="kpi-label">Потолок веса A<sub>крит</sub> (при Q=3)</span>
+            <div class="kpi-value mono-val" id="out-acrit">—</div>
+            <div class="kpi-delta">Макс. тяжесть сборки, при которой побеждает волна</div>
+          </div>
+          <div>
+            <span class="kpi-label">Режим при Q = 5</span>
+            <div class="kpi-value" id="out-verdict" style="font-size: 1.25rem;">—</div>
+            <div class="kpi-delta" id="out-verdict-sub">—</div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-block">
+            <div class="chart-title">Проекция I(Q): точка бифуркации и слепая зона старта</div>
+            <div class="chart-standfirst">Серая гипербола 2-го цеха против бордовой параболы 3-го цеха. Отмечен порог $Q_{\text{крит}}$.</div>
+            <div class="chart-svg-wrap" id="svg-iq-wrap"></div>
+            <div class="chart-source">Источник: модель PST-перехода. При росте $Q > Q_{\text{крит}}$ парабола уходит в отрыв.</div>
+          </div>
+
+          <div class="chart-block">
+            <div class="chart-title">Временная развёртка x(t): затухание против храповика</div>
+            <div class="chart-standfirst">При $M_1 = 0$ (зубрёжка/лекция) след упирается в потолок. При $M_1 > 0$ пауза и сон поднимают дно впадин.</div>
+            <div class="chart-svg-wrap" id="svg-xt-wrap"></div>
+            <div class="chart-source">Источник: волновой храповик 4-го цеха. Подъём дна зависит от ритма $f$ и обрыва $\eta_{\text{off}}$.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: STRATEGY OF NARROWBAND BOOKS -->
+    <section id="sec-strategy" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Раздел II · Стратегия штанги и серии</span>
+        <h2>Карантин СБИ, запрет на синонимы и инверсия кнопки ИИ</h2>
+      </div>
+
+      <div class="columns prose-wide">
+        <div>
+          <span class="tag">1. Штанга JAB (RBB + LBB)</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm);">Герметичный отсек и Режим Хирурга</h3>
+          <p>
+            Работа над книгой делится на два противоположных плеча штанги. <strong>Правое плечо (RBB)</strong> — это чистая игра для себя в герметичном информационном карантине. Автор забирает заказ у самого себя, тратя 95% времени не на подбор «рыночной ниши», а на поиск Лысого Кота — чистого градиента задачи (как в задаче Капицы о преподавании физмата в Америке, где истинным подключателем оказался не пятилетний курс английского, а невесомые наушники-переводчик). Любая ранняя оглядка на рынок размывает полосу пропускания $\Delta f$ и обрушивает добротность $Q^* = f_0 / \Delta f$.
+          </p>
+          <p>
+            <strong>Левое плечо (LBB)</strong> включается в момент публикации: готовый кристалл сбрасывается на Amazon через оператор отцепки $\eta_{\text{off}}$ при нулевом контроле ($\frac{\partial E_{\text{контр}}}{\partial t} = 0$) и нулевом рекламном бюджете ($A_{\text{марк}} = 0$).
+          </p>
+        </div>
+
+        <div>
+          <span class="tag">2. Фазовая решётка Дикке</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm);">Запрет на синонимы как закон лазера</h3>
+          <p>
+            Классические редакторы советуют избегать повторов, менять метафоры от главы к главе и искать красивые синонимы. В волновой физике это прямое уничтожение когерентности ($\Delta f \to \infty$): книга превращается из лазерного луча в тусклую лампочку.
+          </p>
+          <p>
+            В серии АУК действует режим синхронизации мод (<em>mode-locking</em>): сквозь все 64 шота и сквозь все книги серии проходят <strong>одни и те же 5 фигурок-операторов</strong>, один 5-звенный скелет PST и фиксированный глоссарий из 80 неизменных терминов. По закону сверхизлучения Дикке 10 микро-книг или 60 шотов на единой несущей частоте $f_0$ складываются не линейно ($N$), а по амплитуде — разгоняя плотность узнавания пропорционально $N^2$.
+          </p>
+        </div>
+
+        <div>
+          <span class="tag">3. Фильтр Dicke-fix и Ask this Book</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm);">Почему ИИ-саммари работает на нас</h3>
+          <p>
+            Подписка Kindle+ (KDP Select) работает как приёмник Дикке: в общее широкое горло заходит весь поток, затем срабатывает амплитудный ограничитель — читатель закрывает скучный «слоп» на 10-й странице, а платформа помечает удержанные книги и переводит их в узкополосный лифт рекомендаций.
+          </p>
+          <p>
+            Более того, встроенная кнопка ИИ-пересказа <em>Ask this Book</em> для 70-страничной книги шотов переживает инверсию. Вытащив концентрат парадоксов без привычной «воды», ИИ отпугивает 95% случайных туристов из Центра Колокола ещё <em>до покупки</em> (спасая метрику дочитывания KENP), но бьёт по закону сюрпризности Шеннона в оставшиеся 5% резонансных читателей, втягивая их внутрь игры.
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        «Огромная накопленная системность нужна мастеру не для того, чтобы вывалить её в 400-страничный том, а чтобы безошибочно сбрить лишние 95% и оставить на белом листе три штриха и тишину паузы».
+        <cite>Инвариант 1-го и 4-го цехов · Закон «1/8 айсберга» и калибровочная свобода $(\varphi, M) \to (\lambda\varphi, \lambda M)$</cite>
+      </blockquote>
+
+      <!-- INTERACTIVE ANCHOR #2: 4-WORKSHOP PST MATRIX -->
+      <div class="editorial-band-accent">
+        <span class="tag">Интерактивный полигон № 2</span>
+        <h3 style="margin-top: var(--space-xs);">Маршрут 5 узлов и 4 цехов ПСТ: от сырого шума до автономного орла</h3>
+        <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); max-width: 72ch;">
+          Нельзя смешивать ось анализа («Парикмахерская», $Q_1 \to U$) и ось синтеза («Верфь», $I \to Q_2$) внутри одной книги без чёткой смены передач. Нажмите на любой узел цепи QURIQ, чтобы вскрыть его категорный оператор, фигурку-глиф и реальный мировой изоморф.
+        </p>
+
+        <div class="pipeline-bar" role="tablist" aria-label="Узлы цепи QURIQ">
+          <button type="button" class="pipeline-btn active" id="pipe-btn-0" onclick="selectPipelineNode(0)">
+            <span class="pipe-code">Q₁ → U · Цех 1</span>
+            <span class="pipe-name">■ Циклоп → ∇ Кот</span>
+            <span class="pipe-sub">Функтор Φз₁ + εoff</span>
+          </button>
+          <button type="button" class="pipeline-btn" id="pipe-btn-1" onclick="selectPipelineNode(1)">
+            <span class="pipe-code">U → R · Цех 2</span>
+            <span class="pipe-name">∇ Кот → ⋈ Бумажка</span>
+            <span class="pipe-sub">Функтор Φо₂ + ηon</span>
+          </button>
+          <button type="button" class="pipeline-btn" id="pipe-btn-2" onclick="selectPipelineNode(2)">
+            <span class="pipe-code">R → I · Цех 3</span>
+            <span class="pipe-name">⋈ Бумажка → ◯ Гепард</span>
+            <span class="pipe-sub">Функтор Φз₃ + εon</span>
+          </button>
+          <button type="button" class="pipeline-btn" id="pipe-btn-3" onclick="selectPipelineNode(3)">
+            <span class="pipe-code">I → Q₂ · Цех 4</span>
+            <span class="pipe-name">◯ Гепард → □ Орёл</span>
+            <span class="pipe-sub">Функтор Φо₄ + ηoff</span>
+          </button>
+          <button type="button" class="pipeline-btn" id="pipe-btn-4" onclick="selectPipelineNode(4)">
+            <span class="pipe-code">Q₂ → Q₁' · Серия</span>
+            <span class="pipe-name">□ Реестр портов</span>
+            <span class="pipe-sub">Возврат на 360°</span>
+          </button>
+        </div>
+
+        <div id="pipeline-detail" style="padding-top: var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- SECTION III: ANATOMY OF A QUANTUM SHOT -->
+    <section id="sec-shots" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Раздел III · Инженерия квантового шота</span>
+        <h2>Два абзаца как туннельный диод: как смысл проходит без согласия читателя</h2>
+      </div>
+
+      <div class="split-grid prose-wide">
+        <div>
+          <p class="dropcap">
+            Соединение двух-абзацного автомата с принципом стигмергии («увидел $X \to$ делай $Y$») превращает пустую строку между абзацами в аналог <strong>туннельного диода (эффекта Джозефсона)</strong>. Сознательный контролёр — медленная Система 2 — упирается в резкий обрыв первого абзаца на пике смыслового натяжения и не проходит дальше, тогда как накопленный заряд парадокса туннелирует в единственный открытый канал — короткую стигму второго абзаца.
+          </p>
+          <p>
+            Из этого следует радикальный вывод для автора: <strong>первый и второй абзацы не обязаны связываться скучной логической аргументацией</strong>. Напротив, любая попытка «убедить», добавить поясняющую скобку или подстелить соломку раздувает мощность напряжения $P$ в знаменателе и убивает туннельный переход. Читатель может сознательно не согласиться с автором, но стигма всё равно провалится в базальные ганглии и сработает завтра утром за чашкой кофе.
+          </p>
+          <p>
+            Эта механика согласуется с лучшими современными форматами сжатого письма — от <em>Atomic Essays</em> Николаса Коула и Дики Буша и стандарта <em>Smart Brevity</em> до сверхкоротких директив Дерека Сиверса, — но добавляет им строгую математическую расстановку полюсов Лапласа $s_k = -\sigma_k \pm i\omega_k$ в левой полуплоскости и обязательную паузу отключения $\eta_{\text{off}}$.
+          </p>
+        </div>
+
+        <div class="left-spine-ink">
+          <span class="tag">Инженерный чертёж главы-шота</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm);">Стандарт на 5–7 предложений</h3>
+          <ul class="audit-list">
+            <li>
+              <strong>Абзац 1 (3–4 предложения · $\Phi_{з3} + \varepsilon_{\text{on}}$):</strong>
+              <em>Порт + Замок</em> в первой же фразе (выход персонажа или разрыв шаблона без приветствия) $\to$ <em>Отключатель силы</em> (метафора/юмор) $\to$ <em>Рукоять</em> (бритвенная формула сути АЯ5).
+            </li>
+            <li>
+              <strong>Пустая строка (Впадина храповика $M_1 > 0$):</strong>
+              Микро-пауза перед фазовым разворотом. Префронтальный контролёр упирается в обрыв и выключается ($\frac{\partial E_{\text{контр}}}{\partial t} = 0$).
+            </li>
+            <li>
+              <strong>Абзац 2 (2–3 предложения, хвост 12–25 слов · $\Phi_{о4} + \eta_{\text{off}}$):</strong>
+              <em>Полюс $p_k$ и триггер $\mathbf{1}_{t \ge 0}$</em> (неизбежный предмет завтрашнего дня: чашка кофе, дверь, очередь, звонок) + <em>Пульс</em> («щёлкнуло») + <em>Сброс</em> на пике без морали и резюме.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR #3: SHOT LAB + AI INVERSION + DRAFT DETECTOR -->
+      <div class="editorial-band">
+        <span class="tag">Интерактивный полигон № 3</span>
+        <h3 style="margin-top: var(--space-xs);">Рентген квантового шота: живые эталоны, симулятор ИИ-кнопки и детектор ошибок</h3>
+
+        <div class="shot-tabs" role="tablist" aria-label="Режимы лаборатории шотов">
+          <button type="button" class="btn-tab active" id="tab-lab-examples" onclick="switchLabMode('examples')">Эталоны и кнопка ИИ-саммари</button>
+          <button type="button" class="btn-tab" id="tab-lab-detector" onclick="switchLabMode('detector')">Детектор 7 ошибок (проверка текста)</button>
+        </div>
+
+        <!-- Mode A: Examples & AI Button -->
+        <div id="lab-mode-examples">
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn-secondary" id="ex-btn-0" onclick="selectShotExample(0)">1. Слон в телефонной будке</button>
+            <button type="button" class="btn-secondary" id="ex-btn-1" onclick="selectShotExample(1)">2. Земляной близнец Измаила</button>
+            <button type="button" class="btn-secondary" id="ex-btn-2" onclick="selectShotExample(2)">3. Грузовик под каменной аркой</button>
+            <button type="button" class="btn-primary" id="ai-sim-toggle" onclick="toggleAiSummaryView()">Нажать «Ask this Book» (ИИ-саммари)</button>
+          </div>
+
+          <div class="split-grid">
+            <div class="left-spine" id="shot-example-render"></div>
+            <div id="shot-anatomy-render"></div>
+          </div>
+
+          <div id="ai-summary-panel" style="display: none; margin-top: var(--space-lg); border-top: var(--rule-ink); padding-top: var(--space-md);">
+            <span class="tag">Инверсия кнопки ИИ-саммари на странице Amazon</span>
+            <div class="split-equal" style="margin-top: var(--space-sm);">
+              <div>
+                <h4 style="margin-bottom: var(--space-xs);">Что ИИ вытаскивает из 400-стр. «кирпича»</h4>
+                <p id="ai-brick-text" style="font-size: 0.94rem; color: var(--on-surface-variant);"></p>
+              </div>
+              <div class="left-spine-teal">
+                <h4 style="margin-bottom: var(--space-xs);">Что ИИ вытаскивает из этого АУК-шота</h4>
+                <p id="ai-jpb-text" style="font-size: 0.94rem;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: Draft Detector -->
+        <div id="lab-mode-detector" style="display: none;">
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn-secondary" onclick="loadDraftPreset('bad')">Загрузить «кирпичный» черновик (2-й цех)</button>
+            <button type="button" class="btn-secondary" onclick="loadDraftPreset('good')">Загрузить чистый шот (3–4-й цех)</button>
+          </div>
+
+          <div class="split-equal">
+            <div>
+              <label class="shot-input-label" for="draft-p1">Абзац 1 — Удар, персонаж и формула АЯ5 (цель: 3–4 предложения)</label>
+              <textarea id="draft-p1" class="frameless-input" oninput="analyzeDraftShot()"></textarea>
+
+              <div class="shot-gap-marker">Пустая строка · впадина волнового храповика (туннельный диод)</div>
+
+              <label class="shot-input-label" for="draft-p2">Абзац 2 — Хвост-стигма и обрыв на пике (цель: 2–3 предложения, 12–35 слов)</label>
+              <textarea id="draft-p2" class="frameless-input" oninput="analyzeDraftShot()"></textarea>
+            </div>
+
+            <div>
+              <div class="columns" style="border-bottom: var(--rule-column); padding-bottom: var(--space-sm); margin-bottom: var(--space-md);">
+                <div>
+                  <span class="kpi-label">Время чтения Δt</span>
+                  <div class="kpi-value mono-val" id="det-time">—</div>
+                </div>
+                <div>
+                  <span class="kpi-label">Фактор тока (30/Δt)²</span>
+                  <div class="kpi-value mono-val" id="det-f2">—</div>
+                </div>
+                <div>
+                  <span class="kpi-label">Хвост (слов в Абз. 2)</span>
+                  <div class="kpi-value mono-val" id="det-tail">—</div>
+                </div>
+              </div>
+
+              <span class="kpi-label">Хирургический аудит по формуле волнового прохода</span>
+              <ul class="audit-list" id="det-audit-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: 70/20/10 DRAMATURGY, 7 ERRORS, KDP LAUNCH -->
+    <section id="sec-launch" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Раздел IV · Драматургия 70/20/10 и запуск на Amazon</span>
+        <h2>Пересчёт вычетов в финале, 7 ошибок писателя и конвейер KDP Select</h2>
+      </div>
+
+      <!-- 70 / 20 / 10 Dramaturgy -->
+      <div class="prose-wide">
+        <h3>Драматургия 70 / 20 / 10: от «безобидной игры» к смене знака вычетов</h3>
+        <p>
+          Книга не начинается с боли, ошибок и патологий: по принципу Сенеки старое отсекается через строительство нового. Первые две трети объёма читатель находится в «Белой стране» — он считает книгу лёгкой игрой с пятью белыми значками и без малейшего сопротивления встраивает в себя 40–50 спящих триггеров. Но на отметках 70% и 90% появляются геометрические искажения тех же значков, заставляющие мозг мгновенно пересчитать все прошлые 50 шотов и заново пролистать Реестр портов, разгоняя частоту возвратов $f^2$.
+        </p>
+
+        <div class="ratio-bar" aria-label="Пропорция драматургии 70 20 10">
+          <div class="ratio-seg-white">0–70% · Белая страна (5 изоморфов)</div>
+          <div class="ratio-seg-grey">70–90% · Серая</div>
+          <div class="ratio-seg-black">10% Чёрная</div>
+        </div>
+
+        <div class="columns" style="margin-top: var(--space-md);">
+          <div>
+            <span class="tag">0–70% · Консервная банка и автодром</span>
+            <p style="margin-top: var(--space-xs);">
+              Четыре страны по порядку: Коты (анализ), Бумажки (невесомость), Гепарды (лоукостеры), Орлы (кристаллизация). Читатель осваивает коробку передач до мышечного рефлекса на 5 белых фигурках.
+            </p>
+          </div>
+          <div>
+            <span class="tag">70–90% · Серая пустыня (M₁ = 0)</span>
+            <p style="margin-top: var(--space-xs);">
+              Те же значки в диффузном искажении: раздутые песочные часы = Слон, плоская линия = Унылый Верблюд, Пушистый Баран и Страус. Определитель вязкого проталкивания.
+            </p>
+          </div>
+          <div>
+            <span class="tag">90–100% · Логово Мегалодона</span>
+            <p style="margin-top: var(--space-xs);">
+              Глухой чёрный квадрат без крыльев. Происходит ретроспективная смена знака вычетов $\mathrm{Res}$ — книга задним числом проявляет прошлую жизнь читателя и замыкает Реестр портов в финале.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 CATASTROPHIC ERRORS TABLE -->
+      <div>
+        <h3 style="margin-bottom: var(--space-sm);">7 катастрофических ошибок классического автора в зеркале волновой физики</h3>
+        <div class="table-wrap">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>Привычка классика</th>
+                <th>Иллюзия автора</th>
+                <th>Реальный удар по формуле</th>
+                <th>Резонансное противоядие</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. «Солидный разогрев»</strong></td>
+                <td>Вежливо ввести читателя в курс дела</td>
+                <td>$f^2 \to 0$: секунды воды растягивают такт захвата</td>
+                <td>Удар в живой узел с первой фразы ($\varepsilon_{\text{on}}$)</td>
+              </tr>
+              <tr>
+                <td><strong>2. Смена метафор в главах</strong></td>
+                <td>Разнообразить подачу, чтобы не надоесть</td>
+                <td>$\Delta f \to \infty$: расфазировка рушит квадрат $Q^2$</td>
+                <td>Одна несущая $f_0$ и те же 5 сквозных фигурок</td>
+              </tr>
+              <tr>
+                <td><strong>3. Поза учителя («для новичков»)</strong></td>
+                <td>Сделать текст понятным для всех в ЦКГ</td>
+                <td>$U_{\text{СБИ}} \to 0$: исчезает высоковольтная дуга</td>
+                <td>Писать как игрушку для себя на полной глубине</td>
+              </tr>
+              <tr>
+                <td><strong>4. Блок «Выводы главы»</strong></td>
+                <td>Помочь читателю закрепить материал</td>
+                <td>Блокировка паузы $\eta_{\text{off}}$: обнуление храповика</td>
+                <td>Жёсткий обрыв на пике $t_*$ перед пустой строкой</td>
+              </tr>
+              <tr>
+                <td><strong>5. Красивая абстрактная мораль</strong></td>
+                <td>Вдохновить на осознанность и фокус</td>
+                <td>Спектр $Y(s)$ без полюсов $p_k \Rightarrow y(t) = 0$</td>
+                <td>Хвост-стигма «увидел $X \to$ делай $Y$» за кофе</td>
+              </tr>
+              <tr>
+                <td><strong>6. «Книга всей жизни» на 400 стр.</strong></td>
+                <td>Солидный том лучше окупает цену</td>
+                <td>Переход в $I = A / (QR)$, съедается кнопкой ИИ</td>
+                <td>Серия тонких книг по 60–100 стр. (80% обрезки)</td>
+              </tr>
+              <tr>
+                <td><strong>7. Пояснение шуток в скобках</strong></td>
+                <td>Страх остаться непонятым читателем</td>
+                <td>Рост мощности контроля $P$ в знаменателе гасит ток</td>
+                <td>Оставлять 7/8 айсберга под водой и доверять паузе</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TACTICS OF ASSEMBLY & 4-LAYER PACKAGING -->
+      <div class="split-equal prose-wide">
+        <div class="left-spine-teal">
+          <span class="tag">Тактика письма · Движок 1/f²</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm);">Спринты «на длину фар» и стигма Хемингуэя</h3>
+          <p>
+            Редкие многочасовые писательские штурмы раздувают инерцию холодного старта ($m \propto 1/f^2$). Вместо них автор работает микро-подходами по <strong>10–15 минут 2–3 раза в день</strong>, проверяя один живой шарик без жёсткого плана на год вперёд.
+          </p>
+          <p>
+            Каждый слот завершается по методу «стигма Хемингуэя + SMED Синго»: <strong>остановка на полуслове при ясном видении следующего шага</strong>. Это обнуляет время переналадки назавтра. Перед публикацией черновик проходит «тест кожаного мешка» — безжалостную ампутацию 80% объяснений, с выносом академической математики в мелкую сноску или финальное приложение. Название, подзаголовок с ГПФ и обложка ставятся в самом конце.
+          </p>
+        </div>
+
+        <div class="left-spine">
+          <span class="tag">Тактика на витрине · 4 слоя KDP (2026)</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm);">Упаковка в серию и контроль по дневному дну</h3>
+          <p>
+            1. <strong>eBook (60–120 стр., рефлоу, 150 DPI):</strong> <span class="no-math">$2.99–$4.99</span> (70% роялти), запуск в 90-дневный KDP Select (Kindle+) как измеритель проводимости. Первые 10% (<em>Look Inside</em>) — сразу игровой полигон без вступления. Свои дудлы и упражнения дают статус полноценного non-fiction вместо low-content.
+          </p>
+          <p>
+            2. <strong>Бумага и Аудио:</strong> Paperback/Hardcover (<span class="no-math">$14.99+</span>, 60% роялти от <span class="no-math">$9.99</span>) подключается как офлайн-тотем после обкатки текста; 3-минутные шоты естественно ложатся в аудио-тренажёр. Лимит — 2 новинки в неделю, связка на Series Page за 72 ч.
+          </p>
+          <p>
+            3. <strong>ИНППВ вместо рекламы:</strong> живые фрагменты сборки на Substack/Medium без дожима, с одной ссылкой на Amazon. Успех измеряется не стартовыми пиками, а ростом дневного «дна» прочтений KENP на 3-й неделе и далее.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ANCHOR #4: PERSISTENT LAUNCH CHECKLIST -->
+      <div class="editorial-band" id="checklist-section">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md); border-bottom: var(--rule-ink); padding-bottom: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag">Интерактивный полигон № 4 · Сохраняется автоматически</span>
+            <h3 style="margin-top: var(--space-xs);">Предполётный чек-лист рукописи перед сбросом на витрину ($\eta_{\text{off}}$)</h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <span class="kpi-value mono-val" id="checklist-score" style="font-size: 1.35rem;">0 / 8</span>
+            <button type="button" class="btn-secondary" id="checklist-reset-btn" onclick="handleResetChecklist(this)">Сбросить</button>
+          </div>
+        </div>
+        <div id="checklist-items"></div>
+      </div>
+    </section>
+
+    <!-- COLOPHON -->
+    <footer class="colophon">
+      <strong>Источники и методологическая база выпуска:</strong> материалы авторской сборки PST / QURIQ / АУК (конвейер четырёх цехов, формула волнового прохода и пороги $Q_{\text{крит}}$, $A_{\text{крит}}$, драматургия Белой / Серой / Чёрной стран 70/20/10, стандарт двух-абзацного квантового шота с хвостом-стигмой и Реестром портов, тактика запусков в Amazon KDP / Kindle+ Select 2026); в сопоставлении с классическими моделями резонансной физики и теории категорий (сверхизлучение Дикке и фильтр Dicke-fix 1946, сопряжённые функторы Лоувера 1969, графы связей Пейнтера, «Chunk-and-Pass» Кристиансена и Чейтера, task-bracketing Грейбиел в MIT), а также практиками минималистичного цифрового письма (<em>Atomic Essays</em>, <em>Smart Brevity</em>, директивы Дерека Сиверса).
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PIPELINE_NODES = [
+      {
+        code: `Q₁ → U · Цех 1`,
+        workshop: `Цех Котов · «Парикмахерская / Раздевалка»`,
+        operator: `Забывающий функтор Φз₁ + коединица отсечения εoff`,
+        characters: `Циклоп (сырой шум Q₁) → Лысый Кот (голый градиент UСБИ)`,
+        glyphTitle: `Салфеточные глифы: ■× → ∇=`,
+        physics: `Фильтр «свой — чужой». Безжалостно сбривает 95% академической воды, аналогий и чужих ожиданий (ЧШИ) до голого вектора задачи. Ошибка здесь — начать лепить конструкцию до очистки градиента.`,
+        bookRole: `Книга 1 (Ось анализа): PST-декомпозиция как игрушка (ШБСИ). Название и обложка ставят жёсткую ГПФ-границу, отсекающую 99% нецелевой аудитории.`,
+        isomorph: `Бритва Трезвого Парикмахера · Задача Капицы (95% времени на поиск истинного узкого горла: не «учить язык 5 лет», а передать физмат через наушники-переводчик).`,
+        svgType: `cut`
+      },
+      {
+        code: `U → R · Цех 2`,
+        workshop: `Завод Бумажек · «Конструкторская»`,
+        operator: `Свободный функтор Φо₂ + единица сборки ηon`,
+        characters: `Лысый Кот → Шуршащая Бумажка (Rmin / ядро АЯ5)`,
+        glyphTitle: `Салфеточные глифы: ∇= → ⋈~`,
+        physics: `Калибровочная свобода (φ, M) → (λφ, λM). Отбрасываем массу и смету A, оставляя 5% несущего каркаса, держащих 80% нагрузки. Проверка по невесомости.`,
+        bookRole: `Книга-тренажёр АЯ5: жёсткий периметр «3 конструкции и 300 слов» или 15 грамматических матриц. Между томом и микро-книгой выигрывает та, чья инерция стремится к нулю.`,
+        isomorph: `Лист А4, сложенный гармошкой (держит кирпич) · Пятисловный протокол и 3-штриховые пиктограммы Нейрата (Isotype).`,
+        svgType: `fold`
+      },
+      {
+        code: `R → I · Цех 3`,
+        workshop: `Завод Гепардов · «Палуба авианосца»`,
+        operator: `Забывающий функтор Φз₃ + коединица подключения εon`,
+        characters: `Шуршащая Бумажка → Прыгающий Гепард (поток I)`,
+        glyphTitle: `Салфеточные глифы: ⋈~ → ◯//`,
+        physics: `Согласование импедансов (ZL + ZC = 0) с бесплатным лоукостером среды. Игрушка-подключатель мгновенно втягивает читателя в процесс до того, как Система 2 испугается сложности.`,
+        bookRole: `Первые 10% текста (Look Inside) и первый абзац каждого шота: никаких вступлений и теории — сразу живая сцена, дудл и переключение передач. Мелкая сноска внизу служит шунтом.`,
+        isomorph: `Пластиковые модельки самолётов на мостике авианосца · Земляной макет Измаила Суворова (1790) · Ниппель грузовика под аркой (гравитация Земли тянет вниз бесплатно).`,
+        svgType: `connect`
+      },
+      {
+        code: `I → Q₂ · Цех 4`,
+        workshop: `Завод Орлов · «Кристаллизатор»`,
+        operator: `Свободный функтор Φо₄ + единица отцепки ηoff`,
+        characters: `Прыгающий Гепард → Белый Орёл (кристалл Q₂)`,
+        glyphTitle: `Салфеточные глифы: ◯// → □V`,
+        physics: `Обратное преобразование Лапласа y(t) = L⁻¹{Y(s)}. Жёсткий обрыв на пике t* отключает контроль (∂Eконтр/∂t = 0); впадина волнового храповика и ночной сон заваривают скобки стриатума (M₁ > 0).`,
+        bookRole: `Пустая строка между абзацами + второй абзац-стигма на 12–25 слов («увидел X → делай Y») + вынос строгих теорем в приложение в самом конце книги.`,
+        isomorph: `Поющая морзянка Людвига Коха («бееей-ба-ра-бан») · Прямоугольник маленького Гаусса · Хирургический чек-лист ВОЗ.`,
+        svgType: `freeze`
+      },
+      {
+        code: `Q₂ → Q₁' · Серия`,
+        workshop: `Контур возврата · «Стая орлов на одной f₀»`,
+        operator: `Симплектический круг 360° и каскад xₙ₊₁(t) = yₙ(t)`,
+        characters: `Реестр портов + пересчёт 70/20/10`,
+        glyphTitle: `Порог Qкрит и сверхизлучение N²`,
+        physics: `Отказ от синонимов удерживает узкую полосу Δf → 0. Выход одного шота служит входом следующего; серия из тонких книг на одной несущей f₀ переходит в квадратичное самоподдержание.`,
+        bookRole: `Финальный «Реестр портов» (шпаргалка-навигатор) + прямая связка на Series Page Amazon. Читатель проглатывает 1-ю книгу (KENP 100%) и переходит ко 2-й и 3-й по той же частоте.`,
+        isomorph: `12 любимых задач Ричарда Фейнмана · Оптическая частотная гребёнка · Мировой стандарт ISO-контейнеров.`,
+        svgType: `cycle`
+      }
+    ];
+
+    const SHOT_EXAMPLES = [
+      {
+        title: `Слон в телефонной будке`,
+        p1: `Представь Слона, которого засунули в телефонную будку. Примерно так выглядит обычный 400-страничный учебник: автор натолкал туда столько оговорок и академической ваты, что каждое новое слово умножает трение в твоей голове. Мозг вязнет на пятнадцатой странице не из-за лени, а потому что закон сопротивления беспощаден: чем тяжелее бумажный кирпич, тем слабее живой ток.`,
+        p2: `На паузе сознательный надзиратель выключается, и подкорка в тишине заваривает скобки, поднимая дно памяти на ступеньку выше. Как только поймаешь сегодня в работе или тексте яркую искру и захочется «дожать ещё часок» — оборви контакт на пике и закрой вкладку. Завтра утром ответ всплывёт сам.`,
+        parts: [
+          { tag: `Порт + Замок`, text: `«Представь Слона в телефонной будке» — визуальный дудл с первой секунды, обнуляющий скепсис.` },
+          { tag: `Рукоять АЯ5`, text: `«Чем тяжелее бумажный кирпич, тем слабее живой ток» — сжатая формула гиперболы 2-го цеха.` },
+          { tag: `Полюс pₖ (триггер)`, text: `«Захочется дожать ещё часок → закрой вкладку» — привязка к неизбежному моменту работы сегодня.` },
+          { tag: `Сброс ηoff`, text: `«Завтра утром ответ всплывёт сам» — обрыв на пике без морали и резюме.` }
+        ],
+        aiBrick: `«В книге подробно рассматривается проблема информационной перегрузки при обучении. Автор рекомендует структурировать материал, делать перерывы для лучшего усвоения информации и избегать переутомления». (Вода сбрита, полюс потерян, читать книгу незачем.)`,
+        aiJpb: `«Слон в телефонной будке. Прерывай контакт в момент яркой искры до усталости — ответ всплывёт утром сам». Итог: случайный читатель из ЦКГ в недоумении уходит ДО покупки (KENP спасён), а резонансный читатель чувствует плотность парадокса и заходит в книгу.`
+      },
+      {
+        title: `Земляной близнец Измаила`,
+        p1: `Перед штурмом Измаила в 1790 году Суворов не читал солдатам лекций о бастионах и не раздавал чертежей. Он приказал вырыть в степи точную земляную копию рва и вала в натуральную величину, где бойцы за несколько ночей довели подъём с фашинами до слепого мышечного рефлекса. Когда перед тобой стоит «неприступная стена», любая теория в голове только раздувает страх и тормозит движение.`,
+        p2: `Твоей задаче не нужен пятилетний учебник — ей нужна копеечная модель-песочница на пятнадцать минут. Завтра утром, когда столкнёшься с пугающим сложным делом и рука потянется отложить его «пока не изучу всю теорию», сделай на салфетке или в черновике его кривой земляной макет за две минуты. Поехали.`,
+        parts: [
+          { tag: `Порт + Замок`, text: `Исторический контраст 1790 года сразу ставит сцену без скучного вступления.` },
+          { tag: `Рукоять АЯ5`, text: `«Теория перед стеной раздувает страх; модель-песочница включает рефлекс».` },
+          { tag: `Полюс pₖ (триггер)`, text: `«Завтра утром, когда рука потянется отложить дело ради теории → нарисуй макет за 2 минуты».` },
+          { tag: `Сброс ηoff`, text: `Одно слово «Поехали» мгновенно переводит в действие.` }
+        ],
+        aiBrick: `«Глава посвящена важности практической подготовки на примере исторических сражений. Рекомендуется сочетать планирование с тренировкой навыков». (Превращается в банальность.)`,
+        aiJpb: `«Земляной ров Суворова вместо лекций: рисуй кривой макет сложной задачи на салфетке за 2 минуты». Невозможно сжать сильнее без потери живого образа и телесного переключателя.`
+      },
+      {
+        title: `Грузовик под каменной аркой`,
+        p1: `Многотонная фура застряла намертво под старым каменным мостом — не хватает трёх сантиметров просвета. Пока вокруг кричат про кран и отбойный молоток, на грузовик каждую секунду бесплатно давят десять тонн гравитации Земли, а снизу её подпирает воздух в четырёх баллонах колёс. Тебе не нужна гидравлика, когда огромная сила уже тянет груз вниз.`,
+        p2: `Одно касание ногтем по штырьку золотника в ниппеле — и воздух со свистом уходит, а гравитация сама опускает кузов на нужные три сантиметра. Когда сегодня в споре или завале дел ты поймаешь себя на желании взять «кувалду потяжелее», остановись на секунду и найди золотник размером со спичку. Свист пошёл.`,
+        parts: [
+          { tag: `Порт + Замок`, text: `Застрявшая фура и три сантиметра — мгновенный кинематографический зажим внимания.` },
+          { tag: `Рукоять АЯ5`, text: `Пара «Старший Брат-Лоукостер (гравитация) + Шуршащая Бумажка (золотник ниппеля)».` },
+          { tag: `Полюс pₖ (триггер)`, text: `«Поймаешь желание взять кувалду потяжелее → ищи золотник со спичку».` },
+          { tag: `Сброс ηoff`, text: `«Свист пошёл» — звуковой сенсорный сброс, выключающий контролёра.` }
+        ],
+        aiBrick: `«В разделе разбирается принцип поиска нестандартных и малозатратных решений проблем в условиях ограниченных ресурсов». (Мёртвый канцелярит.)`,
+        aiJpb: `«Не вызывай кран — нажми на золотник ниппеля, гравитация опустит фуру сама». Короткий удар бьёт по любопытству и выталкивает к следующему шоту серии.`
+      }
+    ];
+
+    const DRAFT_PRESETS = {
+      bad: {
+        p1: `В этой главе мы с вами подробно разберём очень важную тему когнитивной инерции. Как вы понимаете, современному человеку бывает крайне сложно сосредоточиться на длинных текстах, то есть, другими словами, наш мозг устаёт от перегрузки. Поэтому, во-первых, нужно понимать физиологию внимания, а во-вторых, учитывать множество факторов нашей повседневной среды и рабочего графика.`,
+        p2: `Подводя итог вышесказанному, важно помнить о фокусе и не бояться делать паузы. Попробуйте применять эти полезные принципы в своей жизни. Удачи на пути к успеху!`
+      },
+      good: {
+        p1: `Лысый Кот не спорит с толпой — он просто выкидывает из рюкзака девять лишних учебников и оставляет один карманный ключ. Пока в Центре Колокола люди месяцами полируют идеальный план, твой лишний абзац объяснений в знаменателе умножает трение в квадрате. Игрушка работает только тогда, когда её можно удержать одной рукой на ходу.`,
+        p2: `Завтра утром, открывая рабочий файл перед первой чашкой кофе, вычеркни из первого экрана все вежливые подводки до живого действия. Когда щёлкнет ритм — не дописывай ещё один вывод, просто закрой крышку ноутбука.`
+      }
+    };
+
+    const CHECKLIST_DATA = [
+      { id: `chk1`, title: `Единый градиент и ядро АЯ5 (60–120 стр.)`, desc: `Анализ (Q₁ → U) и синтез (I → Q₂) не смешаны в кучу; 80% воды вырезано по «тесту кожаного мешка».` },
+      { id: `chk2`, title: `Первые 10% (Look Inside) — сразу игра`, desc: `Нет предисловия «об авторе» и «почему это важно». С первой строки читатель входит в задачу на 5 белых фигурках.` },
+      { id: `chk3`, title: `Два абзаца на шот, ноль синонимов`, desc: `Каждый шот читается за 20–35 секунд; сквозные персонажи и термины глоссария сохраняют единую частоту f₀.` },
+      { id: `chk4`, title: `Хвост-стигма в каждом втором абзаце`, desc: `Вместо «Выводов главы» вшит конкретный триггер завтрашнего дня (кофе, дверь, экран) и жёсткий обрыв ηoff.` },
+      { id: `chk5`, title: `Сноски-шунты и математика в финале`, desc: `Сложные формулы убраны из основного тела в мелкую сноску или математическое приложение в конце книги.` },
+      { id: `chk6`, title: `Драматургия 70/20/10 и Реестр портов`, desc: `Белая страна впереди, Серая и Чёрная (пересчёт вычетов) в финальных 30%, плюс сводный Реестр портов на выходе.` },
+      { id: `chk7`, title: `Статус non-fiction и 4-слойная упаковка`, desc: `Уникальные авторские дудлы (150 DPI) и упражнения под ними защищают от статуса low-content и открывают Series Page.` },
+      { id: `chk8`, title: `Aмарк = 0 и выход через ИНППВ`, desc: `Платный трафик отключён; запущен 90-дневный KDP Select (Kindle+), а живые искры сборки идут на Substack/Medium.` }
+    ];
+
+    let appState = {
+      simA: 2,
+      simU: 7,
+      simF: 3.5,
+      simR: 2.5,
+      pipeIdx: 0,
+      labMode: `examples`,
+      shotIdx: 0,
+      aiOpen: false,
+      draftP1: DRAFT_PRESETS.bad.p1,
+      draftP2: DRAFT_PRESETS.bad.p2,
+      checkedIds: []
+    };
+
+    function updatePhysicsSim() {
+      const sA = document.getElementById(`slider-A`);
+      const sU = document.getElementById(`slider-U`);
+      const sF = document.getElementById(`slider-f`);
+      const sR = document.getElementById(`slider-R`);
+      if (!sA || !sU || !sF || !sR) return;
+
+      const A = parseFloat(sA.value);
+      const U = parseFloat(sU.value);
+      const f = parseFloat(sF.value);
+      const R = parseFloat(sR.value);
+
+      appState.simA = A;
+      appState.simU = U;
+      appState.simF = f;
+      appState.simR = R;
+
+      const vA = document.getElementById(`val-A`);
+      const vU = document.getElementById(`val-U`);
+      const vF = document.getElementById(`val-f`);
+      const vR = document.getElementById(`val-R`);
+      if (vA) vA.textContent = A.toFixed(1);
+      if (vU) vU.textContent = U.toFixed(1);
+      if (vF) vF.textContent = f.toFixed(1);
+      if (vR) vR.textContent = R.toFixed(1);
+
+      const qCrit = Math.cbrt((A * A) / (U * R * f));
+      const iCrit = A / (qCrit * R);
+      const aCrit3 = Math.sqrt(U * Math.pow(3, 3) * R * f);
+
+      const outQ = document.getElementById(`out-qcrit`);
+      const outI = document.getElementById(`out-icrit`);
+      const outA = document.getElementById(`out-acrit`);
+      const outV = document.getElementById(`out-verdict`);
+      const outVS = document.getElementById(`out-verdict-sub`);
+
+      if (outQ) outQ.textContent = qCrit.toFixed(2);
+      if (outI) outI.textContent = iCrit.toFixed(2);
+      if (outA) outA.textContent = aCrit3.toFixed(1);
+
+      const iDiff5 = A / (5 * R);
+      const iWave5 = (U * f / A) * 25;
+      if (outV && outVS) {
+        if (iWave5 >= iDiff5) {
+          outV.textContent = `Резонансный лифт`;
+          outV.style.color = `var(--secondary)`;
+          outVS.textContent = `Волна (${iWave5.toFixed(1)}) выше диффузии (${iDiff5.toFixed(2)})`;
+        } else {
+          outV.textContent = `Слепая зона ЦКГ`;
+          outV.style.color = `var(--primary)`;
+          outVS.textContent = `Поток тонет в шуме; снизьте вес A или поднимите f`;
+        }
+      }
+
+      renderIQChart(A, U, f, R, qCrit, iCrit);
+      renderXTChart(A, U, f, R);
+      saveAppState();
+    }
+
+    function renderIQChart(A, U, f, R, qCrit, iCrit) {
+      const wrap = document.getElementById(`svg-iq-wrap`);
+      if (!wrap) return;
+
+      const W = 480;
+      const H = 260;
+      const padL = 44;
+      const padR = 68;
+      const padT = 22;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxQ = Math.max(8, Math.min(16, Math.ceil(qCrit * 2.2)));
+      const minQ = 0.6;
+      const maxWave = (U * f / A) * maxQ * maxQ;
+      const maxDiff = A / (minQ * R);
+      const maxY = Math.max(6, Math.min(80, Math.max(maxWave * 0.85, iCrit * 2.5, maxDiff * 0.8)));
+
+      function xPos(q) {
+        return padL + (q / maxQ) * plotW;
+      }
+      function yPos(val) {
+        const clamped = Math.max(0, Math.min(maxY, val));
+        return padT + plotH - (clamped / maxY) * plotH;
+      }
+
+      let diffPts = [];
+      let wavePts = [];
+      const steps = 60;
+      for (let i = 0; i <= steps; i++) {
+        const qD = minQ + (i / steps) * (maxQ - minQ);
+        const yD = A / (qD * R);
+        diffPts.push(`${xPos(qD).toFixed(1)},${yPos(yD).toFixed(1)}`);
+
+        const qW = (i / steps) * maxQ;
+        const yW = (U * f / A) * qW * qW;
+        wavePts.push(`${xPos(qW).toFixed(1)},${yPos(yW).toFixed(1)}`);
+      }
+
+      const blindW = Math.max(0, Math.min(plotW, xPos(qCrit) - padL));
+      const cx = xPos(Math.min(maxQ, qCrit));
+      const cy = yPos(iCrit);
+
+      let gridLines = ``;
+      for (let g = 1; g <= 3; g++) {
+        const gy = padT + (plotH * g) / 4;
+        gridLines += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+      }
+
+      const endWaveY = yPos((U * f / A) * maxQ * maxQ);
+      const endDiffY = yPos(A / (maxQ * R));
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="График зависимости потока I от числа когерентных кристаллов Q">
+          <rect x="${padL}" y="${padT}" width="${blindW.toFixed(1)}" height="${plotH}" fill="var(--surface-container-low)"/>
+          ${gridLines}
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1"/>
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1"/>
+
+          <polyline fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4,3" points="${diffPts.join(` `)}"/>
+          <polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" points="${wavePts.join(` `)}"/>
+
+          ${qCrit <= maxQ ? `
+            <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--primary)" stroke-width="1" stroke-dasharray="2,2"/>
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="var(--primary)"/>
+            <text x="${(cx + 6).toFixed(1)}" y="${Math.max(padT + 14, cy - 8).toFixed(1)}" font-family="var(--font-body)" font-style="italic" font-size="11.5" fill="var(--on-surface)">Qкрит = ${qCrit.toFixed(2)}</text>
+          ` : ``}
+
+          ${blindW > 55 ? `<text x="${padL + 6}" y="${padT + 16}" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface-variant)">СЛЕПАЯ ЗОНА</text>` : ``}
+
+          <text x="${W - padR + 6}" y="${Math.max(padT + 12, endWaveY + 4).toFixed(1)}" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--data-1)">I волн (Q²)</text>
+          <text x="${W - padR + 6}" y="${Math.min(padT + plotH - 4, endDiffY + 4).toFixed(1)}" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface-variant)">I дифф (1/Q)</text>
+
+          <text x="${padL}" y="${H - 10}" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0</text>
+          <text x="${W - padR}" y="${H - 10}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Число кристаллов Q (до ${maxQ})</text>
+          <text x="12" y="${padT + 10}" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">I</text>
+        </svg>
+      `;
+    }
+
+    function renderXTChart(A, U, f, R) {
+      const wrap = document.getElementById(`svg-xt-wrap`);
+      if (!wrap) return;
+
+      const W = 480;
+      const H = 260;
+      const padL = 44;
+      const padR = 76;
+      const padT = 22;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const cycles = Math.max(3, Math.round(f + 2));
+      const gainPerCycle = Math.max(0.06, Math.min(0.24, (U * 0.025) / Math.sqrt(A)));
+      const satMax = Math.min(0.45, 0.28 + 0.1 / R);
+
+      let grayPts = [];
+      for (let i = 0; i <= 60; i++) {
+        const t = i / 60;
+        const val = satMax * (1 - Math.exp(-3.8 * t));
+        const x = padL + t * plotW;
+        const y = padT + plotH - val * plotH;
+        grayPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+
+      let wavePts = [];
+      let floor = 0;
+      let peak = 0;
+      for (let c = 0; c < cycles; c++) {
+        const tStart = c / cycles;
+        const tPeak = (c + 0.35) / cycles;
+        const tNext = (c + 1) / cycles;
+
+        peak = Math.min(0.96, floor + gainPerCycle * 1.45);
+        const nextFloor = Math.min(0.92, floor + gainPerCycle);
+
+        wavePts.push(`${(padL + tStart * plotW).toFixed(1)},${(padT + plotH - floor * plotH).toFixed(1)}`);
+        wavePts.push(`${(padL + tPeak * plotW).toFixed(1)},${(padT + plotH - peak * plotH).toFixed(1)}`);
+        wavePts.push(`${(padL + tNext * plotW).toFixed(1)},${(padT + plotH - nextFloor * plotH).toFixed(1)}`);
+        floor = nextFloor;
+      }
+
+      let gridLines = ``;
+      for (let g = 1; g <= 3; g++) {
+        const gy = padT + (plotH * g) / 4;
+        gridLines += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+      }
+
+      const endWaveY = padT + plotH - floor * plotH;
+      const endGrayY = padT + plotH - satMax * (1 - Math.exp(-3.8)) * plotH;
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Сравнение кривой забывания и волнового храповика памяти во времени">
+          ${gridLines}
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1"/>
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1"/>
+
+          <polyline fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4,3" points="${grayPts.join(` `)}"/>
+          <polyline fill="none" stroke="var(--data-2)" stroke-width="2.5" points="${wavePts.join(` `)}"/>
+
+          <text x="${W - padR + 6}" y="${Math.max(padT + 14, endWaveY + 4).toFixed(1)}" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--data-2)">M₁ &gt; 0 (пила)</text>
+          <text x="${W - padR + 6}" y="${Math.min(padT + plotH - 6, endGrayY + 4).toFixed(1)}" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface-variant)">M₁ = 0 (потолок)</text>
+
+          <text x="${padL}" y="${H - 10}" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">t = 0</text>
+          <text x="${W - padR}" y="${H - 10}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Время и такты сна / возвратов</text>
+          <text x="10" y="${padT + 10}" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">x(t)</text>
+        </svg>
+      `;
+    }
+
+    function selectPipelineNode(idx) {
+      appState.pipeIdx = idx;
+      for (let i = 0; i < PIPELINE_NODES.length; i++) {
+        const btn = document.getElementById(`pipe-btn-${i}`);
+        if (btn) {
+          if (i === idx) btn.classList.add(`active`);
+          else btn.classList.remove(`active`);
+        }
+      }
+      const node = PIPELINE_NODES[idx];
+      const detail = document.getElementById(`pipeline-detail`);
+      if (!detail || !node) return;
+
+      detail.innerHTML = `
+        <div class="split-equal">
+          <div class="left-spine">
+            <span class="tag">${node.code} · ${node.workshop}</span>
+            <h3 style="margin: var(--space-xs) 0 var(--space-sm);">${node.characters}</h3>
+            <p style="font-size: 0.96rem;"><strong>Оператор ТКФ:</strong> ${node.operator} <span class="mono-val" style="color: var(--on-surface-variant);">(${node.glyphTitle})</span></p>
+            <p style="font-size: 0.96rem;"><strong>Физика перехода:</strong> ${node.physics}</p>
+          </div>
+          <div>
+            <span class="kpi-label">Как работает в теле книги и серии</span>
+            <p style="font-size: 0.96rem;">${node.bookRole}</p>
+            <span class="kpi-label" style="margin-top: var(--space-md);">Реальные мировые изоморфы</span>
+            <p style="font-size: 0.96rem; color: var(--on-surface-variant);">${node.isomorph}</p>
+          </div>
+        </div>
+      `;
+      saveAppState();
+    }
+
+    function switchLabMode(mode) {
+      appState.labMode = mode;
+      const exDiv = document.getElementById(`lab-mode-examples`);
+      const detDiv = document.getElementById(`lab-mode-detector`);
+      const tabEx = document.getElementById(`tab-lab-examples`);
+      const tabDet = document.getElementById(`tab-lab-detector`);
+
+      if (exDiv && detDiv && tabEx && tabDet) {
+        if (mode === `examples`) {
+          exDiv.style.display = `block`;
+          detDiv.style.display = `none`;
+          tabEx.classList.add(`active`);
+          tabDet.classList.remove(`active`);
+        } else {
+          exDiv.style.display = `none`;
+          detDiv.style.display = `block`;
+          tabEx.classList.remove(`active`);
+          tabDet.classList.add(`active`);
+        }
+      }
+      saveAppState();
+    }
+
+    function selectShotExample(idx) {
+      appState.shotIdx = idx;
+      for (let i = 0; i < SHOT_EXAMPLES.length; i++) {
+        const b = document.getElementById(`ex-btn-${i}`);
+        if (b) {
+          if (i === idx) b.classList.add(`is-selected`);
+          else b.classList.remove(`is-selected`);
+        }
+      }
+
+      const ex = SHOT_EXAMPLES[idx];
+      const render = document.getElementById(`shot-example-render`);
+      const anat = document.getElementById(`shot-anatomy-render`);
+      const aiBrick = document.getElementById(`ai-brick-text`);
+      const aiJpb = document.getElementById(`ai-jpb-text`);
+
+      if (!ex || !render || !anat) return;
+
+      render.innerHTML = `
+        <span class="tag">Эталонный шот · ${ex.title}</span>
+        <p class="shot-paragraph" style="margin-top: var(--space-sm);">${ex.p1}</p>
+        <div class="shot-gap-marker">Впадина храповика · туннельный диод</div>
+        <p class="shot-paragraph">${ex.p2}</p>
+      `;
+
+      anat.innerHTML = `
+        <span class="kpi-label">Внутренняя сборка шота</span>
+        <ul class="audit-list">
+          ${ex.parts.map(p => `<li><span class="status-ok">${p.tag}</span>${p.text}</li>`).join(``)}
+        </ul>
+      `;
+
+      if (aiBrick) aiBrick.textContent = ex.aiBrick;
+      if (aiJpb) aiJpb.textContent = ex.aiJpb;
+      saveAppState();
+    }
+
+    function toggleAiSummaryView() {
+      appState.aiOpen = !appState.aiOpen;
+      const panel = document.getElementById(`ai-summary-panel`);
+      const btn = document.getElementById(`ai-sim-toggle`);
+      if (panel) {
+        panel.style.display = appState.aiOpen ? `block` : `none`;
+      }
+      if (btn) {
+        btn.textContent = appState.aiOpen ? `Скрыть ИИ-саммари` : `Нажать «Ask this Book» (ИИ-саммари)`;
+      }
+      saveAppState();
+    }
+
+    function loadDraftPreset(type) {
+      const p1El = document.getElementById(`draft-p1`);
+      const p2El = document.getElementById(`draft-p2`);
+      const preset = DRAFT_PRESETS[type];
+      if (!p1El || !p2El || !preset) return;
+
+      p1El.value = preset.p1;
+      p2El.value = preset.p2;
+      analyzeDraftShot();
+    }
+
+    function countWords(str) {
+      const cleaned = str.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).length;
+    }
+
+    function analyzeDraftShot() {
+      const p1El = document.getElementById(`draft-p1`);
+      const p2El = document.getElementById(`draft-p2`);
+      if (!p1El || !p2El) return;
+
+      const p1 = p1El.value;
+      const p2 = p2El.value;
+      appState.draftP1 = p1;
+      appState.draftP2 = p2;
+
+      const words1 = countWords(p1);
+      const words2 = countWords(p2);
+      const totalWords = words1 + words2;
+      const dtSec = Math.max(5, Math.round((totalWords / 2.8)));
+      const f2Ratio = Math.pow(30 / dtSec, 2);
+
+      const elTime = document.getElementById(`det-time`);
+      const elF2 = document.getElementById(`det-f2`);
+      const elTail = document.getElementById(`det-tail`);
+      const elList = document.getElementById(`det-audit-list`);
+
+      if (elTime) elTime.textContent = `${dtSec} с`;
+      if (elF2) elF2.textContent = `${f2Ratio.toFixed(2)}×`;
+      if (elTail) elTail.textContent = `${words2} сл.`;
+
+      const findings = [];
+      const fullLower = (p1 + ` ` + p2).toLowerCase();
+
+      const waterMarkers = [
+        `в этой главе`, `подведём итог`, `подводя итог`, `как вы понимаете`,
+        `другими словами`, `во-первых`, `во-вторых`, `важно помнить`,
+        `попробуйте применять`, `удачи на пути`, `мы с вами`
+      ];
+      const foundWater = waterMarkers.filter(m => fullLower.includes(m));
+      if (foundWater.length > 0) {
+        findings.push({ ok: false, tag: `Штраф P↑`, msg: `Обнаружен учительский тон / резюме («${foundWater.join(`», «`)}»). Это раздувает знаменатель P и выключает туннельный диод.` });
+      } else {
+        findings.push({ ok: true, tag: `Дуга UСБИ`, msg: `Нет слов-паразитов «разогрева», поясняющего разжёвывания и скучных итогов главы.` });
+      }
+
+      if (dtSec > 45) {
+        findings.push({ ok: false, tag: `Штраф f²↓`, msg: `Текст растянут (~${dtSec} сек). Проводимость упала до ${f2Ratio.toFixed(2)}× от нормы 30-секундного шота. Сбрейте 30–50% слов.` });
+      } else if (totalWords < 20) {
+        findings.push({ ok: false, tag: `Мало заряда`, msg: `Менее 20 слов — не хватает объёма для разворота парадокса в первом абзаце.` });
+      } else {
+        findings.push({ ok: true, tag: `Ритм f₀`, msg: `Время прочтения ${dtSec} сек укладывается в стробоскоп квантового шота (20–45 сек).` });
+      }
+
+      const triggerWords = [`кофе`, `завтра`, `утром`, `сегодня`, `двер`, `экран`, `телефон`, `файл`, `ноутбук`, `очеред`, `светофор`, `звон`, `встреч`, `кнопк`, `вкладк`];
+      const hasTrigger = triggerWords.some(t => p2.toLowerCase().includes(t));
+      if (hasTrigger && words2 >= 10 && words2 <= 42) {
+        findings.push({ ok: true, tag: `Полюс pₖ`, msg: `Во втором абзаце есть физический триггер завтрашней среды и точный размер хвоста (${words2} слов).` });
+      } else {
+        findings.push({ ok: false, tag: `Нет полюса`, msg: `Во втором абзаце не найден бытовой якорь-стигма (кофе, дверь, файл, утро) или нарушена длина хвоста (цель: 12–35 слов).` });
+      }
+
+      if (words1 > 0 && words2 === 0) {
+        findings.push({ ok: false, tag: `Нет диода`, msg: `Весь текст слит в один «кирпич». Разбейте пустой строкой ровно на два абзаца.` });
+      } else if (words1 > 0 && words2 > 0) {
+        findings.push({ ok: true, tag: `2 такта`, msg: `Соблюдена двухтактная структура: удар Абзаца 1 + пауза + стигма Абзаца 2.` });
+      }
+
+      if (elList) {
+        elList.innerHTML = findings.map(f => `
+          <li>
+            <span class="${f.ok ? `status-ok` : `status-warn`}">${f.tag}</span>
+            ${f.msg}
+          </li>
+        `).join(``);
+      }
+
+      saveAppState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-items`);
+      const scoreEl = document.getElementById(`checklist-score`);
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_DATA.map(item => {
+        const isDone = appState.checkedIds.includes(item.id);
+        return `
+          <label class="checklist-item ${isDone ? `done` : ``}" for="inp-${item.id}">
+            <input type="checkbox" id="inp-${item.id}" ${isDone ? `checked` : ``} onchange="toggleChecklistItem('${item.id}')">
+            <span class="checklist-text">
+              <span class="checklist-title">${item.title}</span>
+              <span class="checklist-desc">${item.desc}</span>
+            </span>
+          </label>
+        `;
+      }).join(``);
+
+      if (scoreEl) {
+        scoreEl.textContent = `${appState.checkedIds.length} / ${CHECKLIST_DATA.length}`;
+      }
+    }
+
+    function toggleChecklistItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      saveAppState();
+    }
+
+    function handleResetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Подтвердить сброс`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить`;
+      appState.checkedIds = [];
+      renderChecklist();
+      saveAppState();
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* ignore offline state error */
+      }
+    }
+
+    function applyStateToUI() {
+      const sA = document.getElementById(`slider-A`);
+      const sU = document.getElementById(`slider-U`);
+      const sF = document.getElementById(`slider-f`);
+      const sR = document.getElementById(`slider-R`);
+      if (sA) sA.value = appState.simA;
+      if (sU) sU.value = appState.simU;
+      if (sF) sF.value = appState.simF;
+      if (sR) sR.value = appState.simR;
+
+      const p1El = document.getElementById(`draft-p1`);
+      const p2El = document.getElementById(`draft-p2`);
+      if (p1El) p1El.value = appState.draftP1;
+      if (p2El) p2El.value = appState.draftP2;
+
+      updatePhysicsSim();
+      selectPipelineNode(appState.pipeIdx || 0);
+      selectShotExample(appState.shotIdx || 0);
+      switchLabMode(appState.labMode || `examples`);
+
+      const panel = document.getElementById(`ai-summary-panel`);
+      const aiBtn = document.getElementById(`ai-sim-toggle`);
+      if (panel) panel.style.display = appState.aiOpen ? `block` : `none`;
+      if (aiBtn) aiBtn.textContent = appState.aiOpen ? `Скрыть ИИ-саммари` : `Нажать «Ask this Book» (ИИ-саммари)`;
+
+      analyzeDraftShot();
+      renderChecklist();
+    }
+
+    async function initArtifact() {
+      try {
+        if (typeof renderMathInElement === `function`) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: `$$`, right: `$$`, display: true },
+              { left: `$`, right: `$`, display: false }
+            ],
+            ignoredClasses: [`no-math`],
+            throwOnError: false
+          });
+        }
+      } catch (e) {
+        /* KaTeX fallback safe */
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.checkedIds)) appState.checkedIds = [];
+          }
+        }
+      } catch (e) {
+        /* fallback to default state */
+      }
+
+      applyStateToUI();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        /* ignore outside host */
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initArtifact);
+    } else {
+      initArtifact();
+    }
+  </script>
+</body>
+</html>
