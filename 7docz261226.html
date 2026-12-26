@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+
+  <!-- Primary SEO & Indexing Metadata -->
+  <title>Process Structure Transition (PST) &amp; Process Structure Decomposition | QURIQ — Spartac Cebanu</title>
+  <meta name="description" content="Rigorous operator-theoretic framework for Process Structure Transition (PST) and Process Structure Decomposition by Spartac Cebanu (QURIQ): Canonical Five-Carrier Factorization, Categorical Adjunction, Tonti Cell Complexes, Legendre–Fenchel Duality, and Port-Hamiltonian Dirac–Hodge Dynamics.">
+  <meta name="keywords" content="process structure decomposition, process structure decompozition, process structure transition, PST, QURIQ, Spartac Cebanu, canonical five-carrier factorization, discrete exterior calculus, Tonti diagrams, port-Hamiltonian systems, Dirac-Hodge operator, Legendre-Fenchel duality, categorical adjunction, comonad, weighted graph Laplacian, spectral bifurcation, fault isolation">
+  <meta name="author" content="Spartac Cebanu">
+  <meta name="publisher" content="QURIQ">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Process Structure Transition (PST) &amp; Process Structure Decomposition — QURIQ | Spartac Cebanu">
+  <meta property="og:description" content="Canonical Five-Carrier Factorization, Categorical Adjunction, and Port-Hamiltonian Dirac–Hodge Dynamics of Oriented Transport Processes by Spartac Cebanu (QURIQ).">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="QURIQ — Process Structure Transition (PST)">
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Canonical Five-Carrier Factorization, Categorical Adjunction, and Port-Hamiltonian Dirac–Hodge Dynamics of Oriented Transport Processes",
+    "alternativeHeadline": "Process Structure Decomposition & Process Structure Transition (PST) — QURIQ Framework",
+    "description": "A self-contained mathematical theory of active, local, conservative transport processes integrating discrete exterior calculus, Tonti cell complexes, convex variational duality, category theory, and port-Hamiltonian Dirac–Hodge operator theory.",
+    "author": {
+      "@type": "Person",
+      "name": "Spartac Cebanu"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QURIQ"
+    },
+    "datePublished": "2026-12-26",
+    "inLanguage": "en",
+    "keywords": [
+      "Process Structure Decomposition",
+      "process structure decompozition",
+      "Process Structure Transition",
+      "PST",
+      "QURIQ",
+      "Spartac Cebanu",
+      "Discrete Exterior Calculus",
+      "Tonti Cell Complexes",
+      "Port-Hamiltonian Systems",
+      "Dirac-Hodge Operator",
+      "Legendre-Fenchel Duality",
+      "Categorical Adjunction",
+      "Comonad",
+      "Weighted Graph Laplacian"
+    ],
+    "about": [
+      { "@type": "Thing", "name": "Process Structure Transition (PST)" },
+      { "@type": "Thing", "name": "Process Structure Decomposition" },
+      { "@type": "Thing", "name": "Discrete Exterior Calculus" },
+      { "@type": "Thing", "name": "Port-Hamiltonian Dirac-Hodge Dynamics" }
+    ]
+  }
+  </script>
+
+  <!-- Fonts: Carbon (IBM Plex Sans + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX (Pinned CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Chart.js (Pinned CDN) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Carbon Dark Base adapted to Black, Orange, White */
+      --background: #0a0a0b;
+      --surface-container-low: #111114;
+      --surface-container: #18181c;
+      --surface-container-high: #232329;
+
+      /* Ink */
+      --on-surface: #ffffff;
+      --on-surface-variant: #c4c4cc;
+      --ink-white: #ffffff;
+      --ink-black: #0a0a0b;
+
+      /* Rules */
+      --outline: #6e6e78;
+      --outline-variant: #2c2c34;
+      --outline-bright: #ffffff;
+
+      /* Accents: Signal Orange + White Contrast */
+      --primary: #ff6b1a;
+      --primary-hover: #ff823d;
+      --on-primary: #0a0a0b;
+      --primary-container: #2e1609;
+      --on-primary-container: #ffd2b8;
+      --secondary: #a1a1aa;
+      --tertiary: #4ade80;
+      --error: #f87171;
+      --on-error: #0a0a0b;
+
+      /* Data series */
+      --data-1: #ff6b1a;
+      --data-2: #ffffff;
+      --data-3: #4ade80;
+      --data-4: #fbbf24;
+      --data-context: #71717a;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape (Carbon square geometry) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 4px 16px rgb(0 0 0 / 0.45);
+      --shadow-2: 0 8px 28px rgb(0 0 0 / 0.6);
+      --rule: 1px solid var(--outline-variant);
+      --rule-strong: 2px solid var(--on-surface);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-thick: 3px solid var(--primary);
+      --orange-wash: color-mix(in srgb, var(--primary) 12%, transparent);
+      --white-wash: color-mix(in srgb, var(--on-surface) 6%, transparent);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #4ade80;
+      --warning: #fbbf24;
+      --focus: #ff6b1a;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography Helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: inline-block;
+    }
+    .label-orange {
+      color: var(--primary);
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .prose {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+    }
+    .prose strong, p strong, li strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Masthead & Header */
+    .masthead {
+      border-top: 4px solid var(--primary);
+      border-bottom: var(--rule);
+      background: var(--surface-container-low);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .masthead-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      padding: var(--space-xs) var(--space-sm);
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      background: var(--on-surface);
+      color: var(--ink-black);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      text-transform: uppercase;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .hero-title strong {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      max-width: 62ch;
+      line-height: 1.4;
+    }
+    .hero-aside {
+      background: var(--surface-container);
+      border-left: var(--indicator-thick);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hero-aside-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+      font-size: 0.875rem;
+    }
+    .hero-aside-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* Navigation Rail */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Content Sections */
+    .doc-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .doc-section:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .section-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title strong {
+      font-weight: 600;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: var(--space-md) 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Carbon Flat Layers & Cards */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+      border: 1px solid var(--outline-variant);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .layer-white-rule {
+      background: var(--surface-container);
+      border-top: 2px solid var(--on-surface);
+      padding: var(--space-lg);
+    }
+    .layer-orange-rule {
+      background: var(--surface-container);
+      border-left: var(--indicator-thick);
+      padding: var(--space-lg);
+    }
+
+    /* Theorem / Proposition / Axiom Callouts */
+    .formal-block {
+      background: var(--surface-container-low);
+      border-left: var(--indicator-thick);
+      border-top: var(--rule);
+      border-right: var(--rule);
+      border-bottom: var(--rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .formal-block.is-white {
+      border-left: 3px solid var(--on-surface);
+    }
+    .formal-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .formal-block.is-white .formal-tag {
+      color: var(--on-surface);
+    }
+
+    /* Equation Display Blocks */
+    .eq-box {
+      background: var(--background);
+      border: var(--rule);
+      border-left: 2px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      overflow-x: auto;
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Adaptive Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .metric-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    /* Two-column Split Grid */
+    .split-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    thead tr {
+      background: var(--surface-container-high);
+      border-bottom: 2px solid var(--primary);
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+    td strong {
+      color: var(--on-surface);
+    }
+
+    /* Interactive Lab Containers */
+    .lab-panel {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .field-val {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 44px;
+      cursor: pointer;
+      background: transparent;
+    }
+    select, input[type="number"] {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      cursor: pointer;
+      border-radius: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--on-surface);
+      color: var(--ink-black);
+      border-color: var(--on-surface);
+    }
+    .btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Carrier Interactive Chain */
+    .carrier-chain {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .carrier-node {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--on-surface);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: inherit;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .carrier-node:hover {
+      background: var(--surface-container-high);
+    }
+    .carrier-node.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-top-color: var(--primary);
+    }
+    .carrier-symbol {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .carrier-space {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chart Containers */
+    .chart-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      min-height: 290px;
+      position: relative;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 250px;
+      width: 100%;
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+    }
+    .tag.is-white {
+      background: var(--on-surface);
+      color: var(--ink-black);
+      border-color: var(--on-surface);
+    }
+    .tag.is-positive {
+      background: var(--surface-container-high);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .tag.is-error {
+      background: var(--surface-container-high);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Details / Progressive Disclosure */
+    details.proof-box {
+      background: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+    details.proof-box summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+    details.proof-box[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* SVG Diagram Well */
+    .svg-well {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    .svg-well svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .keyword-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .kw-chip {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-split, .split-2, .split-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .lab-panel, .layer, .formal-block {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead" role="banner">
+    <div class="masthead-inner">
+      <div class="brand-bar">
+        <div class="brand-mark">
+          <span class="brand-badge">QURIQ</span>
+          <span class="brand-sub">PST Framework</span>
+          <span class="label">Process Structure Transition &amp; Decomposition</span>
+        </div>
+        <div class="meta-strip">
+          <span>Author: <strong>Spartac Cebanu</strong></span>
+          <span>Edition: <strong>Dec 26, 2026</strong></span>
+          <span>Status: <strong>Journal-Grade Formal Edition</strong></span>
+        </div>
+      </div>
+
+      <div class="hero-split">
+        <div>
+          <span class="label label-orange">Mathematical Framework &amp; Structural Analysis · MSC (2020): 34D20, 35R02, 37K06, 49N15, 58A14, 18A40, 93B07, 94A17</span>
+          <h1 class="hero-title">
+            <strong>Process Structure Transition (PST)</strong> &amp; Canonical Five-Carrier <strong>Process Structure Decomposition</strong>
+          </h1>
+          <p class="hero-subtitle">
+            Canonical Five-Carrier Factorization, Categorical Adjunction, and Port-Hamiltonian Dirac–Hodge Dynamics of Oriented Transport Processes via Discrete Exterior Calculus, Convex Duality, and Tonti Cell Complexes.
+          </p>
+          <div class="btn-row">
+            <a class="btn is-primary" href="#lab-five-carrier">Explore 5-Carrier Factorization</a>
+            <a class="btn" href="#lab-dirac-hodge">Run Dirac–Hodge Simulator</a>
+            <a class="btn" href="#lab-fault-isolation">Fault-Isolation Console</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Document Specification">
+          <span class="label label-orange">Canonical Indexing &amp; Identification</span>
+          <div class="hero-aside-row">
+            <span class="label">Framework</span>
+            <span class="mono"><strong>QURIQ · PST</strong></span>
+          </div>
+          <div class="hero-aside-row">
+            <span class="label">Methodology</span>
+            <span class="mono">Process Structure Decomposition</span>
+          </div>
+          <div class="hero-aside-row">
+            <span class="label">Author</span>
+            <span class="mono"><strong>Spartac Cebanu</strong></span>
+          </div>
+          <div class="hero-aside-row">
+            <span class="label">Typed Chain</span>
+            <span class="mono">x → ∇F → F → F′ → y</span>
+          </div>
+          <div class="hero-aside-row">
+            <span class="label">Dual Alias</span>
+            <span class="mono">Q₁ → U → R → I → Q₂</span>
+          </div>
+          <div class="hero-aside-row">
+            <span class="label">Adjunction</span>
+            <span class="mono">Φ_o ⊣ Φ_z · G² = (Φ_o ∘ Φ_z)²</span>
+          </div>
+          <div class="hero-aside-row">
+            <span class="label">Hilbert Space</span>
+            <span class="mono">ℋ = ℋ₀ ⊕ ℋ₁</span>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="toc-nav" aria-label="Document sections">
+        <a class="toc-link" href="#abstract">00 Abstract</a>
+        <a class="toc-link" href="#section-1">01 Factorization</a>
+        <a class="toc-link" href="#section-2">02 Categorical Adjunction</a>
+        <a class="toc-link" href="#section-3">03 Dirac–Hodge Dynamics</a>
+        <a class="toc-link" href="#section-4">04 Tonti &amp; DEC Observability</a>
+        <a class="toc-link" href="#section-5">05 Fault Isolation</a>
+        <a class="toc-link" href="#section-6">06 Scope &amp; Conclusion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid" id="main-content">
+
+    <!-- ABSTRACT & KEY SIGNATURES -->
+    <section id="abstract" class="doc-section">
+      <div class="section-header">
+        <span class="label label-orange">Executive Abstract · QURIQ Operator Architecture</span>
+        <h2 class="section-title">Unifying <strong>Five-Carrier Process Structure Decomposition</strong> Across Topology, Duality, and Dynamics</h2>
+      </div>
+
+      <div class="split-2">
+        <div class="layer-orange-rule">
+          <p>
+            We present a self-contained mathematical theory of active, local, conservative transport processes \(x \mapsto y\) through a passive medium, integrating discrete exterior calculus (DEC), Tonti cell complexes, convex variational duality, category theory, and port-Hamiltonian Dirac–Hodge operator theory. On a finite oriented \(n\)-dimensional cellular complex \(K\) and its dual complex \(K^\star\), every process satisfying locality, constitutive passivity, differential conservation, and evolutionary closure admits a role-irreducible factorization into five typed carriers and four directed operator transitions:
+          </p>
+          <div class="eq-box">
+            $$x \longrightarrow \nabla F \longrightarrow F \longrightarrow F' \longrightarrow y \qquad \Longleftrightarrow \qquad Q_1 \longrightarrow U \longrightarrow R \longrightarrow I \longrightarrow Q_2$$
+          </div>
+          <p>
+            Expressed in closed form by the integral equation \(y(T) = x(0) + \int_0^T H_0^{-1}\tilde{d}_{n-1}(-\mathcal{H}_1(d_0 x(t)))\,dt\), or on a graph with incidence matrix \(B\) by \(\dot{x}(t) = -M_0^{-1} B \mathcal{R}(B^\top x(t))\), we establish existence, uniqueness, and strict Lyapunov dissipation via Rockafellar–Legendre–Fenchel duality under strict convexity, superlinearity, and zero-minimization (\(\Psi(0)=0\)).
+          </p>
+          <p>
+            Categorically, separating state-objects \(\mathbf{O}\) from exact coboundary projections \(\mathbf{P}\) under an adjunction \(\Phi_o \dashv \Phi_z\) interprets the five-carrier chain as the unfolded square \(G^2\) of the induced comonad \(G = \Phi_o \circ \Phi_z\) on \(\mathbf{O}\). Dynamically, embedding the network in the graded Hilbert space \(\mathcal{H} = \mathcal{H}_0 \oplus \mathcal{H}_1\) with skew-adjoint Dirac–Hodge operator \(J = \begin{bmatrix} 0 & -B \\ B^\top & 0 \end{bmatrix}\) yields a single operator pencil bifurcating between overdamped parabolic diffusion (\(M_1 = 0\)) and underdamped hyperbolic wave propagation (\(M_1 \succ 0\)).
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="metric-tile key-tile">
+            <span class="label">Theorem 1</span>
+            <div class="key-value">5 Carriers · 4 Maps</div>
+            <span class="prose">Role-irreducible Process Structure Transition (PST) factorization on paired complexes \((K, K^\star)\).</span>
+          </div>
+          <div class="metric-tile">
+            <span class="label">Proposition 1</span>
+            <div class="key-value">dE/dt &lt; 0</div>
+            <span class="prose">Strict Lyapunov dissipation via Rockafellar–Legendre–Fenchel conjugate \(\Psi^*(-\mathcal{U})\).</span>
+          </div>
+          <div class="metric-tile">
+            <span class="label">Theorem 2</span>
+            <div class="key-value">G² = (Φ_o ∘ Φ_z)²</div>
+            <span class="prose">Comonad-square unfolding across four-state polarity \(\varepsilon_{\mathrm{off}} \to \eta_{\mathrm{on}} \to \varepsilon_{\mathrm{on}} \to \eta_{\mathrm{off}}\).</span>
+          </div>
+          <div class="metric-tile key-tile">
+            <span class="label">Theorem 3</span>
+            <div class="key-value">Q_k = ω_k / (2γ)</div>
+            <span class="prose">Single Dirac–Hodge pencil unifying parabolic diffusion (\(M_1 = 0\)) and unitary/resonant waves (\(M_1 \succ 0\)).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CANONICAL FIVE-CARRIER FACTORIZATION -->
+    <section id="section-1" class="doc-section">
+      <div class="section-header">
+        <span class="label label-orange">Section 1 · Mathematical Foundations</span>
+        <h2 class="section-title">Canonical <strong>Five-Carrier Factorization Theorem</strong> &amp; Convex Variational Duality</h2>
+      </div>
+
+      <div class="split-2">
+        <div>
+          <h3 class="sub-heading">1.1 Motivation and Operator-Theoretic Formulation</h3>
+          <p class="prose">
+            Classical modeling of dynamical transitions from an initial state \(x \in \mathbb{R}^{|V|}\) to a terminal state \(y \in \mathbb{R}^{|V|}\) (\(x \mapsto y\)) frequently compresses evolution into a black-box input–output map or integrates a monolithic differential equation without explicitly typing intermediate functional spaces. In multi-physics, networked, and coupled systems, conflating intensive potentials, differential gradients, extensive fluxes, and cell balances induces unphysical artifacts—spurious forces, non-physical dissipation, violations of conservation laws, and loss of internal causal observability.
+          </p>
+          <p class="prose">
+            To eliminate these defects, <strong>Process Structure Transition (PST)</strong> factorization (also investigated in systems engineering as <strong>Process Structure Decomposition</strong> within the <strong>QURIQ</strong> architectural taxonomy developed by <strong>Spartac Cebanu</strong>) decomposes oriented transport over paired primal and dual cellular complexes. Every intermediate space carries an explicit algebraic type and metric role, guaranteeing deterministic evolution, exact invariant conservation, and algebraic fault isolation.
+          </p>
+
+          <h3 class="sub-heading">1.2 Setting: Primal–Dual Complexes &amp; Incidence Algebra</h3>
+          <p class="prose">
+            Let \(K\) be a finite oriented \(n\)-dimensional cellular complex and \(K^\star\) its dual Tonti cell complex. In the discrete graph reduction (\(n=1\)), let \(G = (V, E)\) be a finite connected oriented graph with incidence matrix \(B \in \mathbb{R}^{|V|\times|E|}\) defined for each oriented edge \(e = (u,v)\) leaving \(u\) and entering \(v\) by \(B_{v,e} = +1\), \(B_{u,e} = -1\), and \(B_{w,e} = 0\) for \(w \notin \{u,v\}\).
+          </p>
+          <ul class="prose">
+            <li><strong>Primal coboundary (discrete gradient):</strong> \(d_0 = B^\top : \mathbb{R}^{|V|} \to \mathbb{R}^{|E|}\), acting by \((B^\top x)_e = x_v - x_u\), with \(\ker(B^\top) = \mathrm{span}\{\mathbf{1}\}\).</li>
+            <li><strong>Dual coboundary (net inflow balance):</strong> \(\tilde{d}_0 = B : \mathbb{R}^{|E|} \to \mathbb{R}^{|V|}\), acting by \((BF)_w = \sum_{e\text{ entering }w} F_e - \sum_{e\text{ leaving }w} F_e\).</li>
+            <li><strong>Exact conservation identity:</strong> \(\mathbf{1}^\top B F = (B^\top \mathbf{1})^\top F = 0\) for every edge flux vector \(F \in \mathbb{R}^{|E|}\).</li>
+          </ul>
+        </div>
+
+        <div class="formal-block is-white">
+          <span class="formal-tag">Standing Axioms (L), (M), (C), (E)</span>
+          <p>Let \(H_0 \succ 0\) (graph matrix \(M_0 \succ 0\)) be a symmetric positive-definite nodal capacity operator mapping intensive potentials \(x(t) \in C^0(K)\) to extensive stored quantities \(z(t) := H_0 x(t) \in \tilde{C}^n(K^\star)\) on \([0, T]\), \(T > 0\):</p>
+          <p><strong>Axiom (L) — Locality &amp; Constant-Annihilation:</strong> The driving quantity \(U(t) := \nabla F\) on each edge \(e = (u,v)\) is a linear local function of \((x_u, x_v)\) that vanishes on constant states.</p>
+          <p><strong>Axiom (M) — Constitutive Medium Response:</strong> Edge flux is generated by a material-dependent passive constitutive operator \(\mathcal{H}_1 : C^1(K) \to \tilde{C}^{n-1}(K^\star)\) (graph map \(\mathcal{R} : \mathbb{R}^{|E|} \to \mathbb{R}^{|E|}\)): \(F(t) = -\mathcal{H}_1(U(t)) = -\mathcal{R}(U(t))\), satisfying strict passivity \(\langle U, \mathcal{R}(U)\rangle &gt; 0\) for all \(U \neq 0\).</p>
+          <p><strong>Axiom (C) — Differential Conservation:</strong> The rate of change of stored nodal quantity equals the net incident flux balance: \(\dot{z}(t) = F'(t) := \tilde{d}_{n-1} F(t) = B F(t) \in \tilde{C}^n(K^\star)\).</p>
+          <p><strong>Axiom (E) — Evolutionary Closure:</strong> Intensive state evolution closes via capacity inversion and time integration: \(H_0 \dot{x}(t) = F'(t)\) (equivalently \(M_0 \dot{x}(t) = F'(t)\)).</p>
+          <p><strong>Definition (Active Process):</strong> A process obeying Axioms (L)–(E) is <em>active</em> if \(x(0) \notin \ker(d_0) = \ker(B^\top)\) and \(\mathcal{R}(U) \neq 0\) whenever \(U \neq 0\) (automatically implied by strict passivity).</p>
+        </div>
+      </div>
+
+      <!-- Theorem 1 -->
+      <div class="formal-block">
+        <span class="formal-tag">Theorem 1 · Canonical Five-Carrier Factorization</span>
+        <p>
+          Every active process satisfying Axioms (L), (M), (C), and (E) admits the closed-form integral representation
+        </p>
+        <div class="eq-box">
+          $$y(T) = x(0) + \int_0^T H_0^{-1} \tilde{d}_{n-1}\bigl(-\mathcal{H}_1(d_0 x(t))\bigr)\,dt, \qquad \dot{x}(t) = -M_0^{-1} B\,\mathcal{R}(B^\top x(t)), \quad y(T) = x(0) + \int_0^T \dot{x}(t)\,dt.$$
+        </div>
+        <p>
+          Reading from right to left, the transition \(x \mapsto y\) factors through exactly five typed carriers and four directed operator transitions:
+        </p>
+        <div class="eq-box">
+          $$x \xrightarrow{\; d_0 \,/\, B^\top \;} \nabla F \xrightarrow{\; -\mathcal{H}_1 \,/\, -\mathcal{R} \;} F \xrightarrow{\; \tilde{d}_{n-1} \,/\, B \;} F' \xrightarrow{\; H_0^{-1}\int_0^T dt \,/\, M_0^{-1}\int_0^T dt \;} y$$
+        </div>
+        <p>
+          This factorization is minimal in the role-preserving sense: each carrier is the required domain or codomain of a distinct operator role in Axioms (L)–(E).
+        </p>
+
+        <details class="proof-box">
+          <summary>Read Complete Proof of Theorem 1 &amp; Remarks 1.1–1.2</summary>
+          <p><strong>Extraction of the driving cochain:</strong> By Axiom (L), on an oriented edge \(e = (u,v)\), any linear map of \((x_u, x_v)\) vanishing on constants (\(x_u = x_v\)) has the form \(a_e(x_v - x_u)\). Absorbing material weights \(a_e\) into \(\mathcal{H}_1\) leaves the purely topological driving quantity \(U = d_0 x = B^\top x \in C^1(K)\), vanishing precisely on \(\ker(d_0)\). For an active process, \(x(0) \notin \ker(d_0) \implies U(0) \neq 0\).</p>
+          <p><strong>Constitutive bridge:</strong> By Axiom (M), \(F = -\mathcal{H}_1(U) = -\mathcal{R}(U) \in \tilde{C}^{n-1}(K^\star)\). This is the unique non-topological step in the chain: topology alone cannot convert primal intensive tensions into dual extensive fluxes.</p>
+          <p><strong>Conservation balance &amp; closure:</strong> By Axiom (C), \(F' = \tilde{d}_{n-1} F = BF \in \tilde{C}^n(K^\star)\) gives \(\dot{z} = F'\). Since \(H_0 \succ 0\) is invertible, Axiom (E) gives \(\dot{x} = H_0^{-1} F' = -H_0^{-1}\tilde{d}_{n-1}(\mathcal{H}_1(d_0 x(t)))\), and integrating over \([0,T]\) yields \(y(T) \in C^0(K)\).</p>
+          <p><strong>Role-irreducibility:</strong> Removing \(\nabla F\) eliminates the gradient \(U = d_0 x\). Removing \(F\) eliminates the constitutive bridge (setting \(\mathcal{R} \equiv 0\) gives \(F=0 \Rightarrow F'=0 \Rightarrow \dot{x}=0 \Rightarrow y(T)=x(0)\), halting transport). Removing \(F'\) drops conservation \(\tilde{d}_{n-1}F\). Removing \(y\) leaves the output outside \(C^0(K)\). Appending an additional pair \((d_0, -\mathcal{H}_1)\) duplicates already instantiated roles.</p>
+          <p><strong>Remark 1.1 (Role-Irreducibility vs. Black-Box Compression):</strong> Role-irreducibility asserts minimality relative to preserving the four typed interfaces \((d_0, -\mathcal{H}_1, \tilde{d}_{n-1}, H_0^{-1}\int dt)\); it does not claim uniqueness of factorization of the compressed external map \(x(0) \mapsto y(T)\).</p>
+          <p><strong>Remark 1.2 (Linear Case &amp; Conservation):</strong> For \(\mathcal{R}(U) = C U\) with \(C \succ 0\), \(F' = -B C B^\top x = -L x\) where \(L := B C B^\top \succeq 0\) is the weighted graph Laplacian. Thus \(M_0 \dot{x} = -L x\) and \(y(T) = \exp(-T M_0^{-1} L) x(0)\), with \(\frac{d}{dt}(\mathbf{1}^\top M_0 x(t)) = -(B^\top \mathbf{1})^\top C B^\top x(t) = 0\).</p>
+        </details>
+      </div>
+
+      <!-- 1.4 Summary Table -->
+      <div>
+        <h3 class="sub-heading">1.4 Summary Table of the Five Typed Carriers (Dual Indexing)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Index (PST)</th>
+                <th>Alias Index</th>
+                <th>Cochain Space (DEC)</th>
+                <th>Operator Role</th>
+                <th>Physical / Network Interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>x</strong></td>
+                <td class="mono"><strong>Q₁</strong></td>
+                <td class="mono">C⁰(K) (primal 0-cochains / vertices)</td>
+                <td>Initial state; domain of \(d_0\)</td>
+                <td>Intensive nodal potential at \(t = 0\)</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>∇F</strong></td>
+                <td class="mono"><strong>U</strong></td>
+                <td class="mono">C¹(K) (primal 1-cochains / edges)</td>
+                <td>Local driving gradient; \(\mathrm{im}(d_0)\)</td>
+                <td>Potential difference across oriented edges</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>F</strong></td>
+                <td class="mono"><strong>R</strong></td>
+                <td class="mono">C̃ⁿ⁻¹(K★) (dual (n−1)-cochains)</td>
+                <td>Constitutive medium response; range of \(-\mathcal{H}_1\)</td>
+                <td>Extensive edge flux determined by material law</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>F′</strong></td>
+                <td class="mono"><strong>I</strong></td>
+                <td class="mono">C̃ⁿ(K★) (dual n-cochains / dual cells)</td>
+                <td>Conservation rate; \(\mathrm{im}(\tilde{d}_{n-1})\)</td>
+                <td>Net nodal inflow balance \(\dot{z} = \tilde{d}_{n-1} F\)</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>y</strong></td>
+                <td class="mono"><strong>Q₂</strong></td>
+                <td class="mono">C⁰(K) (primal 0-cochains / vertices)</td>
+                <td>Closed terminal state; range of \(H_0^{-1}\int dt\)</td>
+                <td>Intensive nodal potential at \(t = T\)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1.5 Legendre-Fenchel Duality -->
+      <div class="formal-block">
+        <span class="formal-tag">Section 1.5 · Proposition 1 — Legendre–Fenchel Duality &amp; Autonomous Dissipation</span>
+        <p>
+          Let \(\Psi : \mathbb{R}^{|E|} \to \mathbb{R}\) be a \(C^1\), strictly convex, superlinear (\(\lim_{\|j\|\to\infty} \Psi(j)/\|j\| = +\infty\)) dissipation potential attaining its global minimum at zero with \(\Psi(0) = 0\) (hence \(\nabla\Psi(0) = 0\)), and define its convex conjugate \(\Psi^*(v) := \sup_{j \in \mathbb{R}^{|E|}} \{ \langle v, j\rangle - \Psi(j) \}\).
+        </p>
+        <div class="eq-box">
+          $$F = \arg\min_{j \in \mathbb{R}^{|E|}} \bigl\{ \Psi(j) + \langle U, j\rangle \bigr\} \iff \nabla\Psi(F) = -U \iff F = \nabla\Psi^*(-U) =: -\mathcal{R}(U)$$
+        </div>
+        <p>
+          For stored energy \(\mathcal{E}(z) := \frac{1}{2} z^\top M_0^{-1} z\) with \(z = M_0 x\) (equivalently \(E(x) = \frac{1}{2} x^\top M_0 x\)), every active trajectory of \(M_0 \dot{x} = B F = -B\mathcal{R}(B^\top x)\) strictly dissipates energy:
+        </p>
+        <div class="eq-box">
+          $$\frac{dE}{dt} = \langle x, M_0 \dot{x}\rangle = \langle B^\top x, F\rangle = \langle U, F\rangle = -\langle U, \mathcal{R}(U)\rangle = -\langle \nabla\Psi(F), F\rangle &lt; 0 \quad (\forall U \neq 0).$$
+        </div>
+        <details class="proof-box">
+          <summary>Read Proof of Proposition 1 &amp; Remark 1.3 (Necessity of Minimum at Zero)</summary>
+          <p><strong>(i) Existence &amp; Uniqueness:</strong> For fixed \(U\), \(g_U(j) := \Psi(j) + \langle U, j\rangle \ge \|j\|(\Psi(j)/\|j\| - \|U\|) \to +\infty\) is coercive and strictly convex, guaranteeing a unique global minimizer \(F\) characterized by \(\nabla g_U(F) = \nabla\Psi(F) + U = 0\), i.e., \(F = \nabla\Psi^*(-U)\).</p>
+          <p><strong>(ii) Strict Passivity:</strong> Strict convexity implies strict monotonicity of \(\nabla\Psi\): for \(F \neq 0\), \(\langle \nabla\Psi(F) - \nabla\Psi(0), F\rangle = \langle \nabla\Psi(F), F\rangle &gt; 0\). Thus \(U \neq 0 \iff F \neq 0\) and \(\langle U, \mathcal{R}(U)\rangle = \langle \nabla\Psi(F), F\rangle &gt; 0\).</p>
+          <p><strong>Remark 1.3:</strong> The condition \(\Psi(0) = 0\) (minimum at the origin) is essential: strict convexity alone does not guarantee \(\langle \nabla\Psi(F), F\rangle &gt; 0\) when \(\nabla\Psi(0) \neq 0\), which would permit non-passive equilibrium offsets with spontaneous energy generation.</p>
+        </details>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: FIVE-CARRIER TRANSPORT & LYAPUNOV EXPLORER -->
+      <div id="lab-five-carrier" class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="label label-orange">Interactive Lab 01 · Theorem 1 &amp; Proposition 1</span>
+            <h3 class="sub-heading" style="margin: var(--space-xs) 0 0;">Live Five-Carrier Factorization &amp; 3-Node Transport Explorer</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn is-primary" onclick="applyCarrierPreset('active')">Preset: Active Transport</button>
+            <button type="button" class="btn" onclick="applyCarrierPreset('kernel')">Preset: Gauge Kernel x ∈ ker(Bᵀ)</button>
+            <button type="button" class="btn" onclick="applyCarrierPreset('zeroR')">Preset: Halted ℛ ≡ 0</button>
+          </div>
+        </div>
+
+        <!-- Clickable Five-Carrier Chain -->
+        <div>
+          <span class="label" style="margin-bottom: var(--space-sm);">Select any carrier in the PST chain to inspect its algebraic role, cochain space, and live value:</span>
+          <div class="carrier-chain" id="carrier-chain-selector">
+            <button type="button" class="carrier-node is-selected" data-carrier="0" onclick="selectCarrier(0)">
+              <span class="label">01 · Initial State</span>
+              <span class="carrier-symbol">x / Q₁</span>
+              <span class="carrier-space">C⁰(K) · Primal 0-cochain</span>
+            </button>
+            <button type="button" class="carrier-node" data-carrier="1" onclick="selectCarrier(1)">
+              <span class="label">02 · Driving Gradient</span>
+              <span class="carrier-symbol">∇F / U</span>
+              <span class="carrier-space">C¹(K) · im(d₀ = Bᵀ)</span>
+            </button>
+            <button type="button" class="carrier-node" data-carrier="2" onclick="selectCarrier(2)">
+              <span class="label">03 · Medium Flux</span>
+              <span class="carrier-symbol">F / R</span>
+              <span class="carrier-space">C̃ⁿ⁻¹(K★) · −ℋ₁(U)</span>
+            </button>
+            <button type="button" class="carrier-node" data-carrier="3" onclick="selectCarrier(3)">
+              <span class="label">04 · Conservation Rate</span>
+              <span class="carrier-symbol">F′ / I</span>
+              <span class="carrier-space">C̃ⁿ(K★) · im(d̃ₙ₋₁ = B)</span>
+            </button>
+            <button type="button" class="carrier-node" data-carrier="4" onclick="selectCarrier(4)">
+              <span class="label">05 · Terminal State</span>
+              <span class="carrier-symbol">y / Q₂</span>
+              <span class="carrier-space">C⁰(K) · H₀⁻¹ ∫₀ᵀ dt</span>
+            </button>
+          </div>
+          <div id="carrier-inspector" class="layer" style="margin-top: var(--space-sm);"></div>
+        </div>
+
+        <!-- Sliders for 3-Node Triangle Graph (e1: 1→2, e2: 2→3, e3: 1→3) -->
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="p1-x1"><span>Node v₁ Potential x₁(0)</span><span class="field-val" id="val-p1-x1">10.0</span></label>
+            <input type="range" id="p1-x1" min="-10" max="15" step="0.5" value="10" oninput="updateTransportLab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="p1-x2"><span>Node v₂ Potential x₂(0)</span><span class="field-val" id="val-p1-x2">2.0</span></label>
+            <input type="range" id="p1-x2" min="-10" max="15" step="0.5" value="2" oninput="updateTransportLab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="p1-x3"><span>Node v₃ Potential x₃(0)</span><span class="field-val" id="val-p1-x3">-3.0</span></label>
+            <input type="range" id="p1-x3" min="-10" max="15" step="0.5" value="-3" oninput="updateTransportLab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="p1-c"><span>Edge Conductance C = cI</span><span class="field-val" id="val-p1-c">1.20</span></label>
+            <input type="range" id="p1-c" min="0" max="3" step="0.1" value="1.2" oninput="updateTransportLab()">
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span class="label">Nodal Potential Evolution y(t) = exp(−t M₀⁻¹ L) x(0)</span>
+              <span id="transport-status-tag" class="tag is-positive">Active Process · dE/dt &lt; 0</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-transport"></canvas>
+            </div>
+          </div>
+
+          <div class="layer" style="display:grid; gap:var(--space-sm); align-content:start;">
+            <span class="label label-orange">Live Algebraic Readout (t = 0 &amp; T = 2.5s)</span>
+            <div id="transport-readout" class="mono" style="font-size:0.875rem; display:grid; gap:var(--space-xs);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CATEGORICAL FORMULATION -->
+    <section id="section-2" class="doc-section">
+      <div class="section-header">
+        <span class="label label-orange">Section 2 · Categorical Formulation</span>
+        <h2 class="section-title">Adjunction <strong>Φ_o ⊣ Φ_z</strong>, Comonad-Square Factorization <strong>G²</strong> &amp; Four-State Polarity</h2>
+      </div>
+
+      <div class="split-equal">
+        <div class="formal-block is-white">
+          <span class="formal-tag">2.1 Typed Separation of Categories O and P</span>
+          <p><strong>Category O (State-Objects):</strong> Objects are accumulated carrier configurations and realized constitutive structures—specifically \(Q_1 \equiv x \in C^0(K)\), the intermediate constitutive carrier \(R \equiv F \in \tilde{C}^{n-1}(K^\star)\), and terminal state \(Q_2 \equiv y \in C^0(K)\)—equipped with energy/capacity metrics \((H_0, \Psi)\).</p>
+          <p><strong>Category P (Boundary-Projections):</strong> Objects are exact coboundary images—specifically driving differences \(U \equiv \nabla F \in \mathrm{im}(d_0) \subseteq C^1(K)\) and net balance rates \(I \equiv F' \in \mathrm{im}(\tilde{d}_{n-1}) \subseteq \tilde{C}^n(K^\star)\)—obtained by quotienting out closed kernels.</p>
+        </div>
+
+        <div class="formal-block">
+          <span class="formal-tag">2.2 Adjoint Functors &amp; Induced Comonad / Monad</span>
+          <p><strong>Free / Constitutive Realization Functor \(\Phi_o : \mathbf{P} \to \mathbf{O}\):</strong> Left adjoint mapping an abstract projection \(p \in \mathbf{P}\) to its minimal physical realization in \(\mathbf{O}\) (instantiated by \(-\mathcal{H}_1 : U \mapsto F\) and \(H_0^{-1}\int_0^T dt : I \mapsto y\)).</p>
+          <p><strong>Forgetful / Boundary-Extraction Functor \(\Phi_z : \mathbf{O} \to \mathbf{P}\):</strong> Right adjoint extracting the pure boundary projection while annihilating closed kernel invariants (\(d_0 : x \mapsto U\) quotienting \(\ker(d_0)\); \(\tilde{d}_{n-1} : F \mapsto I\) quotienting solenoidal cycles \(\ker(\tilde{d}_{n-1})\)).</p>
+          <div class="eq-box">
+            $$\mathrm{Hom}_{\mathbf{O}}(\Phi_o(p), X) \cong \mathrm{Hom}_{\mathbf{P}}(p, \Phi_z(X)) \qquad (\text{Unit } \eta : \mathrm{Id}_{\mathbf{P}} \Rightarrow \Phi_z \circ \Phi_o, \;\; \text{Counit } \varepsilon : \Phi_o \circ \Phi_z \Rightarrow \mathrm{Id}_{\mathbf{O}})$$
+          </div>
+          <p class="prose">
+            Satisfying the zig-zag triangle identities \((\varepsilon \Phi_o)\circ(\Phi_o \eta) = \mathrm{id}_{\Phi_o}\) and \((\Phi_z \varepsilon)\circ(\eta \Phi_z) = \mathrm{id}_{\Phi_z}\), inducing comonad \(G := \Phi_o \circ \Phi_z\) on \(\mathbf{O}\) (comultiplication \(\delta = \Phi_o \eta \Phi_z : G \Rightarrow G^2\)) and monad \(T := \Phi_z \circ \Phi_o\) on \(\mathbf{P}\) (multiplication \(\mu = \Phi_z \varepsilon \Phi_o : T^2 \Rightarrow T\)).
+          </p>
+        </div>
+      </div>
+
+      <div class="formal-block">
+        <span class="formal-tag">Theorem 2 · Comonad-Square Interpretation of PST</span>
+        <p>
+          In the adjunction \(\Phi_o \dashv \Phi_z\), a single application of \(G = \Phi_o \circ \Phi_z\) carries \(Q_1 \in \mathbf{O}\) to \(R = G(Q_1) \in \mathbf{O}\). Completing a full state-to-state transition \(Q_1 \mapsto Q_2\) requires the unfolded second iterate \(G^2 = (\Phi_o \circ \Phi_z)^2\):
+        </p>
+        <div class="eq-box">
+          $$Q_1\,(\mathbf{O}) \xrightarrow{\;\Phi_{z,1}\;} U\,(\mathbf{P}) \xrightarrow{\;\Phi_{o,2}\;} R = G(Q_1)\,(\mathbf{O}) \xrightarrow{\;\Phi_{z,3}\;} I = T(U)\,(\mathbf{P}) \xrightarrow{\;\Phi_{o,4}\;} Q_2 = G^2(Q_1)\,(\mathbf{O}).$$
+        </div>
+        <p class="prose">
+          Whenever \(R\) carries non-trivial internal degrees of freedom (Proposition 3), the comultiplication \(\delta_{Q_1} : G(Q_1) \to G^2(Q_1)\) fails to be an isomorphism, prohibiting collapse of \(G^2\) into \(G\) without causal information loss.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="sub-heading">2.4–2.5 Four-State Polarity Algebra &amp; Type-Duality of Intervention Operators</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Directed Transition</th>
+                <th>Functor &amp; Map</th>
+                <th>Polarity Mode</th>
+                <th>Structural Function</th>
+                <th>Auxiliary Intervention Kᵢ Type-Duality</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>Edge 1: Q₁ → U</strong></td>
+                <td class="mono">Φ_{z,1} = d₀ : O → P</td>
+                <td><span class="tag">ε_off</span> Quotient Annihilation</td>
+                <td>Annihilates \(\ker(d_0)\) gauge modes; isolates invariant \(U = d_0 x\).</td>
+                <td><strong>O-typed operator:</strong> fixed algebraic filter / quotient projector annihilating \(\ker(d_0)\).</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Edge 2: U → R</strong></td>
+                <td class="mono">Φ_{o,2} = −ℋ₁ : P → O</td>
+                <td><span class="tag">η_on</span> Constitutive Coupling</td>
+                <td>Instantiates \(R = -\mathcal{H}_1(U)\) satisfying \(\langle U, \mathcal{R}(U)\rangle &gt; 0\).</td>
+                <td><strong>P-typed operator:</strong> declarative routing rule or constitutive law prescribing flux from tension.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Edge 3: R → I</strong></td>
+                <td class="mono">Φ_{z,3} = d̃ₙ₋₁ : O → P</td>
+                <td><span class="tag">ε_on</span> Conservation Verification</td>
+                <td>Evaluates \(I = \tilde{d}_{n-1} F\); verifies channel fidelity \(H(U\mid I) \to 0\).</td>
+                <td><strong>O-typed operator:</strong> encapsulated invariant test module / conservation verifier on fixed \(R\).</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Edge 4: I → Q₂</strong></td>
+                <td class="mono">Φ_{o,4} = H₀⁻¹∫dt : P → O</td>
+                <td><span class="tag">η_off</span> Autonomous Closure</td>
+                <td>Applies capacity integration to yield \(y(T)\) with \(\partial E_{\mathrm{ctrl}}/\partial t \to 0\).</td>
+                <td><strong>P-typed operator:</strong> open boundary-condition interface triggering next cycle \(Q_2 \mapsto Q_1'\).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PORT-HAMILTONIAN DIRAC-HODGE DYNAMICS -->
+    <section id="section-3" class="doc-section">
+      <div class="section-header">
+        <span class="label label-orange">Section 3 · Port-Hamiltonian Dirac–Hodge Dynamics</span>
+        <h2 class="section-title">Spectral Bifurcation Between <strong>Overdamped Diffusion</strong> and <strong>Resonant Wave Propagation</strong></h2>
+      </div>
+
+      <div class="split-2">
+        <div>
+          <h3 class="sub-heading">3.1 Graded Hilbert Space &amp; Skew-Adjoint Dirac–Hodge Pencil</h3>
+          <p class="prose">
+            To unify overdamped diffusive transport and underdamped coherent wave propagation inside a single linear operator framework, embed \(G = (V, E)\) into the graded Hilbert space \(\mathcal{H} := \mathcal{H}_0 \oplus \mathcal{H}_1\) (\(\mathcal{H}_0 := \mathbb{R}^{|V|}\), \(\mathcal{H}_1 := \mathbb{R}^{|E|}\)) carrying state pair \((x, f) \in \mathcal{H}_0 \oplus \mathcal{H}_1\), where \(F = -f\).
+          </p>
+          <div class="eq-box">
+            $$\mathcal{M} := \begin{bmatrix} M_0 &amp; 0 \\ 0 &amp; M_1 \end{bmatrix}, \quad J := \begin{bmatrix} 0 &amp; -B \\ B^\top &amp; 0 \end{bmatrix} = -J^\top, \quad \mathcal{R}_d := \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; R_1 \end{bmatrix}$$
+          </div>
+          <div class="eq-box" style="margin-top: var(--space-sm);">
+            $$\mathcal{M}\begin{bmatrix}\dot{x} \\ \dot{f}\end{bmatrix} = (J - \mathcal{R}_d)\begin{bmatrix}x \\ f\end{bmatrix} \quad \Longleftrightarrow \quad \begin{cases} M_0 \dot{x} = -B f, \\ M_1 \dot{f} = B^\top x - R_1 f. \end{cases}$$
+          </div>
+        </div>
+
+        <div class="formal-block is-white">
+          <span class="formal-tag">Exact Power Balance &amp; Hamiltonian Energy</span>
+          <p>Define total Hamiltonian energy:</p>
+          <div class="eq-box">
+            $$H(x,f) := \frac{1}{2}\langle x, M_0 x\rangle + \frac{1}{2}\langle f, M_1 f\rangle = \frac{1}{2}\langle (x,f), \mathcal{M}(x,f)\rangle.$$
+          </div>
+          <p>Differentiating along any trajectory yields:</p>
+          <div class="eq-box">
+            $$\frac{dH}{dt} = \langle x, M_0 \dot{x}\rangle + \langle f, M_1 \dot{f}\rangle = -\langle x, Bf\rangle + \langle f, B^\top x\rangle - \langle f, R_1 f\rangle = -\langle f, R_1 f\rangle \le 0,$$
+          </div>
+          <p class="prose">because \(\langle x, Bf\rangle = \langle B^\top x, f\rangle\) cancels the conservative Dirac coupling identically.</p>
+        </div>
+      </div>
+
+      <!-- Theorem 3 -->
+      <div class="formal-block">
+        <span class="formal-tag">Theorem 3 · Dirac–Hodge Regime Bifurcation</span>
+        <p>Within the single operator pencil \((\mathcal{M}, J - \mathcal{R}_d)\) on \(\mathcal{H}_0 \oplus \mathcal{H}_1\), dynamics bifurcates intrinsically by channel inertia \(M_1\) relative to dissipation \(R_1\):</p>
+        <div class="split-equal">
+          <div class="layer">
+            <span class="label label-orange">(i) Overdamped Parabolic Limit (M₁ = 0)</span>
+            <p class="prose">Zero channel inertia reduces momentum to the algebraic law \(R_1 f = B^\top x \iff f = C B^\top x\) (\(C := R_1^{-1} \succ 0\)), yielding \(M_0 \dot{x} = -B C B^\top x = -L x\) and \(y(T) = \exp(-T M_0^{-1} L)x(0)\). Every non-zero eigenvalue of \(-M_0^{-1} L\) is strictly real and negative (\(\lambda_k \in \mathbb{R}_{&lt;0}\)). In a driven steady-state resistive circuit under exogenous forcing \(A\), flux scales as \(I_{\mathrm{diff}} \propto A/(QR)\) and collapses upon removing \(A\).</p>
+          </div>
+          <div class="layer">
+            <span class="label label-orange">(ii) Underdamped Hyperbolic Wave Regime (M₁ ≻ 0)</span>
+            <p class="prose">For \(M_1 = \ell I\) (\(\ell &gt; 0\)), \(R_1 = r I\) (\(r \ge 0\)), \(\gamma := r/(2\ell)\), and \(L_{\mathrm{wave}} := \ell^{-1} B B^\top\), eliminating \(f\) gives \(M_0 \ddot{x} + 2\gamma M_0 \dot{x} + L_{\mathrm{wave}} x = 0\). On eigenpairs \(L_{\mathrm{wave}} v_k = \omega_k^2 M_0 v_k\) with \(\omega_k &gt; \gamma\), roots split into complex-conjugate pairs:</p>
+            <div class="eq-box">$$\lambda_k^\pm = -\gamma \pm i\sqrt{\omega_k^2 - \gamma^2}, \qquad Q_k := \frac{\omega_k}{2\gamma}.$$</div>
+            <p class="prose">As \(r \to 0\) (\(\gamma \to 0, Q_k \to \infty\)), \(\mathcal{M}^{-1} J\) is skew-adjoint and \(\exp(t \mathcal{M}^{-1} J)\) forms a unitary group conserving \(H(x,f)\) identically.</p>
+          </div>
+        </div>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          <strong>Remark 3.1 (Harmonic Narrowband Response &amp; Coupled Phase Coherence):</strong> Under harmonic excitation \(u_k(t) = U_0 e^{i\omega t}\), exact resonance \(\omega = \omega_k\) cancels the reactive denominator \((\omega_k^2 - \omega^2 = 0)\), yielding peak flux amplitude \(|\dot{x}_k| = Q_k |U_0|/\omega_k\). Separately, in an auxiliary ensemble of \(N\) nonlinear Kuramoto oscillators \(\dot{\theta}_j = \omega_j + \frac{K}{N}\sum_m \sin(\theta_m - \theta_j)\), exceeding \(K &gt; K_c\) induces macroscopic phase synchronization (\(|r| \to 1\)) with \(O(N)\) amplitude and \(O(N^2)\) delivered intensity.
+        </p>
+      </div>
+
+      <!-- 3.3 Comparative Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Structural Feature</th>
+              <th>Overdamped Diffusive Regime (M₁ = 0)</th>
+              <th>Underdamped Wave Regime (M₁ ≻ 0, γ &lt; ωₖ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Channel Inertia</strong></td>
+              <td>Degenerate (\(M_1 = 0\)); no kinetic storage; algebraic law \(f = C B^\top x\)</td>
+              <td>Non-degenerate (\(M_1 \succ 0\)); edge flux stores kinetic energy \(\frac{1}{2}\langle f, M_1 f\rangle\)</td>
+            </tr>
+            <tr>
+              <td><strong>Governing Equation</strong></td>
+              <td>Parabolic: \(M_0 \dot{x} = -Lx\), semigroup \(\exp(-t M_0^{-1} L)\)</td>
+              <td>Hyperbolic: \(M_0\ddot{x} + 2\gamma M_0\dot{x} + L_{\mathrm{wave}}x = 0\); unitary group \(\exp(t\mathcal{M}^{-1}J)\)</td>
+            </tr>
+            <tr>
+              <td><strong>Spectral Geometry</strong></td>
+              <td>Strictly real negative eigenvalues \(\lambda_k \in \mathbb{R}_{&lt;0}\) on \(\ker(B^\top)^\perp\)</td>
+              <td>Complex-conjugate pairs \(\lambda_k^\pm = -\gamma \pm i\sqrt{\omega_k^2 - \gamma^2}\); sharp \(\omega_k\)</td>
+            </tr>
+            <tr>
+              <td><strong>Energy Behavior</strong></td>
+              <td>Monotonic Lyapunov burn: \(dH/dt = -\langle U, CU\rangle &lt; 0\)</td>
+              <td>Symplectic rotation between \(\mathcal{H}_0\) and \(\mathcal{H}_1\); slow decay rate \(\gamma\)</td>
+            </tr>
+            <tr>
+              <td><strong>Quality Factor Qₖ</strong></td>
+              <td>Vanishing / overdamped (no oscillatory resonance)</td>
+              <td>\(Q_k = \omega_k / (2\gamma) \gg 1\) for low dissipation</td>
+            </tr>
+            <tr>
+              <td><strong>Bandwidth &amp; Stability</strong></td>
+              <td>Broadband exponential decay; requires continuous external forcing</td>
+              <td>Narrowband resonant selectivity at \(\omega = \omega_k\); persistent oscillations as \(\gamma \to 0\)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: DIRAC-HODGE SPECTRAL BIFURCATION SIMULATOR -->
+      <div id="lab-dirac-hodge" class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="label label-orange">Interactive Lab 02 · Theorem 3</span>
+            <h3 class="sub-heading" style="margin: var(--space-xs) 0 0;">Dirac–Hodge Spectral Bifurcation &amp; Eigenvalue Simulator</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="applyDiracPreset('diffusion')">Overdamped Limit (ℓ → 0)</button>
+            <button type="button" class="btn is-primary" onclick="applyDiracPreset('resonant')">Underdamped Wave (Qₖ ≫ 1)</button>
+            <button type="button" class="btn" onclick="applyDiracPreset('unitary')">Lossless Unitary (r = 0)</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="dh-inertia"><span>Channel Inertia ℓ (M₁ = ℓI)</span><span class="field-val" id="val-dh-inertia">1.00</span></label>
+            <input type="range" id="dh-inertia" min="0" max="3" step="0.05" value="1.0" oninput="updateDiracLab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dh-diss"><span>Channel Dissipation r (R₁ = rI)</span><span class="field-val" id="val-dh-diss">0.40</span></label>
+            <input type="range" id="dh-diss" min="0" max="4" step="0.05" value="0.4" oninput="updateDiracLab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dh-lap"><span>Topological Coupling λ_G (B Bᵀ)</span><span class="field-val" id="val-dh-lap">4.00</span></label>
+            <input type="range" id="dh-lap" min="1" max="9" step="0.5" value="4.0" oninput="updateDiracLab()">
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="metric-tile key-tile">
+            <span class="label">Active Spectral Regime</span>
+            <div id="dh-regime-badge" style="margin-top: var(--space-xs);"><span class="tag is-positive">Quadrant I · Underdamped Wave</span></div>
+            <span class="prose" id="dh-regime-desc">Complex-conjugate poles; symplectic energy rotation.</span>
+          </div>
+          <div class="metric-tile">
+            <span class="label">Modal Frequency ωₖ &amp; Damping γ</span>
+            <div class="key-value" id="dh-omega-gamma">2.00 / 0.20</div>
+            <span class="prose">\(\omega_k = \sqrt{\lambda_G/\ell}\), \(\gamma = r/(2\ell)\)</span>
+          </div>
+          <div class="metric-tile">
+            <span class="label">Quality Factor Qₖ</span>
+            <div class="key-value" id="dh-qfactor">5.00</div>
+            <span class="prose">\(Q_k = \omega_k / (2\gamma)\)</span>
+          </div>
+          <div class="metric-tile">
+            <span class="label">Eigenvalue Pair λ±</span>
+            <div class="key-value" style="font-size:1.35rem;" id="dh-eigs">−0.20 ± 1.99i</div>
+            <span class="prose">Roots of \(\lambda^2 + 2\gamma\lambda + \omega_k^2 = 0\)</span>
+          </div>
+        </div>
+
+        <div class="split-equal">
+          <div class="chart-box">
+            <span class="label">Time-Domain Modal Response x(t) &amp; Energy Partition</span>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-dirac-time"></canvas>
+            </div>
+          </div>
+          <div class="chart-box">
+            <span class="label">Complex λ-Plane Pole Trajectory (Re(λ) vs. Im(λ))</span>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-dirac-poles"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.4 Information-Theoretic Throughput & 3.5 Four-Quadrant Matrix -->
+      <div>
+        <h3 class="sub-heading">3.4 Information-Theoretic Throughput &amp; Concentration Metrics</h3>
+        <div class="card-grid">
+          <div class="layer">
+            <span class="label label-orange">Spectral Quality Ratio</span>
+            <div class="eq-box" style="margin: var(--space-sm) 0;">$$Q_y^* := \frac{f_U}{\Delta f_y}$$</div>
+            <p class="prose">Ratio of effective input signal bandwidth \(f_U &gt; 0\) to output spectral dispersion \(\Delta f_y &gt; 0\).</p>
+          </div>
+          <div class="layer">
+            <span class="label label-orange">Shannon Mutual Information</span>
+            <div class="eq-box" style="margin: var(--space-sm) 0;">$$I(U; I) = H(U) - H(U \mid I)$$</div>
+            <p class="prose">Full transmission: \(H(U \mid I) \to 0 \iff I(U;I) \to H(U)\). Null transition \(x=y \implies H(x\mid y)=0\).</p>
+          </div>
+          <div class="layer">
+            <span class="label label-orange">KL Divergence &amp; Surprisal</span>
+            <div class="eq-box" style="margin: var(--space-sm) 0;">$$D_{\mathrm{KL}}(P_\varepsilon \| Q) = \int P_\varepsilon(x)\log\frac{P_\varepsilon(x)}{Q(x)}\,dx$$</div>
+            <p class="prose">Information gain of concentrated posterior \(P_\varepsilon \ll Q\) around \(\mu^*=x_1\); surprisal \(S(x) = -\log_2 P(x)\).</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub-heading">3.5 Four-Quadrant Dynamical Phase Classification (5 × 4 Matrix) &amp; Reachability</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Carrier</th>
+                <th>Quadrant I (+, M₁ ≻ 0): Coherent Resonant</th>
+                <th>Quadrant II (+, M₁ = 0): Overdamped Diffusive</th>
+                <th>Quadrant III (−, M₁ = 0): Degenerate / Quiescent</th>
+                <th>Quadrant IV (−, M₁ ≻ 0): Parasitic Feedback</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>Q₁ (x)</strong></td>
+                <td>Non-constant \(x(0) \notin \ker(d_0)\) cleanly separated from gauge noise</td>
+                <td>High-variance state coupled with unquotiented background components</td>
+                <td>Unobservable or flat state \(x(0) \approx \mathrm{const} \in \ker(d_0)\)</td>
+                <td>Dominated by spurious exogenous bias or misaligned boundary conditions</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>U (∇F)</strong></td>
+                <td>Pure exact coboundary \(U = d_0 x \in \mathrm{im}(d_0)\) orthogonal to \(\ker(d_0)\)</td>
+                <td>\(U\) heavily masked by broadband noise and additive perturbations</td>
+                <td>Vanishing gradient \(U \approx 0\); coboundary operator \(d_0\) inactive</td>
+                <td>Inverted or destabilizing gradient inducing non-passive energy injection</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>R (F)</strong></td>
+                <td>Minimal strictly passive inertial medium (\(M_1 \succ 0\), low \(\gamma\))</td>
+                <td>Heavily resistive, over-parameterized passive medium (\(M_1 = 0\), high \(R_1\))</td>
+                <td>Severed or null constitutive operator (\(\mathcal{H}_1 \approx 0; F \approx 0\))</td>
+                <td>Non-passive or parasitic coupling (\(\langle U, \mathcal{R}(U)\rangle \le 0\))</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>I (F′)</strong></td>
+                <td>High-\(Q_k\) phase-locked coherent flux; \(H(U \mid I) \to 0\)</td>
+                <td>Monotonically decaying viscous flux sustained only by continuous forcing \(A\)</td>
+                <td>Dormant zero-throughput flow (\(F' \approx 0\); solenoidal trap \(F \in \ker(\tilde{d}_{n-1})\))</td>
+                <td>Unstable attractor or entrapped limit cycle draining system energy</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Q₂ (y)</strong></td>
+                <td>Autonomous narrowband equilibrium / stable periodic orbit (\(u_{\mathrm{ctrl}} = 0\))</td>
+                <td>Fragile quasi-equilibrium collapsing when external control \(A\) stops</td>
+                <td>Degenerate identity outcome \(y(T) \approx x(0)\) (trivial flow)</td>
+                <td>Runaway divergence or energy-draining limit cycle</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="layer-white-rule" style="margin-top: var(--space-md);">
+          <span class="label label-orange">Dynamical Reachability &amp; Stabilization Pathway</span>
+          <p class="prose">
+            <strong>Non-Reachability of Quadrant I from Quadrant II by Forcing Amplitude Alone:</strong> Rescaling scalar forcing \(A &gt; 0\) in \(M_0\dot{x} = -Lx + A u(t)\) does not alter eigenvalues of \(-M_0^{-1} L\). Reaching Quadrant I strictly requires structural modification (\(M_1 \succ 0, \gamma &lt; \omega_k\)) and state re-initialization in \(C^0(K)\).
+          </p>
+          <p class="prose" style="margin-bottom:0;">
+            <strong>Canonical Stabilization Pathway (IV → III → II → Re-init C⁰(K) → I):</strong> (1) <strong>IV → III</strong>: sever non-passive feedback; (2) <strong>III → II</strong>: restore strictly passive coupling \(\langle U, \mathcal{R}(U)\rangle &gt; 0\); (3) <strong>II → Q₁ → I</strong>: re-initialize \(x(0) \in C^0(K)\) within a low-damping inertial pencil (\(M_1 \succ 0, \gamma \ll \omega_k\)).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TONTI DIAGRAMS, DEC & PROPOSITION 3 -->
+    <section id="section-4" class="doc-section">
+      <div class="section-header">
+        <span class="label label-orange">Section 4 · Tonti Cell Complexes &amp; Observability</span>
+        <h2 class="section-title">Primal–Dual <strong>Tonti Contour</strong>, Cohomological Nilpotency <strong>d² = 0</strong> &amp; Parallel-Channel Non-Injectivity</h2>
+      </div>
+
+      <!-- Custom SVG Tonti Diagram -->
+      <div class="svg-well">
+        <span class="label label-orange" style="margin-bottom: var(--space-sm);">Figure 4.1 · Closed Tonti Diagram &amp; Primal–Dual Complex Pairing (K, K★)</span>
+        <svg viewBox="0 0 920 330" role="img" aria-label="Tonti Diagram connecting Primal 0-cochains C0(K), Primal 1-cochains C1(K), Dual (n-1)-cochains, and Dual n-cochains via Hodge star constitutive bridge">
+          <defs>
+            <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+            </marker>
+            <marker id="arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+            </marker>
+          </defs>
+
+          <!-- Primal vs Dual Background Bands -->
+          <rect x="20" y="20" width="380" height="290" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <rect x="520" y="20" width="380" height="290" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="40" y="46" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">PRIMAL COMPLEX K · INTENSIVE</text>
+          <text x="540" y="46" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">DUAL COMPLEX K★ · EXTENSIVE</text>
+
+          <!-- Box 1: C0(K) -->
+          <rect x="55" y="70" width="310" height="72" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="75" y="98" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700">C⁰(K) ≅ ℝ^{|V|}  [x / Q₁ → y / Q₂]</text>
+          <text x="75" y="122" fill="var(--on-surface-variant)" font-family="IBM Plex Sans, sans-serif" font-size="13">Intensive nodal potentials (Category O)</text>
+
+          <!-- Box 2: C1(K) -->
+          <rect x="55" y="210" width="310" height="72" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="75" y="238" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700">C¹(K) ≅ ℝ^{|E|}  [∇F / U]</text>
+          <text x="75" y="262" fill="var(--on-surface-variant)" font-family="IBM Plex Sans, sans-serif" font-size="13">Exact driving coboundary im(d₀) (Category P)</text>
+
+          <!-- Box 3: Dual (n-1) -->
+          <rect x="555" y="210" width="310" height="72" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="575" y="238" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700">C̃ⁿ⁻¹(K★) ≅ (ℝ^{|E|})*  [F / R]</text>
+          <text x="575" y="262" fill="var(--on-surface-variant)" font-family="IBM Plex Sans, sans-serif" font-size="13">Extensive edge fluxes (Category O)</text>
+
+          <!-- Box 4: Dual n -->
+          <rect x="555" y="70" width="310" height="72" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="575" y="98" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700">C̃ⁿ(K★) ≅ (ℝ^{|V|})*  [F′ / I]</text>
+          <text x="575" y="122" fill="var(--on-surface-variant)" font-family="IBM Plex Sans, sans-serif" font-size="13">Net nodal balance ż = d̃ₙ₋₁ F (Category P)</text>
+
+          <!-- Arrow 1: Primal vertical d0 -->
+          <line x1="210" y1="142" x2="210" y2="202" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-white)"/>
+          <text x="225" y="176" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">d₀ = Bᵀ (ε_off)</text>
+
+          <!-- Arrow 2: Constitutive Hodge Bridge -->
+          <line x1="365" y1="246" x2="547" y2="246" stroke="var(--primary)" stroke-width="3" marker-end="url(#arrow-orange)"/>
+          <text x="392" y="234" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">−ℋ₁ / −ℛ (η_on)</text>
+          <text x="392" y="268" fill="var(--on-surface-variant)" font-family="IBM Plex Sans, sans-serif" font-size="12">Hodge star ⋆₁ bridge</text>
+
+          <!-- Arrow 3: Dual vertical d_tilde -->
+          <line x1="710" y1="210" x2="710" y2="150" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-white)"/>
+          <text x="725" y="182" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">d̃ₙ₋₁ = B (ε_on)</text>
+
+          <!-- Arrow 4: Closure top -->
+          <line x1="555" y1="106" x2="373" y2="106" stroke="var(--primary)" stroke-width="3" marker-end="url(#arrow-orange)"/>
+          <text x="395" y="94" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">H₀⁻¹ ∫₀ᵀ dt (η_off)</text>
+          <text x="415" y="126" fill="var(--on-surface-variant)" font-family="IBM Plex Sans, sans-serif" font-size="12">Inverse 0-form star ⋆₀⁻¹</text>
+        </svg>
+      </div>
+
+      <div class="split-equal">
+        <div class="formal-block is-white">
+          <span class="formal-tag">4.2 Cohomological Nilpotency (d² = 0)</span>
+          <p>The discrete exterior derivative satisfies the exact chain-complex nilpotency identity \(d_1 \circ d_0 = 0\) (generally \(d_{k+1} \circ d_k = 0\)).</p>
+          <p class="prose"><strong>Precise Logical Role:</strong> Applying a second primal coboundary to \(U = d_0 x\) yields \(d_1(d_0 x) \equiv 0\) identically. No non-trivial continuation can stay within exact primal cochains via repeated \(d\); crossing into \(\tilde{C}^{n-1}(K^\star)\) is supplied strictly by the metric/constitutive law (Axiom M) via the Hodge star \(\star_1\) (or \(-\mathcal{H}_1\)).</p>
+        </div>
+
+        <div class="formal-block">
+          <span class="formal-tag">4.3 Weighted Discrete Hodge–Laplace Operator</span>
+          <p>Since \(C^{-1}(K) = \{0\}\), the codifferential satisfies \(d_0^* = H_0^{-1} d_0^\top H_1 = H_0^{-1} B C\) (for \(H_1 = C \succ 0\)). Thus:</p>
+          <div class="eq-box">
+            $$\Delta_0 = d_0^* d_0 + d_{-1} d_{-1}^* = d_0^* d_0 = H_0^{-1} B C B^\top = H_0^{-1} L,$$
+          </div>
+          <p class="prose">where \(L = B C B^\top \succeq 0\) has energy form \(\langle x, Lx\rangle = \langle U, CU\rangle \ge 0\), and diffusion reads \(\dot{x} = -\Delta_0 x = -H_0^{-1} L x\).</p>
+        </div>
+      </div>
+
+      <!-- Proposition 3 & Interactive Lab 3 -->
+      <div id="lab-noninjectivity" class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="label label-orange">Interactive Lab 03 · Section 4.4 Proposition 3</span>
+            <h3 class="sub-heading" style="margin: var(--space-xs) 0 0;">Parallel-Channel Non-Injectivity &amp; Edge-Severing Experiment</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-sever-toggle" class="btn is-primary" onclick="toggleEdgeSever()">Intervention: Sever Edge e₁ (c₁ = d₁ = 0)</button>
+          </div>
+        </div>
+
+        <p class="prose" style="max-width: 80ch;">
+          Consider two vertices \(V = \{v_1, v_2\}\) joined by two parallel edges \(e_1, e_2\) (\(B = [b, b]\), \(b = (1, -1)^\top\)). Compare internal conductance assemblies \((c_1, c_2)\) and \((d_1, d_2)\) constrained to identical total conductance \(c_1 + c_2 = d_1 + d_2 = C_{\mathrm{eq}}\) with \(c_2 \neq d_2\). Before perturbation, both yield identical external maps \(x(0) \mapsto y(T)\). Severing \(e_1\) exposes \(F_1 = -c_2 U \neq -d_2 U = F_2\) and distinct trajectories \(y_1(T) \neq y_2(T)\).
+        </p>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="p3-ceq"><span>Equivalent Conductance C_eq</span><span class="field-val" id="val-p3-ceq">4.0</span></label>
+            <input type="range" id="p3-ceq" min="2" max="8" step="0.5" value="4.0" oninput="updateProp3Lab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="p3-c1"><span>Assembly A Split: c₁ (c₂ = C_eq − c₁)</span><span class="field-val" id="val-p3-c1">3.0</span></label>
+            <input type="range" id="p3-c1" min="0.5" max="7.5" step="0.5" value="3.0" oninput="updateProp3Lab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="p3-d1"><span>Assembly B Split: d₁ (d₂ = C_eq − d₁)</span><span class="field-val" id="val-p3-d1">1.0</span></label>
+            <input type="range" id="p3-d1" min="0.5" max="7.5" step="0.5" value="1.0" oninput="updateProp3Lab()">
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span class="label">External Potential Gap Δx(t) = x₁(t) − x₂(t)</span>
+              <span id="p3-state-badge" class="tag">Pre-Intervention: Indistinguishable Black-Box Maps</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-prop3"></canvas>
+            </div>
+          </div>
+
+          <div class="layer" id="p3-summary" style="display:grid; gap:var(--space-sm); align-content:start;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FAULT ISOLATION & GAUGE INVARIANCE -->
+    <section id="section-5" class="doc-section">
+      <div class="section-header">
+        <span class="label label-orange">Section 5 · Applied Systems Identification &amp; Fault Isolation</span>
+        <h2 class="section-title">Canonical <strong>Edge-Failure Modes</strong>, Gauge Invariance &amp; Four-Step Isolation Algorithm</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Failure Mode &amp; Edge</th>
+              <th>Operator &amp; Polarity</th>
+              <th>Diagnostic Signature</th>
+              <th>Mathematical Restoration Criterion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mode 1 (Gradient Deficit): Q₁ → U</strong></td>
+              <td class="mono">d₀ (Bᵀ) · ε_off</td>
+              <td>\(U \approx 0\) or dominated by unquotiented constant/gauge modes in \(\ker(d_0)\)</td>
+              <td>Project modulo \(\ker(d_0)\) to extract pure \(U \in \mathrm{im}(d_0) \neq 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>Mode 2 (Constitutive Deficit): U → R</strong></td>
+              <td class="mono">−ℋ₁ (−ℛ) · η_on</td>
+              <td>\(U \neq 0\), yet \(F = -\mathcal{H}_1(U) \approx 0\), or non-passive / ill-conditioned \(\mathcal{H}_1\)</td>
+              <td>Construct minimal strictly passive \(\mathcal{R}\) satisfying \(\langle U, \mathcal{R}(U)\rangle &gt; 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>Mode 3 (Throughput / Balance Deficit): R → I</strong></td>
+              <td class="mono">d̃ₙ₋₁ (B) · ε_on</td>
+              <td>\(F\) defined, yet \(F' = \tilde{d}_{n-1} F \approx 0\) (\(F \in \ker(\tilde{d}_{n-1})\)) or severe overdamping (\(M_1 = 0\))</td>
+              <td>Align \(F\) outside \(\ker(\tilde{d}_{n-1})\), introduce \(M_1 \succ 0\) if needed, drive \(H(U\mid I)\to 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>Mode 4 (Closure / Autonomy Deficit): I → Q₂</strong></td>
+              <td class="mono">H₀⁻¹∫₀ᵀ dt · η_off</td>
+              <td>Persistent flux \(I\) fails to converge autonomously; requires forcing \(u_{\mathrm{ctrl}}(t) \neq 0\)</td>
+              <td>Ensure asymptotic stability / unitary cycle with \(\partial E_{\mathrm{ctrl}}/\partial t \to 0\) and \(y(T) \in C^0(K)\)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-equal">
+        <div class="formal-block">
+          <span class="formal-tag">5.3 Proposition 4 · Gauge-Invariance Condition</span>
+          <p>Let \(\pi : C^0(K) \to C^0(K)/\ker(d_0)\) be the canonical quotient projection. Under Axioms (L) and (M), the driving-to-flux map is invariant under gauge shifts \(x \mapsto x + c\) for every \(c \in \ker(d_0)\):</p>
+          <div class="eq-box">$$-\mathcal{H}_1\bigl(d_0(x + c)\bigr) = -\mathcal{H}_1(d_0 x + d_0 c) = -\mathcal{H}_1(d_0 x).$$</div>
+          <p class="prose"><strong>Methodological Corollary (Ordering of Micro-Simulation):</strong> Discrete agent-based or micro-element emulation acts as a conservation test operator (\(\varepsilon_{\mathrm{on}}\) at Step 3, \(R \to I\)). Applying it prematurely at Step 2 (\(U \to R\)) re-injects unquotiented context variables, violating gauge invariance.</p>
+        </div>
+
+        <div class="formal-block is-white">
+          <span class="formal-tag">5.4 Formal Four-Step Fault-Isolation Algorithm</span>
+          <ol class="prose" style="padding-left: var(--space-lg); margin: 0; display: grid; gap: var(--space-xs);">
+            <li><strong>Step 1 — Carrier Typing &amp; Assignment:</strong> Assign every observed variable, relation, and rule strictly to \(C^0(K)\), \(C^1(K)\), \(\tilde{C}^{n-1}(K^\star)\), \(\tilde{C}^n(K^\star)\), or \(C^0(K)\).</li>
+            <li><strong>Step 2 — Structural Gap &amp; Redundancy Audit:</strong> Flag empty carrier slots (Modes 1–4) and off-chain redundant operations (e.g., continuous forcing compensating for an absent passive law).</li>
+            <li><strong>Step 3 — Transition-Matched Remediation:</strong> Apply the exact operator intervention (\(\varepsilon_{\mathrm{off}}\), \(\eta_{\mathrm{on}}\), \(\varepsilon_{\mathrm{on}}\), or \(\eta_{\mathrm{off}}\)).</li>
+            <li><strong>Step 4 — Hierarchical Sub-Complex Refinement:</strong> If macro-edge \(e_k\) resists remediation, refine \(e_k\) recursively into an internal finite sub-complex \((K_k, K_k^\star)\) and re-apply Steps 1–3 locally.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: FAULT ISOLATION CONSOLE -->
+      <div id="lab-fault-isolation" class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="label label-orange">Interactive Lab 04 · Section 5.2 &amp; 5.4</span>
+            <h3 class="sub-heading" style="margin: var(--space-xs) 0 0;">Algebraic Fault-Isolation &amp; Stabilization Console</h3>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="fault-symptom"><span>Observed Process Malfunction Signature</span></label>
+            <select id="fault-symptom" onchange="updateFaultConsole()">
+              <option value="mode1">Mode 1: Gradient U ≈ 0 or corrupted by constant gauge modes in ker(d₀)</option>
+              <option value="mode2">Mode 2: Active U ≠ 0, yet flux F ≈ 0 or premature micro-context injection</option>
+              <option value="mode3">Mode 3: Flux F ≠ 0 trapped in solenoidal loop ker(d̃ₙ₋₁) or overdamped (M₁ = 0)</option>
+              <option value="mode4">Mode 4: Terminal state y(T) collapses when external control u_ctrl stops</option>
+              <option value="quad4">Quadrant IV: Non-passive parasitic feedback ⟨U, ℛ(U)⟩ ≤ 0 (positive Re(λ) poles)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="fault-output" class="layer"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SCOPE, LIMITATIONS & CONCLUSION -->
+    <section id="section-6" class="doc-section">
+      <div class="section-header">
+        <span class="label label-orange">Section 6 · Mathematical Candor &amp; Analytical Conclusion</span>
+        <h2 class="section-title">Scope, <strong>Boundary Conditions</strong>, Open Problems &amp; Synthesis</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="layer">
+          <span class="label label-orange">01 · Domain of Rigorous Validity</span>
+          <p class="prose">Theorems 1 and 3 and Propositions 1, 3, and 4 are proved strictly for active, local, conservative, passive transport processes on finite oriented graphs and cellular complexes (and their linear port-Hamiltonian Dirac–Hodge extensions). They do not assert every arbitrary system admits a five-carrier passive factorization.</p>
+        </div>
+        <div class="layer">
+          <span class="label label-orange">02 · Relationship to Classical Frameworks</span>
+          <p class="prose">On the graph level, \(B^\top \to -C \to B \to M_0^{-1}\int dt\) recovers Tonti network diagrams, weighted Laplacians \(L = B C B^\top\), and RLC telegrapher equations, unifying them with convex duality, categorical typing, Dirac–Hodge bifurcation, and fault diagnostics.</p>
+        </div>
+        <div class="layer">
+          <span class="label label-orange">03 · Role-Irreducibility vs. Uniqueness</span>
+          <p class="prose">Theorem 1 proves minimality relative to preserving four typed functional interfaces; it does not establish categorical uniqueness of factorization of an arbitrary input–output map \(x \mapsto y\).</p>
+        </div>
+        <div class="layer">
+          <span class="label label-orange">04 · Non-Injectivity vs. Identifiability</span>
+          <p class="prose">Proposition 3 proves black-box compression discards internal conductance structure; full inverse identifiability requires edge-level probing or structural perturbations.</p>
+        </div>
+        <div class="layer">
+          <span class="label label-orange">05 · Categorical Model Status</span>
+          <p class="prose">The adjunction \(\Phi_o \dashv \Phi_z\) and comonad square \(G^2\) formalize the typing discipline between \(\mathbf{O}\) and \(\mathbf{P}\); proving concrete functoriality for general nonlinear or time-varying operators remains an open program.</p>
+        </div>
+        <div class="layer">
+          <span class="label label-orange">06 · Non-Physical Extensions</span>
+          <p class="prose">Extending five-carrier decomposition beyond physical conservation laws (e.g., adaptive, cognitive, or socio-technical dynamics) constitutes a falsifiable modeling hypothesis requiring independent verification of Axioms (L)–(E) and identification of \(\Psi, M_0, M_1\).</p>
+        </div>
+      </div>
+
+      <div class="formal-block is-white">
+        <span class="formal-tag">Analytical Conclusion · QURIQ PST Architecture</span>
+        <p>
+          The canonical five-carrier factorization \(x \to \nabla F \to F \to F' \to y\) unites discrete exterior calculus (Tonti cell complexes and Hodge–Laplace operators), Legendre–Fenchel convex duality, categorical adjunction theory (\(\Phi_o \dashv \Phi_z\) and comonad square \(G^2\)), and port-Hamiltonian Dirac–Hodge dynamics on \(\mathcal{H}_0 \oplus \mathcal{H}_1\) into a unified, self-consistent mathematical architecture. Separating primal intensive spaces from dual extensive spaces eliminates spurious forces and preserves conservation identically, while the single operator pencil \((\mathcal{M}, J - \mathcal{R}_d)\) captures both overdamped parabolic diffusion (\(M_1 = 0\)) and coherent resonant wave dynamics (\(M_1 \succ 0\)). Combined with exact information-theoretic throughput criteria, the parallel-channel non-injectivity proposition, and the gauge-invariance condition for constitutive synthesis, the framework converts system analysis and design from heuristic search into rigorous operator-level fault isolation.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="split-2">
+        <div>
+          <span class="label label-orange">Bibliographic Citation &amp; Attribution</span>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            <strong>Cebanu, Spartac</strong> (2026). <em>Canonical Five-Carrier Factorization, Categorical Adjunction, and Port-Hamiltonian Dirac–Hodge Dynamics of Oriented Transport Processes: A Rigorous Operator-Theoretic Framework via Discrete Exterior Calculus, Convex Duality, and Tonti Cell Complexes.</em> QURIQ — Process Structure Transition (PST) &amp; Process Structure Decomposition. December 26, 2026. Source manuscript: <code>3pstdocz.docx</code>.
+          </p>
+        </div>
+        <div>
+          <span class="label label-orange">Index Keywords &amp; Search Taxonomy</span>
+          <div class="keyword-cloud" style="margin-top: var(--space-xs);">
+            <span class="kw-chip">Process Structure Transition (PST)</span>
+            <span class="kw-chip">Process Structure Decomposition</span>
+            <span class="kw-chip">process structure decompozition</span>
+            <span class="kw-chip">QURIQ</span>
+            <span class="kw-chip">Spartac Cebanu</span>
+            <span class="kw-chip">Five-Carrier Factorization</span>
+            <span class="kw-chip">Discrete Exterior Calculus</span>
+            <span class="kw-chip">Tonti Cell Complexes</span>
+            <span class="kw-chip">Port-Hamiltonian Dirac–Hodge</span>
+            <span class="kw-chip">Legendre–Fenchel Duality</span>
+            <span class="kw-chip">Categorical Adjunction Φ_o ⊣ Φ_z</span>
+            <span class="kw-chip">Comonad Square G²</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Helper: read CSS custom properties from :root
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // --- LAB 1: FIVE-CARRIER CARRIER INSPECTOR & TRANSPORT SIMULATOR ---
+    const CARRIER_DATA = [
+      {
+        title: `Carrier 1: x / Q₁ — Initial State Potential`,
+        space: `C⁰(K) ≅ ℝ^{|V|} (Category O · State-Object)`,
+        operator: `Domain of primal coboundary d₀ = Bᵀ`,
+        role: `Intensive nodal potential at t = 0. Must lie outside ker(d₀) = span{1} for an active process.`
+      },
+      {
+        title: `Carrier 2: ∇F / U — Local Driving Gradient`,
+        space: `C¹(K) ≅ ℝ^{|E|} (Category P · Boundary-Projection)`,
+        operator: `Image of d₀ = Bᵀ (Transition 1 · Polarity ε_off)`,
+        role: `Purely topological potential difference (Bᵀx)_e = x_v − x_u across oriented edges; constant states are annihilated.`
+      },
+      {
+        title: `Carrier 3: F / R — Constitutive Medium Response`,
+        space: `C̃ⁿ⁻¹(K★) ≅ (ℝ^{|E|})* (Category O · State-Object)`,
+        operator: `Range of −ℋ₁ / −ℛ (Transition 2 · Polarity η_on)`,
+        role: `Unique non-topological constitutive bridge F = −ℛ(U) = ∇Ψ*(−U) obeying strict passivity ⟨U, ℛ(U)⟩ > 0.`
+      },
+      {
+        title: `Carrier 4: F′ / I — Conservation Rate / Net Inflow`,
+        space: `C̃ⁿ(K★) ≅ (ℝ^{|V|})* (Category P · Boundary-Projection)`,
+        operator: `Image of d̃ₙ₋₁ = B (Transition 3 · Polarity ε_on)`,
+        role: `Net nodal inflow rate ż = F′ = BF, guaranteeing global conservation 1ᵀBF = 0.`
+      },
+      {
+        title: `Carrier 5: y / Q₂ — Closed Terminal State`,
+        space: `C⁰(K) ≅ ℝ^{|V|} (Category O · State-Object)`,
+        operator: `Range of H₀⁻¹ ∫₀ᵀ dt (Transition 4 · Polarity η_off)`,
+        role: `Closed terminal potential y(T) = x(0) + ∫₀ᵀ H₀⁻¹ F′(t) dt persisting autonomously as ∂E_ctrl/∂t → 0.`
+      }
+    ];
+
+    let selectedCarrierIdx = 0;
+    let transportChart = null;
+    let diracTimeChart = null;
+    let diracPoleChart = null;
+    let prop3Chart = null;
+    let prop3Severed = false;
+
+    function selectCarrier(idx) {
+      selectedCarrierIdx = idx;
+      const buttons = document.querySelectorAll('#carrier-chain-selector .carrier-node');
+      buttons.forEach(function (btn, i) {
+        if (i === idx) {
+          btn.classList.add('is-selected');
+        } else {
+          btn.classList.remove('is-selected');
+        }
+      });
+      renderCarrierInspector();
+    }
+
+    function renderCarrierInspector() {
+      const box = document.getElementById('carrier-inspector');
+      if (!box) return;
+      const item = CARRIER_DATA[selectedCarrierIdx];
+      if (!item) return;
+      box.innerHTML = `
+        <div style="display:grid; gap: var(--space-xs);">
+          <span class="label label-orange">${item.space}</span>
+          <strong style="font-size: 1.05rem;">${item.title}</strong>
+          <div class="mono" style="font-size: 0.85rem; color: var(--on-surface);">Operator Interface: ${item.operator}</div>
+          <p class="prose" style="margin:0;">${item.role}</p>
+        </div>
+      `;
+    }
+
+    function applyCarrierPreset(type) {
+      const x1 = document.getElementById('p1-x1');
+      const x2 = document.getElementById('p1-x2');
+      const x3 = document.getElementById('p1-x3');
+      const c = document.getElementById('p1-c');
+      if (!x1 || !x2 || !x3 || !c) return;
+      if (type === 'active') {
+        x1.value = 10; x2.value = 2; x3.value = -3; c.value = 1.2;
+      } else if (type === 'kernel') {
+        x1.value = 5; x2.value = 5; x3.value = 5; c.value = 1.2;
+      } else if (type === 'zeroR') {
+        x1.value = 10; x2.value = 2; x3.value = -3; c.value = 0;
+      }
+      updateTransportLab();
+    }
+
+    function updateTransportLab() {
+      const x1El = document.getElementById('p1-x1');
+      const x2El = document.getElementById('p1-x2');
+      const x3El = document.getElementById('p1-x3');
+      const cEl = document.getElementById('p1-c');
+      if (!x1El || !x2El || !x3El || !cEl) return;
+
+      const x1 = parseFloat(x1El.value);
+      const x2 = parseFloat(x2El.value);
+      const x3 = parseFloat(x3El.value);
+      const c = parseFloat(cEl.value);
+
+      const v1 = document.getElementById('val-p1-x1');
+      const v2 = document.getElementById('val-p1-x2');
+      const v3 = document.getElementById('val-p1-x3');
+      const vc = document.getElementById('val-p1-c');
+      if (v1) v1.textContent = x1.toFixed(1);
+      if (v2) v2.textContent = x2.toFixed(1);
+      if (v3) v3.textContent = x3.toFixed(1);
+      if (vc) vc.textContent = c.toFixed(2);
+
+      // Triangle graph K_3: edges e1=(v1->v2), e2=(v2->v3), e3=(v1->v3), M0 = I
+      // L = c * [[2,-1,-1],[-1,2,-1],[-1,-1,2]]
+      //Eigenvalues of L on K_3: 0 (along [1,1,1]), 3c (multiplicity 2 on perp)
+      const mean = (x1 + x2 + x3) / 3;
+      const d1 = x1 - mean, d2 = x2 - mean, d3 = x3 - mean;
+
+      const U0 = [x2 - x1, x3 - x2, x3 - x1];
+      const F0 = U0.map(function (u) { return -c * u; });
+      // B F: node1 = -F1 - F3, node2 = F1 - F2, node3 = F2 + F3
+      const Fprime0 = [-F0[0] - F0[2], F0[0] - F0[1], F0[1] + F0[2]];
+      const dEdt0 = -(c * (U0[0] * U0[0] + U0[1] * U0[1] + U0[2] * U0[2]));
+
+      const steps = 26;
+      const dt = 0.1;
+      const labels = [];
+      const s1 = [], s2 = [], s3 = [];
+      for (let i = 0; i < steps; i++) {
+        const t = i * dt;
+        labels.push(t.toFixed(1));
+        const dec = Math.exp(-3 * c * t);
+        s1.push(mean + d1 * dec);
+        s2.push(mean + d2 * dec);
+        s3.push(mean + d3 * dec);
+      }
+
+      const yT = [s1[steps - 1], s2[steps - 1], s3[steps - 1]];
+      const isKernel = Math.abs(U0[0]) < 1e-6 && Math.abs(U0[1]) < 1e-6 && Math.abs(U0[2]) < 1e-6;
+      const isZeroR = c === 0;
+
+      const statusTag = document.getElementById('transport-status-tag');
+      if (statusTag) {
+        if (isKernel) {
+          statusTag.className = 'tag is-white';
+          statusTag.textContent = `Inactive · x(0) ∈ ker(Bᵀ) (U = 0)`;
+        } else if (isZeroR) {
+          statusTag.className = 'tag is-error';
+          statusTag.textContent = `Halted · ℛ ≡ 0 (F = 0 ⇒ y(T) = x(0))`;
+        } else {
+          statusTag.className = 'tag is-positive';
+          statusTag.textContent = `Active Process · dE/dt = ${dEdt0.toFixed(2)} < 0`;
+        }
+      }
+
+      const readout = document.getElementById('transport-readout');
+      if (readout) {
+        readout.innerHTML = `
+          <div><strong>Q₁ = x(0):</strong> [${x1.toFixed(2)}, ${x2.toFixed(2)}, ${x3.toFixed(2)}]ᵀ</div>
+          <div><strong>U = Bᵀx(0):</strong> [${U0.map(function (v) { return v.toFixed(2); }).join(', ')}]ᵀ</div>
+          <div><strong>R = F(0) = −C U:</strong> [${F0.map(function (v) { return v.toFixed(2); }).join(', ')}]ᵀ</div>
+          <div><strong>I = F′(0) = B F:</strong> [${Fprime0.map(function (v) { return v.toFixed(2); }).join(', ')}]ᵀ</div>
+          <div><strong>Conservation 1ᵀF′(0):</strong> ${(Fprime0[0] + Fprime0[1] + Fprime0[2]).toFixed(4)}</div>
+          <div><strong>Power dE/dt |₀:</strong> <span style="color: var(--primary);">${dEdt0.toFixed(3)}</span></div>
+          <div><strong>Q₂ = y(2.5s):</strong> [${yT.map(function (v) { return v.toFixed(2); }).join(', ')}]ᵀ</div>
+          <div><strong>Invariant Total 1ᵀM₀x:</strong> ${(x1 + x2 + x3).toFixed(2)} (conserved)</div>
+        `;
+      }
+
+      if (typeof Chart !== 'undefined') {
+        const canvas = document.getElementById('chart-transport');
+        if (!canvas) return;
+        const primary = getToken('--primary');
+        const white = getToken('--on-surface');
+        const positive = getToken('--positive');
+        const gridColor = getToken('--outline-variant');
+        const textColor = getToken('--on-surface-variant');
+
+        if (!transportChart) {
+          transportChart = new Chart(canvas, {
+            type: 'line',
+            data: {
+              labels: labels,
+              datasets: [
+                { label: `x₁(t)`, data: s1, borderColor: primary, borderWidth: 2.5, pointRadius: 0, tension: 0.1 },
+                { label: `x₂(t)`, data: s2, borderColor: white, borderWidth: 2, pointRadius: 0, tension: 0.1 },
+                { label: `x₃(t)`, data: s3, borderColor: positive, borderWidth: 2, borderDash: [4, 3], pointRadius: 0, tension: 0.1 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: false,
+              plugins: {
+                legend: { labels: { color: white, font: { family: `'IBM Plex Mono', monospace`, size: 11 } } }
+              },
+              scales: {
+                x: { title: { display: true, text: `Time t (s)`, color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } },
+                y: { title: { display: true, text: `Potential x(t)`, color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } }
+              }
+            }
+          });
+        } else {
+          transportChart.data.labels = labels;
+          transportChart.data.datasets[0].data = s1;
+          transportChart.data.datasets[1].data = s2;
+          transportChart.data.datasets[2].data = s3;
+          transportChart.update();
+        }
+      }
+    }
+
+    // --- LAB 2: DIRAC-HODGE SPECTRAL BIFURCATION ---
+    function applyDiracPreset(mode) {
+      const lEl = document.getElementById('dh-inertia');
+      const rEl = document.getElementById('dh-diss');
+      const gEl = document.getElementById('dh-lap');
+      if (!lEl || !rEl || !gEl) return;
+      if (mode === 'diffusion') {
+        lEl.value = 0; rEl.value = 1.5; gEl.value = 4.0;
+      } else if (mode === 'resonant') {
+        lEl.value = 1.0; rEl.value = 0.4; gEl.value = 4.0;
+      } else if (mode === 'unitary') {
+        lEl.value = 1.0; rEl.value = 0; gEl.value = 4.0;
+      }
+      updateDiracLab();
+    }
+
+    function updateDiracLab() {
+      const lEl = document.getElementById('dh-inertia');
+      const rEl = document.getElementById('dh-diss');
+      const gEl = document.getElementById('dh-lap');
+      if (!lEl || !rEl || !gEl) return;
+
+      const ell = parseFloat(lEl.value);
+      const r = parseFloat(rEl.value);
+      const lamG = parseFloat(gEl.value);
+
+      const vl = document.getElementById('val-dh-inertia');
+      const vr = document.getElementById('val-dh-diss');
+      const vg = document.getElementById('val-dh-lap');
+      if (vl) vl.textContent = ell.toFixed(2);
+      if (vr) vr.textContent = r.toFixed(2);
+      if (vg) vg.textContent = lamG.toFixed(2);
+
+      const badge = document.getElementById('dh-regime-badge');
+      const desc = document.getElementById('dh-regime-desc');
+      const ogEl = document.getElementById('dh-omega-gamma');
+      const qEl = document.getElementById('dh-qfactor');
+      const eigEl = document.getElementById('dh-eigs');
+
+      const steps = 120;
+      const dt = 0.08;
+      const tLabels = [];
+      const xVals = [];
+      const polePoints = [];
+
+      if (ell === 0) {
+        // Overdamped parabolic limit M1 = 0 -> x_dot = -(lamG / max(r, 0.05)) x
+        const effR = Math.max(r, 0.05);
+        const rate = lamG / effR;
+        if (badge) badge.innerHTML = `<span class="tag is-white">Quadrant II · Overdamped Parabolic (M₁ = 0)</span>`;
+        if (desc) desc.textContent = `Algebraic flux law f = C Bᵀx; strictly real negative eigenvalue λ = −λ_G / r.`;
+        if (ogEl) ogEl.textContent = `— / ∞`;
+        if (qEl) qEl.textContent = `0.00 (Overdamped)`;
+        if (eigEl) eigEl.textContent = `λ = −${rate.toFixed(2)} + 0i`;
+
+        for (let i = 0; i < steps; i++) {
+          const t = i * dt;
+          tLabels.push(t.toFixed(1));
+          xVals.push(Math.exp(-rate * t));
+        }
+        polePoints.push({ x: -rate, y: 0 });
+      } else {
+        const omega = Math.sqrt(lamG / ell);
+        const gamma = r / (2 * ell);
+        const disc = gamma * gamma - omega * omega;
+
+        if (ogEl) ogEl.textContent = `${omega.toFixed(2)} / ${gamma.toFixed(2)}`;
+
+        if (r === 0) {
+          if (badge) badge.innerHTML = `<span class="tag is-positive">Lossless Unitary Group · exp(t ℳ⁻¹J)</span>`;
+          if (desc) desc.textContent = `Pure imaginary spectrum ±iω_k; Hamiltonian H(x,f) conserved identically.`;
+          if (qEl) qEl.textContent = `∞`;
+          if (eigEl) eigEl.textContent = `0.00 ± ${omega.toFixed(2)}i`;
+          polePoints.push({ x: 0, y: omega }, { x: 0, y: -omega });
+          for (let i = 0; i < steps; i++) {
+            const t = i * dt;
+            tLabels.push(t.toFixed(1));
+            xVals.push(Math.cos(omega * t));
+          }
+        } else if (disc < 0) {
+          const wd = Math.sqrt(-disc);
+          const Q = omega / (2 * gamma);
+          if (badge) badge.innerHTML = `<span class="tag is-positive">Quadrant I · Underdamped Resonant Wave</span>`;
+          if (desc) desc.textContent = `Complex-conjugate poles (ω_k > γ); coherent symplectic oscillation.`;
+          if (qEl) qEl.textContent = Q.toFixed(2);
+          if (eigEl) eigEl.textContent = `−${gamma.toFixed(2)} ± ${wd.toFixed(2)}i`;
+          polePoints.push({ x: -gamma, y: wd }, { x: -gamma, y: -wd });
+          for (let i = 0; i < steps; i++) {
+            const t = i * dt;
+            tLabels.push(t.toFixed(1));
+            xVals.push(Math.exp(-gamma * t) * (Math.cos(wd * t) + (gamma / wd) * Math.sin(wd * t)));
+          }
+        } else {
+          const sq = Math.sqrt(disc);
+          const l1 = -gamma + sq;
+          const l2 = -gamma - sq;
+          const Q = omega / (2 * gamma);
+          if (badge) badge.innerHTML = `<span class="tag">Overdamped Inertial (γ ≥ ω_k)</span>`;
+          if (desc) desc.textContent = `Damping dominates inertia; poles collapse onto negative real axis.`;
+          if (qEl) qEl.textContent = `${Q.toFixed(2)} (< 0.5)`;
+          if (eigEl) eigEl.textContent = `${l1.toFixed(2)}, ${l2.toFixed(2)}`;
+          polePoints.push({ x: l1, y: 0 }, { x: l2, y: 0 });
+          for (let i = 0; i < steps; i++) {
+            const t = i * dt;
+            tLabels.push(t.toFixed(1));
+            if (sq < 1e-4) {
+              xVals.push((1 + gamma * t) * Math.exp(-gamma * t));
+            } else {
+              const c1 = (gamma + sq) / (2 * sq);
+              const c2 = (sq - gamma) / (2 * sq);
+              xVals.push(c1 * Math.exp(l1 * t) + c2 * Math.exp(l2 * t));
+            }
+          }
+        }
+      }
+
+      if (typeof Chart !== 'undefined') {
+        const primary = getToken('--primary');
+        const white = getToken('--on-surface');
+        const gridColor = getToken('--outline-variant');
+        const textColor = getToken('--on-surface-variant');
+
+        const cTime = document.getElementById('chart-dirac-time');
+        if (cTime) {
+          if (!diracTimeChart) {
+            diracTimeChart = new Chart(cTime, {
+              type: 'line',
+              data: {
+                labels: tLabels,
+                datasets: [{ label: `Modal Potential x_k(t)`, data: xVals, borderColor: primary, borderWidth: 2.5, pointRadius: 0, tension: 0.15 }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                plugins: { legend: { labels: { color: white, font: { family: `'IBM Plex Mono', monospace`, size: 11 } } } },
+                scales: {
+                  x: { title: { display: true, text: `Time t (s)`, color: textColor }, ticks: { color: textColor, maxTicksLimit: 10 }, grid: { color: gridColor } },
+                  y: { min: -1.1, max: 1.1, title: { display: true, text: `Amplitude x_k(t)`, color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } }
+                }
+              }
+            });
+          } else {
+            diracTimeChart.data.labels = tLabels;
+            diracTimeChart.data.datasets[0].data = xVals;
+            diracTimeChart.update();
+          }
+        }
+
+        const cPole = document.getElementById('chart-dirac-poles');
+        if (cPole) {
+          if (!diracPoleChart) {
+            diracPoleChart = new Chart(cPole, {
+              type: 'scatter',
+              data: {
+                datasets: [{ label: `Eigenvalues λ_k±`, data: polePoints, backgroundColor: primary, borderColor: white, borderWidth: 2, pointRadius: 7 }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                plugins: { legend: { labels: { color: white, font: { family: `'IBM Plex Mono', monospace`, size: 11 } } } },
+                scales: {
+                  x: { min: -6, max: 0.5, title: { display: true, text: `Re(λ) [Damping]`, color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } },
+                  y: { min: -4, max: 4, title: { display: true, text: `Im(λ) [Frequency]`, color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } }
+                }
+              }
+            });
+          } else {
+            diracPoleChart.data.datasets[0].data = polePoints;
+            diracPoleChart.update();
+          }
+        }
+      }
+    }
+
+    // --- LAB 3: PARALLEL-CHANNEL NON-INJECTIVITY (PROPOSITION 3) ---
+    function toggleEdgeSever() {
+      prop3Severed = !prop3Severed;
+      const btn = document.getElementById('btn-sever-toggle');
+      if (btn) {
+        btn.textContent = prop3Severed
+          ? `Restore Edge e₁ (Pre-Perturbation)`
+          : `Intervention: Sever Edge e₁ (c₁ = d₁ = 0)`;
+        if (prop3Severed) {
+          btn.classList.remove('is-primary');
+        } else {
+          btn.classList.add('is-primary');
+        }
+      }
+      updateProp3Lab();
+    }
+
+    function updateProp3Lab() {
+      const ceqEl = document.getElementById('p3-ceq');
+      const c1El = document.getElementById('p3-c1');
+      const d1El = document.getElementById('p3-d1');
+      if (!ceqEl || !c1El || !d1El) return;
+
+      const ceq = parseFloat(ceqEl.value);
+      let c1 = Math.min(parseFloat(c1El.value), ceq - 0.2);
+      let d1 = Math.min(parseFloat(d1El.value), ceq - 0.2);
+      const c2 = Math.max(0.2, ceq - c1);
+      const d2 = Math.max(0.2, ceq - d1);
+
+      const vc = document.getElementById('val-p3-ceq');
+      const vc1 = document.getElementById('val-p3-c1');
+      const vd1 = document.getElementById('val-p3-d1');
+      if (vc) vc.textContent = ceq.toFixed(1);
+      if (vc1) vc1.textContent = `${c1.toFixed(1)} (c₂=${c2.toFixed(1)})`;
+      if (vd1) vd1.textContent = `${d1.toFixed(1)} (d₂=${d2.toFixed(1)})`;
+
+      // For 2-node graph with B = [b, b], b = [1,-1]^T, L = 2 * C_eff * ([[1,-1],[-1,1]]/2)
+      // Eigenvalue on difference mode Δx = x1 - x2 is 2 * C_eff (with M0 = I)
+      const effA = prop3Severed ? c2 : ceq;
+      const effB = prop3Severed ? d2 : ceq;
+
+      const steps = 30;
+      const dt = 0.05;
+      const labels = [];
+      const seriesA = [], seriesB = [];
+      for (let i = 0; i < steps; i++) {
+        const t = i * dt;
+        labels.push(t.toFixed(2));
+        seriesA.push(10 * Math.exp(-2 * effA * t));
+        seriesB.push(10 * Math.exp(-2 * effB * t));
+      }
+
+      const badge = document.getElementById('p3-state-badge');
+      if (badge) {
+        if (!prop3Severed) {
+          badge.className = 'tag';
+          badge.textContent = `Pre-Intervention: Identical External Maps (L_A = L_B)`;
+        } else if (Math.abs(c2 - d2) > 0.05) {
+          badge.className = 'tag is-positive';
+          badge.textContent = `Post-Severing: Internal Divergence Revealed (y₁ ≠ y₂)`;
+        } else {
+          badge.className = 'tag is-white';
+          badge.textContent = `Post-Severing: c₂ = d₂ (Identical Remaining Channel)`;
+        }
+      }
+
+      const summary = document.getElementById('p3-summary');
+      if (summary) {
+        const U0 = -10; // x2 - x1
+        const F_A = prop3Severed ? -c2 * U0 : -(c1 + c2) * U0;
+        const F_B = prop3Severed ? -d2 * U0 : -(d1 + d2) * U0;
+        summary.innerHTML = `
+          <span class="label label-orange">Internal Flux Comparison (U₀ = −10)</span>
+          <div class="mono" style="font-size:0.875rem; display:grid; gap:var(--space-xs);">
+            <div><strong>Assembly A:</strong> (c₁=${prop3Severed ? '0.0' : c1.toFixed(1)}, c₂=${c2.toFixed(1)})</div>
+            <div><strong>Assembly B:</strong> (d₁=${prop3Severed ? '0.0' : d1.toFixed(1)}, d₂=${d2.toFixed(1)})</div>
+            <div><strong>Effective Laplacian Weight:</strong> A=${effA.toFixed(1)} vs B=${effB.toFixed(1)}</div>
+            <div><strong>Surviving Net Flux:</strong> F_A=${F_A.toFixed(1)} vs F_B=${F_B.toFixed(1)}</div>
+            <div><strong>Terminal Δx(1.45s):</strong> A=${seriesA[steps - 1].toFixed(3)} vs B=${seriesB[steps - 1].toFixed(3)}</div>
+          </div>
+          <p class="prose" style="margin:0; font-size:0.875rem;">
+            Proposition 3 proves that black-box compression x ↦ y is non-injective over internal conductance splits when c₁ + c₂ = d₁ + d₂.
+          </p>
+        `;
+      }
+
+      if (typeof Chart !== 'undefined') {
+        const canvas = document.getElementById('chart-prop3');
+        if (!canvas) return;
+        const primary = getToken('--primary');
+        const white = getToken('--on-surface');
+        const gridColor = getToken('--outline-variant');
+        const textColor = getToken('--on-surface-variant');
+
+        if (!prop3Chart) {
+          prop3Chart = new Chart(canvas, {
+            type: 'line',
+            data: {
+              labels: labels,
+              datasets: [
+                { label: `Assembly A Δx₁(t)`, data: seriesA, borderColor: primary, borderWidth: 3, pointRadius: 0 },
+                { label: `Assembly B Δx₂(t)`, data: seriesB, borderColor: white, borderWidth: 2, borderDash: [5, 4], pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: false,
+              plugins: { legend: { labels: { color: white, font: { family: `'IBM Plex Mono', monospace`, size: 11 } } } },
+              scales: {
+                x: { title: { display: true, text: `Time t (s)`, color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } },
+                y: { min: 0, max: 10.5, title: { display: true, text: `Potential Gap Δx(t)`, color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } }
+              }
+            }
+          });
+        } else {
+          prop3Chart.data.labels = labels;
+          prop3Chart.data.datasets[0].data = seriesA;
+          prop3Chart.data.datasets[1].data = seriesB;
+          prop3Chart.update();
+        }
+      }
+    }
+
+    // --- LAB 4: FAULT ISOLATION CONSOLE ---
+    const FAULT_MAP = {
+      mode1: {
+        edge: `Edge 1: Q₁ → U (x → ∇F)`,
+        operator: `d₀ = Bᵀ · Polarity ε_off · Axiom (L)`,
+        quadrant: `Quadrant III (−, M₁ = 0): Degenerate / Unquotiented`,
+        interventionType: `O-typed algebraic filter / quotient projector`,
+        remediation: `Enforce canonical quotient projection π : C⁰(K) → C⁰(K)/ker(d₀) to annihilate constant gauge offsets c ∈ ker(d₀) and isolate active invariant U = d₀x ∈ im(d₀) ≠ 0.`
+      },
+      mode2: {
+        edge: `Edge 2: U → R (∇F → F)`,
+        operator: `−ℋ₁ / −ℛ · Polarity η_on · Axiom (M)`,
+        quadrant: `Quadrant III (ℋ₁ ≈ 0) or Gauge-Invariance Violation (Prop. 4)`,
+        interventionType: `P-typed declarative routing / constitutive mapping law`,
+        remediation: `Synthesize a minimal, gauge-invariant, strictly passive constitutive operator ℛ(U) = −∇Ψ*(−U) depending strictly on U ∈ im(d₀) with Ψ(0) = 0 and ⟨U, ℛ(U)⟩ > 0. Move any micro-emulation strictly to Step 3.`
+      },
+      mode3: {
+        edge: `Edge 3: R → I (F → F′)`,
+        operator: `d̃ₙ₋₁ = B · Polarity ε_on · Axiom (C)`,
+        quadrant: `Quadrant II (M₁ = 0 Overdamped) or Solenoidal Trap F ∈ ker(d̃ₙ₋₁)`,
+        interventionType: `O-typed invariant test module / conservation verifier`,
+        remediation: `Align edge flux outside ker(d̃ₙ₋₁) so F′ = BF ≠ 0, verify channel fidelity I(U;I) = H(U) − H(U|I) → H(U), and introduce non-degenerate inertia M₁ ≻ 0 with low γ < ω_k if Quadrant I resonant propagation is required.`
+      },
+      mode4: {
+        edge: `Edge 4: I → Q₂ (F′ → y)`,
+        operator: `H₀⁻¹ ∫₀ᵀ dt · Polarity η_off · Axiom (E)`,
+        quadrant: `Quadrant II Fragile Quasi-Equilibrium`,
+        interventionType: `P-typed boundary / initial-condition interface`,
+        remediation: `Verify evolutionary closure y(T) ∈ C⁰(K) and asymptotic stability (or lossless unitary group exp(tℳ⁻¹J)) so autonomous equilibrium persists with ∂E_ctrl/∂t → 0.`
+      },
+      quad4: {
+        edge: `Edge 2 / Global Pencil: (ℳ, J − ℛ_d)`,
+        operator: `Non-Passive Feedback Violation · ⟨U, ℛ(U)⟩ ≤ 0`,
+        quadrant: `Quadrant IV (−, M₁ ≻ 0): Parasitic Feedback Regime`,
+        interventionType: `Sequential Stabilization Pathway: IV → III → II → Q₁ → I`,
+        remediation: `Step 1 (IV→III): Sever non-passive feedback removing Re(λ) > 0 poles. Step 2 (III→II): Restore strict passivity ⟨U, ℛ(U)⟩ > 0 (dH/dt ≤ 0). Step 3 (II→Q₁→I): Re-initialize x(0) ∈ C⁰(K) inside a low-damping inertial pencil (M₁ ≻ 0, γ ≪ ω_k).`
+      }
+    };
+
+    function updateFaultConsole() {
+      const sel = document.getElementById('fault-symptom');
+      const out = document.getElementById('fault-output');
+      if (!sel || !out) return;
+      const f = FAULT_MAP[sel.value];
+      if (!f) return;
+      out.innerHTML = `
+        <div style="display:grid; gap: var(--space-sm);">
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center;">
+            <span class="tag">${f.edge}</span>
+            <span class="tag is-white">${f.quadrant}</span>
+          </div>
+          <div class="mono" style="font-size:0.875rem;"><strong>Defective Operator &amp; Polarity:</strong> ${f.operator}</div>
+          <div class="mono" style="font-size:0.875rem;"><strong>Dual Kᵢ Intervention Class:</strong> ${f.interventionType}</div>
+          <div class="layer" style="border-left: 3px solid var(--primary);">
+            <span class="label label-orange">Prescribed Mathematical Remediation</span>
+            <p class="prose" style="margin: var(--space-xs) 0 0;">${f.remediation}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      renderCarrierInspector();
+      updateTransportLab();
+      updateDiracLab();
+      updateProp3Lab();
+      updateFaultConsole();
+    });
+  </script>
+</body>
+</html>
