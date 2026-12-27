@@ -125,6 +125,14 @@ p:last-child { margin-bottom: 0; }
 .split-equal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
 .split-equal > .col-left { padding-right: var(--space-xl); }
 .split-equal > .col-right { border-left: var(--rule-column); padding-left: var(--space-xl); }
+.split-contact { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 0; }
+.split-contact > .col-left { padding-right: var(--space-xl); }
+.split-contact > .col-right { border-left: var(--rule-column); padding-left: var(--space-xl); }
+.contact-portrait-frame { min-height: 280px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.contact-actions a.btn-broadsheet { text-decoration: none; }
+.dossier-table td a { color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--outline-variant); }
+.dossier-table td a:hover { border-bottom-color: var(--primary); }
 .pull-quote { font-family: var(--font-headline); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem); line-height: 1.35; color: var(--on-surface); border-top: var(--rule-ink); border-bottom: var(--rule-ink); padding-block: var(--space-md); margin-block: var(--space-lg); max-width: 44ch; }
 .pull-quote cite { display: block; margin-top: var(--space-sm); font-family: var(--font-label); font-style: normal; font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); }
 .drop-cap::first-letter { float: left; font-family: var(--font-headline); font-weight: 800; font-size: 3.35rem; line-height: 0.85; padding-right: var(--space-sm); padding-top: var(--space-xs); color: var(--primary); }
@@ -245,9 +253,9 @@ figure.plate-figure { margin: 0; padding: 0; }
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
   .columns > * { border-left: 0; padding: var(--space-sm) 0; border-top: var(--rule-column); }
   .columns > :nth-child(-n+2) { border-top: 0; }
-  .split-editorial, .split-equal, .inspector-box, .colophon { grid-template-columns: 1fr; gap: var(--space-lg); }
-  .split-editorial > .col-left, .split-equal > .col-left { padding-right: 0; }
-  .split-editorial > .col-right, .split-equal > .col-right { border-left: 0; border-top: var(--rule-column); padding-left: 0; padding-top: var(--space-lg); }
+  .split-editorial, .split-equal, .split-contact, .inspector-box, .colophon { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .split-editorial > .col-left, .split-equal > .col-left, .split-contact > .col-left { padding-right: 0; }
+  .split-editorial > .col-right, .split-equal > .col-right, .split-contact > .col-right { border-left: 0; border-top: var(--rule-column); padding-left: 0; padding-top: var(--space-lg); }
   .inspector-details { border-left: 0; border-top: var(--rule-column); padding-left: 0; margin-left: 0; padding-top: var(--space-lg); }
 }
 @media (max-width: 640px) {
@@ -288,6 +296,7 @@ figure.plate-figure { margin: 0; padding: 0; }
     <a href="#artist" onclick="markNavActive(this)">II. Spartac Cebanu</a>
     <a href="#articles" onclick="markNavActive(this)">III. Illustrated Dispatches (5)</a>
     <a href="#gallery" onclick="markNavActive(this)">IV. Exhibition Gallery (16 Plates)</a>
+    <a href="#contact" onclick="markNavActive(this)">V. Contact</a>
   </nav>
 
   <section class="columns" aria-label="Studio and archive summary">
@@ -693,6 +702,52 @@ figure.plate-figure { margin: 0; padding: 0; }
     </div>
   </section>
 
+  <section id="contact" class="section-open reveal-section">
+    <div class="section-header-block">
+      <span class="section-label">Part V · Direct Contact &amp; Commissions</span>
+      <h2>Contact Spartac Cebanu</h2>
+      <p class="lede">
+        Humor non-fiction book illustrations — funny drawings for books, articles, educational content, non-fiction magazines, websites, and projects. Quick turnaround black-and-white hand-drawn illustrations.
+      </p>
+    </div>
+    <div class="split-contact">
+      <div class="col-left">
+        <figure class="plate-figure">
+          <div class="plate-frame contact-portrait-frame">
+            <img src="SpartacCebanu.jpg" alt="Spartac Cebanu — portrait drawing and photo">
+          </div>
+          <figcaption class="plate-caption">
+            <strong>Spartac Cebanu · @shmofik</strong> Archive file SpartacCebanu.jpg — Chisinau, Moldova.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="col-right">
+        <blockquote class="pull-quote" style="margin-top: 0;">
+          &ldquo;Hello, I&rsquo;m sure you&rsquo;re tired of long texts&mdash;drawings speak better for an artist than words ever could )&rdquo;
+          <cite>Spartac Cebanu · NonFiction Book Illustrator (April 9, 2026)</cite>
+        </blockquote>
+        <table class="dossier-table" aria-label="Direct contact information for Spartac Cebanu">
+          <tbody>
+            <tr><th scope="row">Illustrator</th><td>Spartac Cebanu — non-fiction book illustrator</td></tr>
+            <tr><th scope="row">Handle</th><td><strong>@shmofik</strong></td></tr>
+            <tr><th scope="row">Location</th><td>Chisinau, Moldova</td></tr>
+            <tr><th scope="row">Phone</th><td><a href="tel:+37369840010">+373-69840010</a></td></tr>
+            <tr><th scope="row">Email</th><td><a href="mailto:zuksp2026@gmail.com">zuksp2026@gmail.com</a></td></tr>
+            <tr><th scope="row">Focus</th><td>Funny drawings for books, articles, and educational content; fast black-and-white humorous hand-drawn illustrations for non-fiction magazines, websites, and projects</td></tr>
+            <tr><th scope="row">Blog &amp; Dispatches</th><td><a href="https://nonfiction-book-illustrations.blogspot.com/" target="_blank" rel="noopener noreferrer">https://nonfiction-book-illustrations.blogspot.com/</a></td></tr>
+            <tr><th scope="row">Portfolio</th><td><a href="https://spartaccebanu.wordpress.com/" target="_blank" rel="noopener noreferrer">https://spartaccebanu.wordpress.com/</a></td></tr>
+          </tbody>
+        </table>
+        <div class="contact-actions">
+          <button type="button" class="btn-broadsheet btn-primary" onclick="copyArtistContact('contact-block-copy-status')">Copy contact details</button>
+          <a class="btn-broadsheet" href="mailto:zuksp2026@gmail.com">Send Email</a>
+          <a class="btn-broadsheet" href="tel:+37369840010">Call +373-69840010</a>
+        </div>
+        <div id="contact-block-copy-status" class="contact-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
   <footer class="colophon">
     <div>
       <span class="section-label">Editorial Colophon</span>
@@ -904,9 +959,9 @@ function filterGallery(category, btnEl) {
   if (visible.length > 0 && visible.indexOf(currentPlateIndex) === -1) selectPlate(visible[0]);
   else updateStepButtons();
 }
-function copyArtistContact() {
-  const statusEl = document.getElementById('contact-copy-status');
-  const contactText = `Spartac Cebanu (@shmofik) — Chisinau, Moldova | Phone: +373-69840010 | Email: zuksp2026@gmail.com`;
+function copyArtistContact(statusId) {
+  const statusEl = document.getElementById(statusId || 'contact-copy-status');
+  const contactText = `Spartac Cebanu (@shmofik) — Non-Fiction Book Illustrator | Chisinau, Moldova | Phone: +373-69840010 | Email: zuksp2026@gmail.com | Blog: https://nonfiction-book-illustrations.blogspot.com/`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(contactText).then(function () {
       if (statusEl) statusEl.textContent = `Copied: ` + contactText;
