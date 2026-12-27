@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="broadsheet">
+<title>The Serious Art of Not Being Serious — Spartac Cebanu &amp; Non-Fiction Humor Illustration</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --background: #fcfbf8;
+  --surface-container-low: #f4f1ea;
+  --surface-container: #eae5db;
+  --surface-container-high: #ded7ca;
+  --on-surface: #1a1817;
+  --on-surface-variant: #4d4845;
+  --outline: #33302e;
+  --outline-variant: #cdc3b2;
+  --primary: #990f3d;
+  --on-primary: #ffffff;
+  --primary-container: #f4dce2;
+  --on-primary-container: #6b0a2a;
+  --secondary: #0d7680;
+  --tertiary: #0f5499;
+  --error: #b3261e;
+  --on-error: #ffffff;
+  --data-1: #990f3d;
+  --data-2: #0d7680;
+  --data-3: #0f5499;
+  --data-4: #9a6312;
+  --data-context: #bfb5a4;
+  --font-headline: 'Bitter', serif;
+  --font-body: 'Source Serif 4', serif;
+  --font-label: 'Source Sans 3', sans-serif;
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+  --rule-masthead: 3px double var(--on-surface);
+  --rule-ink: 1px solid var(--on-surface);
+  --rule-section: 2px solid var(--outline);
+  --rule-column: 1px solid var(--outline-variant);
+  --positive: #0d7680;
+  --warning: #9a6312;
+  --focus: #990f3d;
+  --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+  --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --subhead-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.5rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3, h4 { font-family: var(--font-headline); color: var(--on-surface); margin: 0; text-align: left; }
+h1 { font-weight: 800; font-size: var(--display-size); line-height: 1.06; letter-spacing: -0.015em; }
+h2 { font-weight: 700; font-size: var(--headline-size); line-height: 1.12; letter-spacing: -0.01em; }
+h3 { font-weight: 700; font-size: var(--subhead-size); line-height: 1.16; }
+p { margin: 0 0 var(--space-md) 0; max-width: 65ch; }
+p:last-child { margin-bottom: 0; }
+.lede {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  max-width: 58ch;
+  margin-top: var(--space-md);
+}
+.label-voice { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.3; }
+.tag { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--secondary); background: transparent; padding: 0; display: inline-block; }
+.section-open { border-top: var(--rule-section); padding-top: var(--space-md); }
+.section-label { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); margin-bottom: var(--space-xs); display: block; }
+.section-header-block { margin-bottom: var(--space-lg); }
+.edition-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm) var(--space-lg); border-bottom: var(--rule-masthead); padding-bottom: var(--space-sm); margin-bottom: var(--space-lg); }
+.edition-meta { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); color: var(--on-surface-variant); }
+.edition-name { color: var(--on-surface); }
+.masthead { border-bottom: var(--rule-ink); padding-bottom: var(--space-lg); }
+.desk-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); padding-block: var(--space-sm); border-bottom: var(--rule-column); margin-bottom: var(--space-lg); }
+.desk-nav a { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface); text-decoration: none; padding: var(--space-xs) 0; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 2px solid transparent; transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.desk-nav a:hover, .desk-nav a.is-active { color: var(--primary); border-bottom-color: var(--primary); }
+.columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-bottom: var(--rule-column); padding-bottom: var(--space-lg); }
+.columns > * { border-left: var(--rule-column); padding: var(--space-xs) var(--space-lg); background: transparent; }
+.columns > :first-child { border-left: 0; padding-left: 0; }
+.kpi-label { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); margin-bottom: var(--space-xs); }
+.kpi-value { font-family: var(--font-headline); font-weight: 700; font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: var(--on-surface); }
+.kpi-note { font-family: var(--font-label); font-weight: 600; font-size: var(--label-size); color: var(--secondary); margin-top: var(--space-xs); }
+.split-editorial { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 0; }
+.split-editorial > .col-left { padding-right: var(--space-xl); }
+.split-editorial > .col-right { border-left: var(--rule-column); padding-left: var(--space-xl); }
+.split-equal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.split-equal > .col-left { padding-right: var(--space-xl); }
+.split-equal > .col-right { border-left: var(--rule-column); padding-left: var(--space-xl); }
+.pull-quote { font-family: var(--font-headline); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem); line-height: 1.35; color: var(--on-surface); border-top: var(--rule-ink); border-bottom: var(--rule-ink); padding-block: var(--space-md); margin-block: var(--space-lg); max-width: 44ch; }
+.pull-quote cite { display: block; margin-top: var(--space-sm); font-family: var(--font-label); font-style: normal; font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); }
+.drop-cap::first-letter { float: left; font-family: var(--font-headline); font-weight: 800; font-size: 3.35rem; line-height: 0.85; padding-right: var(--space-sm); padding-top: var(--space-xs); color: var(--primary); }
+.mechanism-panel { background-color: var(--background); }
+.mechanism-tabs { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md); }
+.btn-broadsheet { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; min-height: 44px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--outline); background-color: var(--surface-container-low); color: var(--on-surface); border-radius: var(--rounded); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-xs); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.btn-broadsheet:hover { background-color: var(--surface-container); }
+.btn-broadsheet.is-active, .btn-primary { background-color: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.btn-broadsheet.is-active:hover, .btn-primary:hover { background-color: var(--on-primary-container); border-color: var(--on-primary-container); }
+.btn-broadsheet:disabled { opacity: 0.45; cursor: not-allowed; }
+.hook-compare { border-top: var(--rule-ink); border-bottom: var(--rule-ink); padding-block: var(--space-md); display: grid; gap: var(--space-md); }
+.hook-plate-wrap { background-color: var(--surface-container-low); border: var(--rule-column); padding: var(--space-sm); display: flex; align-items: center; justify-content: center; min-height: 260px; }
+.hook-plate-wrap img { max-width: 100%; max-height: 300px; width: auto; height: auto; display: block; object-fit: contain; }
+.hook-contrast-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: var(--rule-column); padding-top: var(--space-md); }
+.hook-contrast-col:first-child { padding-right: var(--space-md); }
+.hook-contrast-col:last-child { border-left: var(--rule-column); padding-left: var(--space-md); }
+.hook-contrast-title { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-xs); }
+.hook-contrast-title.is-risk { color: var(--on-surface-variant); }
+.hook-contrast-title.is-gain { color: var(--primary); }
+.hook-contrast-copy { font-size: 0.95rem; line-height: 1.5; color: var(--on-surface); margin: 0; }
+.dossier-table { width: 100%; border-collapse: collapse; border-top: var(--rule-ink); border-bottom: var(--rule-ink); margin-top: var(--space-md); }
+.dossier-table th, .dossier-table td { text-align: left; padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; border-bottom: var(--rule-column); vertical-align: top; }
+.dossier-table tr:last-child th, .dossier-table tr:last-child td { border-bottom: none; }
+.dossier-table th { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); width: 34%; }
+.dossier-table td { font-family: var(--font-body); font-size: 0.975rem; color: var(--on-surface); }
+.contact-box { margin-top: var(--space-lg); padding: var(--space-md); background-color: var(--surface-container-low); border-top: var(--rule-ink); border-bottom: var(--rule-ink); }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.contact-status { font-family: var(--font-label); font-weight: 600; font-size: var(--label-size); color: var(--primary); margin-top: var(--space-xs); min-height: 1.2em; }
+figure.plate-figure { margin: 0; padding: 0; }
+.plate-frame { border: var(--rule-column); background-color: var(--surface-container-low); padding: var(--space-sm); display: flex; align-items: center; justify-content: center; }
+.plate-frame img { max-width: 100%; height: auto; display: block; object-fit: contain; }
+.plate-caption { font-family: var(--font-body); font-size: 0.92rem; line-height: 1.45; color: var(--on-surface-variant); margin-top: var(--space-sm); border-bottom: var(--rule-column); padding-bottom: var(--space-sm); }
+.plate-caption strong { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface); margin-right: var(--space-xs); }
+.article-stack { display: grid; gap: var(--space-xl); }
+.dispatch-card { border-top: var(--rule-ink); padding-top: var(--space-lg); }
+.dispatch-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-sm) var(--space-md); margin-bottom: var(--space-xs); }
+.dispatch-date { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); }
+.dispatch-headline { margin-bottom: var(--space-sm); }
+.dispatch-standfirst { font-size: 1.08rem; line-height: 1.45; color: var(--on-surface-variant); max-width: 60ch; margin-bottom: var(--space-lg); }
+.twin-plates { display: grid; gap: var(--space-lg); }
+.note-aside { background-color: var(--surface-container-low); padding: var(--space-md); border-left: 2px solid var(--primary); margin-top: var(--space-md); font-size: 0.95rem; line-height: 1.5; color: var(--on-surface); }
+.note-aside-label { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); display: block; margin-bottom: var(--space-xs); }
+.gallery-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--rule-ink); margin-bottom: var(--space-lg); }
+.filter-group { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.gallery-count { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); }
+.inspector-box { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 0; border-top: var(--rule-ink); border-bottom: var(--rule-ink); padding-block: var(--space-lg); margin-bottom: var(--space-xl); }
+.inspector-stage { background-color: var(--surface-container-low); border: var(--rule-column); padding: var(--space-md); display: flex; align-items: center; justify-content: center; min-height: 360px; }
+.inspector-stage img { max-width: 100%; max-height: 460px; width: auto; height: auto; display: block; object-fit: contain; }
+.inspector-details { border-left: var(--rule-column); padding-left: var(--space-xl); margin-left: var(--space-xl); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md); }
+.inspector-nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-column); }
+.plate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--space-lg); }
+.plate-item { border: 1px solid var(--outline-variant); background-color: var(--background); padding: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-sm); cursor: pointer; text-align: left; transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+.plate-item:hover { border-color: var(--on-surface); background-color: var(--surface-container-low); }
+.plate-item.is-selected { border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: -2px; background-color: var(--primary-container); }
+.plate-item.is-hidden { display: none; }
+.plate-thumb-box { background-color: var(--surface-container-low); height: 210px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: var(--space-xs); }
+.plate-thumb-box img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.plate-item-meta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-xs); }
+.plate-item-num { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); }
+.plate-item-dim { font-family: var(--font-label); font-weight: 600; font-size: var(--label-size); color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.plate-item-title { font-family: var(--font-headline); font-weight: 700; font-size: 1rem; line-height: 1.25; color: var(--on-surface); }
+.plate-item-series { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.06em; color: var(--secondary); }
+.plate-item.is-selected .plate-item-series { color: var(--on-primary-container); }
+.colophon { border-top: var(--rule-section); padding-top: var(--space-lg); padding-bottom: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); }
+.colophon-list { list-style: none; padding: 0; margin: var(--space-sm) 0 0 0; display: grid; gap: var(--space-xs); }
+.colophon-list li { font-size: 0.94rem; color: var(--on-surface-variant); }
+.reveal-section { opacity: 1; transition: opacity var(--dur-short) var(--ease-out); }
+
+/* Minimal sandbox preview fallback card when local images are not mounted */
+.img-fallback-card {
+  width: 100%;
+  min-height: 140px;
+  padding: var(--space-md);
+  background-color: var(--surface-container-low);
+  border: 1px dashed var(--outline-variant);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-xs);
+  word-break: break-word;
+}
+.plate-thumb-box .img-fallback-card {
+  min-height: 100%;
+  height: 100%;
+  padding: var(--space-sm);
+}
+.inspector-stage .img-fallback-card {
+  min-height: 300px;
+}
+.hook-plate-wrap .img-fallback-card {
+  min-height: 220px;
+}
+.img-fallback-card .fb-tag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+.img-fallback-card .fb-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  max-width: 100%;
+}
+.img-fallback-card .fb-dims {
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+  .columns > * { border-left: 0; padding: var(--space-sm) 0; border-top: var(--rule-column); }
+  .columns > :nth-child(-n+2) { border-top: 0; }
+  .split-editorial, .split-equal, .inspector-box, .colophon { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .split-editorial > .col-left, .split-equal > .col-left { padding-right: 0; }
+  .split-editorial > .col-right, .split-equal > .col-right { border-left: 0; border-top: var(--rule-column); padding-left: 0; padding-top: var(--space-lg); }
+  .inspector-details { border-left: 0; border-top: var(--rule-column); padding-left: 0; margin-left: 0; padding-top: var(--space-lg); }
+}
+@media (max-width: 640px) {
+  .page-grid { grid-template-columns: 1fr; padding: var(--space-md); gap: var(--space-lg); }
+  .columns { grid-template-columns: 1fr; }
+  .columns > :nth-child(2) { border-top: var(--rule-column); }
+  .hook-contrast-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+  .hook-contrast-col:first-child { padding-right: 0; }
+  .hook-contrast-col:last-child { border-left: 0; border-top: var(--rule-column); padding-left: 0; padding-top: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+
+  <header class="masthead">
+    <div class="edition-bar label-voice">
+      <span class="edition-name">The Illustrated Dispatch · Arts &amp; Non-Fiction Review</span>
+      <div class="edition-meta">
+        <span>Chisinau &amp; International Desk</span>
+        <span>·</span>
+        <span>December 26, 2026</span>
+        <span>·</span>
+        <span>Archive Monograph</span>
+      </div>
+    </div>
+    <h1>The Serious Art of Not Being Serious</h1>
+    <p class="lede">
+      Why modern non-fiction relies on fast, hand-drawn humorous illustration to hold reader attention and turn abstract ideas into memorable proof — featuring the essays, philosophy, and sixteen archival plates of Moldovan illustrator Spartac Cebanu.
+    </p>
+  </header>
+
+  <nav class="desk-nav" aria-label="Section index">
+    <a href="#essence" class="is-active" onclick="markNavActive(this)">I. Essence of Non-Fiction Humor</a>
+    <a href="#artist" onclick="markNavActive(this)">II. Spartac Cebanu</a>
+    <a href="#articles" onclick="markNavActive(this)">III. Illustrated Dispatches (5)</a>
+    <a href="#gallery" onclick="markNavActive(this)">IV. Exhibition Gallery (16 Plates)</a>
+  </nav>
+
+  <section class="columns" aria-label="Studio and archive summary">
+    <div>
+      <div class="kpi-label">Archival Plates</div>
+      <div class="kpi-value">16</div>
+      <div class="kpi-note">Editorial, SMM &amp; book works</div>
+    </div>
+    <div>
+      <div class="kpi-label">Primary Medium</div>
+      <div class="kpi-value">Fast B&amp;W</div>
+      <div class="kpi-note">Hand-drawn ink &amp; tonal plates</div>
+    </div>
+    <div>
+      <div class="kpi-label">Platform Criterion</div>
+      <div class="kpi-value">Dwell Time</div>
+      <div class="kpi-note">&ldquo;Came in and got stuck&rdquo;</div>
+    </div>
+    <div>
+      <div class="kpi-label">Studio Base</div>
+      <div class="kpi-value">Chisinau</div>
+      <div class="kpi-note">Moldova · @shmofik</div>
+    </div>
+  </section>
+
+  <section id="essence" class="section-open reveal-section">
+    <div class="section-header-block">
+      <span class="section-label">Part I · Visual Rhetoric &amp; Reader Retention</span>
+      <h2>Adults Need Pictures Too: Why Non-Fiction Dies Without Visual Irony</h2>
+    </div>
+    <div class="split-editorial">
+      <div class="col-left">
+        <p class="drop-cap">
+          Open a non-fiction manuscript, a business briefing, or a startup article on LinkedIn, and the failure mode is almost always identical: dense paragraphs of valid arguments that readers abandon after four seconds. Today, digital publishing platforms apply a single ruthless metric to decide whether writing lives or disappears — whether visitors <em>&ldquo;came in and got stuck&rdquo;</em> or <em>&ldquo;came in and left.&rdquo;</em>
+        </p>
+        <p>
+          As illustrator Spartac Cebanu notes in his studio manifestos, text without a visual anchor behaves like a steamboat with a brick tied to it. Readers agree readily enough that children need pictures to follow a story, yet adults operate under the exact same cognitive rule: without an image to crystallize an abstract claim, the eye slides right past it. <em>&ldquo;No image — they&rsquo;re blind.&rdquo;</em>
+        </p>
+        <p>
+          Humorous non-fiction illustration solves two problems at once. First, it serves as a compression engine: a single ironic scene translates a dry institutional theme — such as remote work surveillance, unused personal capital, or habitual inertia — into something immediately legible before a single footnote is read. Second, humor disarms skepticism. When a serious project refuses to take itself stiffly, the reader stops bracing against a lecture and starts participating in the argument.
+        </p>
+        <blockquote class="pull-quote">
+          &ldquo;Today, the only criterion for &lsquo;interesting content&rsquo; on platforms is &lsquo;came in and got stuck.&rsquo; And the only criterion when your resource sinks like a steamboat is &lsquo;came in and left.&rsquo;&rdquo;
+          <cite>Spartac Cebanu · Humor Non-Fiction Book Illustrations (April 2026)</cite>
+        </blockquote>
+        <p>
+          Unlike glossy corporate stock graphics, fast hand-drawn black-and-white humor carries human warmth and speed. It signals that a real observer is commenting on human folly, which is why readers linger on the page and pass the work along. Subscriptions and vanity clicks fade; dwell time and genuine reposts remain.
+        </p>
+      </div>
+      <div class="col-right mechanism-panel">
+        <span class="section-label">Interactive Anatomy · Four Mechanisms</span>
+        <h3 style="margin-bottom: var(--space-sm);">How Visual Humor Changes Reader Behavior</h3>
+        <p style="font-size: 0.96rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Select a mechanism below to compare text-only non-fiction against an illustrated humorous hook paired with a plate from the archive.
+        </p>
+        <div class="mechanism-tabs" role="tablist" aria-label="Non-fiction illustration mechanisms">
+          <button type="button" class="btn-broadsheet is-active" id="mech-btn-0" onclick="selectMechanism(0)" aria-selected="true">1. Retention Hook</button>
+          <button type="button" class="btn-broadsheet" id="mech-btn-1" onclick="selectMechanism(1)" aria-selected="false">2. Visual Metaphor</button>
+          <button type="button" class="btn-broadsheet" id="mech-btn-2" onclick="selectMechanism(2)" aria-selected="false">3. Irony Over Dryness</button>
+          <button type="button" class="btn-broadsheet" id="mech-btn-3" onclick="selectMechanism(3)" aria-selected="false">4. Shareability</button>
+        </div>
+        <div class="hook-compare">
+          <div>
+            <span class="tag" id="mech-tag">Platform Retention</span>
+            <h4 id="mech-title" style="margin-top: var(--space-xs); font-size: 1.25rem;">Interrupting the Scroll With Instant Recognition</h4>
+          </div>
+          <div class="hook-plate-wrap">
+            <img id="mech-img" src="321489241_6012539375464705_2842942694808382655_n-1.webp" alt="Archival humor illustration plate 07">
+          </div>
+          <div class="hook-contrast-grid">
+            <div class="hook-contrast-col">
+              <div class="hook-contrast-title is-risk">Text-Only Briefing</div>
+              <p class="hook-contrast-copy" id="mech-risk">A wall of uniform grey prose triggers rapid skimming. Readers scan the headline, fail to anchor the concept, and bounce within seconds (&ldquo;came in and left&rdquo;).</p>
+            </div>
+            <div class="hook-contrast-col">
+              <div class="hook-contrast-title is-gain">With Humorous Plate</div>
+              <p class="hook-contrast-copy" id="mech-gain">A quick hand-drawn scene creates an immediate emotional pause (&ldquo;came in and got stuck&rdquo;), pulling the reader back into the surrounding paragraph to catch the punchline.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="artist" class="section-open reveal-section">
+    <div class="section-header-block">
+      <span class="section-label">Part II · Artist Dossier &amp; Philosophy</span>
+      <h2>Spartac Cebanu: Not Always Serious Illustrations for Serious Projects</h2>
+    </div>
+    <div class="split-editorial">
+      <div class="col-left">
+        <figure class="plate-figure">
+          <div class="plate-frame">
+            <img src="smm_humor_illustration_web-0005.webp" alt="SMM humor illustration web plate 0005 by Spartac Cebanu" width="507" height="600">
+          </div>
+          <figcaption class="plate-caption">
+            <strong>Plate 15 · SMM &amp; Web Series</strong> Archive file smm_humor_illustration_web-0005 (507 × 600 px) — representative of Spartac Cebanu&rsquo;s quick-turnaround editorial and social media humor style.
+          </figcaption>
+        </figure>
+        <table class="dossier-table" aria-label="Spartac Cebanu artist fact sheet">
+          <tbody>
+            <tr><th scope="row">Artist</th><td>Spartac Cebanu (handle: <strong>@shmofik</strong>)</td></tr>
+            <tr><th scope="row">Location</th><td>Chisinau, Moldova</td></tr>
+            <tr><th scope="row">Specialties</th><td>Non-fiction book illustrations, magazine &amp; article drawings, educational content, children&rsquo;s books, SMM &amp; funny SEO content</td></tr>
+            <tr><th scope="row">Signature Pace</th><td>Quick-turnaround black-and-white hand-drawn illustrations; light, fast, funny children&rsquo;s art</td></tr>
+            <tr><th scope="row">Creative Motto</th><td><em>&ldquo;Not Always Serious Illustrations for Serious Projects!&rdquo;</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-right">
+        <p class="drop-cap">
+          Working from Chisinau, Moldova, under the studio handle <strong>@shmofik</strong>, book illustrator and artist Spartac Cebanu has built a practice around a deceptively simple conviction: drawings should do more than fill empty margins — they should lift the reader&rsquo;s mood and forge an immediate bond between audience and text.
+        </p>
+        <p>
+          Rather than treating humor and seriousness as opposites, Cebanu treats humor as the fastest delivery vehicle for serious ideas. Across magazines, non-fiction books, corporate LinkedIn columns, educational articles, and websites, his black-and-white hand-drawn illustrations distill dense arguments into crisp visual wit with rapid turnaround.
+        </p>
+        <p>
+          Alongside his non-fiction and SMM work, Cebanu maintains a deep affection for children&rsquo;s book illustration, describing <em>&ldquo;quick, light, and funny children book illustrations&rdquo;</em> as his favorite style. That background in visual storytelling for young readers informs his non-fiction philosophy directly: clarity of silhouette, expressive character gesture, and economy of line ensure that an adult reader grasps the point in half a heartbeat.
+        </p>
+        <blockquote class="pull-quote">
+          &ldquo;I&rsquo;m sure you&rsquo;re tired of long texts — drawings speak better for an artist than words ever could.&rdquo;
+          <cite>Spartac Cebanu · NonFiction Book Illustrator Desk Note</cite>
+        </blockquote>
+        <div class="contact-box">
+          <span class="section-label">Studio Desk &amp; Commissions</span>
+          <div class="contact-row">
+            <div>
+              <div style="font-weight: 700; font-family: var(--font-headline); font-size: 1.1rem;">Spartac Cebanu · Chisinau, Moldova</div>
+              <div style="font-size: 0.96rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Phone: <strong>+373-69840010</strong> &nbsp;·&nbsp; Email: <strong>zuksp2026@gmail.com</strong> &nbsp;·&nbsp; Handle: <strong>@shmofik</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-broadsheet btn-primary" onclick="copyArtistContact()">Copy contact details</button>
+          </div>
+          <div id="contact-copy-status" class="contact-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="articles" class="section-open reveal-section">
+    <div class="section-header-block">
+      <span class="section-label">Part III · Illustrated Dispatches (April 2026)</span>
+      <h2>Five Articles With Drawings: From Remote Monitoring to Winged Process</h2>
+      <p class="lede">
+        Drawn directly from Spartac Cebanu&rsquo;s <em>Humor Non-Fiction Book Illustrations</em> dispatches, these five essays demonstrate how irony, visual metaphor, and hand-drawn plates sharpen non-fiction prose.
+      </p>
+    </div>
+    <div class="article-stack">
+      <article class="dispatch-card">
+        <div class="dispatch-meta">
+          <span class="tag">Dispatch 01 · Startup &amp; Workplace Media</span>
+          <span class="dispatch-date">April 12, 2026</span>
+        </div>
+        <h3 class="dispatch-headline">LinkedIn Non-Fiction Humor: Turning Remote Work Monitoring Into Reposts</h3>
+        <p class="dispatch-standfirst">
+          Commissioned for a startup magazine on LinkedIn, this illustration tackled a topic notorious for inducing reader fatigue — remote employee monitoring — by replacing corporate dryness with sharp visual irony.
+        </p>
+        <div class="split-editorial">
+          <div class="col-left">
+            <p class="drop-cap">A non-fiction article about remote work monitoring carries a natural hazard: nobody wakes up eager to read three thousand words on surveillance software, productivity dashboards, and policy compliance. Left unillustrated — or decorated with generic photographs of laptops — the topic reads like a compliance memo.</p>
+            <p>By introducing irony and humor directly into the accompanying artwork, the piece reframed a potentially tedious subject into a recognizable human comedy. Readers didn&rsquo;t merely glance at the post; they stayed with the argument and shared it across their networks.</p>
+            <p>As Cebanu observed from the response, the reposts spoke for themselves. In contemporary feeds, raw counts of subscriptions, likes, and outbound links carry diminishing weight. What actually matters is how long people remain on your content — and whether it strikes enough of a nerve for them to pass it on.</p>
+          </div>
+          <div class="col-right">
+            <figure class="plate-figure">
+              <div class="plate-frame"><img src="13524.jpg" alt="Non-fiction editorial humor plate 13524 by Spartac Cebanu" width="800" height="508"></div>
+              <figcaption class="plate-caption"><strong>Plate 03 · Archive 13524</strong> Landscape editorial plate (800 × 508 px) paired with the April 12 LinkedIn startup magazine dispatch on remote work monitoring.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="dispatch-card">
+        <div class="dispatch-meta">
+          <span class="tag">Dispatch 02 · Behavioral Economics &amp; Focus</span>
+          <span class="dispatch-date">April 10, 2026</span>
+        </div>
+        <h3 class="dispatch-headline">&ldquo;The Department of Refusal!&rdquo;: Why Unused Assets Are Never Neutral</h3>
+        <p class="dispatch-standfirst">An unsparing non-fiction critique of idle potential, arguing that neglected energy is immediately colonized by external distractions — and why adults require visual anchors to see their own setup clearly.</p>
+        <div class="split-editorial">
+          <div class="col-left">
+            <p class="drop-cap">Seventeenth-century commentator Matthew Henry famously warned that <em>&ldquo;Idleness is the devil&rsquo;s bread. Stagnant water rots.&rdquo;</em> To Cebanu, that framing is far too polite. Unused assets do not simply sit quietly in storage waiting for better weather; while a person sits around merely talking, those unallocated resources get eaten.</p>
+            <p>Strangers show up, sniff around, poke at the edges, move in, and eventually kick the owner out — putting them to work for someone else&rsquo;s benefit and paying in shiny trinkets or inverted habits. An asset grows strictly through repetition: repeat it and it compounds; stop feeding it and it withers. Addictions run on the exact same engine, merely inverted.</p>
+            <p>Why illustrate such a blunt thesis? Because abstract warnings bounce off adult readers. <em>&ldquo;Kids need pictures to understand? Nod your head. Well, adults need them too! The game. The image. No image — they&rsquo;re blind. Your &lsquo;Set&rsquo; — the whole setup — is your capital. See it! On the screen!&rdquo;</em></p>
+          </div>
+          <div class="col-right twin-plates">
+            <figure class="plate-figure">
+              <div class="plate-frame"><img src="1705428048723.webp" alt="Non-fiction illustration plate 1705428048723 by Spartac Cebanu" width="698" height="600"></div>
+              <figcaption class="plate-caption"><strong>Plate 04 · Archive 1705428048723</strong> Editorial book illustration (698 × 600 px) accompanying &ldquo;The Department of Refusal!&rdquo;</figcaption>
+            </figure>
+            <figure class="plate-figure">
+              <div class="plate-frame"><img src="13405.jpg" alt="Vertical non-fiction plate 13405 by Spartac Cebanu" width="454" height="600"></div>
+              <figcaption class="plate-caption"><strong>Plate 01 · Archive 13405</strong> Portrait ink plate (454 × 600 px) contrasting active repetition against stagnant habit loops.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="dispatch-card">
+        <div class="split-equal">
+          <div class="col-left">
+            <div class="dispatch-meta">
+              <span class="tag">Dispatch 03 · Creative Process</span>
+              <span class="dispatch-date">April 10, 2026</span>
+            </div>
+            <h3 class="dispatch-headline">Structure Is a Scar From a Recurring Process</h3>
+            <p class="dispatch-standfirst">A parable on evolutionary grit: why repetition precedes form, and why spirited pushback outperforms polite complaint.</p>
+            <figure class="plate-figure" style="margin-bottom: var(--space-md);">
+              <div class="plate-frame"><img src="1706365999228-1.webp" alt="Non-fiction process illustration plate 1706365999228-1 by Spartac Cebanu" width="561" height="600"></div>
+              <figcaption class="plate-caption"><strong>Plate 05 · Archive 1706365999228-1</strong> Non-fiction illustration (561 × 600 px) for the April 10 essay on recurring process.</figcaption>
+            </figure>
+            <p class="drop-cap">How did birds ever grow wings? Not by sitting down to design an aerodynamic blueprint before stepping outside. They were tearing through the mud, sliding and flapping stubby forelimbs just to keep from slipping, acting like frantic passengers desperate to make it somewhere on time.</p>
+            <p>Nature laughed, played along, and eventually swapped those mud-splattered limbs for feathers — a permanent reminder that there is no turning back. The moral for illustrators and writers alike is blunt: <strong>the process is primary; the structure is secondary.</strong> Keep swinging at the blank page until the repetition carves its own anatomy.</p>
+          </div>
+          <div class="col-right">
+            <div class="dispatch-meta">
+              <span class="tag">Dispatch 04 · Non-Fiction Quotes</span>
+              <span class="dispatch-date">April 10, 2026</span>
+            </div>
+            <h3 class="dispatch-headline">The Hidden Price of Standing Still: Illustrating Steven Bartlett</h3>
+            <p class="dispatch-standfirst">Visualizing a signature quote on risk and personal development without slipping into motivational-poster cliché.</p>
+            <figure class="plate-figure" style="margin-bottom: var(--space-md);">
+              <div class="plate-frame"><img src="1727519474226-01.webp" alt="Quote humor illustration plate 1727519474226-01 by Spartac Cebanu" width="471" height="600"></div>
+              <figcaption class="plate-caption"><strong>Plate 06 · Archive 1727519474226-01</strong> Portrait book plate (471 × 600 px) illustrating the hidden cost of inaction.</figcaption>
+            </figure>
+            <p class="drop-cap">Quote pages in self-development non-fiction are often visually lifeless — centered serif aphorisms floating in empty margins. For Steven Bartlett&rsquo;s line, <em>&ldquo;You&rsquo;re scared of the cost of going for it&hellip; but staying where you are is already costing you your life,&rdquo;</em> Cebanu anchored the page with a humorous character drawing that dramatizes inertia directly.</p>
+            <div class="note-aside">
+              <span class="note-aside-label">Editorial Context · Steven Bartlett</span>
+              Born in Botswana and raised in the United Kingdom, Steven Bartlett famously dropped out of university after attending just a single lecture, choosing to learn &ldquo;on the job&rdquo; rather than inside a lecture hall.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dispatch-card">
+        <div class="dispatch-meta">
+          <span class="tag">Dispatch 05 · Studio Manifesto</span>
+          <span class="dispatch-date">April 09, 2026</span>
+        </div>
+        <h3 class="dispatch-headline">Stuck vs. Sinking: The Bare Essence of Adding Drawings to Text</h3>
+        <p class="dispatch-standfirst">Why a 30-word visual argument outperforms a 3,000-word explanation — and how rapid black-and-white drawings rescue sinking articles.</p>
+        <div class="split-editorial">
+          <div class="col-left">
+            <p class="drop-cap">Authors commissioning non-fiction artwork often expect an elaborate academic treatise on semiotics and color psychology. Cebanu strips the rationale down to its bare bones: on modern platforms, there are only two outcomes for any page — <em>&ldquo;came in and got stuck&rdquo;</em> versus <em>&ldquo;came in and left.&rdquo;</em></p>
+            <p>When an article offers nothing to arrest the eye, it sinks under its own weight like a steamboat tied to a brick. Fast, hand-drawn black-and-white humor reverses that buoyancy instantly. It gives the reader a reason to pause, smile, and follow the writer&rsquo;s reasoning to the final period — proving once again that for a working illustrator, a sharp drawing always out-argues a long speech.</p>
+          </div>
+          <div class="col-right" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md);">
+            <figure class="plate-figure">
+              <div class="plate-frame"><img src="13419.jpg" alt="Editorial illustration plate 13419 by Spartac Cebanu" width="600" height="407"></div>
+              <figcaption class="plate-caption"><strong>Plate 02 · 13419</strong> Landscape B&amp;W plate (600 × 407 px).</figcaption>
+            </figure>
+            <figure class="plate-figure">
+              <div class="plate-frame"><img src="5282.jpg" alt="Editorial illustration plate 5282 by Spartac Cebanu" width="600" height="600"></div>
+              <figcaption class="plate-caption"><strong>Plate 08 · 5282</strong> Square editorial plate (600 × 600 px).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery" class="section-open reveal-section">
+    <div class="section-header-block">
+      <span class="section-label">Part IV · Complete Visual Catalogue</span>
+      <h2>Exhibition Gallery: Sixteen Archival Plates by Spartac Cebanu</h2>
+      <p class="lede">Filter by publishing series and select any plate in the contact sheet below to inspect it at full clarity in the Exhibition Stage.</p>
+    </div>
+
+    <div class="gallery-toolbar">
+      <div class="filter-group" role="group" aria-label="Filter gallery plates by series">
+        <button type="button" class="btn-broadsheet is-active" id="filter-all" onclick="filterGallery('all', this)">All Plates (16)</button>
+        <button type="button" class="btn-broadsheet" id="filter-editorial" onclick="filterGallery('editorial', this)">Non-Fiction &amp; Editorial (11)</button>
+        <button type="button" class="btn-broadsheet" id="filter-smm" onclick="filterGallery('smm', this)">SMM &amp; Web Humor (2)</button>
+        <button type="button" class="btn-broadsheet" id="filter-children" onclick="filterGallery('children', this)">Children&rsquo;s Books (3)</button>
+      </div>
+      <div class="gallery-count" id="gallery-visible-count">Showing 16 of 16 plates</div>
+    </div>
+
+    <div class="inspector-box" aria-live="polite">
+      <div class="inspector-stage">
+        <img id="inspector-img" src="13405.jpg" alt="Selected exhibition plate 01">
+      </div>
+      <div class="inspector-details">
+        <div>
+          <span class="tag" id="inspector-series">Non-Fiction &amp; Editorial</span>
+          <h3 id="inspector-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Plate 01 — Editorial Archive 13405</h3>
+          <p id="inspector-desc" style="font-size: 0.98rem; color: var(--on-surface-variant);">
+            Hand-drawn non-fiction editorial plate from the Chisinau studio archive, formatted in upright portrait proportions for book pages and magazine columns.
+          </p>
+          <table class="dossier-table" aria-label="Selected plate specifications">
+            <tbody>
+              <tr><th scope="row">Catalogue No.</th><td id="inspector-cat">Plate 01 of 16</td></tr>
+              <tr><th scope="row">Archive File</th><td id="inspector-file">13405.jpg</td></tr>
+              <tr><th scope="row">Dimensions</th><td id="inspector-dims">454 × 600 px · Portrait</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="inspector-nav">
+          <button type="button" class="btn-broadsheet" id="btn-prev-plate" onclick="stepPlate(-1)">&larr; Previous Plate</button>
+          <button type="button" class="btn-broadsheet" id="btn-next-plate" onclick="stepPlate(1)">Next Plate &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="plate-grid" id="plate-grid">
+      <button type="button" class="plate-item is-selected" data-plate-index="0" data-category="editorial" onclick="selectPlate(0)">
+        <div class="plate-thumb-box"><img src="13405.jpg" alt="Plate 01 — 13405.jpg" width="454" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 01</span><span class="plate-item-dim">454 × 600</span></div>
+        <div class="plate-item-title">Editorial Archive 13405</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="1" data-category="editorial" onclick="selectPlate(1)">
+        <div class="plate-thumb-box"><img src="13419.jpg" alt="Plate 02 — 13419.jpg" width="600" height="407"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 02</span><span class="plate-item-dim">600 × 407</span></div>
+        <div class="plate-item-title">Editorial Archive 13419</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="2" data-category="editorial" onclick="selectPlate(2)">
+        <div class="plate-thumb-box"><img src="13524.jpg" alt="Plate 03 — 13524.jpg" width="800" height="508"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 03</span><span class="plate-item-dim">800 × 508</span></div>
+        <div class="plate-item-title">Editorial Archive 13524</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="3" data-category="editorial" onclick="selectPlate(3)">
+        <div class="plate-thumb-box"><img src="1705428048723.webp" alt="Plate 04 — 1705428048723.webp" width="698" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 04</span><span class="plate-item-dim">698 × 600</span></div>
+        <div class="plate-item-title">Dispatch Plate 170542</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="4" data-category="editorial" onclick="selectPlate(4)">
+        <div class="plate-thumb-box"><img src="1706365999228-1.webp" alt="Plate 05 — 1706365999228-1.webp" width="561" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 05</span><span class="plate-item-dim">561 × 600</span></div>
+        <div class="plate-item-title">Process Plate 170636</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="5" data-category="editorial" onclick="selectPlate(5)">
+        <div class="plate-thumb-box"><img src="1727519474226-01.webp" alt="Plate 06 — 1727519474226-01.webp" width="471" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 06</span><span class="plate-item-dim">471 × 600</span></div>
+        <div class="plate-item-title">Quote Plate 172751</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="6" data-category="editorial" onclick="selectPlate(6)">
+        <div class="plate-thumb-box"><img src="321489241_6012539375464705_2842942694808382655_n-1.webp" alt="Plate 07 — 321489241 archive" width="646" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 07</span><span class="plate-item-dim">646 × 600</span></div>
+        <div class="plate-item-title">Retention Hook Plate 321489</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="7" data-category="editorial" onclick="selectPlate(7)">
+        <div class="plate-thumb-box"><img src="5282.jpg" alt="Plate 08 — 5282.jpg" width="600" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 08</span><span class="plate-item-dim">600 × 600</span></div>
+        <div class="plate-item-title">Editorial Archive 5282</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="8" data-category="editorial" onclick="selectPlate(8)">
+        <div class="plate-thumb-box"><img src="668865497_26149666644660518_8914966869377371601_n.jpg" alt="Plate 09 — 668865497 archive" width="600" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 09</span><span class="plate-item-dim">600 × 600</span></div>
+        <div class="plate-item-title">Visual Metaphor Plate 668865</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="9" data-category="children" onclick="selectPlate(9)">
+        <div class="plate-thumb-box"><img src="children_book_illustration_bookcover_thnkagn-1.webp" alt="Plate 10 — Children's Book Cover" width="709" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 10</span><span class="plate-item-dim">709 × 600</span></div>
+        <div class="plate-item-title">Book Cover &ldquo;Thnkagn&rdquo;</div>
+        <div class="plate-item-series">Children&rsquo;s Books</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="10" data-category="children" onclick="selectPlate(10)">
+        <div class="plate-thumb-box"><img src="children_book_illustration_elfntkvrtr.webp" alt="Plate 11 — Children's Book Elfntkvrtr" width="500" height="355"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 11</span><span class="plate-item-dim">500 × 355</span></div>
+        <div class="plate-item-title">Story Spread &ldquo;Elfntkvrtr&rdquo;</div>
+        <div class="plate-item-series">Children&rsquo;s Books</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="11" data-category="children" onclick="selectPlate(11)">
+        <div class="plate-thumb-box"><img src="children_book_pictures_timcatbook.jpg" alt="Plate 12 — Tim Cat Book Picture" width="800" height="501"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 12</span><span class="plate-item-dim">800 × 501</span></div>
+        <div class="plate-item-title">Tim Cat Book Picture</div>
+        <div class="plate-item-series">Children&rsquo;s Books</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="12" data-category="editorial" onclick="selectPlate(12)">
+        <div class="plate-thumb-box"><img src="fb_img_1677598737109-1.webp" alt="Plate 13 — FB Archive 1677598737109" width="532" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 13</span><span class="plate-item-dim">532 × 600</span></div>
+        <div class="plate-item-title">Editorial Study 167759</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="13" data-category="editorial" onclick="selectPlate(13)">
+        <div class="plate-thumb-box"><img src="fb_img_1719217969483.webp" alt="Plate 14 — FB Archive 1719217969483" width="705" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 14</span><span class="plate-item-dim">705 × 600</span></div>
+        <div class="plate-item-title">Shareability Plate 171921</div>
+        <div class="plate-item-series">Non-Fiction &amp; Editorial</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="14" data-category="smm" onclick="selectPlate(14)">
+        <div class="plate-thumb-box"><img src="smm_humor_illustration_web-0005.webp" alt="Plate 15 — SMM Humor 0005" width="507" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 15</span><span class="plate-item-dim">507 × 600</span></div>
+        <div class="plate-item-title">SMM &amp; Web Humor 0005</div>
+        <div class="plate-item-series">SMM &amp; Web Humor</div>
+      </button>
+      <button type="button" class="plate-item" data-plate-index="15" data-category="smm" onclick="selectPlate(15)">
+        <div class="plate-thumb-box"><img src="smm_humor_illustration_web-0017.webp" alt="Plate 16 — SMM Humor 0017" width="600" height="600"></div>
+        <div class="plate-item-meta"><span class="plate-item-num">Plate 16</span><span class="plate-item-dim">600 × 600</span></div>
+        <div class="plate-item-title">SMM &amp; Web Humor 0017</div>
+        <div class="plate-item-series">SMM &amp; Web Humor</div>
+      </button>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div>
+      <span class="section-label">Editorial Colophon</span>
+      <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+        Prepared as a broadsheet monograph examining the role of humorous illustration in non-fiction publishing and presenting the collected April 2026 dispatches and archival plates of Spartac Cebanu (@shmofik).
+      </p>
+    </div>
+    <div>
+      <span class="section-label">Source Records</span>
+      <ul class="colophon-list">
+        <li><strong>Artist Portfolio:</strong> Humor Children&rsquo;s Book Illustration and SMM Humor Illustration — Spartac Cebanu (spartaccebanu.wordpress.com)</li>
+        <li><strong>Non-Fiction Dispatches:</strong> Humor Non-Fiction Book Illustrations (nonfiction-book-illustrations.blogspot.com, April 9–12, 2026)</li>
+        <li><strong>Visual Archive:</strong> Sixteen source plates (13405.jpg through smm_humor_illustration_web-0017.webp)</li>
+      </ul>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+const MECHANISMS = [
+  { tag: `Platform Retention`, title: `Interrupting the Scroll With Instant Recognition`, plateIndex: 6, risk: `A wall of uniform grey prose triggers rapid skimming. Readers scan the headline, fail to anchor the concept, and bounce within seconds ("came in and left").`, gain: `A quick hand-drawn scene creates an immediate emotional pause ("came in and got stuck"), pulling the reader back into the surrounding paragraph to catch the punchline.` },
+  { tag: `Concrete Metaphor`, title: `Making Invisible Dynamics Visible ("Adults Need Pictures Too")`, plateIndex: 8, risk: `Abstract claims about habit loops, neglected assets, or systemic friction stay fuzzy in the reader's mind and dissolve before the end of the chapter.`, gain: `Visual metaphor turns an invisible mechanism into a physical scenario on the page — echoing Cebanu's maxim: "No image — they're blind."` },
+  { tag: `Irony Over Dryness`, title: `Dissolving Fatigue on Bureaucratic & Technical Topics`, plateIndex: 12, risk: `Serious subjects such as remote work monitoring or management compliance read like stiff memos, alienating readers before the core argument lands.`, gain: `Measured visual irony lowers reader defensiveness, letting serious non-fiction projects stay credible while becoming genuinely enjoyable to read.` },
+  { tag: `Organic Amplification`, title: `Earning Dwell Time and Reposts Instead of Hollow Clicks`, plateIndex: 13, risk: `Purely verbal posts chase superficial likes or link clicks without creating anything memorable enough for a reader to endorse publicly.`, gain: `As seen in Cebanu's LinkedIn magazine work, readers repost ideas they immediately feel and understand — turning visual wit into durable reach.` }
+];
+const PLATES = [
+  { num: `Plate 01`, title: `Editorial Archive 13405`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `13405.jpg`, dims: `454 × 600 px · Portrait`, desc: `Upright non-fiction book plate paired in this dispatch with "The Department of Refusal!", illustrating how neglected assets invert into competing habits.` },
+  { num: `Plate 02`, title: `Editorial Archive 13419`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `13419.jpg`, dims: `600 × 407 px · Landscape`, desc: `Landscape black-and-white editorial drawing highlighting the studio principle that fast visual commentary communicates more directly than walls of prose.` },
+  { num: `Plate 03`, title: `Editorial Archive 13524`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `13524.jpg`, dims: `800 × 508 px · Landscape`, desc: `Wide-format editorial plate featured alongside the April 12 LinkedIn startup magazine dispatch on remote work monitoring and visual irony.` },
+  { num: `Plate 04`, title: `Dispatch Plate 170542`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `1705428048723.webp`, dims: `698 × 600 px · Landscape`, desc: `Lead non-fiction book plate for "The Department of Refusal!" — reminding adult readers that seeing the whole setup visually is essential to protecting one's capital.` },
+  { num: `Plate 05`, title: `Process Plate 170636`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `1706365999228-1.webp`, dims: `561 × 600 px · Portrait`, desc: `Companion drawing for the April 10 essay "Structure Is a Scar From a Recurring Process," exploring how repetition shapes capability.` },
+  { num: `Plate 06`, title: `Quote Plate 172751`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `1727519474226-01.webp`, dims: `471 × 600 px · Portrait`, desc: `Humorous non-fiction quote illustration paired with Steven Bartlett's observation on the hidden cost of refusing to move forward.` },
+  { num: `Plate 07`, title: `Retention Hook Plate 321489`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `321489241_6012539375464705_2842942694808382655_n-1.webp`, dims: `646 × 600 px · Landscape`, desc: `Archival editorial humor work demonstrating how a bold, immediate scene captures reader dwell time at the top of an article.` },
+  { num: `Plate 08`, title: `Editorial Archive 5282`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `5282.jpg`, dims: `600 × 600 px · Square`, desc: `Square-format humorous drawing created for non-fiction articles and web essays requiring a compact, punchy visual anchor.` },
+  { num: `Plate 09`, title: `Visual Metaphor Plate 668865`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `668865497_26149666644660518_8914966869377371601_n.jpg`, dims: `600 × 600 px · Square`, desc: `Square-format editorial plate illustrating how abstract non-fiction arguments gain clarity when translated into concrete visual metaphor.` },
+  { num: `Plate 10`, title: `Book Cover "Thnkagn"`, series: `Children's Books`, category: `children`, file: `children_book_illustration_bookcover_thnkagn-1.webp`, dims: `709 × 600 px · Landscape`, desc: `Children's book cover illustration showcasing Cebanu's "quick, light, and funny" narrative drawing style.` },
+  { num: `Plate 11`, title: `Story Spread "Elfntkvrtr"`, series: `Children's Books`, category: `children`, file: `children_book_illustration_elfntkvrtr.webp`, dims: `500 × 355 px · Landscape`, desc: `Horizontal children's book illustration demonstrating the expressive character silhouette and playful pacing that also inform his adult non-fiction art.` },
+  { num: `Plate 12`, title: `Tim Cat Book Picture`, series: `Children's Books`, category: `children`, file: `children_book_pictures_timcatbook.jpg`, dims: `800 × 501 px · Landscape`, desc: `Full-width children's book scene from the Tim Cat series, reflecting Cebanu's commitment to joyful, story-driven drawing.` },
+  { num: `Plate 13`, title: `Editorial Study 167759`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `fb_img_1677598737109-1.webp`, dims: `532 × 600 px · Portrait`, desc: `Portrait studio study highlighting how understated humor keeps technical or institutional subjects approachable.` },
+  { num: `Plate 14`, title: `Shareability Plate 171921`, series: `Non-Fiction & Editorial`, category: `editorial`, file: `fb_img_1719217969483.webp`, dims: `705 × 600 px · Landscape`, desc: `Landscape humor illustration built for articles and social feeds where visual punch accelerates organic sharing.` },
+  { num: `Plate 15`, title: `SMM & Web Humor 0005`, series: `SMM & Web Humor`, category: `smm`, file: `smm_humor_illustration_web-0005.webp`, dims: `507 × 600 px · Portrait`, desc: `Portrait web and SMM humor illustration designed to make SEO articles, blog posts, and brand feeds more engaging.` },
+  { num: `Plate 16`, title: `SMM & Web Humor 0017`, series: `SMM & Web Humor`, category: `smm`, file: `smm_humor_illustration_web-0017.webp`, dims: `600 × 600 px · Square`, desc: `Square SMM humor plate tailored for social feeds and humorous web content — uplifting moods while reinforcing the written message.` }
+];
+let activeFilter = `all`;
+let currentPlateIndex = 0;
+
+function getDimsText(imgEl) {
+  if (!imgEl) return '';
+  const w = imgEl.getAttribute('width');
+  const h = imgEl.getAttribute('height');
+  if (w && h) return w + ' × ' + h + ' px';
+  const src = imgEl.getAttribute('src') || '';
+  for (let i = 0; i < PLATES.length; i += 1) {
+    if (PLATES[i].file === src) return PLATES[i].dims;
+  }
+  return '';
+}
+
+function showImgFallback(imgEl) {
+  if (!imgEl || !imgEl.parentElement) return;
+  const container = imgEl.parentElement;
+  let card = container.querySelector('.img-fallback-card');
+  if (!card) {
+    card = document.createElement('div');
+    card.className = 'img-fallback-card';
+    card.innerHTML = '<span class="fb-tag">локальный файл не загружен в песочницу</span><span class="fb-file"></span><span class="fb-dims"></span>';
+    container.appendChild(card);
+  }
+  const fileEl = card.querySelector('.fb-file');
+  const dimsEl = card.querySelector('.fb-dims');
+  const src = imgEl.getAttribute('src') || '';
+  const dims = getDimsText(imgEl);
+  if (fileEl) fileEl.textContent = src;
+  if (dimsEl) {
+    dimsEl.textContent = dims;
+    dimsEl.style.display = dims ? 'block' : 'none';
+  }
+  imgEl.style.display = 'none';
+  card.style.display = 'flex';
+}
+
+function hideImgFallback(imgEl) {
+  if (!imgEl || !imgEl.parentElement) return;
+  const card = imgEl.parentElement.querySelector('.img-fallback-card');
+  if (card) card.style.display = 'none';
+  imgEl.style.display = 'block';
+}
+
+function syncFallbackIfVisible(imgEl) {
+  if (!imgEl) return;
+  if (imgEl.complete && imgEl.naturalWidth > 0) {
+    hideImgFallback(imgEl);
+  } else if (imgEl.complete && imgEl.naturalWidth === 0) {
+    showImgFallback(imgEl);
+  }
+}
+
+function initImageFallbacks() {
+  const imgs = document.querySelectorAll('.hook-plate-wrap img, .plate-frame img, .inspector-stage img, .plate-thumb-box img');
+  for (let i = 0; i < imgs.length; i += 1) {
+    const img = imgs[i];
+    img.addEventListener('error', function () { showImgFallback(this); });
+    img.addEventListener('load', function () { hideImgFallback(this); });
+    syncFallbackIfVisible(img);
+  }
+}
+
+function markNavActive(linkEl) {
+  const links = document.querySelectorAll('.desk-nav a');
+  for (let i = 0; i < links.length; i += 1) { links[i].classList.remove('is-active'); }
+  if (linkEl) linkEl.classList.add('is-active');
+}
+function selectMechanism(index) {
+  const item = MECHANISMS[index];
+  if (!item) return;
+  for (let i = 0; i < MECHANISMS.length; i += 1) {
+    const btn = document.getElementById('mech-btn-' + i);
+    if (btn) {
+      const isSelected = i === index;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    }
+  }
+  const tagEl = document.getElementById('mech-tag');
+  const titleEl = document.getElementById('mech-title');
+  const riskEl = document.getElementById('mech-risk');
+  const gainEl = document.getElementById('mech-gain');
+  const imgEl = document.getElementById('mech-img');
+  const sourceBtn = document.querySelector('.plate-item[data-plate-index="' + item.plateIndex + '"] img');
+  if (tagEl) tagEl.textContent = item.tag;
+  if (titleEl) titleEl.textContent = item.title;
+  if (riskEl) riskEl.textContent = item.risk;
+  if (gainEl) gainEl.textContent = item.gain;
+  if (imgEl && sourceBtn) {
+    imgEl.src = sourceBtn.getAttribute('src') || sourceBtn.src;
+    imgEl.alt = sourceBtn.alt || item.title;
+    syncFallbackIfVisible(imgEl);
+  }
+}
+function getVisibleIndices() {
+  const list = [];
+  for (let i = 0; i < PLATES.length; i += 1) {
+    if (activeFilter === `all` || PLATES[i].category === activeFilter) list.push(i);
+  }
+  return list;
+}
+function selectPlate(index) {
+  const plate = PLATES[index];
+  if (!plate) return;
+  currentPlateIndex = index;
+  const cards = document.querySelectorAll('.plate-item');
+  for (let i = 0; i < cards.length; i += 1) {
+    const idx = Number(cards[i].getAttribute('data-plate-index'));
+    cards[i].classList.toggle('is-selected', idx === index);
+  }
+  const sourceImg = document.querySelector('.plate-item[data-plate-index="' + index + '"] img');
+  const stageImg = document.getElementById('inspector-img');
+  const seriesEl = document.getElementById('inspector-series');
+  const titleEl = document.getElementById('inspector-title');
+  const descEl = document.getElementById('inspector-desc');
+  const catEl = document.getElementById('inspector-cat');
+  const fileEl = document.getElementById('inspector-file');
+  const dimsEl = document.getElementById('inspector-dims');
+  if (stageImg && sourceImg) {
+    stageImg.src = sourceImg.getAttribute('src') || sourceImg.src;
+    stageImg.alt = plate.num + ' — ' + plate.title;
+    syncFallbackIfVisible(stageImg);
+  }
+  if (seriesEl) seriesEl.textContent = plate.series;
+  if (titleEl) titleEl.textContent = plate.num + ' — ' + plate.title;
+  if (descEl) descEl.textContent = plate.desc;
+  if (catEl) catEl.textContent = plate.num + ' of 16';
+  if (fileEl) fileEl.textContent = plate.file;
+  if (dimsEl) dimsEl.textContent = plate.dims;
+  updateStepButtons();
+}
+function updateStepButtons() {
+  const visible = getVisibleIndices();
+  const prevBtn = document.getElementById('btn-prev-plate');
+  const nextBtn = document.getElementById('btn-next-plate');
+  const pos = visible.indexOf(currentPlateIndex);
+  if (prevBtn) prevBtn.disabled = visible.length <= 1 || pos <= 0;
+  if (nextBtn) nextBtn.disabled = visible.length <= 1 || pos === -1 || pos >= visible.length - 1;
+}
+function stepPlate(delta) {
+  const visible = getVisibleIndices();
+  if (!visible.length) return;
+  const pos = visible.indexOf(currentPlateIndex);
+  const nextPos = pos === -1 ? 0 : Math.max(0, Math.min(visible.length - 1, pos + delta));
+  selectPlate(visible[nextPos]);
+}
+function filterGallery(category, btnEl) {
+  activeFilter = category;
+  const filterBtns = document.querySelectorAll('.filter-group .btn-broadsheet');
+  for (let i = 0; i < filterBtns.length; i += 1) filterBtns[i].classList.remove('is-active');
+  if (btnEl) btnEl.classList.add('is-active');
+  const cards = document.querySelectorAll('.plate-item');
+  let count = 0;
+  for (let i = 0; i < cards.length; i += 1) {
+    const cat = cards[i].getAttribute('data-category');
+    const show = category === `all` || cat === category;
+    cards[i].classList.toggle('is-hidden', !show);
+    if (show) count += 1;
+  }
+  const countEl = document.getElementById('gallery-visible-count');
+  if (countEl) countEl.textContent = `Showing ` + count + ` of 16 plates`;
+  const visible = getVisibleIndices();
+  if (visible.length > 0 && visible.indexOf(currentPlateIndex) === -1) selectPlate(visible[0]);
+  else updateStepButtons();
+}
+function copyArtistContact() {
+  const statusEl = document.getElementById('contact-copy-status');
+  const contactText = `Spartac Cebanu (@shmofik) — Chisinau, Moldova | Phone: +373-69840010 | Email: zuksp2026@gmail.com`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(contactText).then(function () {
+      if (statusEl) statusEl.textContent = `Copied: ` + contactText;
+    }).catch(function () {
+      if (statusEl) statusEl.textContent = `Studio contact: ` + contactText;
+    });
+  } else {
+    if (statusEl) statusEl.textContent = `Studio contact: ` + contactText;
+  }
+}
+document.addEventListener('DOMContentLoaded', function () {
+  initImageFallbacks();
+  selectMechanism(0);
+  selectPlate(0);
+});
+</script>
+</body>
+</html>
