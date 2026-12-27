@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Five Carriers and Four Transitions in Local Conservative Transport on Graphs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure style) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic & Focus */
+      --positive: #1b8a6b;
+      --warning: #9a5b08;
+      --focus: #1f5fa8;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --heavy-rule: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --accent-rule: 2px solid var(--tertiary);
+      --compare-rule: 2px solid var(--secondary);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: var(--space-xl) 0 var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding-inline: var(--space-xs);
+    }
+
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding-inline: var(--space-xs);
+    }
+
+    /* Journal Masthead */
+    .journal-header {
+      border-top: var(--heavy-rule);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-lg) 0 var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .journal-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .journal-meta-bar strong {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: 0;
+    }
+
+    .author-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .author-strip .sep {
+      color: var(--outline);
+    }
+
+    /* Section Navigation */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Summary Theorem Strip (4 principal results) */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .stat-delta.compare {
+      color: var(--secondary);
+    }
+
+    .stat-desc {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Abstract */
+    .abstract-block {
+      border-left: 3px solid var(--on-surface);
+      padding-left: var(--space-lg);
+      max-width: 70ch;
+    }
+
+    .abstract-block .kicker {
+      color: var(--on-surface);
+    }
+
+    .keywords-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    /* Section architecture */
+    .paper-section {
+      border-top: var(--heavy-rule);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Mathematical Environments */
+    .math-env {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      margin: var(--space-md) 0;
+      max-width: 72ch;
+    }
+
+    .math-env.theorem-env {
+      border-top: var(--accent-rule);
+    }
+
+    .math-env.remark-env {
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .env-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .env-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .theorem-env .env-tag {
+      background: var(--on-surface);
+      color: var(--on-primary);
+    }
+
+    .env-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .env-statement {
+      font-style: italic;
+    }
+
+    .env-statement em,
+    .env-statement strong {
+      font-style: normal;
+    }
+
+    /* Proof block */
+    .proof-block {
+      border-left: 1px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 72ch;
+    }
+
+    .proof-lead {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    .proof-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .proof-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .step-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      padding: 2px var(--space-sm);
+      background: var(--surface-container-low);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .qed-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .qed-square {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--on-surface);
+    }
+
+    /* Equation displays */
+    .eq-display {
+      overflow-x: auto;
+      padding: var(--space-sm) 0;
+      margin: var(--space-sm) 0;
+    }
+
+    .eq-numbered {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      overflow-x: auto;
+      padding: var(--space-sm) 0;
+      margin: var(--space-sm) 0;
+    }
+
+    .eq-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    /* Axiom / Enumerated Lists */
+    .math-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 70ch;
+    }
+
+    .math-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .math-list li:last-child {
+      border-bottom: none;
+    }
+
+    .list-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+
+    table.math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    table.math-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+    }
+
+    table.math-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.math-table td.num,
+    table.math-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Figures / Mathematical Laboratories */
+    .lab-figure {
+      border-top: var(--heavy-rule);
+      border-bottom: var(--ink-rule);
+      background: var(--background);
+      padding: var(--space-lg) 0;
+      margin: var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .lab-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 2px solid var(--on-surface);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .control-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--on-surface);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .control-field input[type="number"],
+    .control-field select {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+
+    .control-field select {
+      padding-right: var(--space-xl);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .readout-cell {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-xs);
+      display: grid;
+      gap: 2px;
+    }
+
+    .readout-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .readout-val {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+
+    .readout-val.story { color: var(--tertiary); }
+    .readout-val.compare { color: var(--secondary); }
+    .readout-val.positive { color: var(--positive); }
+    .readout-val.error { color: var(--error); }
+
+    /* SVG Graph & Plot Styling */
+    .svg-stage {
+      width: 100%;
+      min-height: 260px;
+      display: block;
+      background: var(--background);
+    }
+
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+    }
+
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+
+    .svg-mono {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+
+    .svg-mono-ink {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+      fill: var(--on-surface);
+    }
+
+    .svg-story-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--tertiary);
+    }
+
+    .svg-compare-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--secondary);
+    }
+
+    /* Interactive Carrier Chain */
+    .carrier-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+    }
+
+    .carrier-btn {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--on-surface);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .carrier-btn.transition-btn {
+      border-style: dashed;
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    .carrier-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .carrier-btn.active {
+      background: var(--on-surface);
+      color: var(--on-primary);
+      border-style: solid;
+      border-color: var(--on-surface);
+    }
+
+    .carrier-btn.transition-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .carrier-sub {
+      font-size: 0.72rem;
+      opacity: 0.82;
+    }
+
+    .chain-arrow {
+      font-family: var(--font-label);
+      color: var(--outline);
+      font-size: 1rem;
+    }
+
+    /* Status Pill */
+    .status-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    .status-chip.pass {
+      background: color-mix(in srgb, var(--positive) 12%, var(--background));
+      color: var(--positive);
+    }
+
+    .status-chip.fail {
+      background: color-mix(in srgb, var(--error) 12%, var(--background));
+      color: var(--error);
+    }
+
+    /* Sensor Edge Buttons */
+    .edge-hit {
+      cursor: pointer;
+    }
+
+    /* Bibliography */
+    .bib-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 72ch;
+    }
+
+    .bib-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .bib-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    @media (max-width: 860px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .proof-step {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .math-list li {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .bib-list li {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- JOURNAL MASTHEAD -->
+    <header class="journal-header">
+      <div class="journal-meta-bar">
+        <span><strong>PURE MATHEMATICS MONOGRAPH</strong> &middot; DISCRETE VARIATIONAL ANALYSIS</span>
+        <span>MSC 2020: 34A12 &middot; 35R02 &middot; 49N15 &middot; 58B10 &middot; 94C05</span>
+      </div>
+
+      <div>
+        <p class="kicker">Full Rigorous Proof &amp; Structural Classification</p>
+        <h1>Five Carriers and Four Transitions in Local Conservative Transport on Graphs</h1>
+        <p class="deck">Factorization, Reachable Fluxes, Legendre&ndash;Fenchel Duality, and Rigidity of Structural Invariants</p>
+      </div>
+
+      <div class="author-strip">
+        <span><strong>Author:</strong> Spartac Cebanu</span>
+        <span class="sep">|</span>
+        <span><strong>Dated:</strong> December 27, 2026</span>
+        <span class="sep">|</span>
+        <span><strong>Setting:</strong> Finite connected oriented multigraphs $G=(V,E)$, $|V|\ge 2$</span>
+      </div>
+
+      <nav class="toc-nav" aria-label="Article sections">
+        <a class="toc-link" href="#sec-abstract">Abstract</a>
+        <a class="toc-link" href="#sec-1">1. Introduction</a>
+        <a class="toc-link" href="#sec-2">2. Setting &amp; Axioms</a>
+        <a class="toc-link" href="#sec-3">3. Constitutive Diffeomorphism</a>
+        <a class="toc-link" href="#sec-4">4. Reachable Fluxes</a>
+        <a class="toc-link" href="#sec-5">5. Five-Carrier Factorization</a>
+        <a class="toc-link" href="#sec-6">6. Rigidity of Invariants</a>
+        <a class="toc-link" href="#sec-7">7. Non-Identifiability</a>
+        <a class="toc-link" href="#sec-8">8. Minimal Edge Sensing</a>
+        <a class="toc-link" href="#sec-9">9. Scope &amp; Open Problems</a>
+      </nav>
+    </header>
+
+    <!-- ABSTRACT & PRINCIPAL RESULTS -->
+    <section id="sec-abstract" class="abstract-block">
+      <p class="kicker">Abstract</p>
+      <p>
+        We study local, conservative, passive variational transport on a finite connected oriented multigraph $G=(V,E)$, governed by a general $C^2$ superlinear dissipation potential $\Psi:(\mathbb{R}^E)^*\to\mathbb{R}$ attaining its global minimum $\Psi(0)=0$ with everywhere symmetric positive-definite Hessian. The dynamics $M\dot x = -B\,\mathcal{R}(B^\top x)$ admit a unique global forward solution on $[0,\infty)$ and factor through five typed carriers and four transitions, $x \to U \to F \to F' \to y$, alternating between node-type and edge-type dual spaces as in the Tonti diagram.
+      </p>
+      <p>
+        We establish four principal theorems: (i) on the closed embedded $C^1$-submanifold $\mathcal{F}_{\mathrm{reach}}$ of reachable fluxes, the discrete divergence $B|_{\mathcal{F}_{\mathrm{reach}}}$ is a global $C^1$-diffeomorphism onto the space of zero-total node balances $\mathbf{1}^\perp$, so reachable fluxes carry no nonzero cycle component and the third transition loses no information on $\mathcal{F}_{\mathrm{reach}}$; (ii) the three structural invariants&mdash;gauge invariance, conservation, and strict dissipation&mdash;obey sharp rigidity relations: gauge invariance and strict dissipation imply conservation for every continuous field, conservation and strict dissipation imply gauge invariance for linear fields, and among smooth nonlinear fields neither gauge invariance nor strict dissipation follows from the remaining two; (iii) on graphs with cycles, the compressed flow map $S_T:x(0)\mapsto x(T)$ need not determine the intermediate edge-flux carrier $F$, even when $S_T$ is known for every initial state, every symmetric positive-definite storage operator $M$, and every $T&gt;0$; (iv) the minimal number of edge-flux sensors that, together with the node balances, determine all edge fluxes equals the cycle rank $|E|-|V|+1$.
+      </p>
+      <p class="keywords-line">
+        <strong>Keywords:</strong> transport on graphs &middot; discrete exterior calculus &middot; Tonti diagram &middot; dissipation potential &middot; Legendre&ndash;Fenchel duality &middot; gauge invariance &middot; conservation laws &middot; reachable fluxes.
+      </p>
+    </section>
+
+    <div class="stat-grid" aria-label="Principal results summary">
+      <div class="stat">
+        <span class="stat-label">Result I &middot; Lemma 4.1</span>
+        <span class="stat-value">$\dim\mathcal{F}_{\mathrm{reach}} = |V|-1$</span>
+        <span class="stat-delta">$B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\xrightarrow{\sim}\mathbf{1}^\perp$</span>
+        <p class="stat-desc">Global $C^1$-diffeomorphism onto zero-total balances; $\mathcal{F}_{\mathrm{reach}}\cap\ker B = \{0\}$.</p>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Result II &middot; Theorem 6.1</span>
+        <span class="stat-value">$\text{(I1)}\wedge\text{(I3)}\Rightarrow\text{(I2)}$</span>
+        <span class="stat-delta compare">Linear: $\text{(I2)}\wedge\text{(I3)}\Rightarrow\text{(I1)}$</span>
+        <p class="stat-desc">Universal rigidity for continuous fields; sharp smooth nonlinear separation elsewhere.</p>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Result III &middot; Proposition 7.1</span>
+        <span class="stat-value">$S_T \not\Rightarrow F$</span>
+        <span class="stat-delta">Cycle obstruction</span>
+        <p class="stat-desc">Compressed flow fails to identify $F$ even across all $x(0)$, $M\succ 0$, and $T&gt;0$.</p>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Result IV &middot; Proposition 8.1</span>
+        <span class="stat-value">$|S|_{\min} = |E|-|V|+1$</span>
+        <span class="stat-delta compare">Spanning-tree complement</span>
+        <p class="stat-desc">Sharp sensor count recovering $F$ from $(BF, F|_S)$ with unknown $\Psi$.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 1: INTRODUCTION -->
+    <section id="sec-1" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 1</span>
+        <h2>Introduction and Architectural Framework</h2>
+      </div>
+      <p>
+        Transport through a medium on a network is classically formulated as a composition of a discrete gradient, a constitutive law, and a discrete divergence; the alternation of primal and dual spaces underlying this composition is the Tonti diagram (pioneered by Enzo Tonti in 1975 and developed in computational electromagnetism by Alain Bossavit in 1998), later formalized within discrete exterior calculus by Anil Hirani (2003) and by Mathieu Desbrun, Anil Hirani, Melvin Leok, and Jerrold Marsden (2005). Variational formulations of diffusive dynamics on finite graphs and Markov chains&mdash;in which reversible dynamics arise as gradient flows of entropy with respect to a quadratic, state-dependent transport metric&mdash;were established by Jan Maas (2011) and Matthias Erbar and Jan Maas (2012).
+      </p>
+      <p>
+        The present paper isolates, for a general $C^2$ superlinear dissipation potential $\Psi$ attaining its global minimum $\Psi(0)=0$ with everywhere symmetric positive-definite Hessian, the exact typed five-carrier, four-transition structure of the resulting evolution law and delivers five complete theorems and lemmas:
+      </p>
+      <ul class="math-list">
+        <li>
+          <span class="list-key">1. Constitutive regularity</span>
+          <span>Well-posedness of the constitutive response $\mathcal{R}:\mathbb{R}^E\to(\mathbb{R}^E)^*$ as a global $C^1$-diffeomorphism, together with strict passivity $\langle\mathcal{R}(U),U\rangle &gt; 0$ for all $U\neq 0$ (Lemma 3.1).</span>
+        </li>
+        <li>
+          <span class="list-key">2. Cycle-free reachability</span>
+          <span>Losslessness of the discrete divergence on the closed embedded $C^1$-submanifold $\mathcal{F}_{\mathrm{reach}}$ of reachable fluxes, realized via Legendre&ndash;Fenchel duality as a global $C^1$-diffeomorphism onto $\mathbf{1}^\perp$ (Lemma 4.1).</span>
+        </li>
+        <li>
+          <span class="list-key">3. Global forward flow</span>
+          <span>Global forward well-posedness on $[0,\infty)$, the four-transition factorization on trajectory spaces, strict energy dissipation without a controller, and an explicit proof of finite-time backward blow-up and non-surjectivity of $S_T$ (Section 5).</span>
+        </li>
+        <li>
+          <span class="list-key">4. Rigidity &amp; identifiability</span>
+          <span>Complete classification of logical implications among gauge invariance, conservation, and strict dissipation&mdash;including linear rigidity and smooth nonlinear counterexamples&mdash;and non-identifiability of the intermediate flux carrier from $S_T$ on graphs with cycles (Sections 6 and 7).</span>
+        </li>
+        <li>
+          <span class="list-key">5. Sharp sensor count</span>
+          <span>Exact edge-sensor count $|S|_{\min} = |E|-|V|+1$, equal to the cycle rank, for reconstructing all fluxes from node balances when the medium $\Psi$ is unknown (Section 8).</span>
+        </li>
+      </ul>
+      <p>
+        Our entire analysis takes place in finite dimensions on connected oriented multigraphs; we make no claim regarding infinite-dimensional domains or higher-degree cell complexes (whose cohomological obstructions are isolated in Section 9).
+      </p>
+    </section>
+
+    <!-- SECTION 2: SETTING AND AXIOMS -->
+    <section id="sec-2" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 2</span>
+        <h2>Setting, Dual Spaces, and Axioms (L), (C), (M)</h2>
+      </div>
+
+      <h3>2.1 Graph Structure and Typed Dual Spaces</h3>
+      <p>
+        Let $G=(V,E)$ be a finite connected oriented multigraph (parallel edges permitted, no self-loops) with $|V|\ge 2$. Four typed finite-dimensional real vector spaces occur naturally:
+      </p>
+      <div class="eq-display">
+        $$\underbrace{\mathbb{R}^{V}}_{\text{node states}},\qquad \underbrace{\mathbb{R}^{E}}_{\text{edge differences}},\qquad \underbrace{(\mathbb{R}^{E})^{*}}_{\text{edge fluxes}},\qquad \underbrace{(\mathbb{R}^{V})^{*}}_{\text{node balances}}.$$
+      </div>
+      <p>
+        Physically, node states $x\in\mathbb{R}^V$ and edge differences $U\in\mathbb{R}^E$ are intensive (primal $0$- and $1$-cochains), whereas edge fluxes $F\in(\mathbb{R}^E)^*$ and node balances $F'\in(\mathbb{R}^V)^*$ are extensive (dual $1$- and $0$-chains); these spaces are never identified without specifying units and a metric. Throughout, we write $\langle\cdot,\cdot\rangle$ for the canonical dual pairing in the fixed order $\langle\text{dual},\text{primal}\rangle$, and fix arbitrary norms $\|\cdot\|$ on $\mathbb{R}^V$ and $\mathbb{R}^E$ with induced dual norms $\|b\|_* := \sup_{\|x\|=1}\langle b,x\rangle$ on $(\mathbb{R}^V)^*$ and $\|j\|_* := \sup_{\|U\|=1}\langle j,U\rangle$ on $(\mathbb{R}^E)^*$.
+      </p>
+      <p>
+        Let $\mathbf{1}\in\mathbb{R}^V$ denote the constant-one vector ($\mathbf{1}_v=1$ for all $v\in V$), define the coordinate sum $\sigma(x):=\sum_{v\in V}x_v$, and define the zero-sum primal subspace and zero-total dual annihilator:
+      </p>
+      <div class="eq-display">
+        $$V_0 := \{x\in\mathbb{R}^V : \sigma(x)=0\} \subset \mathbb{R}^V, \qquad \mathbf{1}^\perp := \{b\in(\mathbb{R}^V)^* : \langle b,\mathbf{1}\rangle = 0\} \subset (\mathbb{R}^V)^*.$$
+      </div>
+      <p>
+        Since $\sigma(\mathbf{1}) = |V| \ge 2 \neq 0$, every $x\in\mathbb{R}^V$ admits the unique decomposition $x = \bigl(x - \frac{\sigma(x)}{|V|}\mathbf{1}\bigr) + \frac{\sigma(x)}{|V|}\mathbf{1}$, so $\mathbb{R}^V = V_0 \oplus \operatorname{span}\{\mathbf{1}\}$ and $\dim V_0 = \dim \mathbf{1}^\perp = |V|-1$.
+      </p>
+      <p>
+        Let $B^\top:\mathbb{R}^V\to\mathbb{R}^E$ be the discrete gradient (coboundary operator), $(B^\top x)_e = x_v - x_u$ for each oriented edge $e=(u\to v)\in E$, and let $B:(\mathbb{R}^E)^*\to(\mathbb{R}^V)^*$ be its dual (discrete divergence / boundary operator), uniquely characterized by the adjoint identity
+      </p>
+      <div class="eq-display">
+        $$\langle BF, x\rangle = \langle F, B^\top x\rangle \qquad \text{for all } F\in(\mathbb{R}^E)^*,\ x\in\mathbb{R}^V.$$
+      </div>
+      <p>
+        In standard bases $\{\mathbf{1}_v\}_{v\in V}$, $\{\mathbf{1}_e\}_{e\in E}$ and their dual bases, column $e=(u\to v)$ of $B$ equals $\mathbf{1}_v^* - \mathbf{1}_u^*$.
+      </p>
+
+      <div class="math-env">
+        <div class="env-header">
+          <span class="env-tag">Proposition 2.1</span>
+          <span class="env-title">Cochain Exactness from Graph Connectedness</span>
+        </div>
+        <div class="env-statement">
+          Because $G=(V,E)$ is finite and connected, the incidence pair $(B^\top, B)$ satisfies: (i) $\ker B^\top = \operatorname{span}\{\mathbf{1}\}$ and $B^\top\mathbf{1}=0$; (ii) $\operatorname{im} B = \mathbf{1}^\perp$ and $\operatorname{rank} B = \operatorname{rank} B^\top = |V|-1$; (iii) $\dim\ker B = |E|-|V|+1$; and (iv) the restriction $B^\top|_{V_0}:V_0\to\operatorname{im} B^\top$ is a linear isomorphism.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof</span>
+        <ol class="proof-steps">
+          <li class="proof-step">
+            <span class="step-badge">Step 1</span>
+            <div class="step-body">
+              <p>Clearly $(B^\top \mathbf{1})_e = 1-1 = 0$ for every $e\in E$, so $\operatorname{span}\{\mathbf{1}\}\subseteq \ker B^\top$. Conversely, let $x\in\ker B^\top$, fix $u_0\in V$, and take any $w\in V$. By connectedness, there exists an undirected path $u_0 = v_0, v_1, \dots, v_k = w$ in $G$ where each step $v_{i-1},v_i$ is connected by an edge $e_i$ (oriented either $v_{i-1}\to v_i$ or $v_i\to v_{i-1}$). Since $(B^\top x)_{e_i} = \pm(x_{v_i}-x_{v_{i-1}}) = 0$, telescoping yields $x_w - x_{u_0} = \sum_{i=1}^k (x_{v_i}-x_{v_{i-1}}) = 0$. Hence $x = x_{u_0}\mathbf{1}\in\operatorname{span}\{\mathbf{1}\}$, proving $\ker B^\top = \operatorname{span}\{\mathbf{1}\}$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 2</span>
+            <div class="step-body">
+              <p>By rank&ndash;nullity on $B^\top:\mathbb{R}^V\to\mathbb{R}^E$, $\dim\operatorname{im} B^\top = |V| - \dim\ker B^\top = |V|-1$. Since $\mathbb{R}^V = V_0\oplus\operatorname{span}\{\mathbf{1}\}$ and $\ker B^\top = \operatorname{span}\{\mathbf{1}\}$, $B^\top|_{V_0}:V_0\to\operatorname{im} B^\top$ is injective between spaces of equal dimension $|V|-1$, hence a linear isomorphism.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 3</span>
+            <div class="step-body">
+              <p>For every $F\in(\mathbb{R}^E)^*$, $\langle BF,\mathbf{1}\rangle = \langle F, B^\top\mathbf{1}\rangle = 0$, so $\operatorname{im} B\subseteq\mathbf{1}^\perp$. By duality of finite-dimensional linear operators, $\dim\operatorname{im} B = \dim\operatorname{im} B^\top = |V|-1 = \dim\mathbf{1}^\perp$, forcing $\operatorname{im} B = \mathbf{1}^\perp$. Finally, rank&ndash;nullity on $B:(\mathbb{R}^E)^*\to(\mathbb{R}^V)^*$ yields $\dim\ker B = |E| - \dim\operatorname{im} B = |E|-|V|+1$.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="qed-row"><span>Proposition 2.1</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+
+      <h3>2.2 Storage and Constitutive Axioms</h3>
+      <p>
+        Let $M:\mathbb{R}^V\to(\mathbb{R}^V)^*$ be a symmetric positive-definite nodal storage operator ($\langle Mx,z\rangle = \langle Mz,x\rangle$ for all $x,z\in\mathbb{R}^V$ and $\langle Mx,x\rangle &gt; 0$ for all $x\neq 0$), with stored energy $E(x):=\frac12\langle Mx,x\rangle$. Given a horizon $T&gt;0$, a process $x(0)\mapsto y:=x(T)$ along a $C^1$ trajectory $t\mapsto x(t)\in\mathbb{R}^V$ on $[0,T]$ is <em>admissible</em> if it satisfies the three axioms:
+      </p>
+      <ul class="math-list">
+        <li>
+          <span class="list-key">(L) Locality</span>
+          <span>The driving quantity on each oriented edge $e=(u\to v)$ is $U_e = x_v - x_u$, that is, $U = B^\top x \in \mathbb{R}^E$ (a linear function of $(x_u,x_v)$ vanishing on constants, with unit weight; see Remark 2.2 for general positive weights).</span>
+        </li>
+        <li>
+          <span class="list-key">(C) Conservation</span>
+          <span>$M\dot x = F'$, where $F' = BF \in (\mathbb{R}^V)^*$ is the net nodal balance of the edge fluxes $F\in(\mathbb{R}^E)^*$.</span>
+        </li>
+        <li>
+          <span class="list-key">(M) Medium</span>
+          <span>$F = -\mathcal{R}(U)$, where $\mathcal{R}:\mathbb{R}^E\to(\mathbb{R}^E)^*$ is governed by a $C^2$ dissipation potential $\Psi:(\mathbb{R}^E)^*\to\mathbb{R}$ satisfying $\Psi(j)\ge\Psi(0)=0$ for all $j\in(\mathbb{R}^E)^*$, superlinearity $\Psi(j)/\|j\|_*\to+\infty$ as $\|j\|_*\to\infty$, gradient $\nabla\Psi(j)\in\mathbb{R}^E$ defined by $D\Psi(j)[\xi] = \langle\xi,\nabla\Psi(j)\rangle$, and everywhere symmetric positive-definite Hessian $\nabla^2\Psi(j):(\mathbb{R}^E)^*\to\mathbb{R}^E$ (i.e. $\langle\xi,\nabla^2\Psi(j)\eta\rangle = \langle\eta,\nabla^2\Psi(j)\xi\rangle$ and $\langle\xi,\nabla^2\Psi(j)\xi\rangle &gt; 0$ for all $j,\eta\in(\mathbb{R}^E)^*$ and $\xi\in(\mathbb{R}^E)^*\setminus\{0\}$), via
+          $$\nabla\Psi(F) = -U \quad\Longleftrightarrow\quad F = \operatorname*{arg\,min}_{j\in(\mathbb{R}^E)^*}\bigl\{\Psi(j)+\langle j,U\rangle\bigr\}.$$</span>
+        </li>
+      </ul>
+      <p>
+        Here locality constrains the driving quantity $U=B^\top x$; the constitutive law $\mathcal{R}$ itself may couple distinct edges. A state $x\in\mathbb{R}^V$ is called <em>active</em> if $x\notin\operatorname{span}\{\mathbf{1}\}$.
+      </p>
+
+      <div class="math-env remark-env">
+        <div class="env-header">
+          <span class="env-tag">Remark 2.2</span>
+          <span class="env-title">Edge Weights and Breakdown of Passivity in Coupled Nonuniform Media</span>
+        </div>
+        <p>
+          Suppose the driving quantity carries positive edge weights $a_e &gt; 0$, namely $U_e = a_e(x_v - x_u)$ or $U = A B^\top x$ with $A = \operatorname{diag}(a_e)_{e\in E}$.
+        </p>
+        <p>
+          <strong>1. Separable and uniform cases reduce to (L):</strong> If $\Psi(j) = \sum_{e\in E}\psi_e(j_e)$ is separable (normalized so $\psi_e(0)=0$, whence $\psi_e\ge 0$ since $0$ minimizes $\Psi$), defining $\tilde\psi_e := a_e^{-1}\psi_e$ preserves $C^2$ regularity, $\tilde\psi_e\ge\tilde\psi_e(0)=0$, $\tilde\psi_e'' = a_e^{-1}\psi_e'' &gt; 0$, and superlinearity $\sum_e\tilde\psi_e(j_e)\ge (\max_e a_e)^{-1}\Psi(j)$, while $\tilde\psi_e'(F_e) = -a_e^{-1}U_e = -(B^\top x)_e$, reducing the weighted law identically to the unit-weight axiom (L). The same holds for any coupled potential whenever $a_e \equiv a &gt; 0$ are equal (replace $\Psi$ by $a^{-1}\Psi$).
+        </p>
+        <p>
+          <strong>2. Coupled nonuniform weights destroy symmetry and passivity:</strong> By contrast, for a <em>coupled</em> potential, nonuniform positive weights cannot in general be absorbed without losing symmetry and passivity. Take the directed path $e_1=(1\to 2)$, $e_2=(2\to 3)$ on $V=\{1,2,3\}$, the coupled quadratic potential $\Psi(j) = \frac12\langle j, \widetilde C^{-1} j\rangle$ with symmetric positive-definite conductance
+          $$\widetilde C = \begin{pmatrix} 1 &amp; 0.9 \\ 0.9 &amp; 1 \end{pmatrix} \succ 0 \qquad (\det\widetilde C = 0.19 &gt; 0),$$
+          weights $A = \operatorname{diag}(1,10)$, and state $x = (0,4,3)^\top$. Then $\tilde U = B^\top x = (4,-1)^\top$, $U = A\tilde U = (4,-10)^\top$, and $F = -\widetilde C U = (5, 6.4)^\top$. The effective map $\tilde U\mapsto F = -\widetilde C A \tilde U$ has the <em>nonsymmetric</em> Jacobian $-\widetilde C A$, and the instantaneous energy rate satisfies
+          $$\frac{dE}{dt} = \langle M\dot x, x\rangle = \langle BF, x\rangle = \langle F, B^\top x\rangle = \langle F, \tilde U\rangle = 5\cdot 4 + 6.4\cdot(-1) = +13.6 &gt; 0,$$
+          producing strict positive energy growth for <em>every</em> symmetric positive-definite storage $M$. Thus unit-weight (L) captures unit weights, equal positive weights, and separable media with arbitrary positive weights.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CONSTITUTIVE RESPONSE -->
+    <section id="sec-3" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 3</span>
+        <h2>Well-Posedness of the Constitutive Response</h2>
+      </div>
+
+      <div class="math-env theorem-env">
+        <div class="env-header">
+          <span class="env-tag">Lemma 3.1</span>
+          <span class="env-title">Global Constitutive Diffeomorphism and Strict Passivity</span>
+        </div>
+        <div class="env-statement">
+          Under Axiom (M), for every $U\in\mathbb{R}^E$ the minimizer $F\in(\mathbb{R}^E)^*$ of $j\mapsto \Psi(j)+\langle j,U\rangle$ exists and is unique, and $\mathcal{R}(U) := -F = -(\nabla\Psi)^{-1}(-U)$. Moreover, both $\nabla\Psi:(\mathbb{R}^E)^*\to\mathbb{R}^E$ and $\mathcal{R}:\mathbb{R}^E\to(\mathbb{R}^E)^*$ are global $C^1$-diffeomorphisms, $\mathcal{R}(0)=0$, and $\langle\mathcal{R}(U), U\rangle &gt; 0$ for all $U\in\mathbb{R}^E\setminus\{0\}$.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof (Complete Four-Step Verification)</span>
+        <ol class="proof-steps">
+          <li class="proof-step">
+            <span class="step-badge">Step 1 &middot; Coercivity &amp; Surjectivity</span>
+            <div class="step-body">
+              <p>Fix $U\in\mathbb{R}^E$ and define $f_U:(\mathbb{R}^E)^*\to\mathbb{R}$ by $f_U(j) := \Psi(j) + \langle j,U\rangle$. By the dual-norm inequality $|\langle j,U\rangle| \le \|j\|_*\,\|U\|$ and superlinearity of $\Psi$, for every $j\neq 0$,</p>
+              <div class="eq-display">
+                $$f_U(j) \ge \Psi(j) - \|j\|_*\,\|U\| = \|j\|_*\!\left(\frac{\Psi(j)}{\|j\|_*} - \|U\|\right) \xrightarrow{\|j\|_*\to\infty} +\infty.$$
+              </div>
+              <p>Hence there exists $R_U &gt; 0$ such that $f_U(j) &gt; \Psi(0) = f_U(0)$ whenever $\|j\|_* &gt; R_U$. Consequently the sublevel set $K_U := \{j\in(\mathbb{R}^E)^* : f_U(j)\le\Psi(0)\}$ is nonempty ($0\in K_U$), closed (by continuity of $f_U$), and bounded ($\|j\|_*\le R_U$), hence compact in the finite-dimensional space $(\mathbb{R}^E)^*$. By the Weierstrass extreme value theorem, $f_U$ attains a global minimum on $K_U$, which is a global minimum on all of $(\mathbb{R}^E)^*$. At any minimizer $F$, the first-order stationarity condition reads $Df_U(F)[\xi] = \langle\xi, \nabla\Psi(F)+U\rangle = 0$ for all $\xi\in(\mathbb{R}^E)^*$, so $\nabla\Psi(F) = -U$. Since $U\in\mathbb{R}^E$ was arbitrary, $\nabla\Psi:(\mathbb{R}^E)^*\to\mathbb{R}^E$ is surjective.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 2 &middot; Strict Monotonicity &amp; Uniqueness</span>
+            <div class="step-body">
+              <p>Let $F_1, F_2 \in (\mathbb{R}^E)^*$ with $F_1 \neq F_2$, set $\xi := F_1 - F_2 \neq 0$, and consider $\phi:[0,1]\to\mathbb{R}$ defined by $\phi(s) := \langle\xi, \nabla\Psi(F_2 + s\xi)\rangle$. Since $\Psi\in C^2$, $\nabla\Psi\in C^1$, so $\phi\in C^1([0,1])$ with derivative $\phi'(s) = \langle\xi, \nabla^2\Psi(F_2 + s\xi)\xi\rangle &gt; 0$ everywhere on $[0,1]$ by positive definiteness of $\nabla^2\Psi$. By the fundamental theorem of calculus,</p>
+              <div class="eq-numbered">
+                <div>$$\langle F_1 - F_2,\, \nabla\Psi(F_1) - \nabla\Psi(F_2)\rangle = \phi(1)-\phi(0) = \int_0^1 \langle\xi, \nabla^2\Psi(F_2 + s\xi)\xi\rangle\,ds &gt; 0.$$</div>
+                <span class="eq-num">(3.1)</span>
+              </div>
+              <p>Therefore $\nabla\Psi$ is strictly monotone, hence injective: if $\nabla\Psi(F_1)=\nabla\Psi(F_2)$, (3.1) forbids $F_1\neq F_2$. In particular, $f_U$ admits at most one stationary point, so the global minimizer $F$ is unique and the equivalence $\nabla\Psi(F)=-U \iff F = \arg\min_j f_U(j)$ in (M) holds.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 3 &middot; Global $C^1$-Diffeomorphism</span>
+            <div class="step-body">
+              <p>Thus $\nabla\Psi:(\mathbb{R}^E)^*\to\mathbb{R}^E$ is a $C^1$ bijection. At every $j\in(\mathbb{R}^E)^*$, its Fr&eacute;chet derivative $D(\nabla\Psi)(j) = \nabla^2\Psi(j):(\mathbb{R}^E)^*\to\mathbb{R}^E$ satisfies $\langle\xi, \nabla^2\Psi(j)\xi\rangle &gt; 0$ for $\xi\neq 0$, so $\ker\nabla^2\Psi(j) = \{0\}$; because $\dim(\mathbb{R}^E)^* = \dim\mathbb{R}^E = |E| &lt; \infty$, $\nabla^2\Psi(j)$ is a linear isomorphism. By the inverse function theorem, $(\nabla\Psi)^{-1}$ is locally $C^1$ in a neighborhood of every $w\in\mathbb{R}^E$. Since $\nabla\Psi$ is globally bijective, these local $C^1$ inverses agree on overlaps and glue to a global $C^1$ inverse $(\nabla\Psi)^{-1}:\mathbb{R}^E\to(\mathbb{R}^E)^*$. Consequently $\nabla\Psi$ is a global $C^1$-diffeomorphism, and so is $\mathcal{R}(U) = -(\nabla\Psi)^{-1}(-U)$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 4 &middot; Zero Normalization &amp; Strict Passivity</span>
+            <div class="step-body">
+              <p>Since $0\in(\mathbb{R}^E)^*$ is a global minimum of $\Psi$, $\nabla\Psi(0)=0$, whence $\mathcal{R}(0) = -(\nabla\Psi)^{-1}(0) = 0$. Now let $U\in\mathbb{R}^E\setminus\{0\}$ and set $F := -\mathcal{R}(U)$. Then $F\neq 0$ (otherwise $U = -\nabla\Psi(0) = 0$), and applying (3.1) with $F_1=F$ and $F_2=0$ yields</p>
+              <div class="eq-display">
+                $$\langle\mathcal{R}(U), U\rangle = \langle -F, -\nabla\Psi(F)\rangle = \langle F - 0,\, \nabla\Psi(F) - \nabla\Psi(0)\rangle &gt; 0.$$
+              </div>
+            </div>
+          </li>
+        </ol>
+        <div class="qed-row"><span>Lemma 3.1</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: REACHABLE FLUXES -->
+    <section id="sec-4" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 4</span>
+        <h2>Reachable Fluxes and Losslessness of the Divergence</h2>
+      </div>
+      <p>
+        Define the set of <em>reachable fluxes</em> statically realized across arbitrary nodal states by
+      </p>
+      <div class="eq-display">
+        $$\mathcal{F}_{\mathrm{reach}} := \{-\mathcal{R}(B^\top x) : x \in \mathbb{R}^V\} \subseteq (\mathbb{R}^E)^*.$$
+      </div>
+      <p>
+        Note the sharp structural distinction between $\mathcal{F}_{\mathrm{reach}}$ (static image across all $x\in\mathbb{R}^V$) and the dynamical image $\operatorname{im} S_T$ of the forward flow map $S_T:x(0)\mapsto x(T)$ (Theorem 5.1), which can be a strict subset of $\mathbb{R}^V$ (Remark 5.2).
+      </p>
+
+      <div class="math-env theorem-env">
+        <div class="env-header">
+          <span class="env-tag">Lemma 4.1</span>
+          <span class="env-title">Global Diffeomorphism on Reachable Fluxes</span>
+        </div>
+        <div class="env-statement">
+          The set $\mathcal{F}_{\mathrm{reach}}$ is a closed embedded $C^1$-submanifold of $(\mathbb{R}^E)^*$ of dimension $|V|-1$, and the restricted discrete divergence $B|_{\mathcal{F}_{\mathrm{reach}}} : \mathcal{F}_{\mathrm{reach}} \to \mathbf{1}^\perp$ is a global $C^1$-diffeomorphism. In particular, $F\in\mathcal{F}_{\mathrm{reach}}$ and $BF=0$ imply $F=0$: reachable fluxes carry no nonzero cycle component, and the divergence loses no information on $\mathcal{F}_{\mathrm{reach}}$.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof (Submanifold, Injectivity, Legendre&ndash;Fenchel Surjectivity, Diffeomorphism)</span>
+        <ol class="proof-steps">
+          <li class="proof-step">
+            <span class="step-badge">Step 1 &middot; Embedded $C^1$-Submanifold</span>
+            <div class="step-body">
+              <p>Since $B^\top\mathbf{1}=0$ and $\mathbb{R}^V = V_0\oplus\operatorname{span}\{\mathbf{1}\}$, we have $B^\top(\mathbb{R}^V) = \operatorname{im} B^\top = B^\top(V_0)$, hence $\mathcal{F}_{\mathrm{reach}} = (-\mathcal{R})(\operatorname{im} B^\top)$. Because $\operatorname{im} B^\top$ is a linear subspace of $\mathbb{R}^E$ of dimension $|V|-1$ (hence a closed embedded $C^\infty$-submanifold of $\mathbb{R}^E$) and $-\mathcal{R}:\mathbb{R}^E\to(\mathbb{R}^E)^*$ is a global $C^1$-diffeomorphism (Lemma 3.1), its image $\mathcal{F}_{\mathrm{reach}}$ is a closed embedded $C^1$-submanifold of $(\mathbb{R}^E)^*$ of dimension $|V|-1$. Furthermore, since $B^\top|_{V_0}:V_0\to\operatorname{im} B^\top$ is a linear isomorphism (Proposition 2.1), the composition $g:V_0\to\mathcal{F}_{\mathrm{reach}}$ defined by $g(x) := -\mathcal{R}(B^\top x)$ is a global $C^1$-diffeomorphism.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 2 &middot; Injectivity of $B|_{\mathcal{F}_{\mathrm{reach}}}$</span>
+            <div class="step-body">
+              <p>Let $F_1 = g(x_1)$ and $F_2 = g(x_2)$ in $\mathcal{F}_{\mathrm{reach}}$ satisfy $BF_1 = BF_2$, and set $U_i := B^\top x_i$ so that $\nabla\Psi(F_i) = -U_i$ ($i=1,2$). Using the adjoint identity $\langle BF, x\rangle = \langle F, B^\top x\rangle$, we obtain</p>
+              <div class="eq-display">
+                $$0 = \langle B(F_1 - F_2), x_1 - x_2\rangle = \langle F_1 - F_2, U_1 - U_2\rangle = -\langle F_1 - F_2,\, \nabla\Psi(F_1) - \nabla\Psi(F_2)\rangle.$$
+              </div>
+              <p>By strict monotonicity (3.1), this forces $F_1 = F_2$. Since $0 = g(0)\in\mathcal{F}_{\mathrm{reach}}$ and $B(0)=0$, any $F\in\mathcal{F}_{\mathrm{reach}}$ with $BF=0$ must satisfy $F=0$, i.e. $\mathcal{F}_{\mathrm{reach}}\cap\ker B = \{0\}$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 3 &middot; Legendre&ndash;Fenchel Conjugate $\Psi^*$ and Surjectivity</span>
+            <div class="step-body">
+              <p>Define the Legendre&ndash;Fenchel conjugate $\Psi^*:\mathbb{R}^E\to\mathbb{R}$ by $\Psi^*(w) := \sup_{j\in(\mathbb{R}^E)^*}\bigl\{\langle j,w\rangle - \Psi(j)\bigr\}$. Observe that the objective equals $-f_{-w}(j)$, where $f_{-w}$ is the functional of Lemma 3.1. Hence the supremum is finite and uniquely attained at $j(w) := (\nabla\Psi)^{-1}(w) \in C^1(\mathbb{R}^E, (\mathbb{R}^E)^*)$, giving $\Psi^*(w) = \langle j(w), w\rangle - \Psi(j(w))$. Differentiating via the chain rule in any direction $h\in\mathbb{R}^E$ and using $\nabla\Psi(j(w))=w$ gives</p>
+              <div class="eq-display">
+                $$D\Psi^*(w)[h] = \langle Dj(w)[h], w\rangle + \langle j(w), h\rangle - \langle Dj(w)[h], \nabla\Psi(j(w))\rangle = \langle j(w), h\rangle.$$
+              </div>
+              <p>Thus $\nabla\Psi^* = (\nabla\Psi)^{-1} \in C^1$, so $\Psi^* \in C^2(\mathbb{R}^E)$ with Hessian $\nabla^2\Psi^*(w) = D\bigl((\nabla\Psi)^{-1}\bigr)(w) = \bigl(\nabla^2\Psi(j(w))\bigr)^{-1}$. For any $h_1,h_2\in\mathbb{R}^E$, putting $\xi_i := \nabla^2\Psi^*(w)h_i$ ($i=1,2$) gives $h_i = \nabla^2\Psi(j(w))\xi_i$ and</p>
+              <div class="eq-display">
+                $$\langle \nabla^2\Psi^*(w)h_1, h_2\rangle = \langle \xi_1, \nabla^2\Psi(j(w))\xi_2\rangle = \langle \xi_2, \nabla^2\Psi(j(w))\xi_1\rangle = \langle \nabla^2\Psi^*(w)h_2, h_1\rangle,$$
+              </div>
+              <p>so $\nabla^2\Psi^*(w)$ is symmetric; for $h\neq 0$, $\xi := \nabla^2\Psi^*(w)h \neq 0$ gives $\langle\nabla^2\Psi^*(w)h, h\rangle = \langle\xi, \nabla^2\Psi(j(w))\xi\rangle &gt; 0$, so $\Psi^*$ is strictly convex. Moreover $\Psi^*(w) \ge \langle 0, w\rangle - \Psi(0) = 0$. For superlinearity of $\Psi^*$, fix any $R &gt; 0$ and let $K_R := \max_{\|j\|_*=R}\Psi(j) &lt; \infty$ (finite by continuity on the compact sphere). For each $w\neq 0$, finite-dimensional norm duality guarantees existence of $j_w\in(\mathbb{R}^E)^*$ with $\|j_w\|_* = R$ and $\langle j_w, w\rangle = R\|w\|$, whence $\Psi^*(w) \ge \langle j_w,w\rangle - \Psi(j_w) \ge R\|w\| - K_R$. Dividing by $\|w\|$ yields $\liminf_{\|w\|\to\infty}\Psi^*(w)/\|w\| \ge R$; as $R&gt;0$ is arbitrary, $\Psi^*(w)/\|w\|\to +\infty$ as $\|w\|\to\infty$.</p>
+              <p>Now fix any $b\in\mathbf{1}^\perp$ and define $J_b:V_0\to\mathbb{R}$ by $J_b(x) := \Psi^*(-B^\top x) + \langle b, x\rangle$. Because $B^\top|_{V_0}:V_0\to\operatorname{im} B^\top$ is an injective linear map on finite-dimensional spaces, there exists a constant $c&gt;0$ such that $\|B^\top x\| \ge c\|x\|$ for all $x\in V_0$. Using $\Psi^*\ge 0$, for every $x\in V_0\setminus\{0\}$ we have</p>
+              <div class="eq-display">
+                $$\frac{J_b(x)}{\|x\|} \ge c\,\frac{\Psi^*(-B^\top x)}{\|B^\top x\|} - \|b\|_* \xrightarrow{\|x\|\to\infty} +\infty.$$
+              </div>
+              <p>Thus $J_b$ is continuous, coercive, and strictly convex on $V_0$ (composition of the strictly convex $\Psi^*$ with the injective linear map $-B^\top|_{V_0}$, plus a linear functional), so it admits a unique global minimizer $x^*\in V_0$. Set $F^* := \nabla\Psi^*(-B^\top x^*) = (\nabla\Psi)^{-1}(-B^\top x^*) = -\mathcal{R}(B^\top x^*) \in \mathcal{F}_{\mathrm{reach}}$. For every $h\in V_0$, stationarity gives</p>
+              <div class="eq-display">
+                $$0 = DJ_b(x^*)[h] = \langle F^*, -B^\top h\rangle + \langle b, h\rangle = \langle -BF^* + b, h\rangle,$$
+              </div>
+              <p>while for $h=\mathbf{1}$ we directly have $\langle -BF^* + b, \mathbf{1}\rangle = -\langle F^*, B^\top\mathbf{1}\rangle + \langle b, \mathbf{1}\rangle = 0$. Since $\mathbb{R}^V = V_0\oplus\operatorname{span}\{\mathbf{1}\}$, it follows that $-BF^* + b = 0$, i.e. $BF^* = b$. Hence $B(\mathcal{F}_{\mathrm{reach}}) = \mathbf{1}^\perp$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 4 &middot; Global $C^1$-Diffeomorphism</span>
+            <div class="step-body">
+              <p>Consider $\Phi := B \circ g : V_0 \to \mathbf{1}^\perp$, which by Steps 1&ndash;3 is a $C^1$ bijection. Differentiating the identity $\nabla\Psi(-\mathcal{R}(U)) = -U$ gives $\nabla^2\Psi(-\mathcal{R}(U))(-D\mathcal{R}(U)) = -I$, so $D\mathcal{R}(U) = \bigl(\nabla^2\Psi(-\mathcal{R}(U))\bigr)^{-1}$, which is symmetric positive definite: for any $w\neq 0$ and $\xi := D\mathcal{R}(U)w \neq 0$, we have $\langle \xi, w\rangle = \langle \xi, \nabla^2\Psi(-\mathcal{R}(U))\xi\rangle &gt; 0$. Consequently, for any $x\in V_0$ and $v\in V_0\setminus\{0\}$ (so $B^\top v\neq 0$),</p>
+              <div class="eq-display">
+                $$\langle -D\Phi(x)[v], v\rangle = \langle B\, D\mathcal{R}(B^\top x) B^\top v, v\rangle = \langle D\mathcal{R}(B^\top x) B^\top v, B^\top v\rangle &gt; 0.$$
+              </div>
+              <p>Therefore $D\Phi(x):V_0\to\mathbf{1}^\perp$ is injective for every $x\in V_0$; since $\dim V_0 = \dim\mathbf{1}^\perp = |V|-1$, $D\Phi(x)$ is a linear isomorphism everywhere. By the inverse function theorem and global bijectivity, $\Phi$ is a global $C^1$-diffeomorphism, and hence so is $B|_{\mathcal{F}_{\mathrm{reach}}} = \Phi \circ g^{-1} : \mathcal{F}_{\mathrm{reach}} \to \mathbf{1}^\perp$.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="qed-row"><span>Lemma 4.1</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: LEGENDRE DUALITY & REACHABLE FLUXES -->
+      <figure class="lab-figure" id="lab-reachability">
+        <div class="lab-header">
+          <div>
+            <p class="kicker">Interactive Proof Verification &middot; Lemma 4.1</p>
+            <h3 class="chart-title" style="margin:0;">Reachable Flux Submanifold $\mathcal{F}_{\mathrm{reach}}$ vs. Cycle Contamination on $K_3$</h3>
+          </div>
+          <p class="chart-sub">Graph $K_3$: $|V|=3,\ |E|=3$, cycle rank $\dim\ker B = 1$ spanned by $\gamma = (1,1,1)^\top$</p>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <svg id="svg-reach" class="svg-stage" viewBox="0 0 540 270" role="img" aria-label="Graph K3 edge fluxes and cycle perturbation comparison"></svg>
+            <p class="source-line">
+              Left: $K_3$ oriented triangle with computed fluxes $F = -\mathcal{R}(B^\top(x+c\mathbf{1}))$. Right: Reachability obstruction $\omega(J) = \sum_{e=1}^3 (\nabla\Psi(J))_e$ as cycle perturbation $\lambda\gamma$ moves $J = F + \lambda\gamma$ off $\mathcal{F}_{\mathrm{reach}}$ while $B(F+\lambda\gamma) = BF$ stays invariant.
+            </p>
+          </div>
+
+          <div class="lab-panel">
+            <div class="controls-row">
+              <div class="control-field">
+                <label for="reach-potential">Dissipation Potential $\Psi(j)$</label>
+                <select id="reach-potential" onchange="updateReachLab()">
+                  <option value="quad">Quadratic: 0.5 ||j||^2</option>
+                  <option value="quartic" selected>Quartic-reg.: 0.5 ||j||^2 + 0.25 ||j||^4</option>
+                  <option value="aniso">Anisotropic separable: sum (0.5 a_e j_e^2 + 0.25 j_e^4)</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="reach-x1">Node $x_1$: <span id="reach-x1-val" class="mono">2.0</span></label>
+                <input type="range" id="reach-x1" min="-3" max="3" step="0.2" value="2" oninput="updateReachLab()">
+              </div>
+              <div class="control-field">
+                <label for="reach-x2">Node $x_2$: <span id="reach-x2-val" class="mono">-0.6</span></label>
+                <input type="range" id="reach-x2" min="-3" max="3" step="0.2" value="-0.6" oninput="updateReachLab()">
+              </div>
+              <div class="control-field">
+                <label for="reach-x3">Node $x_3$: <span id="reach-x3-val" class="mono">-1.4</span></label>
+                <input type="range" id="reach-x3" min="-3" max="3" step="0.2" value="-1.4" oninput="updateReachLab()">
+              </div>
+              <div class="control-field">
+                <label for="reach-c">Gauge shift $c\mathbf{1}$: <span id="reach-c-val" class="mono">0.0</span></label>
+                <input type="range" id="reach-c" min="-3" max="3" step="0.2" value="0" oninput="updateReachLab()">
+              </div>
+              <div class="control-field">
+                <label for="reach-lam">Cycle offset $\lambda\gamma$: <span id="reach-lam-val" class="mono">0.0</span></label>
+                <input type="range" id="reach-lam" min="-1.5" max="1.5" step="0.1" value="0" oninput="updateReachLab()">
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-cell">
+                <span class="readout-key">$U = B^\top(x+c\mathbf{1})$</span>
+                <span class="readout-val" id="out-reach-U"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">$F = -\mathcal{R}(U) \in \mathcal{F}_{\mathrm{reach}}$</span>
+                <span class="readout-val story" id="out-reach-F"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Node balance $B(F+\lambda\gamma) = BF$</span>
+                <span class="readout-val compare" id="out-reach-BF"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Cycle witness $\omega(F+\lambda\gamma)$</span>
+                <span class="readout-val" id="out-reach-omega"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Duality check $\langle F, U\rangle + \Psi(F) + \Psi^*(-U)$</span>
+                <span class="readout-val positive" id="out-reach-fenchel"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Orthogonal proj. $\langle F,\gamma\rangle / \|\gamma\|$</span>
+                <span class="readout-val" id="out-reach-proj"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- SECTION 5: FIVE CARRIERS AND FOUR TRANSITIONS -->
+    <section id="sec-5" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 5</span>
+        <h2>Five Carriers, Four Transitions, and Dissipation</h2>
+      </div>
+
+      <div class="math-env theorem-env">
+        <div class="env-header">
+          <span class="env-tag">Theorem 5.1</span>
+          <span class="env-title">Five Carriers and Four Transitions</span>
+        </div>
+        <div class="env-statement">
+          Every admissible process satisfies the differential equation
+        </div>
+        <div class="eq-numbered">
+          <div>$$\dot x = -M^{-1} B\,\mathcal{R}(B^\top x), \qquad y := x(T) = x(0) + \int_0^T \dot x(t)\,dt,$$</div>
+          <span class="eq-num">(5.1)</span>
+        </div>
+        <div class="env-statement">
+          which admits a unique global forward solution on $[0,\infty)$ for every initial state $x(0)\in\mathbb{R}^V$. Writing $S_T(x(0)):=x(T)$, equation (5.1) factors into four transitions between five typed carriers:
+          $$x \xrightarrow{\;B^\top\;} U \xrightarrow{\;-\mathcal{R}\;} F \xrightarrow{\;B\;} F' \xrightarrow{\;x(0)+M^{-1}\!\int_0^T dt\;} y,$$
+          with pointwise carrier types $\mathbb{R}^V$, $\mathbb{R}^E$, $(\mathbb{R}^E)^*$, $(\mathbb{R}^V)^*$, $\mathbb{R}^V$. On the trajectory spaces $C([0,T],\mathbb{R}^V)$, $C([0,T],\mathbb{R}^E)$, $C([0,T],(\mathbb{R}^E)^*)$, $C([0,T],(\mathbb{R}^V)^*)$ the first three transitions act pointwise in $t$, and the fourth is the affine map $F'\mapsto x(0)+M^{-1}\int_0^T F'(t)\,dt$ into $\mathbb{R}^V$. The four transitions belong to the following classes:
+          <br>1. $B^\top:\mathbb{R}^V\twoheadrightarrow\operatorname{im} B^\top$ is a surjective linear quotient with kernel the gauge $\operatorname{span}\{\mathbf{1}\}$ (purely topological).
+          <br>2. $-\mathcal{R}:\mathbb{R}^E\to(\mathbb{R}^E)^*$ is a global $C^1$-diffeomorphism, the unique constitutive transition (determined by $\Psi$, independent of graph topology).
+          <br>3. $B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\to\mathbf{1}^\perp$ is a global $C^1$-diffeomorphism (Lemma 4.1); on all of $(\mathbb{R}^E)^*$, $B$ is linear and surjective onto $\mathbf{1}^\perp$ with kernel the cycle space of dimension $|E|-|V|+1$, which intersects $\mathcal{F}_{\mathrm{reach}}$ solely at $0$.
+          <br>4. $F'\mapsto x(0)+M^{-1}\int_0^T F'\,dt$ returns the balance trajectory to $\mathbb{R}^V$. Only the composite $S_T$ is a self-map of $\mathbb{R}^V$; it is in general nonlinear and not surjective.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof</span>
+        <ol class="proof-steps">
+          <li class="proof-step">
+            <span class="step-badge">Step 1 &middot; Local Existence &amp; Uniqueness</span>
+            <div class="step-body">
+              <p>Substituting $U = B^\top x$ from (L) and $F = -\mathcal{R}(U)$ from (M) into $M\dot x = BF$ from (C), and inverting the symmetric positive-definite operator $M$, produces $\dot x = \Theta(x) := -M^{-1}B\mathcal{R}(B^\top x)$. Because $B^\top$ and $M^{-1}B$ are linear (hence $C^\infty$) and $\mathcal{R}$ is a global $C^1$-diffeomorphism (Lemma 3.1), the vector field $\Theta:\mathbb{R}^V\to\mathbb{R}^V$ is $C^1$ (in particular locally Lipschitz). By the Picard&ndash;Lindel&ouml;f theorem, each initial state $x(0)\in\mathbb{R}^V$ determines a unique maximal solution $x:(T_-, T_+)\to\mathbb{R}^V$ with $T_- &lt; 0 &lt; T_+$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 2 &middot; Energy Decay &amp; Global Forward Existence</span>
+            <div class="step-body">
+              <p>Differentiating the stored energy $E(x(t)) = \frac12\langle Mx(t), x(t)\rangle$ along the solution using symmetry of $M$, the adjoint identity, and Lemma 3.1 gives</p>
+              <div class="eq-display">
+                $$\frac{d}{dt}E(x(t)) = \langle M\dot x(t), x(t)\rangle = \langle BF(t), x(t)\rangle = \langle F(t), B^\top x(t)\rangle = -\langle\mathcal{R}(U(t)), U(t)\rangle \le 0.$$
+              </div>
+              <p>Integrating on $[0,t]$ for $t\in[0,T_+)$ shows $x(t) \in \mathcal{E}_0 := \{z\in\mathbb{R}^V : \frac12\langle Mz,z\rangle \le E(x(0))\}$. Because $M$ is symmetric positive definite, there exists $\lambda_{\min}(M) &gt; 0$ with $\langle Mz,z\rangle \ge \lambda_{\min}(M)\|z\|_2^2$, so $\mathcal{E}_0$ is a compact ellipsoid in $\mathbb{R}^V$. By the standard escape-from-compact-sets theorem for ODEs, $T_+ = +\infty$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 3 &middot; Trajectory Factorization &amp; Transition Classes</span>
+            <div class="step-body">
+              <p>The continuity of the first three transitions between the trajectory spaces $C([0,T],\mathbb{R}^V)\to C([0,T],\mathbb{R}^E)\to C([0,T],(\mathbb{R}^E)^*)\to C([0,T],(\mathbb{R}^V)^*)$ follows immediately from continuity of pointwise composition with $B^\top$, $-\mathcal{R}$, and $B$. The fourth map is continuous affine from $C([0,T],(\mathbb{R}^V)^*)$ to $\mathbb{R}^V$ because $F'\mapsto\int_0^T F'(t)\,dt$ is bounded linear ($\|\int_0^T F'(t)\,dt\|_*\le T\|F'\|_\infty$) and $M^{-1}$ is linear. Items 1&ndash;4 follow from Proposition 2.1, Lemma 3.1, Lemma 4.1, and Remark 5.2 below.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="qed-row"><span>Theorem 5.1</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: FIVE CARRIERS & FOUR TRANSITIONS -->
+      <figure class="lab-figure" id="lab-tonti">
+        <div class="lab-header">
+          <div>
+            <p class="kicker">Interactive Factorization Inspector &middot; Theorem 5.1</p>
+            <h3 class="chart-title" style="margin:0;">Tonti Alternating Cochain Chain: Five Carriers &amp; Four Transitions</h3>
+          </div>
+          <p class="chart-sub">Select any carrier or transition to inspect its space, duality pairing, and regularity class</p>
+        </div>
+
+        <div class="carrier-chain" role="group" aria-label="Five carriers and four transitions">
+          <button type="button" class="carrier-btn active" onclick="selectTonti(0)" id="tbtn-0">
+            <span>$x(t) \in \mathbb{R}^V$</span>
+            <span class="carrier-sub">Carrier 1 &middot; Primal 0</span>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="carrier-btn transition-btn" onclick="selectTonti(1)" id="tbtn-1">
+            <span>$B^\top$</span>
+            <span class="carrier-sub">Transition 1 &middot; (L)</span>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="carrier-btn" onclick="selectTonti(2)" id="tbtn-2">
+            <span>$U(t) \in \mathbb{R}^E$</span>
+            <span class="carrier-sub">Carrier 2 &middot; Primal 1</span>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="carrier-btn transition-btn" onclick="selectTonti(3)" id="tbtn-3">
+            <span>$-\mathcal{R}$</span>
+            <span class="carrier-sub">Transition 2 &middot; (M)</span>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="carrier-btn" onclick="selectTonti(4)" id="tbtn-4">
+            <span>$F(t) \in (\mathbb{R}^E)^*$</span>
+            <span class="carrier-sub">Carrier 3 &middot; Dual 1</span>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="carrier-btn transition-btn" onclick="selectTonti(5)" id="tbtn-5">
+            <span>$B|_{\mathcal{F}_{\mathrm{reach}}}$</span>
+            <span class="carrier-sub">Transition 3 &middot; (C)</span>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="carrier-btn" onclick="selectTonti(6)" id="tbtn-6">
+            <span>$F'(t) \in (\mathbb{R}^V)^*$</span>
+            <span class="carrier-sub">Carrier 4 &middot; Dual 0</span>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="carrier-btn transition-btn" onclick="selectTonti(7)" id="tbtn-7">
+            <span>$x(0)+M^{-1}\!\int_0^T$</span>
+            <span class="carrier-sub">Transition 4 &middot; Storage</span>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="carrier-btn" onclick="selectTonti(8)" id="tbtn-8">
+            <span>$y=x(T) \in \mathbb{R}^V$</span>
+            <span class="carrier-sub">Carrier 5 &middot; Primal 0</span>
+          </button>
+        </div>
+
+        <div class="lab-panel" id="tonti-detail-panel">
+          <div class="readout-grid">
+            <div class="readout-cell">
+              <span class="readout-key">Selected Node / Map</span>
+              <span class="readout-val story" id="tonti-name"></span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">Domain &amp; Codomain / Dimension</span>
+              <span class="readout-val" id="tonti-type"></span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">Regularity / Kernel / Image</span>
+              <span class="readout-val compare" id="tonti-class"></span>
+            </div>
+          </div>
+          <p id="tonti-desc" style="margin:0;"></p>
+        </div>
+      </figure>
+
+      <!-- REMARK 5.2: BACKWARD BLOW-UP & NON-SURJECTIVITY -->
+      <div class="math-env remark-env">
+        <div class="env-header">
+          <span class="env-tag">Remark 5.2</span>
+          <span class="env-title">Finite-Time Backward Blow-Up and Non-Surjectivity of $S_T$</span>
+        </div>
+        <p>
+          Axioms (L), (C), and (M) guarantee global existence <em>forward</em> in time only. Take two nodes $V=\{1,2\}$ joined by one oriented edge $e=(1\to 2)$, nodal storage $M=I$, and $\Psi(j) := (1+j^2)^{3/4} - 1$ on $\mathbb{R}$ (identifying $\mathbb{R}^E\cong(\mathbb{R}^E)^*\cong\mathbb{R}$). Let us verify Axiom (M): $\Psi\in C^\infty(\mathbb{R})$, $\Psi\ge\Psi(0)=0$, superlinearity holds since $\Psi(j)/|j| = (1+j^2)^{3/4}/|j| - 1/|j| &gt; |j|^{1/2} - 1/|j| \to +\infty$, and explicit differentiation gives
+        </p>
+        <div class="eq-display">
+          $$\Psi'(j) = \frac{3}{2}\, j\,(1+j^2)^{-1/4}, \qquad \Psi''(j) = \frac{3}{4}\,(1+j^2)^{-5/4}\,(2+j^2) &gt; 0 \quad\forall j\in\mathbb{R}.$$
+        </div>
+        <p>
+          Equation (5.1) reads $\dot x_1 = -F$, $\dot x_2 = +F$ with $\Psi'(F) = -U = x_1 - x_2$, so $x_1(t)+x_2(t)$ is conserved. Suppose $y = (y_1, -y_1)^\top = S_T(x(0))$ with $y_1 &gt; 0$. Conservation keeps the trajectory on the line $x(t) = (x_1(t), -x_1(t))^\top$; since $0$ is an equilibrium and solutions are unique, $x_1(t) &gt; 0$ throughout $[0,T]$. Then $\Psi'(F) = 2x_1 &gt; 0$ forces $F &gt; 0$, and since $(1+F^2)^{1/4} &gt; F^{1/2}$ we obtain
+        </p>
+        <div class="eq-display">
+          $$2x_1 = \frac{3}{2}\, F\,(1+F^2)^{-1/4} &lt; \frac{3}{2}\, F^{1/2} \qquad\Longrightarrow\qquad F &gt; \frac{16}{9}\,x_1^2.$$
+        </div>
+        <p>
+          Set $z(s) := x_1(T-s)$ for $s\in[0,T]$; then $z(0)=y_1$, $z(T)=x_1(0) &gt; 0$, and $z'(s) = -\dot x_1(T-s) = F(T-s) &gt; \frac{16}{9} z(s)^2$. Dividing by $z(s)^2 &gt; 0$ and integrating $z'/z^2 &gt; 16/9$ over $[0,T]$ gives
+        </p>
+        <div class="eq-display">
+          $$\frac{1}{y_1} - \frac{1}{x_1(0)} = \int_0^T \frac{z'(s)}{z(s)^2}\,ds &gt; \frac{16}{9}\,T \qquad\Longrightarrow\qquad y_1 &lt; \frac{9}{16\,T}.$$
+        </div>
+        <p>
+          Consequently, <em>no</em> state $(y_1,-y_1)^\top$ with $y_1 \ge 9/(16T)$ lies in $\operatorname{im} S_T$ (in particular $(1,-1)^\top \notin \operatorname{im} S_1$). By time-translation invariance of the autonomous equation, for $x(0)=(x_1(0),-x_1(0))^\top$ with $x_1(0) &gt; 0$ the solution cannot exist backward on $[-T,0]$ for any $T \ge 9/(16\,x_1(0))$, yielding finite-time backward blow-up: $T_- \ge -9/(16\,x_1(0)) &gt; -\infty$.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE LAB 3: BACKWARD BLOW-UP & NON-SURJECTIVITY -->
+      <figure class="lab-figure" id="lab-blowup">
+        <div class="lab-header">
+          <div>
+            <p class="kicker">Exact Differential Inequality &amp; Reachable Strip &middot; Remark 5.2</p>
+            <h3 class="chart-title" style="margin:0;">Backward Blow-Up $T_- \ge -\frac{9}{16 x_1(0)}$ and Forward Ceiling $y_1 &lt; \frac{9}{16T}$</h3>
+          </div>
+          <p class="chart-sub">2-node, 1-edge system with $\Psi(j)=(1+j^2)^{3/4}-1$, $M=I$, $x(t)=(x_1(t),-x_1(t))^\top$</p>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <svg id="svg-blowup" class="svg-stage" viewBox="0 0 540 270" role="img" aria-label="Forward trajectory and backward blow-up asymptote"></svg>
+            <p class="source-line">
+              Orange curve: exact integrated solution $x_1(t)$ through $x_1(0)$. Dashed blue curve: universal forward upper ceiling $9/(16t)$, showing that all states $(y_1,-y_1)^\top$ above the curve lie outside $\operatorname{im} S_t$.
+            </p>
+          </div>
+
+          <div class="lab-panel">
+            <div class="controls-row">
+              <div class="control-field">
+                <label for="blowup-x0">Initial $x_1(0)$: <span id="blowup-x0-val" class="mono">1.20</span></label>
+                <input type="range" id="blowup-x0" min="0.2" max="4.0" step="0.1" value="1.2" oninput="updateBlowupLab()">
+              </div>
+              <div class="control-field">
+                <label for="blowup-T">Horizon $T$: <span id="blowup-T-val" class="mono">1.00</span></label>
+                <input type="range" id="blowup-T" min="0.2" max="2.5" step="0.1" value="1.0" oninput="updateBlowupLab()">
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-cell">
+                <span class="readout-key">Forward state $y_1 = S_T(x(0))_1$</span>
+                <span class="readout-val story" id="out-bu-y1"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Theoretical ceiling $9/(16T)$</span>
+                <span class="readout-val compare" id="out-bu-ceil"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Backward blow-up bound $-9/(16 x_1(0))$</span>
+                <span class="readout-val error" id="out-bu-tminus"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Exact numerical blow-up $T_-$</span>
+                <span class="readout-val" id="out-bu-exact-tminus"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- COROLLARY 5.3, REMARK 5.4, OBSERVATION 5.5 -->
+      <div class="math-env theorem-env">
+        <div class="env-header">
+          <span class="env-tag">Corollary 5.3</span>
+          <span class="env-title">Strict Dissipation Without a Controller</span>
+        </div>
+        <div class="env-statement">
+          Along every solution of (5.1),
+          $$\frac{dE}{dt} = \langle F, U\rangle = -\langle F, \nabla\Psi(F)\rangle &lt; 0 \qquad (U \neq 0),$$
+          and $\dot E(t) = 0$ if and only if $x(t)\in\operatorname{span}\{\mathbf{1}\}$, equivalently $\dot x(t) = 0$.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof</span>
+        <p>
+          Using $U = -\nabla\Psi(F)$ and Lemma 3.1, $\dot E = \langle F, U\rangle = -\langle \mathcal{R}(U), U\rangle &lt; 0$ whenever $U\neq 0$. Moreover, since $M$ is invertible and $F = -\mathcal{R}(B^\top x)\in\mathcal{F}_{\mathrm{reach}}$, we obtain the chain of equivalences: $\dot x = 0 \iff BF = 0 \iff F = 0 \iff U = 0 \iff x \in \ker B^\top = \operatorname{span}\{\mathbf{1}\}$, where the second equivalence uses injectivity of $B|_{\mathcal{F}_{\mathrm{reach}}}$ (Lemma 4.1) and the third uses bijectivity of $\mathcal{R}$ with $\mathcal{R}(0)=0$ (Lemma 3.1).
+        </p>
+        <div class="qed-row"><span>Corollary 5.3</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+
+      <div class="math-env remark-env">
+        <div class="env-header">
+          <span class="env-tag">Remark 5.4 &amp; Observation 5.5</span>
+          <span class="env-title">Indispensability of the Medium Carrier and Type Closure</span>
+        </div>
+        <p>
+          <strong>Degenerate zero response (Remark 5.4):</strong> If $\mathcal{R} \equiv 0$ (a perfectly insulating medium, outside (M)), then $F = 0$, $F' = 0$, $\dot x = 0$, and $S_T = \mathrm{id}_{\mathbb{R}^V}$: no transport occurs. The intermediate edge-flux carrier $F$ is therefore indispensable for active evolution.
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>Type closure (Observation 5.5):</strong> Every variable in (5.1) inhabits one of the four types $\mathbb{R}^V,\ \mathbb{R}^E,\ (\mathbb{R}^E)^*,\ (\mathbb{R}^V)^*$, and the type sequence $\mathbb{R}^V \to \mathbb{R}^E \to (\mathbb{R}^E)^* \to (\mathbb{R}^V)^* \to \mathbb{R}^V$ closes after one pass. Any refinement of a transition through the same spaces&mdash;e.g. $\mathcal{R} = \mathcal{R}_2\circ\mathcal{R}_1$ across $\mathbb{R}^E$ or $(\mathbb{R}^E)^*$&mdash;repeats an existing type and is absorbed by composition, whereas appending a further pass initiates a new cycle $y \mapsto U' \mapsto \cdots$. This is a statement about the typing of the law, not a uniqueness theorem for factorizations.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: RIGIDITY OF STRUCTURAL INVARIANTS -->
+    <section id="sec-6" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 6</span>
+        <h2>Rigidity of the Structural Invariants</h2>
+      </div>
+      <p>
+        Let $\Theta:\mathbb{R}^V\to\mathbb{R}^V$ be an arbitrary continuous vector field. Relative to the symmetric positive-definite storage operator $M:\mathbb{R}^V\to(\mathbb{R}^V)^*$, consider the three structural invariants:
+      </p>
+      <ul class="math-list">
+        <li>
+          <span class="list-key">(I1) Gauge invariance</span>
+          <span>$\Theta(x + c\mathbf{1}) = \Theta(x)$ for all $x\in\mathbb{R}^V$ and $c\in\mathbb{R}$.</span>
+        </li>
+        <li>
+          <span class="list-key">(I2) Conservation</span>
+          <span>$\langle M\Theta(x), \mathbf{1}\rangle = 0$ for all $x\in\mathbb{R}^V$.</span>
+        </li>
+        <li>
+          <span class="list-key">(I3) Strict dissipation</span>
+          <span>$\langle M\Theta(x), x\rangle &lt; 0$ for all $x\in\mathbb{R}^V\setminus\operatorname{span}\{\mathbf{1}\}$.</span>
+        </li>
+      </ul>
+      <p>
+        The admissible law $\Theta(x) = -M^{-1}B\mathcal{R}(B^\top x)$ satisfies all three: (I1) because $B^\top\mathbf{1}=0$; (I2) because $\langle M\Theta(x),\mathbf{1}\rangle = -\langle\mathcal{R}(B^\top x), B^\top\mathbf{1}\rangle = 0$; and (I3) by Corollary 5.3.
+      </p>
+
+      <div class="math-env theorem-env">
+        <div class="env-header">
+          <span class="env-tag">Theorem 6.1</span>
+          <span class="env-title">Rigidity Relations Among Structural Invariants</span>
+        </div>
+        <div class="env-statement">
+          Let $|V|\ge 2$. Then:
+          <br>(a) For every continuous vector field $\Theta:\mathbb{R}^V\to\mathbb{R}^V$, $\textup{(I1)}\wedge\textup{(I3)} \Longrightarrow \textup{(I2)}$.
+          <br>(b) If $\Theta(x) = Ax$ is linear, then $\textup{(I2)}\wedge\textup{(I3)} \Longrightarrow \textup{(I1)}$.
+          <br>(c) Among smooth nonlinear vector fields, $\textup{(I2)}\wedge\textup{(I3)} \not\Longrightarrow \textup{(I1)}$ and $\textup{(I1)}\wedge\textup{(I2)} \not\Longrightarrow \textup{(I3)}$.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof</span>
+        <ol class="proof-steps">
+          <li class="proof-step">
+            <span class="step-badge">Part (a) &middot; Universal Rigidity</span>
+            <div class="step-body">
+              <p>Fix any $x\in\mathbb{R}^V\setminus\operatorname{span}\{\mathbf{1}\}$ and any $c\in\mathbb{R}$. Then $x+c\mathbf{1}\notin\operatorname{span}\{\mathbf{1}\}$ as well, so applying (I3) at $x+c\mathbf{1}$ together with (I1) gives</p>
+              <div class="eq-display">
+                $$0 &gt; \langle M\Theta(x+c\mathbf{1}),\, x+c\mathbf{1}\rangle = \langle M\Theta(x), x\rangle + c\,\langle M\Theta(x), \mathbf{1}\rangle \qquad \forall c\in\mathbb{R}.$$
+              </div>
+              <p>The right-hand side is an affine function $\alpha + \beta c$ of $c\in\mathbb{R}$ that remains strictly negative on all of $\mathbb{R}$. If $\beta \neq 0$, choosing $c = (1 - \alpha)/\beta$ yields $\alpha + \beta c = 1 &gt; 0$, a contradiction. Hence the slope must vanish: $\beta = \langle M\Theta(x), \mathbf{1}\rangle = 0$ for all $x\notin\operatorname{span}\{\mathbf{1}\}$. Because $|V|\ge 2$, $\operatorname{span}\{\mathbf{1}\}$ is a proper subspace of $\mathbb{R}^V$, so its complement $\mathbb{R}^V\setminus\operatorname{span}\{\mathbf{1}\}$ is dense in $\mathbb{R}^V$. By continuity of $\Theta$ and $M$, $\langle M\Theta(x),\mathbf{1}\rangle = 0$ extends to all $x\in\mathbb{R}^V$, establishing (I2).</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Part (b) &middot; Linear Rigidity</span>
+            <div class="step-body">
+              <p>Suppose $\Theta(x) = Ax$ satisfies (I2) and (I3). By (I2), $\langle MAu, \mathbf{1}\rangle = 0$ for all $u\in\mathbb{R}^V$; in particular, setting $u=\mathbf{1}$ yields $\langle MA\mathbf{1}, \mathbf{1}\rangle = 0$. Now fix $u\notin\operatorname{span}\{\mathbf{1}\}$ and $c\in\mathbb{R}$. Since $u+c\mathbf{1}\notin\operatorname{span}\{\mathbf{1}\}$, (I3) and (I2) give</p>
+              <div class="eq-display">
+                $$0 &gt; \langle MA(u+c\mathbf{1}), u+c\mathbf{1}\rangle = \langle MAu, u\rangle + c\,\langle MA\mathbf{1}, u\rangle + c\,\underbrace{\langle MAu, \mathbf{1}\rangle}_{=0} + c^2\,\underbrace{\langle MA\mathbf{1}, \mathbf{1}\rangle}_{=0} = \langle MAu, u\rangle + c\,\langle MA\mathbf{1}, u\rangle.$$
+              </div>
+              <p>Again an affine function of $c\in\mathbb{R}$ that is strictly negative on $\mathbb{R}$ must have zero slope, forcing $\langle MA\mathbf{1}, u\rangle = 0$ for all $u\in\mathbb{R}^V\setminus\operatorname{span}\{\mathbf{1}\}$. By density of the complement and continuity, $\langle MA\mathbf{1}, u\rangle = 0$ for all $u\in\mathbb{R}^V$, so $MA\mathbf{1} = 0\in(\mathbb{R}^V)^*$. Invertibility of $M$ implies $A\mathbf{1}=0$, hence $\Theta(x+c\mathbf{1}) = A(x+c\mathbf{1}) = Ax = \Theta(x)$, which is (I1).</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Part (c) &middot; Smooth Nonlinear Counterexamples</span>
+            <div class="step-body">
+              <p>In this part only, identify $\mathbb{R}^E\cong(\mathbb{R}^E)^*$ and $\mathbb{R}^V\cong(\mathbb{R}^V)^*$ via the standard Euclidean pairing, and put $L := BB^\top : \mathbb{R}^V\to(\mathbb{R}^V)^*$, so that $L\mathbf{1}=0$, $\langle Lx,\mathbf{1}\rangle = 0$, and $\langle Lx,x\rangle = \|B^\top x\|_2^2 &gt; 0$ for all $x\notin\operatorname{span}\{\mathbf{1}\}$.</p>
+              <p><strong>Counterexample 1: (I2)$\wedge$(I3) without (I1).</strong> Define the smooth cubic vector field $\Theta_1(x) := -M^{-1}\bigl(1+\sigma(x)^2\bigr)Lx$. For every $x\in\mathbb{R}^V$, $\langle M\Theta_1(x),\mathbf{1}\rangle = -(1+\sigma(x)^2)\langle Lx,\mathbf{1}\rangle = 0$, so (I2) holds; for every $x\notin\operatorname{span}\{\mathbf{1}\}$, $\langle M\Theta_1(x), x\rangle = -(1+\sigma(x)^2)\|B^\top x\|_2^2 &lt; 0$, so (I3) holds. However, pick $x\in V_0\setminus\{0\}$ (possible since $\dim V_0 = |V|-1 \ge 1$), so $\sigma(x)=0$ and $Lx\neq 0$. For any $c\neq 0$, $\sigma(x+c\mathbf{1}) = c|V|\neq 0$ while $L(x+c\mathbf{1}) = Lx$, whence $\Theta_1(x+c\mathbf{1}) = -M^{-1}(1+c^2|V|^2)Lx \neq -M^{-1}Lx = \Theta_1(x)$, violating (I1).</p>
+              <p><strong>Counterexample 2: (I1)$\wedge$(I2) without (I3).</strong> Let $\Psi(j) := \frac12\|j\|_2^2 + \frac14\|j\|_2^4 \in C^\infty(\mathbb{R}^E)$, which satisfies (M) with $\nabla\Psi(j) = (1+\|j\|_2^2)j$ and $\nabla^2\Psi(j) = (1+\|j\|_2^2)I + 2jj^\top \succ 0$. By the smooth inverse function theorem and Lemma 3.1, $\mathcal{R}$ is $C^\infty$, and hence so is $\Theta_2(x) := +M^{-1}B\mathcal{R}(B^\top x)$. Then $\Theta_2$ satisfies (I1) since $B^\top\mathbf{1}=0$, and (I2) since $\langle B(\cdot),\mathbf{1}\rangle = \langle\cdot, B^\top\mathbf{1}\rangle = 0$. Yet for every $x\notin\operatorname{span}\{\mathbf{1}\}$, writing $U = B^\top x \neq 0$, we obtain $\langle M\Theta_2(x), x\rangle = +\langle\mathcal{R}(U), U\rangle &gt; 0$ by Lemma 3.1, violating (I3). Moreover $\Theta_2$ is genuinely nonlinear: fix $x_0$ with $u_0 := B^\top x_0\neq 0$ and, for $t &gt; 0$, put $f_t := -\mathcal{R}(tu_0)$, solving $(1+\|f_t\|_2^2)f_t = -tu_0$. Taking Euclidean norms shows $r_t := \|f_t\|_2$ satisfies $r_t + r_t^3 = t\|u_0\|_2$, so $r_t \sim (t\|u_0\|_2)^{1/3}$ and $\langle M\Theta_2(tx_0), x_0\rangle = r_t\|u_0\|_2 \sim t^{1/3}\|u_0\|_2^{4/3}$ as $t\to+\infty$, which is not linear in $t$.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="qed-row"><span>Theorem 6.1</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+
+      <div class="math-env remark-env">
+        <div class="env-header">
+          <span class="env-tag">Remark 6.2</span>
+          <span class="env-title">Complete Classification for Continuous Vector Fields</span>
+        </div>
+        <p style="margin-bottom:0;">
+          Theorem 6.1 settles every two-premise implication among (I1), (I2), and (I3). All single-premise implications also fail for continuous fields: $\Theta \equiv \mathbf{1}$ satisfies (I1) yet violates (I2) (since $\langle M\mathbf{1},\mathbf{1}\rangle &gt; 0$) and (I3) (by continuity, a vector $u\notin\operatorname{span}\{\mathbf{1}\}$ sufficiently close to $\mathbf{1}$ satisfies $\langle M\mathbf{1}, u\rangle &gt; 0$); $\Theta(x) = -x$ satisfies (I3) (since $\langle -Mx,x\rangle &lt; 0$ for $x\neq 0$) yet violates both (I1) and (I2); and $\Theta_1, \Theta_2$ show that (I2) alone implies neither (I1) nor (I3). Within the four-transition chain of Theorem 5.1, (I1) is enforced by $B^\top$, (I2) by $B$, and (I3) by $-\mathcal{R}$, with the transfer of (I3) to $M\Theta$ relying on the adjoint pairing $\langle BF,x\rangle = \langle F, B^\top x\rangle$; Theorem 6.1(a) then forces (I2) automatically from (I1) and (I3).
+        </p>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: RIGIDITY COUNTEREXAMPLE EVALUATOR -->
+      <figure class="lab-figure" id="lab-rigidity">
+        <div class="lab-header">
+          <div>
+            <p class="kicker">Interactive Rigidity Matrix &amp; Witness Evaluator &middot; Theorem 6.1</p>
+            <h3 class="chart-title" style="margin:0;">Invariant Classification Across Linear and Nonlinear Vector Fields</h3>
+          </div>
+          <p class="chart-sub">Evaluated on path $P_3$ ($V=\{1,2,3\}$, $M=I$)</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="math-table">
+            <thead>
+              <tr>
+                <th>Field $\Theta(x)$</th>
+                <th>Class</th>
+                <th>(I1) Gauge</th>
+                <th>(I2) Conservation</th>
+                <th>(I3) Dissipation</th>
+                <th>Role in Classification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">$-M^{-1}B\mathcal{R}(B^\top x)$</td>
+                <td>Admissible (M)</td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td>All three enforced by $(B^\top, -\mathcal{R}, B)$</td>
+              </tr>
+              <tr>
+                <td class="mono">$\Theta_1(x) = -M^{-1}(1+\sigma(x)^2)Lx$</td>
+                <td>Smooth cubic</td>
+                <td><span class="status-chip fail">Fails</span></td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td>Witnesses $\text{(I2)}\wedge\text{(I3)}\not\Rightarrow\text{(I1)}$</td>
+              </tr>
+              <tr>
+                <td class="mono">$\Theta_2(x) = +M^{-1}B\mathcal{R}(B^\top x)$</td>
+                <td>Smooth $C^\infty$</td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td><span class="status-chip fail">Fails</span></td>
+                <td>Witnesses $\text{(I1)}\wedge\text{(I2)}\not\Rightarrow\text{(I3)}$</td>
+              </tr>
+              <tr>
+                <td class="mono">$\Theta_3(x) \equiv \mathbf{1}$</td>
+                <td>Constant</td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td><span class="status-chip fail">Fails</span></td>
+                <td><span class="status-chip fail">Fails</span></td>
+                <td>Witnesses $\text{(I1)}\not\Rightarrow\text{(I2)},\text{(I3)}$</td>
+              </tr>
+              <tr>
+                <td class="mono">$\Theta_4(x) = -x$</td>
+                <td>Linear</td>
+                <td><span class="status-chip fail">Fails</span></td>
+                <td><span class="status-chip fail">Fails</span></td>
+                <td><span class="status-chip pass">Holds</span></td>
+                <td>Witnesses $\text{(I3)}\not\Rightarrow\text{(I1)},\text{(I2)}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab-panel">
+          <div class="controls-row">
+            <div class="control-field">
+              <label for="rig-field">Test Vector Field $\Theta(x)$</label>
+              <select id="rig-field" onchange="updateRigidityLab()">
+                <option value="adm">Admissible: -L x</option>
+                <option value="theta1" selected>Theta_1: -(1 + sigma(x)^2) L x</option>
+                <option value="theta2">Theta_2: +B R(B^T x) (quartic Psi)</option>
+                <option value="theta3">Theta_3: constant 1</option>
+                <option value="theta4">Theta_4: -x</option>
+              </select>
+            </div>
+            <div class="control-field">
+              <label for="rig-x1">State $x_1$: <span id="rig-x1-val" class="mono">1.0</span></label>
+              <input type="range" id="rig-x1" min="-2" max="2" step="0.2" value="1" oninput="updateRigidityLab()">
+            </div>
+            <div class="control-field">
+              <label for="rig-x2">State $x_2$: <span id="rig-x2-val" class="mono">0.0</span></label>
+              <input type="range" id="rig-x2" min="-2" max="2" step="0.2" value="0" oninput="updateRigidityLab()">
+            </div>
+            <div class="control-field">
+              <label for="rig-x3">State $x_3$: <span id="rig-x3-val" class="mono">-1.0</span></label>
+              <input type="range" id="rig-x3" min="-2" max="2" step="0.2" value="-1" oninput="updateRigidityLab()">
+            </div>
+            <div class="control-field">
+              <label for="rig-c">Gauge shift $c$: <span id="rig-c-val" class="mono">1.0</span></label>
+              <input type="range" id="rig-c" min="-2" max="2" step="0.2" value="1" oninput="updateRigidityLab()">
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-cell">
+              <span class="readout-key">(I1) Gauge shift $\|\Theta(x+c\mathbf{1})-\Theta(x)\|_2$</span>
+              <span class="readout-val" id="out-rig-i1"></span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">(I2) Conservation $\langle M\Theta(x),\mathbf{1}\rangle$</span>
+              <span class="readout-val" id="out-rig-i2"></span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">(I3) Dissipation $\langle M\Theta(x),x\rangle$</span>
+              <span class="readout-val" id="out-rig-i3"></span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">Shifted energy rate $\langle M\Theta(x+c\mathbf{1}),x+c\mathbf{1}\rangle$</span>
+              <span class="readout-val" id="out-rig-shifted"></span>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- SECTION 7: OBSERVABILITY -->
+    <section id="sec-7" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 7</span>
+        <h2>Observability of the Intermediate Flux Carrier</h2>
+      </div>
+
+      <div class="math-env theorem-env">
+        <div class="env-header">
+          <span class="env-tag">Proposition 7.1</span>
+          <span class="env-title">Non-Identifiability from the Compressed Flow Map</span>
+        </div>
+        <div class="env-statement">
+          On graphs with cycles, the compressed flow map $S_T:x(0)\mapsto x(T)$ need not determine the intermediate edge-flux carrier $F$, even when $S_T$ is known for every initial state $x(0)\in\mathbb{R}^V$, every symmetric positive-definite storage operator $M$, and every positive time $T&gt;0$.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof</span>
+        <ol class="proof-steps">
+          <li class="proof-step">
+            <span class="step-badge">Step 1 &middot; Cycle Multigraph &amp; Dual Media</span>
+            <div class="step-body">
+              <p>Let $V = \{1,2\}$ with two parallel edges $e_1, e_2$ both oriented $1\to 2$ (a cycle of length two), so that the discrete divergence matrix is $B = (b\;\;b)$ with $b = (-1,1)^\top$. Consider two separable quadratic dissipation potentials satisfying Axiom (M):</p>
+              <div class="eq-display">
+                $$\Psi_1(j) = \frac12\bigl(c_1^{-1}j_1^2 + c_2^{-1}j_2^2\bigr), \qquad \Psi_2(j) = \frac12\bigl(d_1^{-1}j_1^2 + d_2^{-1}j_2^2\bigr),$$
+              </div>
+              <p>with positive conductances satisfying $c_1 + c_2 = d_1 + d_2$ and $c_2 \neq d_2$ (for example, $c = (1,3)$ and $d = (2,2)$). Their constitutive responses are $F^{(1)} = -\operatorname{diag}(c_1,c_2)U$ and $F^{(2)} = -\operatorname{diag}(d_1,d_2)U$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 2 &middot; Identical Flow Map Across All $(x_0, M, T)$</span>
+            <div class="step-body">
+              <p>For any state $x\in\mathbb{R}^2$, both edges share the identical difference $U_{e_1} = U_{e_2} = x_2 - x_1 = b^\top x$. Applying $B=(b\;\;b)$ gives the identical nodal balance</p>
+              <div class="eq-display">
+                $$F' = BF^{(1)} = -(c_1+c_2)\,b\,b^\top x = -(d_1+d_2)\,b\,b^\top x = BF^{(2)}.$$
+              </div>
+              <p>Hence both media generate the exact same linear ODE $\dot x = -(c_1+c_2)M^{-1}bb^\top x$, and therefore the identical flow map $S_T(x_0) = \exp\bigl(-T(c_1+c_2)M^{-1}bb^\top\bigr)x_0$ for <em>every</em> $x_0\in\mathbb{R}^2$, <em>every</em> $M\succ 0$, and <em>every</em> $T&gt;0$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 3 &middot; Distinct Edge Fluxes at Every Active State</span>
+            <div class="step-body">
+              <p>At every active state $x\notin\operatorname{span}\{\mathbf{1}\}$ (so $U = x_2-x_1\neq 0$), the two edge-flux vectors are distinct: $F^{(1)} = -(c_1 U, c_2 U)^\top \neq -(d_1 U, d_2 U)^\top = F^{(2)}$ since $c_2\neq d_2$. Notice that $F^{(1)} - F^{(2)} = (d_1-c_1)U\,(1,-1)^\top \in \ker B\setminus\{0\}$ is a pure cycle flux invisible to $B$. Thus $F$ encodes internal edge distribution erased by passing to $S_T$.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="qed-row"><span>Proposition 7.1</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: MINIMAL EDGE SENSING -->
+    <section id="sec-8" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 8</span>
+        <h2>Minimal Edge Sensing and Medium-Free Reconstruction</h2>
+      </div>
+      <p>
+        For a subset of sensed edges $S\subseteq E$ and a flux $F\in(\mathbb{R}^E)^*$, let $F|_S \in (\mathbb{R}^S)^*$ denote the restriction of $F$ to the edges in $S$.
+      </p>
+
+      <div class="math-env theorem-env">
+        <div class="env-header">
+          <span class="env-tag">Proposition 8.1</span>
+          <span class="env-title">Minimal Edge-Sensor Count</span>
+        </div>
+        <div class="env-statement">
+          The linear map $F \mapsto (BF, F|_S)$ is injective on $(\mathbb{R}^E)^*$ if and only if the unsensed subgraph $(V, E\setminus S)$ is a forest. Consequently, the minimal cardinality of such a sensor set $S$ equals the cycle rank $|E| - |V| + 1$, attained whenever $S = E \setminus T$ is the complement of a spanning tree $T$.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof</span>
+        <ol class="proof-steps">
+          <li class="proof-step">
+            <span class="step-badge">Step 1 &middot; Kernel as Cycle Space of $(V, E\setminus S)$</span>
+            <div class="step-body">
+              <p>The map $\Lambda_S: F\mapsto (BF, F|_S)$ is linear on $(\mathbb{R}^E)^*$. A flux $F\in(\mathbb{R}^E)^*$ belongs to $\ker\Lambda_S$ if and only if $F|_S = 0$ (meaning $F$ is supported on $E\setminus S$) and $BF = 0$ (zero divergence at every vertex). Equivalently, $\ker\Lambda_S$ is isometrically the cycle space $\ker B_{E\setminus S}$ of the subgraph $G' := (V, E\setminus S)$.</p>
+            </div>
+          </li>
+          <li class="proof-step">
+            <span class="step-badge">Step 2 &middot; Forest Characterization &amp; Sharp Minimum</span>
+            <div class="step-body">
+              <p>The cycle space of $G'$ is trivial if and only if $G'$ contains no cycles (recall that two parallel edges form a cycle of length two), i.e. if and only if $(V, E\setminus S)$ is a forest. Every forest on $|V|$ vertices has at most $|V|-1$ edges, so injectivity forces $|E\setminus S| \le |V|-1$, or equivalently $|S| \ge |E| - |V| + 1$. Since $G$ is connected, it admits at least one spanning tree $T\subseteq E$ of cardinality $|V|-1$; taking $S = E\setminus T$ makes $(V, E\setminus S) = (V,T)$ a tree (hence acyclic) and attains equality $|S| = |E| - |V| + 1$.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="qed-row"><span>Proposition 8.1</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+
+      <div class="math-env theorem-env">
+        <div class="env-header">
+          <span class="env-tag">Corollary 8.2</span>
+          <span class="env-title">Flux Reconstruction Without Knowledge of the Medium</span>
+        </div>
+        <div class="env-statement">
+          Let $M$ and $B$ be known, let $x\in C^1([0,T], \mathbb{R}^V)$ be an observed trajectory of (5.1), and let $S$ be the complement of a spanning tree. Then $x$ together with the edge measurements $F|_S$ on $[0,T]$ uniquely determines $F$ on $[0,T]$, without knowledge of $\Psi$. In particular, if $G$ is a tree, then $x$ alone determines $F$.
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <span class="proof-lead">Proof</span>
+        <p>Along the trajectory, Axiom (C) yields $BF(t) = M\dot x(t)$ for every $t\in[0,T]$. Applying Proposition 8.1 pointwise at each $t\in[0,T]$ recovers $F(t)$ uniquely from $(M\dot x(t), F(t)|_S)$. When $G$ is a tree, $|E|-|V|+1 = 0$, so $S = \varnothing$ suffices.</p>
+        <div class="qed-row"><span>Corollary 8.2</span><span class="qed-square" aria-hidden="true"></span></div>
+      </div>
+
+      <div class="math-env remark-env">
+        <div class="env-header">
+          <span class="env-tag">Remark 8.3</span>
+          <span class="env-title">Compatibility Between Lemma 4.1 and Proposition 8.1</span>
+        </div>
+        <p style="margin-bottom:0;">
+          Proposition 7.1 and Proposition 8.1 are fully compatible with Lemma 4.1. Lemma 4.1 concerns a <em>fixed, known</em> medium $\Psi$, for which $\mathcal{F}_{\mathrm{reach}}$ is fixed and $F\in\mathcal{F}_{\mathrm{reach}}$ is uniquely inverted from $BF$ alone with zero edge sensors. Proposition 8.1 concerns the inverse problem when $\Psi$ is <em>unknown</em>: because the submanifold $\mathcal{F}_{\mathrm{reach}} = (-\mathcal{R})(\operatorname{im} B^\top)$ itself depends on $\Psi$, observing $BF$ alone leaves an undetermined cycle component in $\ker B$ of dimension $|E|-|V|+1$.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE LAB 5: MINIMAL EDGE SENSING -->
+      <figure class="lab-figure" id="lab-sensors">
+        <div class="lab-header">
+          <div>
+            <p class="kicker">Interactive Graph Cycle-Rank Simulator &middot; Proposition 8.1</p>
+            <h3 class="chart-title" style="margin:0;">Sensor Placement on a $|V|=4,\ |E|=5$ Multigraph (Cycle Rank $2$)</h3>
+          </div>
+          <p class="chart-sub">Click any edge on the diagram or use the preset buttons to toggle sensors $S\subseteq E$</p>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <svg id="svg-sensors" class="svg-stage" viewBox="0 0 540 270" role="img" aria-label="Interactive 4-node 5-edge sensor placement graph"></svg>
+            <p class="source-line">
+              Orange edges: sensed ($e\in S$). Solid ink/blue edges: unsensed ($e\in E\setminus S$). When $(V,E\setminus S)$ contains a cycle, an explicit nonzero kernel flux $\delta F\in\ker(F\mapsto(BF, F|_S))$ is displayed in blue.
+            </p>
+          </div>
+
+          <div class="lab-panel">
+            <div class="btn-group">
+              <button type="button" class="btn" onclick="setSensorPreset('tree')">Spanning-tree complement ($|S|=2$)</button>
+              <button type="button" class="btn" onclick="setSensorPreset('bad2')">Cycle-leaving ($|S|=2$, non-injective)</button>
+              <button type="button" class="btn" onclick="setSensorPreset('none')">No sensors ($S=\varnothing$)</button>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-cell">
+                <span class="readout-key">Selected sensors $S$ ($|S|$)</span>
+                <span class="readout-val story" id="out-sens-S"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Unsensed edges $E\setminus S$</span>
+                <span class="readout-val" id="out-sens-unsensed"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Kernel dim $\beta_1(V, E\setminus S)$</span>
+                <span class="readout-val" id="out-sens-beta"></span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key">Reconstruction $F \mapsto (BF, F|_S)$</span>
+                <span class="readout-val" id="out-sens-status"></span>
+              </div>
+            </div>
+
+            <div class="readout-cell" style="border-top: var(--hairline); padding-top: var(--space-sm);">
+              <span class="readout-key">Explicit Nonzero Kernel Witness $\delta F \in \ker\Lambda_S$ (supported on $E\setminus S$)</span>
+              <span class="readout-val compare" id="out-sens-witness"></span>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- SECTION 9: SCOPE AND OPEN PROBLEMS -->
+    <section id="sec-9" class="paper-section">
+      <div class="section-head">
+        <span class="section-num">Section 9</span>
+        <h2>Scope, Extensions, and Open Problems</h2>
+      </div>
+      <p>
+        The results established above hold for local, conservative, passive variational transport on finite connected oriented multigraphs generated by a $C^2$ superlinear dissipation potential $\Psi$ satisfying $\Psi\ge\Psi(0)=0$ and everywhere positive-definite Hessian, under unit driving weights, equal positive weights, or separable media with arbitrary positive weights (Remark 2.2). Several natural mathematical extensions lie outside this class and remain open:
+      </p>
+      <ul class="math-list">
+        <li>
+          <span class="list-key">1. Higher-degree cell complexes</span>
+          <span>Extending the five-carrier, four-transition factorization to oriented cell complexes of degree $k\ge 1$ paired with dual $(n-k)$-cochains requires replacing the $0$-cocycle gauge $\ker B^\top = \operatorname{span}\{\mathbf{1}\}$ by the $k$-cocycle space $\ker d_k$. Whenever the $k$-th cohomology group $H^k = \ker d_k / \operatorname{im} d_{k-1}$ is nontrivial, $\ker d_k$ contains both exact coboundaries $\operatorname{im} d_{k-1}$ and harmonic/cohomology representatives, requiring a fresh verification of the analogue of Lemma 4.1 in each degree; this is not asserted here.</span>
+        </li>
+        <li>
+          <span class="list-key">2. Non-variational passive media</span>
+          <span>Linear non-reciprocal responses $U\mapsto (C+S)U$ with $C\succ 0$ symmetric and $S^\top = -S$ nonzero skew-symmetric satisfy strict passivity $\langle (C+S)U, U\rangle = \langle CU,U\rangle &gt; 0$ for $U\neq 0$ yet possess no dissipation potential $\Psi$ satisfying Axiom (M), since their Jacobian fails symmetry.</span>
+        </li>
+        <li>
+          <span class="list-key">3. Nonlocal, inertial, &amp; infinite</span>
+          <span>Nonlocal driving operators ($U$ depending on non-incident vertices), inertial edge dynamics with memory ($\ddot F$ or delayed $\mathcal{R}$), and transport on infinite graphs or continuous domains (where compactness of sublevel sets and finite-dimensional inverse function theorem gluing require Banach/Sobolev regularity) remain open problems.</span>
+        </li>
+      </ul>
+
+      <h3>References</h3>
+      <ul class="bib-list">
+        <li>
+          <span class="bib-key">Tonti (1975)</span>
+          <span>E. Tonti, <em>On the formal structure of physical theories</em>, Consiglio Nazionale delle Ricerche, Milan, 1975.</span>
+        </li>
+        <li>
+          <span class="bib-key">Bossavit (1998)</span>
+          <span>A. Bossavit, <em>Computational Electromagnetism: Variational Formulations, Complementarity, Edge Elements</em>, Academic Press, 1998.</span>
+        </li>
+        <li>
+          <span class="bib-key">Hirani (2003)</span>
+          <span>A. N. Hirani, <em>Discrete Exterior Calculus</em>, Ph.D. thesis, California Institute of Technology, 2003.</span>
+        </li>
+        <li>
+          <span class="bib-key">DHLM (2005)</span>
+          <span>M. Desbrun, A. N. Hirani, M. Leok, and J. E. Marsden, Discrete exterior calculus, arXiv:math/0508341, 2005.</span>
+        </li>
+        <li>
+          <span class="bib-key">Maas (2011)</span>
+          <span>J. Maas, Gradient flows of the entropy for finite Markov chains, <em>J. Funct. Anal.</em> <strong>261</strong> (2011), 2250&ndash;2292.</span>
+        </li>
+        <li>
+          <span class="bib-key">Erbar&ndash;Maas (2012)</span>
+          <span>M. Erbar and J. Maas, Ricci curvature of finite Markov chains via convexity of the entropy, <em>Arch. Ration. Mech. Anal.</em> <strong>206</strong> (2012), 997&ndash;1038.</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script>
+    /* ================================================================
+       1. TONTI FIVE-CARRIER / FOUR-TRANSITION DATA & HANDLER
+    ================================================================ */
+    const TONTI_NODES = [
+      {
+        name: `Carrier 1: Nodal State x(t)`,
+        type: `R^V (primal 0-cochain), dim = |V|`,
+        cls: `Intensive state trajectory in C([0,T], R^V)`,
+        desc: `Houses nodal values x_v(t). Decomposes as R^V = V_0 (+) span{1}, where V_0 = {x : sum x_v = 0} has dimension |V|-1 and span{1} is the constant gauge subspace annihilated by B^T.`
+      },
+      {
+        name: `Transition 1: Discrete Gradient B^T (Axiom L)`,
+        type: `R^V -> R^E (linear coboundary)`,
+        cls: `Surjective linear quotient onto im(B^T), ker = span{1}`,
+        desc: `Purely topological operator (B^T x)_e = x_v - x_u for oriented edge e = (u -> v). Enforces structural invariant (I1) gauge invariance identically and restricts to a linear isomorphism B^T|_{V_0}: V_0 -> im(B^T).`
+      },
+      {
+        name: `Carrier 2: Edge Difference U(t)`,
+        type: `R^E (primal 1-cochain), dim = |E|`,
+        cls: `Intensive driving quantity in C([0,T], R^E)`,
+        desc: `Lives in the |V|-1 dimensional subspace im(B^T) inside R^E. Vanishes identically on all closed directed cycles of the multigraph (Kirchhoff voltage law).`
+      },
+      {
+        name: `Transition 2: Constitutive Map -R (Axiom M)`,
+        type: `R^E -> (R^E)* (Legendre-Fenchel inverse)`,
+        cls: `Global C^1-diffeomorphism, strictly passive <R(U), U> > 0`,
+        desc: `The sole constitutive transition, determined by the C^2 superlinear potential Psi with positive-definite Hessian via F = -R(U) = (nabla Psi)^{-1}(-U). Enforces strict dissipation (I3) without a controller.`
+      },
+      {
+        name: `Carrier 3: Edge Flux F(t)`,
+        type: `(R^E)* (dual 1-chain), dim = |E|`,
+        cls: `Extensive flux in F_reach subset (R^E)*, dim F_reach = |V|-1`,
+        desc: `Realized along trajectories inside the closed embedded C^1-submanifold F_reach = (-R)(im B^T). Indispensable for active evolution (Remark 5.4) and non-identifiable from S_T alone on graphs with cycles (Proposition 7.1).`
+      },
+      {
+        name: `Transition 3: Discrete Divergence B (Axiom C)`,
+        type: `(R^E)* -> (R^V)* (linear boundary)`,
+        cls: `Global C^1-diffeomorphism B|_{F_reach}: F_reach -> 1^perp`,
+        desc: `On all of (R^E)*, B is surjective onto 1^perp with kernel the cycle space ker B of dimension |E|-|V|+1. By Lemma 4.1, ker B meets F_reach only at 0, so B loses zero information on reachable fluxes and enforces (I2) conservation.`
+      },
+      {
+        name: `Carrier 4: Node Balance F'(t)`,
+        type: `(R^V)* (dual 0-chain), dim = |V|`,
+        cls: `Extensive net balance in 1^perp subset (R^V)*, dim = |V|-1`,
+        desc: `Lives in the annihilator 1^perp = {b : <b, 1> = 0}, encoding exact nodal conservation <F', 1> = <BF, 1> = <F, B^T 1> = 0 at every instant t.`
+      },
+      {
+        name: `Transition 4: Storage & Time Integration`,
+        type: `C([0,T], (R^V)*) -> R^V`,
+        cls: `Continuous affine map F' -> x(0) + M^{-1} int_0^T F'(t) dt`,
+        desc: `Inverts the symmetric positive-definite nodal storage M and integrates the balance trajectory back into R^V. Global forward existence on [0, infinity) follows from compactness of energy sublevel ellipsoids.`
+      },
+      {
+        name: `Carrier 5: Terminal State y = x(T)`,
+        type: `R^V (primal 0-cochain), dim = |V|`,
+        cls: `Compressed flow map S_T: R^V -> R^V (nonlinear, non-surjective)`,
+        desc: `Closes the Tonti type cycle after one pass (Observation 5.5). By Remark 5.2, S_T is in general not surjective on R^V due to finite-time backward blow-up.`
+      }
+    ];
+
+    function selectTonti(idx) {
+      for (let i = 0; i < TONTI_NODES.length; i++) {
+        const btn = document.getElementById(`tbtn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`active`, i === idx);
+        }
+      }
+      const item = TONTI_NODES[idx];
+      if (!item) return;
+      const nEl = document.getElementById(`tonti-name`);
+      const tEl = document.getElementById(`tonti-type`);
+      const cEl = document.getElementById(`tonti-class`);
+      const dEl = document.getElementById(`tonti-desc`);
+      if (nEl) nEl.textContent = item.name;
+      if (tEl) tEl.textContent = item.type;
+      if (cEl) cEl.textContent = item.cls;
+      if (dEl) dEl.textContent = item.desc;
+    }
+
+    /* ================================================================
+       2. LAB 1: REACHABLE FLUXES & LEGENDRE DUALITY ON K_3
+    ================================================================ */
+    function solveCubicScalar(a, target) {
+      // Solve a*j + j^3 = target via Newton's method
+      let j = Math.cbrt(target);
+      for (let k = 0; k < 20; k++) {
+        const f = a * j + j * j * j - target;
+        const fp = a + 3 * j * j;
+        j -= f / fp;
+      }
+      return j;
+    }
+
+    function evalPotentialAndGrad(type, j) {
+      if (type === `quad`) {
+        const n2 = j[0]*j[0] + j[1]*j[1] + j[2]*j[2];
+        return { psi: 0.5 * n2, grad: [j[0], j[1], j[2]] };
+      }
+      if (type === `quartic`) {
+        const n2 = j[0]*j[0] + j[1]*j[1] + j[2]*j[2];
+        const f = 1 + n2;
+        return { psi: 0.5 * n2 + 0.25 * n2 * n2, grad: [f*j[0], f*j[1], f*j[2]] };
+      }
+      // anisotropic separable: weights (1, 2, 0.5)
+      const a = [1, 2, 0.5];
+      let psi = 0;
+      const grad = [0, 0, 0];
+      for (let i = 0; i < 3; i++) {
+        psi += 0.5 * a[i] * j[i]*j[i] + 0.25 * Math.pow(j[i], 4);
+        grad[i] = a[i] * j[i] + Math.pow(j[i], 3);
+      }
+      return { psi, grad };
+    }
+
+    function solveFfromU(type, U) {
+      // Solve grad Psi(F) = -U
+      if (type === `quad`) {
+        return [-U[0], -U[1], -U[2]];
+      }
+      if (type === `quartic`) {
+        const normU = Math.hypot(U[0], U[1], U[2]);
+        if (normU < 1e-14) return [0, 0, 0];
+        const r = solveCubicScalar(1, normU);
+        const scale = -r / normU;
+        return [scale * U[0], scale * U[1], scale * U[2]];
+      }
+      const a = [1, 2, 0.5];
+      return [
+        solveCubicScalar(a[0], -U[0]),
+        solveCubicScalar(a[1], -U[1]),
+        solveCubicScalar(a[2], -U[2])
+      ];
+    }
+
+    function fmtVec(v, dec) {
+      const d = dec === undefined ? 3 : dec;
+      return `(${v.map(n => (Math.abs(n) < 1e-9 ? 0 : n).toFixed(d)).join(`, `)})`;
+    }
+
+    function updateReachLab() {
+      const potEl = document.getElementById(`reach-potential`);
+      const x1El = document.getElementById(`reach-x1`);
+      const x2El = document.getElementById(`reach-x2`);
+      const x3El = document.getElementById(`reach-x3`);
+      const cEl = document.getElementById(`reach-c`);
+      const lamEl = document.getElementById(`reach-lam`);
+      if (!potEl || !x1El || !x2El || !x3El || !cEl || !lamEl) return;
+
+      const type = potEl.value;
+      const x1 = parseFloat(x1El.value);
+      const x2 = parseFloat(x2El.value);
+      const x3 = parseFloat(x3El.value);
+      const c = parseFloat(cEl.value);
+      const lam = parseFloat(lamEl.value);
+
+      const x1v = document.getElementById(`reach-x1-val`);
+      const x2v = document.getElementById(`reach-x2-val`);
+      const x3v = document.getElementById(`reach-x3-val`);
+      const cv = document.getElementById(`reach-c-val`);
+      const lamv = document.getElementById(`reach-lam-val`);
+      if (x1v) x1v.textContent = x1.toFixed(1);
+      if (x2v) x2v.textContent = x2.toFixed(1);
+      if (x3v) x3v.textContent = x3.toFixed(1);
+      if (cv) cv.textContent = c.toFixed(1);
+      if (lamv) lamv.textContent = lam.toFixed(1);
+
+      const tx = [x1 + c, x2 + c, x3 + c];
+      // Edges: e1=(1->2), e2=(2->3), e3=(3->1)
+      const U = [tx[1] - tx[0], tx[2] - tx[1], tx[0] - tx[2]];
+      const F = solveFfromU(type, U);
+      const J = [F[0] + lam, F[1] + lam, F[2] + lam];
+
+      // Divergence BF = [F3 - F1, F1 - F2, F2 - F3]
+      const BF = [J[2] - J[0], J[0] - J[1], J[1] - J[2]];
+
+      const evalF = evalPotentialAndGrad(type, F);
+      const evalJ = evalPotentialAndGrad(type, J);
+      const omegaJ = evalJ.grad[0] + evalJ.grad[1] + evalJ.grad[2];
+
+      // Fenchel-Young equality at optimal F: Psi(F) + Psi*(-U) = <F, -U> => <F, U> + Psi(F) + Psi*(-U) = 0
+      const psiStarNegU = -(F[0]*U[0] + F[1]*U[1] + F[2]*U[2]) - evalF.psi;
+      const fenchelGap = (F[0]*U[0] + F[1]*U[1] + F[2]*U[2]) + evalF.psi + psiStarNegU;
+      const projGamma = (F[0] + F[1] + F[2]) / Math.sqrt(3);
+
+      const outU = document.getElementById(`out-reach-U`);
+      const outF = document.getElementById(`out-reach-F`);
+      const outBF = document.getElementById(`out-reach-BF`);
+      const outOm = document.getElementById(`out-reach-omega`);
+      const outFe = document.getElementById(`out-reach-fenchel`);
+      const outPr = document.getElementById(`out-reach-proj`);
+      if (outU) outU.textContent = fmtVec(U, 2);
+      if (outF) outF.textContent = fmtVec(F, 3);
+      if (outBF) outBF.textContent = fmtVec(BF, 3);
+      if (outOm) {
+        outOm.textContent = `${omegaJ.toFixed(4)} ${Math.abs(omegaJ) < 1e-6 ? `(on F_reach)` : `(off F_reach)`}`;
+        outOm.className = `readout-val ${Math.abs(omegaJ) < 1e-6 ? `positive` : `error`}`;
+      }
+      if (outFe) outFe.textContent = `${Math.abs(fenchelGap).toExponential(1)} (exact 0)`;
+      if (outPr) outPr.textContent = `${projGamma.toFixed(4)}`;
+
+      drawReachSvg(tx, F, J, lam, type);
+    }
+
+    function drawReachSvg(tx, F, J, lam, type) {
+      const svg = document.getElementById(`svg-reach`);
+      if (!svg) return;
+
+      // Left half: K3 graph (x in [20..240]), Right half: omega(lambda) curve (x in [280..520])
+      const nodes = [
+        { x: 130, y: 52, label: `v1`, val: tx[0] },
+        { x: 215, y: 205, label: `v2`, val: tx[1] },
+        { x: 45, y: 205, label: `v3`, val: tx[2] }
+      ];
+      const edges = [
+        { u: 0, v: 1, name: `e1`, f: J[0], lx: 192, ly: 120 },
+        { u: 1, v: 2, name: `e2`, f: J[1], lx: 130, ly: 228 },
+        { u: 2, v: 0, name: `e3`, f: J[2], lx: 68, ly: 120 }
+      ];
+
+      // Build omega(l) curve for l in [-1.5, 1.5]
+      const xMin = 290, xMax = 515, yMid = 135, yHalf = 92;
+      const pts = [];
+      let maxAbsOm = 1;
+      const samples = [];
+      for (let i = 0; i <= 40; i++) {
+        const l = -1.5 + (3.0 * i) / 40;
+        const jTest = [F[0] + l, F[1] + l, F[2] + l];
+        const ev = evalPotentialAndGrad(type, jTest);
+        const om = ev.grad[0] + ev.grad[1] + ev.grad[2];
+        samples.push({ l, om });
+        if (Math.abs(om) > maxAbsOm) maxAbsOm = Math.abs(om);
+      }
+      for (let i = 0; i < samples.length; i++) {
+        const px = xMin + ((samples[i].l + 1.5) / 3.0) * (xMax - xMin);
+        const py = yMid - (samples[i].om / maxAbsOm) * yHalf;
+        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      const curOm = evalPotentialAndGrad(type, J);
+      const curOmVal = curOm.grad[0] + curOm.grad[1] + curOm.grad[2];
+      const curX = xMin + ((lam + 1.5) / 3.0) * (xMax - xMin);
+      const curY = yMid - (curOmVal / maxAbsOm) * yHalf;
+      const zeroX = xMin + 0.5 * (xMax - xMin);
+
+      let html = `
+        <defs>
+          <marker id="arr-reach" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--on-surface)" />
+          </marker>
+        </defs>
+      `;
+
+      // Draw edges
+      for (const e of edges) {
+        const n1 = nodes[e.u], n2 = nodes[e.v];
+        const dx = n2.x - n1.x, dy = n2.y - n1.y;
+        const dist = Math.hypot(dx, dy);
+        const pad = 22;
+        const sx = n1.x + (dx / dist) * pad;
+        const sy = n1.y + (dy / dist) * pad;
+        const ex = n2.x - (dx / dist) * pad;
+        const ey = n2.y - (dy / dist) * pad;
+        const strokeColor = Math.abs(lam) < 1e-6 ? `var(--data-1)` : `var(--data-2)`;
+        html += `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${strokeColor}" stroke-width="2.2" marker-end="url(#arr-reach)" />`;
+        html += `<text x="${e.lx}" y="${e.ly}" text-anchor="middle" class="svg-mono-ink">${e.name}: ${e.f.toFixed(2)}</text>`;
+      }
+
+      // Draw nodes
+      for (const n of nodes) {
+        html += `<circle cx="${n.x}" cy="${n.y}" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />`;
+        html += `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" class="svg-mono-ink">${n.label}=${n.val.toFixed(1)}</text>`;
+      }
+
+      // Right plot: cycle obstruction
+      html += `
+        <line x1="${xMin}" y1="${yMid}" x2="${xMax}" y2="${yMid}" class="baseline" />
+        <line x1="${zeroX}" y1="${yMid - yHalf}" x2="${zeroX}" y2="${yMid + yHalf}" class="gridline" />
+        <line x1="${xMin}" y1="${yMid - yHalf/2}" x2="${xMax}" y2="${yMid - yHalf/2}" class="gridline" />
+        <line x1="${xMin}" y1="${yMid + yHalf/2}" x2="${xMax}" y2="${yMid + yHalf/2}" class="gridline" />
+        <polyline points="${pts.join(` `)}" class="series-story" />
+        <circle cx="${zeroX}" cy="${yMid}" r="4" fill="var(--positive)" />
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="5" fill="var(--data-2)" />
+        <text x="${xMin}" y="26" class="svg-mono-ink">Cycle obstruction omega(F + lam*gamma)</text>
+        <text x="${zeroX + 6}" y="${yMid - 8}" class="svg-mono" style="fill: var(--positive);">F_reach (lam=0, omega=0)</text>
+        <text x="${xMin}" y="${yMid + yHalf + 18}" class="svg-mono">lam = -1.5</text>
+        <text x="${xMax}" y="${yMid + yHalf + 18}" text-anchor="end" class="svg-mono">lam = +1.5</text>
+      `;
+
+      svg.innerHTML = html;
+    }
+
+    /* ================================================================
+       3. LAB 3: REMARK 5.2 BACKWARD BLOW-UP & NON-SURJECTIVITY
+    ================================================================ */
+    function solveFluxRemark52(x1) {
+      // Solve 1.5 * F * (1 + F^2)^(-1/4) = 2 * x1 for x1 >= 0
+      if (x1 <= 0) return 0;
+      let F = Math.max(0.1, (16 / 9) * x1 * x1);
+      for (let k = 0; k < 25; k++) {
+        const q = Math.pow(1 + F * F, -0.25);
+        const f = 1.5 * F * q - 2 * x1;
+        const fp = 0.75 * Math.pow(1 + F * F, -1.25) * (2 + F * F);
+        F = Math.max(0, F - f / fp);
+      }
+      return F;
+    }
+
+    function integrateForward52(x0, T, steps) {
+      const dt = T / steps;
+      const pts = [{ t: 0, x: x0 }];
+      let x = x0;
+      for (let i = 0; i < steps; i++) {
+        const k1 = -solveFluxRemark52(x);
+        const k2 = -solveFluxRemark52(Math.max(0, x + 0.5 * dt * k1));
+        const k3 = -solveFluxRemark52(Math.max(0, x + 0.5 * dt * k2));
+        const k4 = -solveFluxRemark52(Math.max(0, x + dt * k3));
+        x = Math.max(0, x + (dt / 6) * (k1 + 2*k2 + 2*k3 + k4));
+        pts.push({ t: (i + 1) * dt, x });
+      }
+      return pts;
+    }
+
+    function integrateBackwardBlowup52(x0) {
+      // Integrate backwards z'(s) = +F(z(s)), s >= 0 until z > 500
+      const ds = 0.0005;
+      let z = x0;
+      let s = 0;
+      const pts = [{ t: 0, x: x0 }];
+      while (s < 3.0 && z < 80) {
+        const k1 = solveFluxRemark52(z);
+        const k2 = solveFluxRemark52(z + 0.5 * ds * k1);
+        const k3 = solveFluxRemark52(z + 0.5 * ds * k2);
+        const k4 = solveFluxRemark52(z + ds * k3);
+        z = z + (ds / 6) * (k1 + 2*k2 + 2*k3 + k4);
+        s += ds;
+        if (Math.round(s / ds) % 10 === 0) {
+          pts.push({ t: -s, x: z });
+        }
+      }
+      return { exactTMinus: -s, pts };
+    }
+
+    function updateBlowupLab() {
+      const x0El = document.getElementById(`blowup-x0`);
+      const tEl = document.getElementById(`blowup-T`);
+      if (!x0El || !tEl) return;
+
+      const x0 = parseFloat(x0El.value);
+      const T = parseFloat(tEl.value);
+
+      const x0v = document.getElementById(`blowup-x0-val`);
+      const tv = document.getElementById(`blowup-T-val`);
+      if (x0v) x0v.textContent = x0.toFixed(2);
+      if (tv) tv.textContent = T.toFixed(2);
+
+      const fwd = integrateForward52(x0, T, 250);
+      const y1 = fwd[fwd.length - 1].x;
+      const ceilT = 9 / (16 * T);
+      const boundTMinus = -9 / (16 * x0);
+      const bwd = integrateBackwardBlowup52(x0);
+
+      const y1El = document.getElementById(`out-bu-y1`);
+      const ceilEl = document.getElementById(`out-bu-ceil`);
+      const tmEl = document.getElementById(`out-bu-tminus`);
+      const exTmEl = document.getElementById(`out-bu-exact-tminus`);
+      if (y1El) y1El.textContent = `${y1.toFixed(4)} (< ${ceilT.toFixed(4)})`;
+      if (ceilEl) ceilEl.textContent = `${ceilT.toFixed(4)}`;
+      if (tmEl) tmEl.textContent = `${boundTMinus.toFixed(4)}`;
+      if (exTmEl) exTmEl.textContent = `${bwd.exactTMinus.toFixed(4)}`;
+
+      drawBlowupSvg(x0, T, fwd, bwd, ceilT, boundTMinus);
+    }
+
+    function drawBlowupSvg(x0, T, fwd, bwd, ceilT, boundTMinus) {
+      const svg = document.getElementById(`svg-blowup`);
+      if (!svg) return;
+
+      const padL = 48, padR = 20, padT = 24, padB = 34;
+      const W = 540, H = 270;
+      const tMin = -1.6, tMax = 2.6;
+      const xMaxPlot = 4.5;
+
+      function mapT(t) { return padL + ((t - tMin) / (tMax - tMin)) * (W - padL - padR); }
+      function mapX(x) { return H - padB - (Math.min(x, xMaxPlot) / xMaxPlot) * (H - padT - padB); }
+
+      const zeroX = mapT(0);
+      const baseY = mapX(0);
+
+      // Ceiling curve 9/(16t) for t in [0.14, 2.55]
+      const ceilPts = [];
+      for (let i = 0; i <= 60; i++) {
+        const t = 0.125 + (2.45 * i) / 60;
+        const val = 9 / (16 * t);
+        if (val <= xMaxPlot) {
+          ceilPts.push(`${mapT(t).toFixed(1)},${mapX(val).toFixed(1)}`);
+        }
+      }
+
+      // Forward trajectory points
+      const fwdPts = fwd.map(p => `${mapT(p.t).toFixed(1)},${mapX(p.x).toFixed(1)}`);
+      // Backward trajectory points
+      const bwdPts = bwd.pts.filter(p => p.t >= tMin && p.x <= xMaxPlot).map(p => `${mapT(p.t).toFixed(1)},${mapX(p.x).toFixed(1)}`);
+
+      const endFwd = fwd[fwd.length - 1];
+      const asymX = mapT(Math.max(tMin, bwd.exactTMinus));
+      const boundX = mapT(Math.max(tMin, boundTMinus));
+
+      let html = ``;
+      // Gridlines
+      for (let gx = 1; gx <= 4; gx++) {
+        const yy = mapX(gx);
+        html += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" class="gridline" />`;
+        html += `<text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" class="svg-mono">${gx}</text>`;
+      }
+      html += `<line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" class="baseline" />`;
+      html += `<line x1="${zeroX.toFixed(1)}" y1="${padT}" x2="${zeroX.toFixed(1)}" y2="${baseY}" class="baseline" />`;
+
+      // Asymptote & bound lines
+      html += `<line x1="${asymX.toFixed(1)}" y1="${padT}" x2="${asymX.toFixed(1)}" y2="${baseY}" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" />`;
+      html += `<line x1="${boundX.toFixed(1)}" y1="${padT}" x2="${boundX.toFixed(1)}" y2="${baseY}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="2 3" />`;
+
+      // Curves
+      html += `<polyline points="${ceilPts.join(` `)}" class="series-compare" stroke-dasharray="5 3" />`;
+      if (bwdPts.length > 1) {
+        html += `<polyline points="${bwdPts.join(` `)}" class="series-context" />`;
+      }
+      html += `<polyline points="${fwdPts.join(` `)}" class="series-story" />`;
+
+      // Points
+      html += `<circle cx="${zeroX.toFixed(1)}" cy="${mapX(x0).toFixed(1)}" r="4.5" fill="var(--on-surface)" />`;
+      html += `<circle cx="${mapT(T).toFixed(1)}" cy="${mapX(endFwd.x).toFixed(1)}" r="5" fill="var(--data-1)" />`;
+
+      // Direct labels
+      html += `<text x="${mapT(T) + 6}" y="${mapX(endFwd.x) - 6}" class="svg-story-label">x1(T)=${endFwd.x.toFixed(3)}</text>`;
+      html += `<text x="${mapT(1.55)}" y="${mapX(9/(16*1.55)) - 8}" class="svg-compare-label">Ceiling 9/(16t)</text>`;
+      html += `<text x="${asymX + 5}" y="${padT + 14}" class="svg-mono" style="fill: var(--error);">Blow-up T-</text>`;
+      html += `<text x="${zeroX}" y="${H - 10}" text-anchor="middle" class="svg-mono">t = 0</text>`;
+      html += `<text x="${mapT(T).toFixed(1)}" y="${H - 10}" text-anchor="middle" class="svg-mono">T=${T.toFixed(1)}</text>`;
+      html += `<text x="${padL}" y="${padT - 8}" class="svg-mono">x1(t)</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    /* ================================================================
+       4. LAB 4: RIGIDITY COUNTEREXAMPLE EVALUATOR
+    ================================================================ */
+    function evalTheta(kind, x) {
+      // Path P_3: e1=(1->2), e2=(2->3), so B^T x = (x2 - x1, x3 - x2)
+      const u1 = x[1] - x[0];
+      const u2 = x[2] - x[1];
+      // L x = B B^T x = (-u1, u1 - u2, u2)
+      const Lx = [-u1, u1 - u2, u2];
+      if (kind === `adm`) {
+        return [-Lx[0], -Lx[1], -Lx[2]];
+      }
+      if (kind === `theta1`) {
+        const sig = x[0] + x[1] + x[2];
+        const fac = -(1 + sig * sig);
+        return [fac * Lx[0], fac * Lx[1], fac * Lx[2]];
+      }
+      if (kind === `theta2`) {
+        // R(U) for Psi(j) = 0.5||j||^2 + 0.25||j||^4
+        const normU = Math.hypot(u1, u2);
+        let r1 = 0, r2 = 0;
+        if (normU > 1e-12) {
+          const r = solveCubicScalar(1, normU);
+          r1 = (r / normU) * u1;
+          r2 = (r / normU) * u2;
+        }
+        // +B R(U) = (-r1, r1 - r2, r2)
+        return [-r1, r1 - r2, r2];
+      }
+      if (kind === `theta3`) {
+        return [1, 1, 1];
+      }
+      // theta4
+      return [-x[0], -x[1], -x[2]];
+    }
+
+    function updateRigidityLab() {
+      const fEl = document.getElementById(`rig-field`);
+      const x1El = document.getElementById(`rig-x1`);
+      const x2El = document.getElementById(`rig-x2`);
+      const x3El = document.getElementById(`rig-x3`);
+      const cEl = document.getElementById(`rig-c`);
+      if (!fEl || !x1El || !x2El || !x3El || !cEl) return;
+
+      const kind = fEl.value;
+      const x = [parseFloat(x1El.value), parseFloat(x2El.value), parseFloat(x3El.value)];
+      const c = parseFloat(cEl.value);
+
+      const x1v = document.getElementById(`rig-x1-val`);
+      const x2v = document.getElementById(`rig-x2-val`);
+      const x3v = document.getElementById(`rig-x3-val`);
+      const cv = document.getElementById(`rig-c-val`);
+      if (x1v) x1v.textContent = x[0].toFixed(1);
+      if (x2v) x2v.textContent = x[1].toFixed(1);
+      if (x3v) x3v.textContent = x[2].toFixed(1);
+      if (cv) cv.textContent = c.toFixed(1);
+
+      const xc = [x[0] + c, x[1] + c, x[2] + c];
+      const th = evalTheta(kind, x);
+      const thc = evalTheta(kind, xc);
+
+      const i1Diff = Math.hypot(thc[0] - th[0], thc[1] - th[1], thc[2] - th[2]);
+      const i2Val = th[0] + th[1] + th[2];
+      const i3Val = th[0]*x[0] + th[1]*x[1] + th[2]*x[2];
+      const shiftedVal = thc[0]*xc[0] + thc[1]*xc[1] + thc[2]*xc[2];
+      const active = Math.hypot(x[1]-x[0], x[2]-x[1]) > 1e-9;
+
+      const e1 = document.getElementById(`out-rig-i1`);
+      const e2 = document.getElementById(`out-rig-i2`);
+      const e3 = document.getElementById(`out-rig-i3`);
+      const e4 = document.getElementById(`out-rig-shifted`);
+
+      if (e1) {
+        const ok1 = i1Diff < 1e-7;
+        e1.textContent = `${i1Diff.toFixed(4)} ${ok1 ? `(invariant)` : `(VIOLATED)`}`;
+        e1.className = `readout-val ${ok1 ? `positive` : `error`}`;
+      }
+      if (e2) {
+        const ok2 = Math.abs(i2Val) < 1e-7;
+        e2.textContent = `${i2Val.toFixed(4)} ${ok2 ? `(conserved)` : `(VIOLATED)`}`;
+        e2.className = `readout-val ${ok2 ? `positive` : `error`}`;
+      }
+      if (e3) {
+        const ok3 = !active || i3Val < -1e-7;
+        e3.textContent = `${i3Val.toFixed(4)} ${!active ? `(equilibrium)` : (ok3 ? `(< 0, dissipative)` : `(>= 0, VIOLATED)`)}`;
+        e3.className = `readout-val ${ok3 ? `positive` : `error`}`;
+      }
+      if (e4) {
+        e4.textContent = `${shiftedVal.toFixed(4)}`;
+      }
+    }
+
+    /* ================================================================
+       5. LAB 5: PROPOSITION 8.1 MINIMAL EDGE SENSING
+    ================================================================ */
+    const SENSOR_GRAPH = {
+      nodes: [
+        { id: 0, label: `v1`, x: 110, y: 70 },
+        { id: 1, label: `v2`, x: 400, y: 70 },
+        { id: 2, label: `v3`, x: 400, y: 205 },
+        { id: 3, label: `v4`, x: 110, y: 205 }
+      ],
+      edges: [
+        { id: 0, name: `e1`, u: 0, v: 1 },
+        { id: 1, name: `e2`, u: 1, v: 2 },
+        { id: 2, name: `e3`, u: 2, v: 3 },
+        { id: 3, name: `e4`, u: 3, v: 0 },
+        { id: 4, name: `e5`, u: 0, v: 2 }
+      ]
+    };
+
+    let sensorSet = new Set([3, 4]); // Default: {e4, e5} -> complement {e1, e2, e3} is a spanning tree
+
+    function toggleSensorEdge(eid) {
+      if (sensorSet.has(eid)) {
+        sensorSet.delete(eid);
+      } else {
+        sensorSet.add(eid);
+      }
+      updateSensorLab();
+    }
+
+    function setSensorPreset(mode) {
+      if (mode === `tree`) {
+        sensorSet = new Set([3, 4]);
+      } else if (mode === `bad2`) {
+        sensorSet = new Set([2, 3]); // unsensed {e1, e2, e5} forms a triangle cycle
+      } else {
+        sensorSet = new Set();
+      }
+      updateSensorLab();
+    }
+
+    function computeUnsensedCycleAnalysis() {
+      const unsensed = SENSOR_GRAPH.edges.filter(e => !sensorSet.has(e.id));
+      // Union-Find to count connected components c of (V, E\S)
+      const parent = [0, 1, 2, 3];
+      function find(a) { return parent[a] === a ? a : (parent[a] = find(parent[a])); }
+      function unite(a, b) {
+        const ra = find(a), rb = find(b);
+        if (ra !== rb) { parent[ra] = rb; return false; }
+        return true; // creates cycle!
+      }
+      let extraEdge = null;
+      const treeEdges = [];
+      for (const e of unsensed) {
+        const isCycle = unite(e.u, e.v);
+        if (isCycle && !extraEdge) extraEdge = e;
+        if (!isCycle) treeEdges.push(e);
+      }
+      let comps = 0;
+      for (let i = 0; i < 4; i++) if (find(i) === i) comps++;
+      const beta1 = unsensed.length - 4 + comps;
+
+      // Find an explicit cycle flux deltaF supported on unsensed edges if beta1 > 0
+      const deltaF = [0, 0, 0, 0, 0];
+      if (extraEdge) {
+        // BFS on treeEdges from extraEdge.v to extraEdge.u
+        const adj = [[], [], [], []];
+        for (const te of treeEdges) {
+          adj[te.u].push({ to: te.v, eid: te.id, dir: 1 });
+          adj[te.v].push({ to: te.u, eid: te.id, dir: -1 });
+        }
+        const q = [extraEdge.v];
+        const prev = new Array(4).fill(null);
+        const vis = [false, false, false, false];
+        vis[extraEdge.v] = true;
+        while (q.length > 0) {
+          const cur = q.shift();
+          if (cur === extraEdge.u) break;
+          for (const step of adj[cur]) {
+            if (!vis[step.to]) {
+              vis[step.to] = true;
+              prev[step.to] = { from: cur, eid: step.eid, dir: step.dir };
+              q.push(step.to);
+            }
+          }
+        }
+        deltaF[extraEdge.id] = 1;
+        let ptr = extraEdge.u;
+        while (ptr !== extraEdge.v && prev[ptr]) {
+          const p = prev[ptr];
+          deltaF[p.eid] = p.dir;
+          ptr = p.from;
+        }
+      }
+
+      return { unsensed, beta1, deltaF };
+    }
+
+    function updateSensorLab() {
+      const { unsensed, beta1, deltaF } = computeUnsensedCycleAnalysis();
+
+      const sList = SENSOR_GRAPH.edges.filter(e => sensorSet.has(e.id)).map(e => e.name);
+      const uList = unsensed.map(e => e.name);
+
+      const sEl = document.getElementById(`out-sens-S`);
+      const uEl = document.getElementById(`out-sens-unsensed`);
+      const bEl = document.getElementById(`out-sens-beta`);
+      const stEl = document.getElementById(`out-sens-status`);
+      const wEl = document.getElementById(`out-sens-witness`);
+
+      if (sEl) sEl.textContent = sList.length ? `{${sList.join(`, `)}} (|S|=${sList.length})` : `empty (|S|=0)`;
+      if (uEl) uEl.textContent = uList.length ? `{${uList.join(`, `)}}` : `empty`;
+      if (bEl) {
+        bEl.textContent = `${beta1}`;
+        bEl.className = `readout-val ${beta1 === 0 ? `positive` : `error`}`;
+      }
+      if (stEl) {
+        if (beta1 === 0) {
+          stEl.textContent = sensorSet.size === 2 ? `INJECTIVE (minimal spanning-tree complement)` : `INJECTIVE (over-sensed forest)`;
+          stEl.className = `readout-val positive`;
+        } else {
+          stEl.textContent = `NON-INJECTIVE (cycle in E\\S)`;
+          stEl.className = `readout-val error`;
+        }
+      }
+      if (wEl) {
+        wEl.textContent = beta1 === 0 ? `(0, 0, 0, 0, 0) — trivial kernel` : `${fmtVec(deltaF, 0)} (B*dF = 0, dF|_S = 0)`;
+      }
+
+      drawSensorSvg(deltaF, beta1);
+    }
+
+    function drawSensorSvg(deltaF, beta1) {
+      const svg = document.getElementById(`svg-sensors`);
+      if (!svg) return;
+
+      let html = `
+        <defs>
+          <marker id="arr-sens" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--on-surface)" />
+          </marker>
+        </defs>
+      `;
+
+      for (const e of SENSOR_GRAPH.edges) {
+        const n1 = SENSOR_GRAPH.nodes[e.u];
+        const n2 = SENSOR_GRAPH.nodes[e.v];
+        const dx = n2.x - n1.x, dy = n2.y - n1.y;
+        const dist = Math.hypot(dx, dy);
+        const pad = 22;
+        const sx = n1.x + (dx / dist) * pad;
+        const sy = n1.y + (dy / dist) * pad;
+        const ex = n2.x - (dx / dist) * pad;
+        const ey = n2.y - (dy / dist) * pad;
+
+        const isSensed = sensorSet.has(e.id);
+        const inWitness = beta1 > 0 && deltaF[e.id] !== 0;
+
+        let strokeColor = `var(--on-surface)`;
+        let strokeW = 2.2;
+        let dash = ``;
+        if (isSensed) {
+          strokeColor = `var(--data-1)`;
+          strokeW = 3.2;
+          dash = `stroke-dasharray="6 3"`;
+        } else if (inWitness) {
+          strokeColor = `var(--data-2)`;
+          strokeW = 3.0;
+        }
+
+        const mx = (n1.x + n2.x) / 2;
+        const my = (n1.y + n2.y) / 2;
+        let lx = mx, ly = my;
+        if (e.id === 0) ly -= 14;
+        if (e.id === 1) lx += 34;
+        if (e.id === 2) ly += 18;
+        if (e.id === 3) lx -= 36;
+        if (e.id === 4) { lx += 18; ly -= 14; }
+
+        html += `
+          <g class="edge-hit" role="button" tabindex="0" aria-label="Toggle sensor on ${e.name}" onclick="toggleSensorEdge(${e.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSensorEdge(${e.id});}">
+            <line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="transparent" stroke-width="22" />
+            <line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${strokeColor}" stroke-width="${strokeW}" ${dash} marker-end="url(#arr-sens)" />
+            <rect x="${(lx - 28).toFixed(1)}" y="${(ly - 12).toFixed(1)}" width="56" height="18" fill="var(--background)" stroke="${isSensed ? `var(--data-1)` : `var(--outline-variant)`}" stroke-width="1" />
+            <text x="${lx.toFixed(1)}" y="${(ly + 1).toFixed(1)}" text-anchor="middle" class="svg-mono-ink">${e.name}${isSensed ? ` [S]` : (inWitness ? ` (${deltaF[e.id] > 0 ? `+1` : `-1`})` : ``)}</text>
+          </g>
+        `;
+      }
+
+      for (const n of SENSOR_GRAPH.nodes) {
+        html += `<circle cx="${n.x}" cy="${n.y}" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />`;
+        html += `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" class="svg-mono-ink">${n.label}</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    /* ================================================================
+       6. INITIALIZE ON LOAD
+    ================================================================ */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      if (typeof renderMathInElement === `function`) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      selectTonti(0);
+      updateReachLab();
+      updateBlowupLab();
+      updateRigidityLab();
+      updateSensorLab();
+    });
+  </script>
+</body>
+</html>
