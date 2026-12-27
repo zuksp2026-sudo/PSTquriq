@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="atelier">
+<title>Categorical Factorization of Linear Conservative Transport on Graphs</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Atelier tokens */
+  --background: #fafaf8;
+  --surface-container-low: #ece8e1;
+  --surface-container: #e5e0d8;
+  --surface-container-high: #ddd7cd;
+
+  --on-surface: #111111;
+  --on-surface-variant: #5b5752;
+
+  --outline: #111111;
+  --outline-variant: #d8d3cb;
+
+  --primary: #111111;
+  --on-primary: #fafaf8;
+  --primary-container: #ece8e1;
+  --on-primary-container: #111111;
+  --secondary: #7a5c48;
+  --tertiary: #a89c8c;
+  --error: #9a2b22;
+  --on-error: #fafaf8;
+
+  --data-1: #111111;
+  --data-2: #7a5c48;
+  --data-3: #948a7d;
+  --data-4: #55657a;
+  --data-context: #cfc9bf;
+
+  --font-headline: 'Bodoni Moda', serif;
+  --font-body: 'Jost', sans-serif;
+  --font-label: 'Jost', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  --rule-ink: 1px solid var(--outline);
+  --rule-stone: 1px solid var(--outline-variant);
+  --label-tracking: 0.22em;
+
+  /* 3. Shared foundation tokens */
+  --positive: #3b5949;
+  --warning: #8c6223;
+  --focus: #111111;
+
+  --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.4rem);
+  --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+  max-width: 1220px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus states */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography classes */
+.display {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  font-optical-sizing: auto;
+  margin: 0;
+  color: var(--on-surface);
+}
+.display em, h2 em, h3 em {
+  font-style: italic;
+}
+
+h2 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-md) 0;
+}
+
+h3 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--subhead-size);
+  line-height: 1.18;
+  margin: 0 0 var(--space-sm) 0;
+}
+
+p {
+  margin: 0 0 var(--space-md) 0;
+  max-width: 65ch;
+}
+
+.lede {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(1.18rem, 1.08rem + 0.4vw, 1.35rem);
+  line-height: 1.6;
+  color: var(--on-surface);
+  max-width: 62ch;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface);
+}
+
+.kicker {
+  color: var(--secondary);
+  margin-top: var(--space-sm);
+  display: block;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gallery Title Block & Navigation */
+.masthead {
+  border-bottom: var(--rule-ink);
+  padding: var(--space-xl) 0 var(--space-xl);
+}
+
+.masthead-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  border-bottom: var(--rule-stone);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.nav-item {
+  background: transparent;
+  border: 0;
+  padding: var(--space-xs) 0;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  transition: color var(--dur-short) var(--ease-out);
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--on-surface);
+  border-bottom-color: var(--outline);
+}
+
+.title-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.abstract-plate {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-md);
+}
+
+.abstract-plate p {
+  font-size: 0.98rem;
+  color: var(--on-surface-variant);
+  line-height: 1.62;
+  max-width: 52ch;
+}
+
+/* Ruled key figures */
+.key-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.ruled-top {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-sm);
+  background: transparent;
+}
+
+.ruled-top .value {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+  line-height: 1.15;
+  margin: var(--space-xs) 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ruled-top .note {
+  color: var(--secondary);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Section structure */
+.article-section {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-lg);
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: baseline;
+  margin-bottom: var(--space-lg);
+}
+
+.section-index {
+  color: var(--secondary);
+}
+
+/* Formal Mathematical Environments */
+.math-env {
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-stone);
+  padding: var(--space-lg) 0;
+  margin: var(--space-lg) 0;
+}
+
+.math-env-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.math-env-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface);
+}
+
+.math-env-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--secondary);
+}
+
+.theorem-list {
+  margin: var(--space-md) 0;
+  padding-left: var(--space-lg);
+  max-width: 68ch;
+}
+
+.theorem-list li {
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-xs);
+}
+
+.math-display-scroll {
+  overflow-x: auto;
+  padding: var(--space-sm) 0;
+  margin: var(--space-sm) 0;
+}
+
+.qed-mark {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border: 1px solid var(--on-surface);
+  background: var(--on-surface);
+  vertical-align: middle;
+  margin-left: var(--space-sm);
+}
+
+/* Asymmetric Split Layouts */
+.split-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.split-wide-viz {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Buttons & Controls */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.btn {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  padding: 0.7rem 1.15rem;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: var(--rounded);
+  border: var(--rule-ink);
+  background: transparent;
+  color: var(--on-surface);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--on-surface);
+  color: var(--on-primary);
+}
+
+.btn.is-active, .btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--on-primary);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Stone Plate (rare panel) */
+.stone-plate {
+  background: var(--surface-container-low);
+  border-top: var(--rule-ink);
+  padding: var(--space-lg);
+}
+
+/* Inputs & Sliders */
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-lg);
+  align-items: end;
+  padding: var(--space-md) 0;
+  border-top: var(--rule-stone);
+  border-bottom: var(--rule-stone);
+  margin: var(--space-md) 0;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.field-group label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+}
+
+.field-select {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--on-surface);
+  background: transparent;
+  border: 0;
+  border-bottom: var(--rule-ink);
+  padding: 0.5rem 1.75rem 0.5rem 0;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--outline-variant);
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 0;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 0;
+}
+
+/* SVG Figures & Exhibition Captions */
+figure {
+  margin: 0;
+}
+
+.diagram-frame {
+  width: 100%;
+  min-height: 300px;
+  background: var(--background);
+  border-top: var(--rule-stone);
+  padding: var(--space-md) 0;
+}
+
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  border-top: var(--rule-ink);
+  padding-top: var(--space-sm);
+  margin-top: var(--space-sm);
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+}
+
+figcaption .label {
+  display: block;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+
+/* Interactive Diagram SVG Styling */
+.diag-node-box {
+  fill: var(--background);
+  stroke: var(--outline);
+  stroke-width: 1.25;
+  transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+}
+
+.diag-node-box.is-highlighted {
+  fill: var(--surface-container-low);
+  stroke: var(--on-surface);
+  stroke-width: 2;
+}
+
+.diag-edge {
+  stroke: var(--on-surface-variant);
+  stroke-width: 1.35;
+  fill: none;
+  transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+}
+
+.diag-edge.is-highlighted {
+  stroke: var(--on-surface);
+  stroke-width: 2.6;
+}
+
+.diag-edge.is-taupe {
+  stroke: var(--secondary);
+  stroke-width: 2.2;
+}
+
+.diag-edge.is-dimmed {
+  stroke: var(--data-context);
+  stroke-width: 1.1;
+}
+
+.diag-text {
+  font-family: var(--font-headline);
+  fill: var(--on-surface);
+}
+
+.diag-subtext {
+  font-family: var(--font-label);
+  fill: var(--secondary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.diag-mono {
+  font-family: var(--font-mono);
+  fill: var(--on-surface);
+}
+
+/* Proof Steps Interactive Accordion / Selector */
+.proof-steps {
+  display: grid;
+  gap: 0;
+  border-top: var(--rule-ink);
+}
+
+.proof-step-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: var(--rule-stone);
+  padding: var(--space-md) var(--space-sm);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: baseline;
+  min-height: 48px;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.proof-step-btn:hover {
+  background: var(--surface-container-low);
+}
+
+.proof-step-btn.is-active {
+  background: var(--surface-container-low);
+  border-bottom: var(--rule-ink);
+}
+
+.proof-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--secondary);
+}
+
+.proof-step-heading {
+  font-family: var(--font-headline);
+  font-size: 1.18rem;
+  color: var(--on-surface);
+}
+
+.proof-step-class {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--on-surface-variant);
+}
+
+.proof-body-block {
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+/* Tables */
+.atelier-table-wrap {
+  overflow-x: auto;
+  margin: var(--space-lg) 0;
+}
+
+.atelier-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.atelier-table thead th {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  white-space: nowrap;
+}
+
+.atelier-table tbody td {
+  border-bottom: var(--rule-stone);
+  padding: var(--space-md) var(--space-md) var(--space-md) 0;
+  vertical-align: top;
+  font-size: 0.96rem;
+}
+
+.atelier-table tbody tr.is-selected {
+  background: var(--surface-container-low);
+}
+
+/* Metrics readout grid */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.metric-cell {
+  border-top: var(--rule-stone);
+  padding-top: var(--space-xs);
+}
+
+.metric-cell .label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+}
+
+.metric-cell .mono {
+  display: block;
+  font-size: 1.05rem;
+  margin-top: var(--space-xs);
+  color: var(--on-surface);
+}
+
+.metric-cell .subnote {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--secondary);
+}
+
+/* Collapsible LaTeX drawer */
+.latex-pre {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  background: var(--surface-container-low);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-stone);
+  padding: var(--space-lg);
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--on-surface);
+  margin: var(--space-md) 0 0 0;
+  max-height: 460px;
+}
+
+.status-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--positive);
+}
+
+/* Scroll reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive rules */
+@media (max-width: 900px) {
+  .title-grid,
+  .split-asymmetric,
+  .split-wide-viz {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .masthead {
+    padding: var(--space-lg) 0;
+  }
+  .masthead-nav {
+    gap: var(--space-md);
+  }
+  .proof-step-btn {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .proof-step-class {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid" id="top">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <nav class="masthead-nav" aria-label="Sections">
+      <a class="nav-item active" href="#theorem">I. Theorem</a>
+      <a class="nav-item" href="#proof">II. Proof</a>
+      <a class="nav-item" href="#witness">III. Witness Lab</a>
+      <a class="nav-item" href="#irreducibility">IV. Irreducibility</a>
+      <a class="nav-item" href="#nonlinear">V. Extension</a>
+      <a class="nav-item" href="#latex">VI. LaTeX</a>
+    </nav>
+
+    <div class="title-grid">
+      <div>
+        <h1 class="display"><em>Categorical</em> Factorization of Linear Conservative Transport on Graphs</h1>
+        <span class="label kicker">Abelian Category $\mathbf{Vect}_{\mathbb{R}}$ &middot; Exact Epi&ndash;Iso&ndash;Mono Decomposition &middot; Spectral Semiflow</span>
+        <p class="lede" style="margin-top: var(--space-lg);">
+          Every linear, local, conservative, passive transport process $\dot x = -M^{-1}BCB^{\top}x$ on a finite connected oriented multigraph factors canonically into five typed carriers and four irreducible transitions alternating between primal intensive and dual extensive spaces.
+        </p>
+      </div>
+
+      <aside class="abstract-plate" aria-label="Abstract">
+        <span class="label" style="display: block; margin-bottom: var(--space-sm);">Abstract</span>
+        <p>
+          We give a concise categorical proof of the five-carrier, four-transition factorization for linear, local, conservative, passive transport on a finite connected oriented multigraph. Working in the abelian category $\mathbf{Vect}_{\mathbb{R}}$ of finite-dimensional real vector spaces, we show that the canonical epi&ndash;iso&ndash;mono factorization of the weighted graph Laplacian, combined with temporal integration, yields a type-irreducible four-step alternation between primal intensive spaces and dual extensive spaces.
+        </p>
+      </aside>
+    </div>
+
+    <div class="key-figures">
+      <div class="ruled-top">
+        <span class="label">Typed Carriers</span>
+        <div class="value">5</div>
+        <p class="note">$\mathbb{R}^V \to \mathbb{R}^E \to (\mathbb{R}^E)^* \to (\mathbb{R}^V)^* \to \mathbb{R}^V$</p>
+      </div>
+      <div class="ruled-top">
+        <span class="label">Canonical Morphisms</span>
+        <div class="value">4</div>
+        <p class="note">Epi $\cdot$ Mono $\cdot$ Iso $\cdot$ Asymptotic Idempotent</p>
+      </div>
+      <div class="ruled-top">
+        <span class="label">Active Rank</span>
+        <div class="value">$|V|-1$</div>
+        <p class="note">$\dim\operatorname{im}(B^{\top}) = \dim\mathcal{F}_{\mathrm{reach}} = \dim\mathbf{1}^{\perp}$</p>
+      </div>
+      <div class="ruled-top">
+        <span class="label">Cycle Complement</span>
+        <div class="value">$|E|-|V|+1$</div>
+        <p class="note">$\ker(B) \cap \mathcal{F}_{\mathrm{reach}} = \{0\}$ via $C \succ 0$</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION I: THEOREM & INTERACTIVE COMMUTATIVE ARCHITECTURE -->
+  <section class="article-section reveal-block" id="theorem">
+    <div class="section-header">
+      <h2>The <em>Five-Carrier</em> Factorization Theorem</h2>
+      <span class="label section-index">Section I &middot; Statement</span>
+    </div>
+
+    <div class="math-env">
+      <div class="math-env-head">
+        <span class="math-env-title">Theorem (Categorical Factorization of Linear Transport Processes)</span>
+        <span class="math-env-tag">Setting: $\mathbf{Vect}_{\mathbb{R}}$, $|V| \ge 2$</span>
+      </div>
+
+      <p>
+        Let $G=(V,E)$ be a finite connected oriented multigraph with $|V|\ge 2$, discrete gradient $B^{\top}:\mathbb{R}^V\to\mathbb{R}^E$, and discrete divergence $B:(\mathbb{R}^E)^*\to(\mathbb{R}^V)^*$ satisfying $\langle BF,x\rangle=\langle F,B^{\top}x\rangle$ under the canonical dual pairing. Let $M:\mathbb{R}^V\to(\mathbb{R}^V)^*$ and $C:\mathbb{R}^E\to(\mathbb{R}^E)^*$ be symmetric positive-definite linear operators (nodal storage and edge conductance, respectively). Then every linear admissible transport process $\dot x=-M^{-1}BCB^{\top}x$ on $[0,T]$ ($T&gt;0$) factors into five typed carriers and four transitions:
+      </p>
+
+      <div class="math-display-scroll">
+        $$x(\cdot) \xrightarrow{\;B^{\top}\;} U(\cdot) \xrightarrow{\;-C\;} F(\cdot) \xrightarrow{\;B\;} F'(\cdot) \xrightarrow{\;\Phi_{\mathrm{int}}\;} x(T),$$
+      </div>
+
+      <p>
+        where the first three transitions act pointwise in $t\in[0,T]$ as morphisms in the abelian category $\mathbf{Vect}_{\mathbb{R}}$ across the spaces $\mathbb{R}^V$, $\mathbb{R}^E$, $(\mathbb{R}^E)^*$, and $(\mathbb{R}^V)^*$, and the fourth transition is the linear map $\Phi_{\mathrm{int}}(x(0),F'):=x(0)+M^{-1}\int_0^T F'(t)\,dt$ from $\mathbb{R}^V\oplus C([0,T],(\mathbb{R}^V)^*)$ to $\mathbb{R}^V$ (equivalently, an affine map of $F'$ for fixed $x(0)$). Specifically, the four transitions realize the four canonical morphism classes:
+      </p>
+
+      <ol class="theorem-list">
+        <li>
+          <strong>Regular Epimorphism:</strong> $B^{\top}:\mathbb{R}^V\twoheadrightarrow\operatorname{im}(B^{\top})\cong\mathbb{R}^V/\operatorname{span}\{\mathbf 1\}$ is a surjective quotient projection annihilating the gauge subspace $\ker(B^{\top})=\operatorname{span}\{\mathbf 1\}$.
+        </li>
+        <li>
+          <strong>Monomorphism:</strong> $-C|_{\operatorname{im}(B^{\top})}:\operatorname{im}(B^{\top})\hookrightarrow(\mathbb{R}^E)^*$ is an injective linear embedding onto the reachable flux subspace $\mathcal{F}_{\mathrm{reach}}:=-C(\operatorname{im} B^{\top})$.
+        </li>
+        <li>
+          <strong>Isomorphism:</strong> $B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\xrightarrow{\sim}\operatorname{im}(B)=\mathbf 1^{\perp}$ is a linear isomorphism, realizing the canonical coimage&ndash;image equivalence $\operatorname{coim}(L)\xrightarrow{\sim}\operatorname{im}(L)$ of the weighted Laplacian $L:=BCB^{\top}:\mathbb{R}^V\to(\mathbb{R}^V)^*$, while $\ker(B)$ (the cycle space of dimension $|E|-|V|+1$) meets $\mathcal{F}_{\mathrm{reach}}$ trivially.
+        </li>
+        <li>
+          <strong>Endomorphism (Idempotent in the Asymptotic Limit):</strong> Eliminating the intermediate trajectory via $F'(t)=-Lx(t)$ closes the cycle in $\mathbf{Vect}_{\mathbb{R}}$ as the contractive linear flow endomorphism $S_T:=\exp(-TM^{-1}L):\mathbb{R}^V\to\mathbb{R}^V$ ($T&gt;0$), which converges as $T\to\infty$ to the idempotent projection $S_\infty^2=S_\infty$ onto $\operatorname{span}\{\mathbf 1\}$.
+        </li>
+      </ol>
+
+      <p style="margin-bottom: 0;">
+        Moreover, the four-step alternation $\mathbb{R}^V\to\mathbb{R}^E\to(\mathbb{R}^E)^*\to(\mathbb{R}^V)^*\to\mathbb{R}^V$ is <strong>type-irreducible</strong>: no intermediate carrier can be omitted without breaking type compatibility or collapsing the dynamics to $S_T=\mathrm{id}_{\mathbb{R}^V}$.
+      </p>
+    </div>
+
+    <!-- Interactive Commutative & Factorization Diagram -->
+    <div class="split-wide-viz" style="margin-top: var(--space-xl);">
+      <div>
+        <span class="label" style="display: block; margin-bottom: var(--space-sm);">Inspect Transition</span>
+        <div class="btn-row" role="group" aria-label="Select morphism in diagram">
+          <button type="button" class="btn is-active" id="diag-btn-all" onclick="selectDiagramStep('all')">Full Cycle</button>
+          <button type="button" class="btn" id="diag-btn-1" onclick="selectDiagramStep('1')">1. Epi</button>
+          <button type="button" class="btn" id="diag-btn-2" onclick="selectDiagramStep('2')">2. Mono</button>
+          <button type="button" class="btn" id="diag-btn-3" onclick="selectDiagramStep('3')">3. Iso</button>
+          <button type="button" class="btn" id="diag-btn-4" onclick="selectDiagramStep('4')">4. Endo</button>
+          <button type="button" class="btn" id="diag-btn-L" onclick="selectDiagramStep('L')">Epi&ndash;Iso&ndash;Mono (-L)</button>
+        </div>
+
+        <div class="stone-plate" style="margin-top: var(--space-lg);" id="diag-inspector">
+          <span class="label" style="color: var(--secondary);" id="diag-insp-tag">Abelian Factorization &amp; Flow Loop</span>
+          <h3 style="margin-top: var(--space-xs);" id="diag-insp-title">Five Carriers Across Primal &amp; Dual Tiers</h3>
+          <p id="diag-insp-desc" style="font-size: 0.96rem; margin-bottom: var(--space-sm);">
+            The upper tier holds primal intensive potentials ($x, U$); the lower tier holds dual extensive fluxes and balances ($F, F'$). Only the constitutive operator $-C$ crosses from primal to dual edges, and only temporal integration $\Phi_{\mathrm{int}}$ coupled with $M^{-1}$ returns from dual nodes to primal nodes.
+          </p>
+          <div class="mono" style="border-top: var(--rule-stone); padding-top: var(--space-sm);" id="diag-insp-sig">
+            Type signature: R^V -&gt; R^E -&gt; (R^E)* -&gt; (R^V)* -&gt; R^V
+          </div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="diagram-frame" style="min-height: 350px;">
+          <svg viewBox="0 0 680 350" role="img" aria-label="Commutative diagram of the five-carrier categorical factorization">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--on-surface)" />
+              </marker>
+              <marker id="arrow-taupe" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--secondary)" />
+              </marker>
+              <marker id="arrow-dim" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-context)" />
+              </marker>
+            </defs>
+
+            <!-- Tier labels -->
+            <text x="16" y="28" class="diag-subtext" font-size="10">PRIMAL INTENSIVE TIER</text>
+            <text x="16" y="295" class="diag-subtext" font-size="10">DUAL EXTENSIVE TIER</text>
+            <line x1="16" y1="158" x2="664" y2="158" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+            <text x="530" y="152" class="diag-subtext" font-size="9">CONSTITUTIVE DUALITY</text>
+
+            <!-- Edges (Transitions) -->
+            <!-- 1: R^V -> R^E (B^T) -->
+            <path id="edge-1" d="M 192 78 L 468 78" class="diag-edge is-highlighted" marker-end="url(#arrow-ink)" />
+            <text x="330" y="64" text-anchor="middle" class="diag-mono" font-size="13">1. B&#7488; (Regular Epi)</text>
+
+            <!-- 2: R^E -> (R^E)* (-C) -->
+            <path id="edge-2" d="M 556 112 L 556 206" class="diag-edge is-highlighted" marker-end="url(#arrow-ink)" />
+            <text x="568" y="164" text-anchor="start" class="diag-mono" font-size="13">2. -C (Mono)</text>
+
+            <!-- 3: (R^E)* -> (R^V)* (B) -->
+            <path id="edge-3" d="M 468 240 L 192 240" class="diag-edge is-highlighted" marker-end="url(#arrow-ink)" />
+            <text x="330" y="262" text-anchor="middle" class="diag-mono" font-size="13">3. B | F_reach (Iso)</text>
+
+            <!-- 4: (R^V)* -> R^V (Phi_int, M^-1) -->
+            <path id="edge-4" d="M 110 206 L 110 112" class="diag-edge is-highlighted" marker-end="url(#arrow-ink)" />
+            <text x="122" y="164" text-anchor="start" class="diag-mono" font-size="13">4. &#934;_int, M&#8315;&#185;</text>
+
+            <!-- Diagonal Composite -L: R^V -> (R^V)* -->
+            <path id="edge-L" d="M 164 112 L 164 206" class="diag-edge is-taupe" stroke-dasharray="5 3" marker-end="url(#arrow-taupe)" />
+            <text x="174" y="140" text-anchor="start" class="diag-subtext" font-size="10">-L = B(-C)B&#7488;</text>
+
+            <!-- Endomorphism loop S_T on R^V -->
+            <path id="edge-ST" d="M 60 66 C 18 22, 18 128, 60 92" class="diag-edge is-taupe" marker-end="url(#arrow-taupe)" />
+            <text x="20" y="128" text-anchor="start" class="diag-mono" font-size="11">S_T = exp(-TM&#8315;&#185;L)</text>
+
+            <!-- Cycle space note on (R^E)* -->
+            <text x="556" y="294" text-anchor="middle" class="diag-subtext" font-size="10">ker(B) &#8745; F_reach = {0}</text>
+
+            <!-- Nodes (Carriers) -->
+            <!-- R^V -->
+            <g id="node-RV">
+              <rect x="64" y="46" width="126" height="64" class="diag-node-box is-highlighted" />
+              <text x="127" y="74" text-anchor="middle" class="diag-text" font-size="20">R&#x1D5B;</text>
+              <text x="127" y="96" text-anchor="middle" class="diag-subtext" font-size="9">x(&middot;) &rarr; x(T) &middot; dim |V|</text>
+            </g>
+
+            <!-- R^E -->
+            <g id="node-RE">
+              <rect x="470" y="46" width="172" height="64" class="diag-node-box is-highlighted" />
+              <text x="556" y="74" text-anchor="middle" class="diag-text" font-size="20">R&#x1D31;</text>
+              <text x="556" y="96" text-anchor="middle" class="diag-subtext" font-size="9">U(&middot;) &isin; im(B&#7488;) &middot; |V|-1</text>
+            </g>
+
+            <!-- (R^E)* -->
+            <g id="node-REstar">
+              <rect x="470" y="208" width="172" height="64" class="diag-node-box is-highlighted" />
+              <text x="556" y="236" text-anchor="middle" class="diag-text" font-size="20">(R&#x1D31;)*</text>
+              <text x="556" y="258" text-anchor="middle" class="diag-subtext" font-size="9">F(&middot;) &isin; F_reach &oplus; ker(B)</text>
+            </g>
+
+            <!-- (R^V)* -->
+            <g id="node-RVstar">
+              <rect x="64" y="208" width="126" height="64" class="diag-node-box is-highlighted" />
+              <text x="127" y="236" text-anchor="middle" class="diag-text" font-size="20">(R&#x1D5B;)*</text>
+              <text x="127" y="258" text-anchor="middle" class="diag-subtext" font-size="9">F'(&middot;) &isin; 1&#8869; &middot; |V|-1</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          <span class="label">Plate 01 &mdash; Commutative Factorization &amp; Semiflow Closure</span>
+          The abelian epi&ndash;iso&ndash;mono decomposition of $-L = B(-C)B^{\top}$ forms the three-step open chain $\mathbb{R}^V \twoheadrightarrow \operatorname{im}(B^{\top}) \xrightarrow{\sim} \mathcal{F}_{\mathrm{reach}} \xrightarrow{\sim} \operatorname{im}(B) \hookrightarrow (\mathbb{R}^V)^*$; temporal integration $\Phi_{\mathrm{int}}$ closes the loop in $\mathbb{R}^V$.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION II: THE KILLER PROOF -->
+  <section class="article-section reveal-block" id="proof">
+    <div class="section-header">
+      <h2><em>Constructive</em> Proof in $\mathbf{Vect}_{\mathbb{R}}$</h2>
+      <span class="label section-index">Section II &middot; Complete Demonstration</span>
+    </div>
+
+    <p class="lede">
+      The proof turns on a single energy-pairing argument: positive definiteness of $C$ forbids any nontrivial reachable flux from lying in the cycle space $\ker(B)$, forcing $B|_{\mathcal{F}_{\mathrm{reach}}}$ to be a linear isomorphism and locking $-L=B(-C)B^{\top}$ into its canonical epi&ndash;iso&ndash;mono factorization.
+    </p>
+
+    <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+      <div>
+        <span class="label" style="display: block; margin-bottom: var(--space-sm);">Proof Anatomy (Select Step or Read Sequentially)</span>
+        <div class="proof-steps" role="tablist" aria-label="Proof steps">
+          <button type="button" class="proof-step-btn is-active" id="pstep-btn-1" onclick="focusProofStep(1)">
+            <span class="proof-step-num">01</span>
+            <span class="proof-step-heading">Gauge Quotient &amp; Regular Epimorphism</span>
+            <span class="proof-step-class">$\ker(B^{\top}) = \operatorname{span}\{\mathbf{1}\}$</span>
+          </button>
+          <button type="button" class="proof-step-btn" id="pstep-btn-2" onclick="focusProofStep(2)">
+            <span class="proof-step-num">02</span>
+            <span class="proof-step-heading">Conductive Monomorphism onto $\mathcal{F}_{\mathrm{reach}}$</span>
+            <span class="proof-step-class">$\dim\mathcal{F}_{\mathrm{reach}} = |V|-1$</span>
+          </button>
+          <button type="button" class="proof-step-btn" id="pstep-btn-3" onclick="focusProofStep(3)">
+            <span class="proof-step-num">03</span>
+            <span class="proof-step-heading">Energy Pairing &amp; Canonical Epi&ndash;Iso&ndash;Mono</span>
+            <span class="proof-step-class">$\mathcal{F}_{\mathrm{reach}} \cap \ker(B) = \{0\}$</span>
+          </button>
+          <button type="button" class="proof-step-btn" id="pstep-btn-4" onclick="focusProofStep(4)">
+            <span class="proof-step-num">04</span>
+            <span class="proof-step-heading">$M$-Self-Adjoint Contraction &amp; Idempotent Limit</span>
+            <span class="proof-step-class">$S_\infty^2 = S_\infty$</span>
+          </button>
+          <button type="button" class="proof-step-btn" id="pstep-btn-5" onclick="focusProofStep(5)">
+            <span class="proof-step-num">05</span>
+            <span class="proof-step-heading">Type-Irreducibility of the Alternation</span>
+            <span class="proof-step-class">Minimality</span>
+          </button>
+        </div>
+
+        <div class="stone-plate" style="margin-top: var(--space-lg);" id="proof-spotlight">
+          <span class="label" style="color: var(--secondary);" id="pspot-label">Step 01 &middot; Connectedness</span>
+          <h3 style="margin-top: var(--space-xs);" id="pspot-title">Annihilation of Constant Potentials</h3>
+          <p id="pspot-body" style="font-size: 0.96rem; margin-bottom: 0;">
+            Because $G$ is connected, $(B^{\top}x)_e = x_{\mathrm{head}(e)} - x_{\mathrm{tail}(e)} = 0$ on every edge forces $x$ to be constant across all vertices. Thus $\ker(B^{\top}) = \operatorname{span}\{\mathbf{1}\}$ has dimension $1$, and rank&ndash;nullity gives $\dim\operatorname{im}(B^{\top}) = |V| - 1$.
+          </p>
+        </div>
+      </div>
+
+      <!-- Full verbatim proof in journal format -->
+      <article class="math-env" style="margin: 0; border-top: var(--rule-ink); border-bottom: var(--rule-ink);">
+        <div class="math-env-head">
+          <span class="math-env-title">Proof of Theorem</span>
+          <span class="math-env-tag">Verbatim Journal Demonstration</span>
+        </div>
+
+        <div class="proof-body-block" style="padding-top: 0;">
+          <p data-proof-para="1">
+            Since $G$ is connected, $\ker(B^{\top})=\operatorname{span}\{\mathbf 1\}$ and $\operatorname{im}(B)=(\ker B^{\top})^{\perp}=\mathbf 1^{\perp}$ has dimension $|V|-1$. Hence $B^{\top}$ factors as the canonical regular epimorphism $\mathbb{R}^V\twoheadrightarrow\mathbb{R}^V/\ker(B^{\top})\cong\operatorname{im}(B^{\top})$.
+          </p>
+
+          <p data-proof-para="2">
+            Because $C:\mathbb{R}^E\to(\mathbb{R}^E)^*$ is symmetric positive definite, it is an isomorphism on $\mathbb{R}^E$; restricting $-C$ to $\operatorname{im}(B^{\top})$ therefore yields a monomorphism into $(\mathbb{R}^E)^*$ whose image is $\mathcal{F}_{\mathrm{reach}}=-C(\operatorname{im} B^{\top})$ of dimension $|V|-1$.
+          </p>
+
+          <p data-proof-para="3">
+            For the third transition, suppose $F=-CB^{\top}x\in\mathcal{F}_{\mathrm{reach}}$ satisfies $BF=0$. Pairing with $x$ gives
+          </p>
+          <div class="math-display-scroll" data-proof-para="3">
+            $$0=-\langle BCB^{\top}x,x\rangle=-\langle CB^{\top}x,B^{\top}x\rangle.$$
+          </div>
+          <p data-proof-para="3">
+            By positive definiteness of $C$, this forces $B^{\top}x=0$, hence $F=0$. Thus $\ker(B|_{\mathcal{F}_{\mathrm{reach}}})=\{0\}$. Since $\dim\mathcal{F}_{\mathrm{reach}}=|V|-1=\dim\mathbf 1^{\perp}=\dim\operatorname{im}(B)$, the restriction $B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\to\mathbf 1^{\perp}$ is a linear isomorphism. In $\mathbf{Vect}_{\mathbb{R}}$, the composite $-L=B(-C)B^{\top}:\mathbb{R}^V\to(\mathbb{R}^V)^*$ therefore admits the canonical epi&ndash;iso&ndash;mono factorization
+          </p>
+          <div class="math-display-scroll" data-proof-para="3">
+            $$\mathbb{R}^V \twoheadrightarrow \mathbb{R}^V/\ker(B^{\top}) \xrightarrow{\;\sim\;} \mathcal{F}_{\mathrm{reach}} \xrightarrow{\;\sim\;} \operatorname{im}(B) \hookrightarrow (\mathbb{R}^V)^*.$$
+          </div>
+
+          <p data-proof-para="4">
+            Next, substituting $F'(t)=BF(t)=-Lx(t)$ into $M\dot x(t)=F'(t)$ and integrating over $[0,T]$ yields $x(T)=x(0)+M^{-1}\int_0^T F'(t)\,dt=\Phi_{\mathrm{int}}(x(0),F')$, defining the linear endomorphism $S_T=\exp(-TM^{-1}L)$ on $\mathbb{R}^V$. Since $M$ and $L$ are symmetric with $M\succ 0$ and $L\succeq 0$ ($\ker L=\operatorname{span}\{\mathbf 1\}$), $M^{-1}L$ is $M$-self-adjoint and positive semidefinite with simple zero eigenvalue on $\operatorname{span}\{\mathbf 1\}$ and strictly positive eigenvalues on its $M$-orthogonal complement. Consequently, $\|S_T x\|_M\le\|x\|_M$ for all $T&gt;0$, and $\lim_{T\to\infty}S_T x = \frac{\langle Mx,\mathbf 1\rangle}{\langle M\mathbf 1,\mathbf 1\rangle}\mathbf 1$, which is an idempotent projection ($S_\infty^2=S_\infty$).
+          </p>
+
+          <p data-proof-para="5" style="margin-bottom: 0;">
+            Finally, the four-step type sequence $\mathbb{R}^V\to\mathbb{R}^E\to(\mathbb{R}^E)^*\to(\mathbb{R}^V)^*\to\mathbb{R}^V$ cannot be shortened: $B^{\top}$ and $B$ act between distinct primal and dual spaces and cannot be composed directly without a constitutive map $\mathbb{R}^E\to(\mathbb{R}^E)^*$; setting $C=0$ (omitting $F$) yields $F'=0$ and $S_T=\mathrm{id}_{\mathbb{R}^V}$; and omitting $F'$ (the divergence $B$) leaves the carrier in $(\mathbb{R}^E)^*$ rather than producing a nodal balance in $(\mathbb{R}^V)^*$ to integrate back into $\mathbb{R}^V$. Any further subdivision within the same spaces repeats an existing type and is absorbed by composition.<span class="qed-mark" aria-label="Q.E.D."></span>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION III: LIVE MULTIGRAPH WITNESS LAB -->
+  <section class="article-section reveal-block" id="witness">
+    <div class="section-header">
+      <h2><em>Spectral</em> &amp; Subspace Witness Laboratory</h2>
+      <span class="label section-index">Section III &middot; Exact Numerical Verification</span>
+    </div>
+
+    <p>
+      Verify every structural invariant of the proof in real time across connected oriented multigraphs (including parallel edges with nontrivial cycle spaces $\ker B$). Adjusting conductance $C \succ 0$, nodal storage $M \succ 0$, and horizon $T$ recomputes the exact $M$-self-adjoint spectral decomposition $S_T = \exp(-T M^{-1} L)$ and tests the energy-pairing identity $-\langle Lx, x\rangle = -\langle C B^{\top}x, B^{\top}x\rangle$ at $t=T$.
+    </p>
+
+    <div class="control-grid">
+      <div class="field-group">
+        <label for="topo-select">Connected Multigraph Topology</label>
+        <select id="topo-select" class="field-select" onchange="updateWitnessLab()">
+          <option value="diamond">4-Node Multigraph w/ Parallel Chord (|V|=4, |E|=6, &beta;1=3)</option>
+          <option value="star">4-Node Tree K_{1,3} (|V|=4, |E|=3, &beta;1=0)</option>
+          <option value="minimal">Minimal 2-Node Multigraph (|V|=2, |E|=3, &beta;1=2)</option>
+          <option value="cycles">5-Node Bridge-Connected Cycles (|V|=5, |E|=6, &beta;1=2)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="init-select">Initial Intensive Potential x(0)</label>
+        <select id="init-select" class="field-select" onchange="updateWitnessLab()">
+          <option value="dipole">Dipole (+1.6 on v1, -1.2 on vN)</option>
+          <option value="impulse">Unit Impulse (+2.0 on v1)</option>
+          <option value="gauge">Pure Gauge (Constant 1.0 &isin; ker B^T)</option>
+          <option value="alternating">Alternating Mode</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="slider-time">Horizon T = <span id="val-time" class="mono">0.80</span></label>
+        <div class="slider-row">
+          <input type="range" id="slider-time" min="0.05" max="6.00" step="0.05" value="0.80" oninput="onTimeSlider(this.value)">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="slider-cond">Edge Conductance Scale c = <span id="val-cond" class="mono">1.00</span></label>
+        <div class="slider-row">
+          <input type="range" id="slider-cond" min="0.25" max="3.00" step="0.05" value="1.00" oninput="onCondSlider(this.value)">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="slider-mass">Storage Asymmetry m_1 = <span id="val-mass" class="mono">1.00</span></label>
+        <div class="slider-row">
+          <input type="range" id="slider-mass" min="0.40" max="4.00" step="0.10" value="1.00" oninput="onMassSlider(this.value)">
+        </div>
+      </div>
+    </div>
+
+    <div class="split-wide-viz" style="margin-top: var(--space-lg);">
+      <figure>
+        <div class="diagram-frame" style="min-height: 330px;" id="graph-canvas-wrap">
+          <svg id="witness-graph-svg" viewBox="0 0 560 330" role="img" aria-label="Oriented multigraph carrier visualization"></svg>
+        </div>
+        <figcaption>
+          <span class="label">Plate 02 &mdash; Oriented Multigraph Carrier State at $t = T$</span>
+          Vertex boxes display potential $x_v(T)$ and storage $m_v$; directed arcs carry intensive gradient $U_e = (B^{\top}x)_e$ and extensive flux $F_e = -c_e U_e$. Notice exact balance $\sum_v F'_v(T) = 0$.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="diagram-frame" style="min-height: 330px;" id="decay-chart-wrap">
+          <svg id="witness-decay-svg" viewBox="0 0 560 330" role="img" aria-label="M-norm contraction toward idempotent limit"></svg>
+        </div>
+        <figcaption>
+          <span class="label">Plate 03 &mdash; $M$-Norm Contraction &amp; Asymptotic Idempotent $S_\infty$</span>
+          Decay of $\|S_t x(0) - S_\infty x(0)\|_M$ across $t \in [0, 6]$ governed by spectral gap $\lambda_1(M^{-1}L) &gt; 0$. Dashed taupe line marks the active horizon $T$.
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Live Algebraic Witness Strip -->
+    <div class="metrics-strip" style="margin-top: var(--space-lg);" id="witness-metrics">
+      <div class="metric-cell">
+        <span class="label">Subspace Dimensions</span>
+        <span class="mono" id="m-dims">|V|=4, |E|=6</span>
+        <span class="subnote" id="m-ranks">rank(L)=3, dim ker(B)=3</span>
+      </div>
+      <div class="metric-cell">
+        <span class="label">Spectral Gap &lambda;1(M^-1 L)</span>
+        <span class="mono" id="m-gap">0.0000</span>
+        <span class="subnote" id="m-lmax">&lambda;_max = 0.0000</span>
+      </div>
+      <div class="metric-cell">
+        <span class="label">Energy Pairing &minus;&langle;CB^T x, B^T x&rangle;</span>
+        <span class="mono" id="m-energy">0.000000</span>
+        <span class="subnote" id="m-pairing-diff">|&langle;Lx,x&rangle; - &langle;CB^T x,B^T x&rangle;| = 0</span>
+      </div>
+      <div class="metric-cell">
+        <span class="label">Conservation &Sigma; F'_v(T)</span>
+        <span class="mono" id="m-cons">0.00e+0</span>
+        <span class="subnote">F'(T) &isin; 1&perp; = im(B)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="label">Asymptotic Consensus S_&infin;x</span>
+        <span class="mono" id="m-sinf">0.0000</span>
+        <span class="subnote" id="m-mnorm">||S_T x||_M / ||x(0)||_M = 1.00</span>
+      </div>
+    </div>
+
+    <!-- Exact Vertex State Table -->
+    <div class="atelier-table-wrap">
+      <table class="atelier-table" aria-label="Nodal carrier values at t = T">
+        <thead>
+          <tr>
+            <th>Vertex $v$</th>
+            <th>Storage $m_v$</th>
+            <th>Initial $x_v(0)$</th>
+            <th>Terminal $x_v(T)$</th>
+            <th>Balance $F'_v(T) = (BF)_v$</th>
+            <th>Idempotent Limit $(S_\infty x)_v$</th>
+          </tr>
+        </thead>
+        <tbody id="vertex-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION IV: TYPE-IRREDUCIBILITY & OBSTRUCTION ANALYSIS -->
+  <section class="article-section reveal-block" id="irreducibility">
+    <div class="section-header">
+      <h2><em>Type-Irreducibility</em> &amp; Obstruction Stress Test</h2>
+      <span class="label section-index">Section IV &middot; Minimality</span>
+    </div>
+
+    <p>
+      Why cannot the cycle $\mathbb{R}^V \to \mathbb{R}^E \to (\mathbb{R}^E)^* \to (\mathbb{R}^V)^* \to \mathbb{R}^V$ be compressed into three carriers or fewer? Every attempted contraction either violates contravariant/covariant typing in $\mathbf{Vect}_{\mathbb{R}}$ or collapses the transport dynamics.
+    </p>
+
+    <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+      <div>
+        <span class="label" style="display: block; margin-bottom: var(--space-sm);">Select Candidate Reduction</span>
+        <div class="btn-row" role="group" aria-label="Select candidate reduction">
+          <button type="button" class="btn is-active" id="obs-btn-none" onclick="selectObstruction('none')">Valid 5-Carrier Cycle</button>
+          <button type="button" class="btn" id="obs-btn-noU" onclick="selectObstruction('noU')">Omit $\mathbb{R}^E$ ($B^{\top}$)</button>
+          <button type="button" class="btn" id="obs-btn-noF" onclick="selectObstruction('noF')">Omit $(\mathbb{R}^E)^*$ ($C=0$)</button>
+          <button type="button" class="btn" id="obs-btn-noFp" onclick="selectObstruction('noFp')">Omit $(\mathbb{R}^V)^*$ ($B$)</button>
+          <button type="button" class="btn" id="obs-btn-split" onclick="selectObstruction('split')">Insert Extra Carrier</button>
+        </div>
+      </div>
+
+      <div class="stone-plate" id="obstruction-card">
+        <span class="label" style="color: var(--positive);" id="obs-status">Admissible &middot; Type-Safe &amp; Non-Degenerate</span>
+        <h3 style="margin-top: var(--space-xs);" id="obs-title">Four Canonical Alternations Preserved</h3>
+        <p id="obs-detail" style="font-size: 0.96rem; margin-bottom: var(--space-sm);">
+          Each morphism targets the exact codomain required by the next: $B^{\top}$ maps primal nodes to primal edges; $-C$ dualizes primal edges to extensive fluxes; $B$ aggregates edge fluxes to dual nodal balances; $\Phi_{\mathrm{int}}$ pairs with $M^{-1}$ to integrate back into primal nodal potentials.
+        </p>
+        <div class="mono" style="border-top: var(--rule-stone); padding-top: var(--space-sm);" id="obs-result">
+          Resulting semiflow: S_T = exp(-T M^-1 B C B^T)
+        </div>
+      </div>
+    </div>
+
+    <div class="atelier-table-wrap">
+      <table class="atelier-table" aria-label="Canonical morphism taxonomy">
+        <thead>
+          <tr>
+            <th>Transition</th>
+            <th>Operator</th>
+            <th>Domain &rarr; Codomain</th>
+            <th>Morphism Class</th>
+            <th>Structural Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">01</td>
+            <td>$B^{\top}$</td>
+            <td>$\mathbb{R}^V \twoheadrightarrow \operatorname{im}(B^{\top}) \cong \mathbb{R}^V/\operatorname{span}\{\mathbf{1}\}$</td>
+            <td>Regular Epimorphism</td>
+            <td>Quotients global gauge invariance $\ker(B^{\top}) = \operatorname{span}\{\mathbf{1}\}$.</td>
+          </tr>
+          <tr>
+            <td class="mono">02</td>
+            <td>$-C|_{\operatorname{im}(B^{\top})}$</td>
+            <td>$\operatorname{im}(B^{\top}) \hookrightarrow (\mathbb{R}^E)^*$</td>
+            <td>Monomorphism</td>
+            <td>Injective constitutive embedding onto reachable fluxes $\mathcal{F}_{\mathrm{reach}}$ of dimension $|V|-1$.</td>
+          </tr>
+          <tr>
+            <td class="mono">03</td>
+            <td>$B|_{\mathcal{F}_{\mathrm{reach}}}$</td>
+            <td>$\mathcal{F}_{\mathrm{reach}} \xrightarrow{\sim} \operatorname{im}(B) = \mathbf{1}^{\perp}$</td>
+            <td>Isomorphism</td>
+            <td>Realizes $\operatorname{coim}(L) \xrightarrow{\sim} \operatorname{im}(L)$; cycle space $\ker(B)$ intersects $\mathcal{F}_{\mathrm{reach}}$ at $\{0\}$.</td>
+          </tr>
+          <tr>
+            <td class="mono">04</td>
+            <td>$\Phi_{\mathrm{int}},\; S_T$</td>
+            <td>$\mathbb{R}^V \oplus C([0,T], (\mathbb{R}^V)^*) \to \mathbb{R}^V$</td>
+            <td>Contractive Endomorphism</td>
+            <td>Closes the trajectory loop; $S_T \to S_\infty$ ($S_\infty^2 = S_\infty$) onto $\operatorname{span}\{\mathbf{1}\}$.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION V: NONLINEAR VARIATIONAL EXTENSION -->
+  <section class="article-section reveal-block" id="nonlinear">
+    <div class="section-header">
+      <h2><em>Nonlinear</em> Variational Extension in $\mathbf{Man}^1$</h2>
+      <span class="label section-index">Section V &middot; Remark &amp; Tangent Linearization</span>
+    </div>
+
+    <div class="split-wide-viz">
+      <div>
+        <div class="math-env" style="margin-top: 0;">
+          <div class="math-env-head">
+            <span class="math-env-title">Remark (Nonlinear Variational Extension)</span>
+            <span class="math-env-tag">Category $\mathbf{Man}^1$</span>
+          </div>
+          <p style="margin-bottom: 0;">
+            When the linear conductance $C$ is replaced by a nonlinear constitutive response $-\mathcal{R}=-(\nabla\Psi)^{-1}(-\cdot)$ generated by a $C^2$ superlinear dissipation potential $\Psi:(\mathbb{R}^E)^*\to\mathbb{R}$ with $\Psi\ge\Psi(0)=0$ and $\nabla^2\Psi\succ 0$, the operators $-\mathcal{R}$ and $S_T$ are no longer linear morphisms in $\mathbf{Vect}_{\mathbb{R}}$. Nevertheless, the same five-carrier, four-transition typing persists in the category of $C^1$-manifolds: $-\mathcal{R}$ and $B|_{\mathcal{F}_{\mathrm{reach}}}$ become global $C^1$-diffeomorphisms (via Legendre duality $\Psi^*$ and the inverse function theorem), $S_T$ defines a forward-complete $C^1$ semiflow on $[0,\infty)$, and the linear abelian factorization above holds pointwise at every active state for the tangent linearization $D\mathcal{R}(U)=(\nabla^2\Psi(-\mathcal{R}(U)))^{-1}\succ 0$.
+          </p>
+        </div>
+
+        <div class="control-grid" style="border-bottom: 0;">
+          <div class="field-group">
+            <label for="slider-nonlin">Superlinear Quartic Parameter &alpha; = <span id="val-nonlin" class="mono">0.45</span></label>
+            <div class="slider-row">
+              <input type="range" id="slider-nonlin" min="0.00" max="1.20" step="0.05" value="0.45" oninput="onNonlinSlider(this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="slider-uprobe">Active Tangent State U = <span id="val-uprobe" class="mono">1.40</span></label>
+            <div class="slider-row">
+              <input type="range" id="slider-uprobe" min="-2.20" max="2.20" step="0.10" value="1.40" oninput="onUProbeSlider(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <span class="label">Flux F = &minus;R(U)</span>
+            <span class="mono" id="nl-flux">-0.935</span>
+            <span class="subnote">Passive: U &middot; F &le; 0</span>
+          </div>
+          <div class="metric-cell">
+            <span class="label">Tangent Conductance DR(U)</span>
+            <span class="mono" id="nl-dr">0.459</span>
+            <span class="subnote">(&nabla;&sup2;&Psi;(F))&#8315;&#185; &succ; 0</span>
+          </div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="diagram-frame" style="min-height: 340px;">
+          <svg id="nonlinear-svg" viewBox="0 0 600 340" role="img" aria-label="Dissipation potential and nonlinear constitutive diffeomorphism"></svg>
+        </div>
+        <figcaption>
+          <span class="label">Plate 04 &mdash; Superlinear Potential $\Psi(F) = \frac{1}{2}F^2 + \frac{\alpha}{4}F^4$ &amp; Tangent Linearization</span>
+          Left: convex dissipation potential $\Psi(F)$ vs. quadratic baseline ($\alpha=0$). Right: global $C^1$-diffeomorphism $F = -\mathcal{R}(U)$ and its positive tangent slope $-D\mathcal{R}(U)$, where the linear $\mathbf{Vect}_{\mathbb{R}}$ theorem applies instantaneously.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION VI: VERIFIED LATEX MANUSCRIPT SOURCE -->
+  <section class="article-section reveal-block" id="latex">
+    <div class="section-header">
+      <h2><em>Manuscript</em> LaTeX Source</h2>
+      <span class="label section-index">Section VI &middot; Journal-Ready TeX</span>
+    </div>
+
+    <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+      <p style="margin: 0; font-size: 0.96rem; color: var(--on-surface-variant);">
+        Complete English LaTeX source formatted for <code>article</code> (Overleaf / TeX Live) with verified display delimiters and exact operator signs.
+      </p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="copy-latex-btn" onclick="copyLatexSource()">Copy LaTeX Source</button>
+        <button type="button" class="btn" id="toggle-latex-btn" onclick="toggleLatexPreview()">Hide Source</button>
+      </div>
+    </div>
+    <span class="status-note" id="copy-status" aria-live="polite"></span>
+
+    <pre class="latex-pre" id="latex-source-pre">\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coim}{coim}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Categorical Factorization of Linear Conservative Transport on Graphs}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a concise categorical proof of the five-carrier, four-transition factorization for linear, local, conservative, passive transport on a finite connected oriented multigraph. Working in the abelian category $\mathbf{Vect}_{\R}$ of finite-dimensional real vector spaces, we show that the canonical epi--iso--mono factorization of the weighted graph Laplacian, combined with temporal integration, yields a type-irreducible four-step alternation between primal intensive spaces and dual extensive spaces.
+\end{abstract}
+
+\begin{theorem}[Categorical Factorization of Linear Transport Processes]
+Let $G=(V,E)$ be a finite connected oriented multigraph with $|V|\ge 2$, discrete gradient $B^{\top}:\R^V\to\R^E$, and discrete divergence $B:(\R^E)^*\to(\R^V)^*$ satisfying $\langle BF,x\rangle=\langle F,B^{\top}x\rangle$ under the canonical dual pairing. Let $M:\R^V\to(\R^V)^*$ and $C:\R^E\to(\R^E)^*$ be symmetric positive-definite linear operators (nodal storage and edge conductance, respectively). Then every linear admissible transport process $\dot x=-M^{-1}BCB^{\top}x$ on $[0,T]$ ($T&gt;0$) factors into five typed carriers and four transitions:
+\[
+x(\cdot) \xrightarrow{\;B^{\top}\;} U(\cdot) \xrightarrow{\;-C\;} F(\cdot) \xrightarrow{\;B\;} F'(\cdot) \xrightarrow{\;\Phi_{\mathrm{int}}\;} x(T),
+\]
+where the first three transitions act pointwise in $t\in[0,T]$ as morphisms in the abelian category $\mathbf{Vect}_{\R}$ across the spaces $\R^V$, $\R^E$, $(\R^E)^*$, and $(\R^V)^*$, and the fourth transition is the linear map $\Phi_{\mathrm{int}}(x(0),F'):=x(0)+M^{-1}\int_0^T F'(t)\,dt$ from $\R^V\oplus C([0,T],(\R^V)^*)$ to $\R^V$ (equivalently, an affine map of $F'$ for fixed $x(0)$). Specifically, the four transitions realize the four canonical morphism classes:
+\begin{enumerate}
+    \item \textbf{Regular Epimorphism:} $B^{\top}:\R^V\twoheadrightarrow\im(B^{\top})\cong\R^V/\operatorname{span}\{\mathbf 1\}$ is a surjective quotient projection annihilating the gauge subspace $\ker(B^{\top})=\operatorname{span}\{\mathbf 1\}$.
+    \item \textbf{Monomorphism:} $-C|_{\im(B^{\top})}:\im(B^{\top})\hookrightarrow(\R^E)^*$ is an injective linear embedding onto the reachable flux subspace $\mathcal{F}_{\mathrm{reach}}:=-C(\im B^{\top})$.
+    \item \textbf{Isomorphism:} $B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\xrightarrow{\sim}\im(B)=\mathbf 1^{\perp}$ is a linear isomorphism, realizing the canonical coimage--image equivalence $\coim(L)\xrightarrow{\sim}\im(L)$ of the weighted Laplacian $L:=BCB^{\top}:\R^V\to(\R^V)^*$, while $\ker(B)$ (the cycle space of dimension $|E|-|V|+1$) meets $\mathcal{F}_{\mathrm{reach}}$ trivially.
+    \item \textbf{Endomorphism (Idempotent in the Asymptotic Limit):} Eliminating the intermediate trajectory via $F'(t)=-Lx(t)$ closes the cycle in $\mathbf{Vect}_{\R}$ as the contractive linear flow endomorphism $S_T:=\exp(-TM^{-1}L):\R^V\to\R^V$ ($T&gt;0$), which converges as $T\to\infty$ to the idempotent projection $S_\infty^2=S_\infty$ onto $\operatorname{span}\{\mathbf 1\}$.
+\end{enumerate}
+Moreover, the four-step alternation $\R^V\to\R^E\to(\R^E)^*\to(\R^V)^*\to\R^V$ is type-irreducible: no intermediate carrier can be omitted without breaking type compatibility or collapsing the dynamics to $S_T=\mathrm{id}_{\R^V}$.
+\end{theorem}
+
+\begin{proof}
+Since $G$ is connected, $\ker(B^{\top})=\operatorname{span}\{\mathbf 1\}$ and $\im(B)=(\ker B^{\top})^{\perp}=\mathbf 1^{\perp}$ has dimension $|V|-1$. Hence $B^{\top}$ factors as the canonical regular epimorphism $\R^V\twoheadrightarrow\R^V/\ker(B^{\top})\cong\im(B^{\top})$.
+
+Because $C:\R^E\to(\R^E)^*$ is symmetric positive definite, it is an isomorphism on $\R^E$; restricting $-C$ to $\im(B^{\top})$ therefore yields a monomorphism into $(\R^E)^*$ whose image is $\mathcal{F}_{\mathrm{reach}}=-C(\im B^{\top})$ of dimension $|V|-1$.
+
+For the third transition, suppose $F=-CB^{\top}x\in\mathcal{F}_{\mathrm{reach}}$ satisfies $BF=0$. Pairing with $x$ gives
+\[
+0=-\langle BCB^{\top}x,x\rangle=-\langle CB^{\top}x,B^{\top}x\rangle.
+\]
+By positive definiteness of $C$, this forces $B^{\top}x=0$, hence $F=0$. Thus $\ker(B|_{\mathcal{F}_{\mathrm{reach}}})=\{0\}$. Since $\dim\mathcal{F}_{\mathrm{reach}}=|V|-1=\dim\mathbf 1^{\perp}=\dim\im(B)$, the restriction $B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\to\mathbf 1^{\perp}$ is a linear isomorphism. In $\mathbf{Vect}_{\R}$, the composite $-L=B(-C)B^{\top}:\R^V\to(\R^V)^*$ therefore admits the canonical epi--iso--mono factorization
+\[
+\R^V \twoheadrightarrow \R^V/\ker(B^{\top}) \xrightarrow{\;\sim\;} \mathcal{F}_{\mathrm{reach}} \xrightarrow{\;\sim\;} \im(B) \hookrightarrow (\R^V)^*.
+\]
+
+Next, substituting $F'(t)=BF(t)=-Lx(t)$ into $M\dot x(t)=F'(t)$ and integrating over $[0,T]$ yields $x(T)=x(0)+M^{-1}\int_0^T F'(t)\,dt=\Phi_{\mathrm{int}}(x(0),F')$, defining the linear endomorphism $S_T=\exp(-TM^{-1}L)$ on $\R^V$. Since $M$ and $L$ are symmetric with $M\succ 0$ and $L\succeq 0$ ($\ker L=\operatorname{span}\{\mathbf 1\}$), $M^{-1}L$ is $M$-self-adjoint and positive semidefinite with simple zero eigenvalue on $\operatorname{span}\{\mathbf 1\}$ and strictly positive eigenvalues on its $M$-orthogonal complement. Consequently, $\|S_T x\|_M\le\|x\|_M$ for all $T&gt;0$, and $\lim_{T\to\infty}S_T x = \frac{\langle Mx,\mathbf 1\rangle}{\langle M\mathbf 1,\mathbf 1\rangle}\mathbf 1$, which is an idempotent projection ($S_\infty^2=S_\infty$).
+
+Finally, the four-step type sequence $\R^V\to\R^E\to(\R^E)^*\to(\R^V)^*\to\R^V$ cannot be shortened: $B^{\top}$ and $B$ act between distinct primal and dual spaces and cannot be composed directly without a constitutive map $\R^E\to(\R^E)^*$; setting $C=0$ (omitting $F$) yields $F'=0$ and $S_T=\mathrm{id}_{\R^V}$; and omitting $F'$ (the divergence $B$) leaves the carrier in $(\R^E)^*$ rather than producing a nodal balance in $(\R^V)^*$ to integrate back into $\R^V$. Any further subdivision within the same spaces repeats an existing type and is absorbed by composition.
+\end{proof}
+
+\begin{remark}[Nonlinear Variational Extension]
+When the linear conductance $C$ is replaced by a nonlinear constitutive response $-\mathcal{R}=-(\nabla\Psi)^{-1}(-\cdot)$ generated by a $C^2$ superlinear dissipation potential $\Psi:(\R^E)^*\to\R$ with $\Psi\ge\Psi(0)=0$ and $\nabla^2\Psi\succ 0$, the operators $-\mathcal{R}$ and $S_T$ are no longer linear morphisms in $\mathbf{Vect}_{\R}$. Nevertheless, the same five-carrier, four-transition typing persists in the category of $C^1$-manifolds: $-\mathcal{R}$ and $B|_{\mathcal{F}_{\mathrm{reach}}}$ become global $C^1$-diffeomorphisms (via Legendre duality $\Psi^*$ and the inverse function theorem), $S_T$ defines a forward-complete $C^1$ semiflow on $[0,\infty)$, and the linear abelian factorization above holds pointwise at every active state for the tangent linearization $D\mathcal{R}(U)=(\nabla^2\Psi(-\mathcal{R}(U)))^{-1}\succ 0$.
+\end{remark}
+
+\end{document}</pre>
+  </section>
+
+</main>
+
+<script>
+// --- KaTeX rendering helper ---
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      throwOnError: false
+    });
+  }
+}
+
+// --- Section I: Interactive Diagram Inspector ---
+const DIAG_INFO = {
+  all: {
+    tag: `Abelian Factorization & Flow Loop`,
+    title: `Five Carriers Across Primal & Dual Tiers`,
+    desc: `The upper tier holds primal intensive potentials (x, U); the lower tier holds dual extensive fluxes and balances (F, F'). Only the constitutive operator -C crosses from primal to dual edges, and only temporal integration Phi_int coupled with M^-1 returns from dual nodes to primal nodes.`,
+    sig: `Type signature: R^V -> R^E -> (R^E)* -> (R^V)* -> R^V`
+  },
+  1: {
+    tag: `Transition 01 · Regular Epimorphism`,
+    title: `B^T : R^V ->> im(B^T) ~= R^V / span{1}`,
+    desc: `Connectedness of G forces ker(B^T) = span{1}. Quotienting out constant potentials leaves a (|V|-1)-dimensional intensive gradient space im(B^T) inside R^E.`,
+    sig: `ker(B^T) = span{1} (dim 1) · im(B^T) (dim |V|-1)`
+  },
+  2: {
+    tag: `Transition 02 · Monomorphism`,
+    title: `-C|_{im(B^T)} : im(B^T) >-> (R^E)*`,
+    desc: `Symmetric positive definiteness C > 0 makes C an isomorphism R^E -> (R^E)*. Restricting -C to im(B^T) injects onto the (|V|-1)-dimensional reachable flux subspace F_reach := -C(im B^T).`,
+    sig: `ker(-C|_{im B^T}) = {0} · F_reach subset (R^E)* (dim |V|-1)`
+  },
+  3: {
+    tag: `Transition 03 · Isomorphism`,
+    title: `B|_{F_reach} : F_reach ->~ im(B) = 1^perp`,
+    desc: `If F = -C B^T x in F_reach satisfies BF = 0, then 0 = -<BCB^T x, x> = -<CB^T x, B^T x> forces B^T x = 0 and F = 0. Hence F_reach intersects the cycle space ker(B) trivially, realizing coim(L) ->~ im(L).`,
+    sig: `F_reach (+) ker(B) = (R^E)* · (|V|-1) + (|E|-|V|+1) = |E|`
+  },
+  4: {
+    tag: `Transition 04 · Contractive Endomorphism`,
+    title: `S_T = exp(-T M^-1 L) : R^V -> R^V`,
+    desc: `Integrating F'(t) = -Lx(t) via Phi_int(x(0), F') = x(0) + M^-1 int_0^T F'(t) dt yields the M-contractive linear endomorphism S_T. As T -> inf, S_T converges to the idempotent projection S_inf^2 = S_inf onto span{1}.`,
+    sig: `||S_T x||_M <= ||x||_M · lim_{T->inf} S_T x = (<Mx,1>/<M1,1>) 1`
+  },
+  L: {
+    tag: `Composite Operator · Canonical Factorization`,
+    title: `-L = B(-C)B^T : R^V -> (R^V)*`,
+    desc: `In Vect_R, the negative weighted Laplacian factors canonically through epi -> iso -> mono: R^V ->> R^V/ker(B^T) ->~ F_reach ->~ im(B) >-> (R^V)*.`,
+    sig: `coim(L) ->~ im(L) · rank(L) = |V| - 1`
+  }
+};
+
+function selectDiagramStep(stepKey) {
+  const btns = ['all', '1', '2', '3', '4', 'L'];
+  for (let i = 0; i < btns.length; i++) {
+    const b = document.getElementById('diag-btn-' + btns[i]);
+    if (b) {
+      if (btns[i] === stepKey) b.classList.add('is-active');
+      else b.classList.remove('is-active');
+    }
+  }
+
+  const info = DIAG_INFO[stepKey] || DIAG_INFO.all;
+  const tagEl = document.getElementById('diag-insp-tag');
+  const titleEl = document.getElementById('diag-insp-title');
+  const descEl = document.getElementById('diag-insp-desc');
+  const sigEl = document.getElementById('diag-insp-sig');
+  if (tagEl) tagEl.textContent = info.tag;
+  if (titleEl) titleEl.textContent = info.title;
+  if (descEl) descEl.textContent = info.desc;
+  if (sigEl) sigEl.textContent = info.sig;
+
+  const edges = ['edge-1', 'edge-2', 'edge-3', 'edge-4', 'edge-L', 'edge-ST'];
+  for (let i = 0; i < edges.length; i++) {
+    const el = document.getElementById(edges[i]);
+    if (!el) continue;
+    el.classList.remove('is-highlighted', 'is-taupe', 'is-dimmed');
+    if (stepKey === 'all') {
+      if (edges[i] === 'edge-L' || edges[i] === 'edge-ST') el.classList.add('is-taupe');
+      else el.classList.add('is-highlighted');
+    } else if (stepKey === 'L') {
+      if (edges[i] === 'edge-1' || edges[i] === 'edge-2' || edges[i] === 'edge-3') el.classList.add('is-highlighted');
+      else if (edges[i] === 'edge-L') el.classList.add('is-taupe');
+      else el.classList.add('is-dimmed');
+    } else {
+      if (edges[i] === 'edge-' + stepKey || (stepKey === '4' && edges[i] === 'edge-ST')) {
+        el.classList.add('is-highlighted');
+      } else {
+        el.classList.add('is-dimmed');
+      }
+    }
+  }
+}
+
+// --- Section II: Proof Step Spotlight ---
+const PROOF_STEPS = {
+  1: {
+    label: `Step 01 · Connectedness`,
+    title: `Annihilation of Constant Potentials`,
+    body: `Because G is connected, (B^T x)_e = x_{head(e)} - x_{tail(e)} = 0 on every edge forces x to be constant across all vertices. Thus ker(B^T) = span{1} has dimension 1, and rank-nullity gives dim im(B^T) = |V| - 1, yielding the regular epimorphism R^V ->> R^V/ker(B^T) ~= im(B^T).`
+  },
+  2: {
+    label: `Step 02 · Conductive Embedding`,
+    title: `Injectivity of -C on im(B^T)`,
+    body: `Since C : R^E -> (R^E)* is symmetric positive definite, it is a global isomorphism. Restricting -C to the (|V|-1)-dimensional subspace im(B^T) produces a monomorphism into (R^E)* whose image is F_reach = -C(im B^T) of dimension |V|-1.`
+  },
+  3: {
+    label: `Step 03 · The Energy-Pairing Argument`,
+    title: `Why F_reach Meets ker(B) Trivially`,
+    body: `Take F = -C B^T x in F_reach with BF = 0. Pairing with x gives 0 = -<BCB^T x, x> = -<CB^T x, B^T x>. Positive definiteness of C forces B^T x = 0, so F = 0. Hence ker(B|_{F_reach}) = {0} and dim F_reach = |V|-1 = dim im(B), proving B|_{F_reach} : F_reach ->~ 1^perp is an isomorphism.`
+  },
+  4: {
+    label: `Step 04 · Spectral Contraction`,
+    title: `M-Self-Adjoint Flow & Idempotent Limit`,
+    body: `Integrating M dx/dt = F'(t) = -Lx(t) yields S_T = exp(-T M^-1 L). Because M > 0 and L >= 0 with ker L = span{1}, M^-1 L is M-self-adjoint with simple zero eigenvalue on span{1} and strictly positive eigenvalues on its M-orthogonal complement. Thus ||S_T x||_M <= ||x||_M and S_inf^2 = S_inf.`
+  },
+  5: {
+    label: `Step 05 · Minimality`,
+    title: `Four-Step Alternation Cannot Be Shortened`,
+    body: `B^T and B act between primal and dual spaces and cannot compose without -C; setting C = 0 trivializes the dynamics to S_T = id; omitting B leaves the carrier in (R^E)* rather than producing a nodal balance in (R^V)*; repeating an existing space is absorbed by composition.`
+  }
+};
+
+function focusProofStep(stepNum) {
+  for (let i = 1; i <= 5; i++) {
+    const btn = document.getElementById('pstep-btn-' + i);
+    if (btn) {
+      if (i === stepNum) btn.classList.add('is-active');
+      else btn.classList.remove('is-active');
+    }
+  }
+  const data = PROOF_STEPS[stepNum] || PROOF_STEPS[1];
+  const lbl = document.getElementById('pspot-label');
+  const ttl = document.getElementById('pspot-title');
+  const bdy = document.getElementById('pspot-body');
+  if (lbl) lbl.textContent = data.label;
+  if (ttl) ttl.textContent = data.title;
+  if (bdy) bdy.textContent = data.body;
+}
+
+// --- Section III: Exact Multigraph Linear Algebra & Witness Lab ---
+const TOPOLOGIES = {
+  diamond: {
+    nodes: [
+      { id: 0, label: 'v1', x: 100, y: 165 },
+      { id: 1, label: 'v2', x: 280, y: 72 },
+      { id: 2, label: 'v3', x: 280, y: 258 },
+      { id: 3, label: 'v4', x: 460, y: 165 }
+    ],
+    edges: [
+      { u: 0, v: 1, baseC: 1.0, curve: 0 },
+      { u: 0, v: 2, baseC: 1.2, curve: 0 },
+      { u: 1, v: 2, baseC: 0.9, curve: -26 },
+      { u: 1, v: 2, baseC: 1.4, curve: 26 },
+      { u: 1, v: 3, baseC: 1.1, curve: 0 },
+      { u: 2, v: 3, baseC: 0.8, curve: 0 }
+    ]
+  },
+  star: {
+    nodes: [
+      { id: 0, label: 'v1', x: 280, y: 165 },
+      { id: 1, label: 'v2', x: 120, y: 80 },
+      { id: 2, label: 'v3', x: 440, y: 80 },
+      { id: 3, label: 'v4', x: 280, y: 280 }
+    ],
+    edges: [
+      { u: 0, v: 1, baseC: 1.0, curve: 0 },
+      { u: 0, v: 2, baseC: 1.3, curve: 0 },
+      { u: 0, v: 3, baseC: 0.8, curve: 0 }
+    ]
+  },
+  minimal: {
+    nodes: [
+      { id: 0, label: 'v1', x: 150, y: 165 },
+      { id: 1, label: 'v2', x: 410, y: 165 }
+    ],
+    edges: [
+      { u: 0, v: 1, baseC: 1.0, curve: -46 },
+      { u: 0, v: 1, baseC: 1.5, curve: 0 },
+      { u: 0, v: 1, baseC: 0.7, curve: 46 }
+    ]
+  },
+  cycles: {
+    nodes: [
+      { id: 0, label: 'v1', x: 90, y: 95 },
+      { id: 1, label: 'v2', x: 90, y: 245 },
+      { id: 2, label: 'v3', x: 245, y: 170 },
+      { id: 3, label: 'v4', x: 415, y: 95 },
+      { id: 4, label: 'v5', x: 415, y: 245 }
+    ],
+    edges: [
+      { u: 0, v: 1, baseC: 1.0, curve: 0 },
+      { u: 1, v: 2, baseC: 1.2, curve: 0 },
+      { u: 2, v: 0, baseC: 0.9, curve: 0 },
+      { u: 2, v: 3, baseC: 1.1, curve: 0 },
+      { u: 3, v: 4, baseC: 1.3, curve: -24 },
+      { u: 3, v: 4, baseC: 0.8, curve: 24 }
+    ]
+  }
+};
+
+// Jacobi eigensolver for real symmetric n x n matrix A
+function jacobiEigen(A) {
+  const n = A.length;
+  const V = [];
+  const M = [];
+  for (let i = 0; i < n; i++) {
+    V.push(new Array(n).fill(0));
+    V[i][i] = 1;
+    M.push(A[i].slice());
+  }
+
+  for (let iter = 0; iter < 60; iter++) {
+    let maxVal = 0;
+    let p = 0;
+    let q = 1;
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const av = Math.abs(M[i][j]);
+        if (av > maxVal) {
+          maxVal = av;
+          p = i;
+          q = j;
+        }
+      }
+    }
+    if (maxVal < 1e-13) break;
+
+    const app = M[p][p];
+    const aqq = M[q][q];
+    const apq = M[p][q];
+    const tau = (aqq - app) / (2 * apq);
+    const t = tau >= 0 ? 1 / (tau + Math.sqrt(1 + tau * tau)) : -1 / (-tau + Math.sqrt(1 + tau * tau));
+    const c = 1 / Math.sqrt(1 + t * t);
+    const s = t * c;
+
+    M[p][p] = app - t * apq;
+    M[q][q] = aqq + t * apq;
+    M[p][q] = 0;
+    M[q][p] = 0;
+
+    for (let r = 0; r < n; r++) {
+      if (r !== p && r !== q) {
+        const mrp = M[r][p];
+        const mrq = M[r][q];
+        M[r][p] = c * mrp - s * mrq;
+        M[p][r] = M[r][p];
+        M[r][q] = s * mrp + c * mrq;
+        M[q][r] = M[r][q];
+      }
+      const vrp = V[r][p];
+      const vrq = V[r][q];
+      V[r][p] = c * vrp - s * vrq;
+      V[r][q] = s * vrp + c * vrq;
+    }
+  }
+
+  const pairs = [];
+  for (let i = 0; i < n; i++) {
+    pairs.push({ val: Math.max(0, M[i][i]), vec: V.map(row => row[i]) });
+  }
+  pairs.sort((a, b) => a.val - b.val);
+  return pairs;
+}
+
+function getInitialVector(kind, n) {
+  const x = new Array(n).fill(0);
+  if (kind === 'dipole') {
+    x[0] = 1.6;
+    x[n - 1] = -1.2;
+  } else if (kind === 'impulse') {
+    x[0] = 2.0;
+  } else if (kind === 'gauge') {
+    for (let i = 0; i < n; i++) x[i] = 1.0;
+  } else {
+    for (let i = 0; i < n; i++) x[i] = i % 2 === 0 ? 1.2 : -0.9;
+  }
+  return x;
+}
+
+function computeTransportState(topoKey, initKind, T, cScale, m1Val) {
+  const topo = TOPOLOGIES[topoKey] || TOPOLOGIES.diamond;
+  const n = topo.nodes.length;
+  const m = topo.edges.length;
+  const masses = new Array(n).fill(1.0);
+  masses[0] = m1Val;
+  if (n > 2) masses[n - 1] = 1.3;
+
+  const conds = topo.edges.map(e => e.baseC * cScale);
+
+  // Build weighted Laplacian L = B C B^T
+  const L = [];
+  for (let i = 0; i < n; i++) L.push(new Array(n).fill(0));
+  for (let eIdx = 0; eIdx < m; eIdx++) {
+    const e = topo.edges[eIdx];
+    const w = conds[eIdx];
+    L[e.u][e.u] += w;
+    L[e.v][e.v] += w;
+    L[e.u][e.v] -= w;
+    L[e.v][e.u] -= w;
+  }
+
+  // Symmetric similarity A = M^{-1/2} L M^{-1/2}
+  const A = [];
+  for (let i = 0; i < n; i++) {
+    A.push(new Array(n).fill(0));
+    for (let j = 0; j < n; j++) {
+      A[i][j] = L[i][j] / Math.sqrt(masses[i] * masses[j]);
+    }
+  }
+
+  const eigPairs = jacobiEigen(A);
+  const x0 = getInitialVector(initKind, n);
+
+  // Helper to evaluate S_t x0
+  function evalFlow(tVal) {
+    const y0 = x0.map((val, i) => Math.sqrt(masses[i]) * val);
+    const coeffs = eigPairs.map(pair => {
+      let dot = 0;
+      for (let i = 0; i < n; i++) dot += pair.vec[i] * y0[i];
+      return dot * Math.exp(-tVal * pair.val);
+    });
+    const yt = new Array(n).fill(0);
+    for (let k = 0; k < n; k++) {
+      for (let i = 0; i < n; i++) {
+        yt[i] += coeffs[k] * eigPairs[k].vec[i];
+      }
+    }
+    return yt.map((val, i) => val / Math.sqrt(masses[i]));
+  }
+
+  const xT = evalFlow(T);
+
+  // Asymptotic projection S_inf x0
+  let num = 0;
+  let den = 0;
+  for (let i = 0; i < n; i++) {
+    num += masses[i] * x0[i];
+    den += masses[i];
+  }
+  const cInf = num / den;
+  const xInf = new Array(n).fill(cInf);
+
+  // Intensive gradients U = B^T xT, fluxes F = -C U, balances F' = B F
+  const U = [];
+  const F = [];
+  const Fp = new Array(n).fill(0);
+  for (let eIdx = 0; eIdx < m; eIdx++) {
+    const e = topo.edges[eIdx];
+    const uVal = xT[e.v] - xT[e.u];
+    const fVal = -conds[eIdx] * uVal;
+    U.push(uVal);
+    F.push(fVal);
+    Fp[e.u] -= fVal;
+    Fp[e.v] += fVal;
+  }
+
+  // Energy pairing: -<L xT, xT> vs -<C B^T xT, B^T xT>
+  let edgeEnergy = 0;
+  for (let eIdx = 0; eIdx < m; eIdx++) {
+    edgeEnergy -= conds[eIdx] * U[eIdx] * U[eIdx];
+  }
+  let nodeEnergy = 0;
+  for (let i = 0; i < n; i++) {
+    nodeEnergy += Fp[i] * xT[i];
+  }
+
+  // M-norm helpers
+  function mNorm(vec) {
+    let s = 0;
+    for (let i = 0; i < n; i++) s += masses[i] * vec[i] * vec[i];
+    return Math.sqrt(s);
+  }
+
+  const curvePoints = [];
+  for (let s = 0; s <= 60; s++) {
+    const tSample = (s / 60) * 6.0;
+    const xs = evalFlow(tSample);
+    const diff = xs.map((val, i) => val - xInf[i]);
+    curvePoints.push({ t: tSample, err: mNorm(diff) });
+  }
+
+  return {
+    topo: topo,
+    n: n,
+    m: m,
+    masses: masses,
+    conds: conds,
+    eigPairs: eigPairs,
+    x0: x0,
+    xT: xT,
+    xInf: xInf,
+    U: U,
+    F: F,
+    Fp: Fp,
+    edgeEnergy: edgeEnergy,
+    nodeEnergy: nodeEnergy,
+    norm0: mNorm(x0),
+    normT: mNorm(xT),
+    curvePoints: curvePoints,
+    cInf: cInf
+  };
+}
+
+function renderWitnessGraph(state) {
+  const svg = document.getElementById('witness-graph-svg');
+  if (!svg) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const defs = document.createElementNS(ns, 'defs');
+  const marker = document.createElementNS(ns, 'marker');
+  marker.setAttribute('id', 'g-arrow');
+  marker.setAttribute('viewBox', '0 0 10 10');
+  marker.setAttribute('refX', '8');
+  marker.setAttribute('refY', '5');
+  marker.setAttribute('markerWidth', '5.5');
+  marker.setAttribute('markerHeight', '5.5');
+  marker.setAttribute('orient', 'auto');
+  const mPath = document.createElementNS(ns, 'path');
+  mPath.setAttribute('d', 'M 0 1.5 L 9 5 L 0 8.5 z');
+  mPath.setAttribute('fill', 'var(--secondary)');
+  marker.appendChild(mPath);
+  defs.appendChild(marker);
+  svg.appendChild(defs);
+
+  // Draw edges
+  for (let eIdx = 0; eIdx < state.m; eIdx++) {
+    const e = state.topo.edges[eIdx];
+    const nu = state.topo.nodes[e.u];
+    const nv = state.topo.nodes[e.v];
+    const dx = nv.x - nu.x;
+    const dy = nv.y - nu.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+
+    // Trim endpoints to avoid box overlap
+    const startX = nu.x + ux * 36;
+    const startY = nu.y + uy * 26;
+    const endX = nv.x - ux * 36;
+    const endY = nv.y - uy * 26;
+
+    const nx = -uy;
+    const ny = ux;
+    const midX = (startX + endX) / 2 + nx * e.curve;
+    const midY = (startY + endY) / 2 + ny * e.curve;
+
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', `M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`);
+    const fMag = Math.abs(state.F[eIdx]);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', fMag > 1e-4 ? 'var(--secondary)' : 'var(--data-context)');
+    path.setAttribute('stroke-width', (1.2 + Math.min(2.8, fMag * 1.4)).toFixed(2));
+    path.setAttribute('marker-end', 'url(#g-arrow)');
+    svg.appendChild(path);
+
+    // Label F_e at curve midpoint
+    const lx = 0.25 * startX + 0.5 * midX + 0.25 * endX + nx * (e.curve >= 0 ? 11 : -11);
+    const ly = 0.25 * startY + 0.5 * midY + 0.25 * endY + ny * (e.curve >= 0 ? 11 : -11);
+    const lbl = document.createElementNS(ns, 'text');
+    lbl.setAttribute('x', lx.toFixed(1));
+    lbl.setAttribute('y', ly.toFixed(1));
+    lbl.setAttribute('text-anchor', 'middle');
+    lbl.setAttribute('font-family', 'var(--font-mono)');
+    lbl.setAttribute('font-size', '10');
+    lbl.setAttribute('fill', 'var(--on-surface-variant)');
+    lbl.textContent = `F${eIdx + 1}=${state.F[eIdx].toFixed(2)}`;
+    svg.appendChild(lbl);
+  }
+
+  // Draw vertices
+  for (let i = 0; i < state.n; i++) {
+    const nd = state.topo.nodes[i];
+    const xVal = state.xT[i];
+    const g = document.createElementNS(ns, 'g');
+
+    const rect = document.createElementNS(ns, 'rect');
+    rect.setAttribute('x', (nd.x - 36).toFixed(1));
+    rect.setAttribute('y', (nd.y - 24).toFixed(1));
+    rect.setAttribute('width', '72');
+    rect.setAttribute('height', '48');
+    rect.setAttribute('fill', xVal >= 0 ? 'var(--background)' : 'var(--surface-container-low)');
+    rect.setAttribute('stroke', 'var(--outline)');
+    rect.setAttribute('stroke-width', '1.4');
+    g.appendChild(rect);
+
+    const tTop = document.createElementNS(ns, 'text');
+    tTop.setAttribute('x', nd.x);
+    tTop.setAttribute('y', nd.y - 5);
+    tTop.setAttribute('text-anchor', 'middle');
+    tTop.setAttribute('font-family', 'var(--font-label)');
+    tTop.setAttribute('font-size', '10');
+    tTop.setAttribute('fill', 'var(--secondary)');
+    tTop.textContent = `${nd.label} (m=${state.masses[i].toFixed(1)})`;
+    g.appendChild(tTop);
+
+    const tVal = document.createElementNS(ns, 'text');
+    tVal.setAttribute('x', nd.x);
+    tVal.setAttribute('y', nd.y + 14);
+    tVal.setAttribute('text-anchor', 'middle');
+    tVal.setAttribute('font-family', 'var(--font-mono)');
+    tVal.setAttribute('font-size', '12.5');
+    tVal.setAttribute('fill', 'var(--on-surface)');
+    tVal.textContent = xVal.toFixed(3);
+    g.appendChild(tVal);
+
+    svg.appendChild(g);
+  }
+}
+
+function renderDecayChart(state, activeT) {
+  const svg = document.getElementById('witness-decay-svg');
+  if (!svg) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const padL = 58;
+  const padR = 24;
+  const padT = 24;
+  const padB = 42;
+  const W = 560;
+  const H = 330;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const maxErr = Math.max(0.25, state.curvePoints[0].err * 1.08);
+
+  // Horizontal gridlines
+  for (let k = 0; k <= 4; k++) {
+    const frac = k / 4;
+    const y = padT + plotH * (1 - frac);
+    const line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', padL);
+    line.setAttribute('x2', W - padR);
+    line.setAttribute('y1', y.toFixed(1));
+    line.setAttribute('y2', y.toFixed(1));
+    line.setAttribute('stroke', k === 0 ? 'var(--outline)' : 'var(--outline-variant)');
+    line.setAttribute('stroke-width', '1');
+    svg.appendChild(line);
+
+    const lbl = document.createElementNS(ns, 'text');
+    lbl.setAttribute('x', padL - 8);
+    lbl.setAttribute('y', (y + 3).toFixed(1));
+    lbl.setAttribute('text-anchor', 'end');
+    lbl.setAttribute('font-family', 'var(--font-mono)');
+    lbl.setAttribute('font-size', '10');
+    lbl.setAttribute('fill', 'var(--on-surface-variant)');
+    lbl.textContent = (maxErr * frac).toFixed(2);
+    svg.appendChild(lbl);
+  }
+
+  // X ticks
+  for (let tTick = 0; tTick <= 6; tTick += 1) {
+    const x = padL + (tTick / 6) * plotW;
+    const lbl = document.createElementNS(ns, 'text');
+    lbl.setAttribute('x', x.toFixed(1));
+    lbl.setAttribute('y', H - padB + 18);
+    lbl.setAttribute('text-anchor', 'middle');
+    lbl.setAttribute('font-family', 'var(--font-mono)');
+    lbl.setAttribute('font-size', '10');
+    lbl.setAttribute('fill', 'var(--on-surface-variant)');
+    lbl.textContent = tTick.toFixed(0);
+    svg.appendChild(lbl);
+  }
+
+  const xAxisTitle = document.createElementNS(ns, 'text');
+  xAxisTitle.setAttribute('x', padL + plotW / 2);
+  xAxisTitle.setAttribute('y', H - 6);
+  xAxisTitle.setAttribute('text-anchor', 'middle');
+  xAxisTitle.setAttribute('font-family', 'var(--font-label)');
+  xAxisTitle.setAttribute('font-size', '10');
+  xAxisTitle.setAttribute('letter-spacing', '0.16em');
+  xAxisTitle.setAttribute('fill', 'var(--on-surface-variant)');
+  xAxisTitle.textContent = 'HORIZON T';
+  svg.appendChild(xAxisTitle);
+
+  // Decay curve
+  let dPath = '';
+  for (let i = 0; i < state.curvePoints.length; i++) {
+    const pt = state.curvePoints[i];
+    const px = padL + (pt.t / 6.0) * plotW;
+    const py = padT + plotH * (1 - pt.err / maxErr);
+    dPath += (i === 0 ? 'M ' : 'L ') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+  }
+  const curve = document.createElementNS(ns, 'path');
+  curve.setAttribute('d', dPath);
+  curve.setAttribute('fill', 'none');
+  curve.setAttribute('stroke', 'var(--data-1)');
+  curve.setAttribute('stroke-width', '2');
+  svg.appendChild(curve);
+
+  // Marker at active T
+  const tx = padL + (activeT / 6.0) * plotW;
+  let errAtT = 0;
+  for (let i = 0; i < state.n; i++) {
+    const d = state.xT[i] - state.xInf[i];
+    errAtT += state.masses[i] * d * d;
+  }
+  errAtT = Math.sqrt(errAtT);
+  const ty = padT + plotH * (1 - errAtT / maxErr);
+
+  const vline = document.createElementNS(ns, 'line');
+  vline.setAttribute('x1', tx.toFixed(1));
+  vline.setAttribute('x2', tx.toFixed(1));
+  vline.setAttribute('y1', padT);
+  vline.setAttribute('y2', padT + plotH);
+  vline.setAttribute('stroke', 'var(--secondary)');
+  vline.setAttribute('stroke-dasharray', '4 3');
+  vline.setAttribute('stroke-width', '1.25');
+  svg.appendChild(vline);
+
+  const dot = document.createElementNS(ns, 'rect');
+  dot.setAttribute('x', (tx - 4).toFixed(1));
+  dot.setAttribute('y', (ty - 4).toFixed(1));
+  dot.setAttribute('width', '8');
+  dot.setAttribute('height', '8');
+  dot.setAttribute('fill', 'var(--secondary)');
+  svg.appendChild(dot);
+
+  const anno = document.createElementNS(ns, 'text');
+  anno.setAttribute('x', Math.min(W - padR - 110, tx + 8).toFixed(1));
+  anno.setAttribute('y', Math.max(padT + 14, ty - 10).toFixed(1));
+  anno.setAttribute('font-family', 'var(--font-mono)');
+  anno.setAttribute('font-size', '11');
+  anno.setAttribute('fill', 'var(--secondary)');
+  anno.textContent = `err(T)=${errAtT.toFixed(3)}`;
+  svg.appendChild(anno);
+}
+
+function updateWitnessLab() {
+  const topoEl = document.getElementById('topo-select');
+  const initEl = document.getElementById('init-select');
+  const timeEl = document.getElementById('slider-time');
+  const condEl = document.getElementById('slider-cond');
+  const massEl = document.getElementById('slider-mass');
+  if (!topoEl || !initEl || !timeEl || !condEl || !massEl) return;
+
+  const topoKey = topoEl.value;
+  const initKind = initEl.value;
+  const T = parseFloat(timeEl.value);
+  const cScale = parseFloat(condEl.value);
+  const m1Val = parseFloat(massEl.value);
+
+  const state = computeTransportState(topoKey, initKind, T, cScale, m1Val);
+  renderWitnessGraph(state);
+  renderDecayChart(state, T);
+
+  const beta1 = state.m - state.n + 1;
+  const dimsEl = document.getElementById('m-dims');
+  const ranksEl = document.getElementById('m-ranks');
+  const gapEl = document.getElementById('m-gap');
+  const lmaxEl = document.getElementById('m-lmax');
+  const energyEl = document.getElementById('m-energy');
+  const pdiffEl = document.getElementById('m-pairing-diff');
+  const consEl = document.getElementById('m-cons');
+  const sinfEl = document.getElementById('m-sinf');
+  const mnormEl = document.getElementById('m-mnorm');
+
+  if (dimsEl) dimsEl.textContent = `|V|=${state.n}, |E|=${state.m}`;
+  if (ranksEl) ranksEl.textContent = `rank(L)=${state.n - 1}, dim ker(B)=${beta1}`;
+  if (gapEl) gapEl.textContent = state.eigPairs[1] ? state.eigPairs[1].val.toFixed(4) : '0.0000';
+  if (lmaxEl) lmaxEl.textContent = `lambda_max = ${state.eigPairs[state.n - 1].val.toFixed(4)}`;
+  if (energyEl) energyEl.textContent = state.edgeEnergy.toFixed(6);
+  if (pdiffEl) pdiffEl.textContent = `|diff| = ${Math.abs(state.nodeEnergy - state.edgeEnergy).toExponential(1)}`;
+
+  let sumFp = 0;
+  for (let i = 0; i < state.n; i++) sumFp += state.Fp[i];
+  if (consEl) consEl.textContent = sumFp.toExponential(2);
+  if (sinfEl) sinfEl.textContent = `${state.cInf.toFixed(4)} * 1`;
+  const ratio = state.norm0 > 1e-12 ? (state.normT / state.norm0) : 1.0;
+  if (mnormEl) mnormEl.textContent = `||S_T x||_M / ||x(0)||_M = ${ratio.toFixed(4)}`;
+
+  const tbody = document.getElementById('vertex-table-body');
+  if (tbody) {
+    let rowsHtml = '';
+    for (let i = 0; i < state.n; i++) {
+      rowsHtml += `<tr>
+        <td class="mono">${state.topo.nodes[i].label}</td>
+        <td class="mono">${state.masses[i].toFixed(2)}</td>
+        <td class="mono">${state.x0[i].toFixed(4)}</td>
+        <td class="mono">${state.xT[i].toFixed(4)}</td>
+        <td class="mono">${state.Fp[i].toFixed(5)}</td>
+        <td class="mono">${state.xInf[i].toFixed(4)}</td>
+      </tr>`;
+    }
+    tbody.innerHTML = rowsHtml;
+  }
+}
+
+function onTimeSlider(val) {
+  const lbl = document.getElementById('val-time');
+  if (lbl) lbl.textContent = parseFloat(val).toFixed(2);
+  updateWitnessLab();
+}
+
+function onCondSlider(val) {
+  const lbl = document.getElementById('val-cond');
+  if (lbl) lbl.textContent = parseFloat(val).toFixed(2);
+  updateWitnessLab();
+}
+
+function onMassSlider(val) {
+  const lbl = document.getElementById('val-mass');
+  if (lbl) lbl.textContent = parseFloat(val).toFixed(2);
+  updateWitnessLab();
+}
+
+// --- Section IV: Obstruction Stress Test ---
+const OBSTRUCTIONS = {
+  none: {
+    status: `Admissible · Type-Safe & Non-Degenerate`,
+    colorVar: `var(--positive)`,
+    title: `Four Canonical Alternations Preserved`,
+    detail: `Each morphism targets the exact codomain required by the next: B^T maps primal nodes to primal edges; -C dualizes primal edges to extensive fluxes; B aggregates edge fluxes to dual nodal balances; Phi_int pairs with M^-1 to integrate back into primal nodal potentials.`,
+    result: `Resulting semiflow: S_T = exp(-T M^-1 B C B^T)`
+  },
+  noU: {
+    status: `Obstruction · Type Mismatch`,
+    colorVar: `var(--error)`,
+    title: `Omitting R^E Breaks Constitutive Typing`,
+    detail: `Without B^T : R^V -> R^E, there is no discrete intensive gradient U on edges. An operator acting directly on R^V cannot invoke edge conductance C : R^E -> (R^E)*, nor can B : (R^E)* -> (R^V)* compose directly with x in R^V.`,
+    result: `Obstruction: B and B^T live on incompatible primal/dual edge spaces`
+  },
+  noF: {
+    status: `Obstruction · Dynamical Collapse`,
+    colorVar: `var(--error)`,
+    title: `Omitting (R^E)* Collapses Dynamics to Identity`,
+    detail: `Suppressing the extensive edge flux carrier F (equivalently setting C = 0) yields F'(t) = 0 for all t. Temporal integration reduces to Phi_int(x(0), 0) = x(0), collapsing the semigroup to the trivial identity S_T = id_{R^V}.`,
+    result: `Degeneration: S_T = id_{R^V} (zero transport)`
+  },
+  noFp: {
+    status: `Obstruction · Codomain Mismatch`,
+    colorVar: `var(--error)`,
+    title: `Omitting (R^V)* Leaves State on Dual Edges`,
+    detail: `Without the divergence B|_{F_reach} : F_reach ->~ im(B) subset (R^V)*, the edge fluxes F(t) in (R^E)* are never summed into nodal balances. Temporal integration Phi_int cannot convert an element of (R^E)* into a nodal trajectory in R^V.`,
+    result: `Obstruction: M^-1 maps (R^V)* -> R^V, undefined on (R^E)*`
+  },
+  split: {
+    status: `Redundant · Absorbed by Composition`,
+    colorVar: `var(--warning)`,
+    title: `Extra Subdivisions Repeat an Existing Carrier Type`,
+    detail: `Inserting an auxiliary isomorphism within R^E or (R^E)* (for instance splitting -C = (-I) o C) repeats an existing type in Vect_R and is immediately absorbed by associative morphism composition without altering the four-step alternation.`,
+    result: `Canonical equivalence: absorbed into the 5-carrier factorization`
+  }
+};
+
+function selectObstruction(key) {
+  const keys = ['none', 'noU', 'noF', 'noFp', 'split'];
+  for (let i = 0; i < keys.length; i++) {
+    const b = document.getElementById('obs-btn-' + keys[i]);
+    if (b) {
+      if (keys[i] === key) b.classList.add('is-active');
+      else b.classList.remove('is-active');
+    }
+  }
+  const o = OBSTRUCTIONS[key] || OBSTRUCTIONS.none;
+  const st = document.getElementById('obs-status');
+  const tt = document.getElementById('obs-title');
+  const dt = document.getElementById('obs-detail');
+  const rs = document.getElementById('obs-result');
+  if (st) {
+    st.textContent = o.status;
+    st.style.color = o.colorVar;
+  }
+  if (tt) tt.textContent = o.title;
+  if (dt) dt.textContent = o.detail;
+  if (rs) rs.textContent = o.result;
+}
+
+// --- Section V: Nonlinear Legendre-Duality Plot ---
+function solveNonlinearFlux(U, alpha) {
+  // Solve F + alpha * F^3 = -U via Newton iterations
+  let F = -U;
+  for (let it = 0; it < 20; it++) {
+    const res = F + alpha * F * F * F + U;
+    const deriv = 1 + 3 * alpha * F * F;
+    F -= res / deriv;
+  }
+  return F;
+}
+
+function renderNonlinearPlot() {
+  const nlEl = document.getElementById('slider-nonlin');
+  const upEl = document.getElementById('slider-uprobe');
+  const svg = document.getElementById('nonlinear-svg');
+  if (!nlEl || !upEl || !svg) return;
+
+  const alpha = parseFloat(nlEl.value);
+  const uProbe = parseFloat(upEl.value);
+  const fProbe = solveNonlinearFlux(uProbe, alpha);
+  const drProbe = 1 / (1 + 3 * alpha * fProbe * fProbe);
+
+  const flxLbl = document.getElementById('nl-flux');
+  const drLbl = document.getElementById('nl-dr');
+  if (flxLbl) flxLbl.textContent = fProbe.toFixed(4);
+  if (drLbl) drLbl.textContent = drProbe.toFixed(4);
+
+  const ns = 'http://www.w3.org/2000/svg';
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  // Two side-by-side panels inside 600x340
+  const panels = [
+    { x0: 44, w: 230, title: 'Dissipation Potential Psi(F)', xLab: 'F', yLab: 'Psi' },
+    { x0: 336, w: 230, title: 'Constitutive Diffeomorphism -R(U)', xLab: 'U', yLab: 'F' }
+  ];
+
+  // Panel 1: Psi(F) = 0.5 F^2 + (alpha/4) F^4 for F in [-2, 2]
+  const p1 = panels[0];
+  const yTop = 44;
+  const pH = 240;
+
+  const p1Title = document.createElementNS(ns, 'text');
+  p1Title.setAttribute('x', p1.x0);
+  p1Title.setAttribute('y', 22);
+  p1Title.setAttribute('font-family', 'var(--font-label)');
+  p1Title.setAttribute('font-size', '10');
+  p1Title.setAttribute('letter-spacing', '0.14em');
+  p1Title.setAttribute('fill', 'var(--on-surface)');
+  p1Title.textContent = p1.title.toUpperCase();
+  svg.appendChild(p1Title);
+
+  // Axes
+  const p1Base = document.createElementNS(ns, 'line');
+  p1Base.setAttribute('x1', p1.x0);
+  p1Base.setAttribute('x2', p1.x0 + p1.w);
+  p1Base.setAttribute('y1', yTop + pH);
+  p1Base.setAttribute('y2', yTop + pH);
+  p1Base.setAttribute('stroke', 'var(--outline)');
+  p1Base.setAttribute('stroke-width', '1');
+  svg.appendChild(p1Base);
+
+  const p1Mid = document.createElementNS(ns, 'line');
+  p1Mid.setAttribute('x1', p1.x0 + p1.w / 2);
+  p1Mid.setAttribute('x2', p1.x0 + p1.w / 2);
+  p1Mid.setAttribute('y1', yTop);
+  p1Mid.setAttribute('y2', yTop + pH);
+  p1Mid.setAttribute('stroke', 'var(--outline-variant)');
+  p1Mid.setAttribute('stroke-width', '1');
+  svg.appendChild(p1Mid);
+
+  const maxPsi = 6.5;
+  let dQuad = '';
+  let dSuper = '';
+  for (let i = 0; i <= 60; i++) {
+    const F = -2 + (4 * i) / 60;
+    const psi0 = 0.5 * F * F;
+    const psiA = 0.5 * F * F + (alpha / 4) * F * F * F * F;
+    const px = p1.x0 + ((F + 2) / 4) * p1.w;
+    const py0 = yTop + pH * (1 - Math.min(1, psi0 / maxPsi));
+    const pyA = yTop + pH * (1 - Math.min(1, psiA / maxPsi));
+    dQuad += (i === 0 ? 'M ' : 'L ') + px.toFixed(1) + ' ' + py0.toFixed(1) + ' ';
+    dSuper += (i === 0 ? 'M ' : 'L ') + px.toFixed(1) + ' ' + pyA.toFixed(1) + ' ';
+  }
+
+  const cQuad = document.createElementNS(ns, 'path');
+  cQuad.setAttribute('d', dQuad);
+  cQuad.setAttribute('fill', 'none');
+  cQuad.setAttribute('stroke', 'var(--data-context)');
+  cQuad.setAttribute('stroke-width', '1.4');
+  cQuad.setAttribute('stroke-dasharray', '4 3');
+  svg.appendChild(cQuad);
+
+  const cSuper = document.createElementNS(ns, 'path');
+  cSuper.setAttribute('d', dSuper);
+  cSuper.setAttribute('fill', 'none');
+  cSuper.setAttribute('stroke', 'var(--data-1)');
+  cSuper.setAttribute('stroke-width', '2');
+  svg.appendChild(cSuper);
+
+  // Probe point on Psi
+  const fClamped = Math.max(-2, Math.min(2, fProbe));
+  const psiProbe = 0.5 * fClamped * fClamped + (alpha / 4) * Math.pow(fClamped, 4);
+  const p1px = p1.x0 + ((fClamped + 2) / 4) * p1.w;
+  const p1py = yTop + pH * (1 - Math.min(1, psiProbe / maxPsi));
+  const p1dot = document.createElementNS(ns, 'rect');
+  p1dot.setAttribute('x', (p1px - 4).toFixed(1));
+  p1dot.setAttribute('y', (p1py - 4).toFixed(1));
+  p1dot.setAttribute('width', '8');
+  p1dot.setAttribute('height', '8');
+  p1dot.setAttribute('fill', 'var(--secondary)');
+  svg.appendChild(p1dot);
+
+  // Panel 2: F = -R(U) for U in [-2.5, 2.5], F in [-2.5, 2.5]
+  const p2 = panels[1];
+  const p2Title = document.createElementNS(ns, 'text');
+  p2Title.setAttribute('x', p2.x0);
+  p2Title.setAttribute('y', 22);
+  p2Title.setAttribute('font-family', 'var(--font-label)');
+  p2Title.setAttribute('font-size', '10');
+  p2Title.setAttribute('letter-spacing', '0.14em');
+  p2Title.setAttribute('fill', 'var(--on-surface)');
+  p2Title.textContent = p2.title.toUpperCase();
+  svg.appendChild(p2Title);
+
+  const p2XAxis = document.createElementNS(ns, 'line');
+  p2XAxis.setAttribute('x1', p2.x0);
+  p2XAxis.setAttribute('x2', p2.x0 + p2.w);
+  p2XAxis.setAttribute('y1', yTop + pH / 2);
+  p2XAxis.setAttribute('y2', yTop + pH / 2);
+  p2XAxis.setAttribute('stroke', 'var(--outline-variant)');
+  p2XAxis.setAttribute('stroke-width', '1');
+  svg.appendChild(p2XAxis);
+
+  const p2YAxis = document.createElementNS(ns, 'line');
+  p2YAxis.setAttribute('x1', p2.x0 + p2.w / 2);
+  p2YAxis.setAttribute('x2', p2.x0 + p2.w / 2);
+  p2YAxis.setAttribute('y1', yTop);
+  p2YAxis.setAttribute('y2', yTop + pH);
+  p2YAxis.setAttribute('stroke', 'var(--outline-variant)');
+  p2YAxis.setAttribute('stroke-width', '1');
+  svg.appendChild(p2YAxis);
+
+  let dLin = '';
+  let dNonlin = '';
+  for (let i = 0; i <= 60; i++) {
+    const u = -2.5 + (5 * i) / 60;
+    const fLin = -u;
+    const fNL = solveNonlinearFlux(u, alpha);
+    const px = p2.x0 + ((u + 2.5) / 5) * p2.w;
+    const pyLin = yTop + pH * (1 - (fLin + 2.5) / 5);
+    const pyNL = yTop + pH * (1 - (fNL + 2.5) / 5);
+    dLin += (i === 0 ? 'M ' : 'L ') + px.toFixed(1) + ' ' + pyLin.toFixed(1) + ' ';
+    dNonlin += (i === 0 ? 'M ' : 'L ') + px.toFixed(1) + ' ' + pyNL.toFixed(1) + ' ';
+  }
+
+  const cLin = document.createElementNS(ns, 'path');
+  cLin.setAttribute('d', dLin);
+  cLin.setAttribute('fill', 'none');
+  cLin.setAttribute('stroke', 'var(--data-context)');
+  cLin.setAttribute('stroke-width', '1.4');
+  cLin.setAttribute('stroke-dasharray', '4 3');
+  svg.appendChild(cLin);
+
+  const cNonlin = document.createElementNS(ns, 'path');
+  cNonlin.setAttribute('d', dNonlin);
+  cNonlin.setAttribute('fill', 'none');
+  cNonlin.setAttribute('stroke', 'var(--data-1)');
+  cNonlin.setAttribute('stroke-width', '2');
+  svg.appendChild(cNonlin);
+
+  // Tangent line at uProbe: F_tan(u) = fProbe - drProbe * (u - uProbe)
+  const u1 = Math.max(-2.5, uProbe - 0.9);
+  const u2 = Math.min(2.5, uProbe + 0.9);
+  const f1 = fProbe - drProbe * (u1 - uProbe);
+  const f2 = fProbe - drProbe * (u2 - uProbe);
+  const tanLine = document.createElementNS(ns, 'line');
+  tanLine.setAttribute('x1', (p2.x0 + ((u1 + 2.5) / 5) * p2.w).toFixed(1));
+  tanLine.setAttribute('y1', (yTop + pH * (1 - (f1 + 2.5) / 5)).toFixed(1));
+  tanLine.setAttribute('x2', (p2.x0 + ((u2 + 2.5) / 5) * p2.w).toFixed(1));
+  tanLine.setAttribute('y2', (yTop + pH * (1 - (f2 + 2.5) / 5)).toFixed(1));
+  tanLine.setAttribute('stroke', 'var(--secondary)');
+  tanLine.setAttribute('stroke-width', '2');
+  svg.appendChild(tanLine);
+
+  const p2px = p2.x0 + ((uProbe + 2.5) / 5) * p2.w;
+  const p2py = yTop + pH * (1 - (fProbe + 2.5) / 5);
+  const p2dot = document.createElementNS(ns, 'rect');
+  p2dot.setAttribute('x', (p2px - 4).toFixed(1));
+  p2dot.setAttribute('y', (p2py - 4).toFixed(1));
+  p2dot.setAttribute('width', '8');
+  p2dot.setAttribute('height', '8');
+  p2dot.setAttribute('fill', 'var(--secondary)');
+  svg.appendChild(p2dot);
+
+  const tanAnno = document.createElementNS(ns, 'text');
+  tanAnno.setAttribute('x', p2.x0);
+  tanAnno.setAttribute('y', yTop + pH + 22);
+  tanAnno.setAttribute('font-family', 'var(--font-mono)');
+  tanAnno.setAttribute('font-size', '10.5');
+  tanAnno.setAttribute('fill', 'var(--secondary)');
+  tanAnno.textContent = `Tangent slope -DR(U) = -${drProbe.toFixed(3)}`;
+  svg.appendChild(tanAnno);
+}
+
+function onNonlinSlider(val) {
+  const lbl = document.getElementById('val-nonlin');
+  if (lbl) lbl.textContent = parseFloat(val).toFixed(2);
+  renderNonlinearPlot();
+}
+
+function onUProbeSlider(val) {
+  const lbl = document.getElementById('val-uprobe');
+  if (lbl) lbl.textContent = parseFloat(val).toFixed(2);
+  renderNonlinearPlot();
+}
+
+// --- Section VI: LaTeX Source Actions ---
+function copyLatexSource() {
+  const pre = document.getElementById('latex-source-pre');
+  const status = document.getElementById('copy-status');
+  if (!pre) return;
+  const tex = pre.textContent;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(tex).then(function() {
+      if (status) status.textContent = 'Copied LaTeX manuscript to clipboard.';
+    }).catch(function() {
+      if (status) status.textContent = 'Select text inside the code block to copy.';
+    });
+  } else {
+    if (status) status.textContent = 'Clipboard unavailable; select text inside the code block.';
+  }
+}
+
+function toggleLatexPreview() {
+  const pre = document.getElementById('latex-source-pre');
+  const btn = document.getElementById('toggle-latex-btn');
+  if (!pre || !btn) return;
+  const hidden = pre.style.display === 'none';
+  pre.style.display = hidden ? 'block' : 'none';
+  btn.textContent = hidden ? 'Hide Source' : 'Show Source';
+}
+
+// --- Scroll reveal observer ---
+function initScrollReveal() {
+  const items = document.querySelectorAll('.reveal-block');
+  if (!('IntersectionObserver' in window)) {
+    for (let i = 0; i < items.length; i++) items[i].classList.add('is-visible');
+    return;
+  }
+  const obs = new IntersectionObserver(function(entries) {
+    for (let i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add('is-visible');
+        obs.unobserve(entries[i].target);
+      }
+    }
+  }, { threshold: 0.08 });
+  for (let i = 0; i < items.length; i++) obs.observe(items[i]);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderAllMath();
+  initScrollReveal();
+  updateWitnessLab();
+  renderNonlinearPlot();
+});
+</script>
+</body>
+</html>
