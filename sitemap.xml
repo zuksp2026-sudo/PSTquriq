@@ -1,27 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://zuksp2026-sudo.github.io/PSTquriq/</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://zuksp2026-sudo.github.io/PSTquriq/categorical.html</loc>
+    <loc>https://YOUR-SITE-ROOT/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://zuksp2026-sudo.github.io/PSTquriq/laplace.html</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://zuksp2026-sudo.github.io/PSTquriq/pst.html</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://zuksp2026-sudo.github.io/PSTquriq/tkf.html</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://zuksp2026-sudo.github.io/PSTquriq/harmony_and_algebra.html</loc>
-    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/13405.jpg</image:loc>
+      <image:title>Plate 01 — Editorial Archive 13405 by Spartac Cebanu</image:title>
+      <image:caption>Non-fiction humor illustration by Spartac Cebanu — Editorial Archive 13405 (Plate 01)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/13419.jpg</image:loc>
+      <image:title>Plate 02 — Editorial Archive 13419 by Spartac Cebanu</image:title>
+      <image:caption>Black-and-white non-fiction humor illustration by Spartac Cebanu — Editorial Archive 13419 (Plate 02)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/13524.jpg</image:loc>
+      <image:title>Plate 03 — Editorial Archive 13524 by Spartac Cebanu</image:title>
+      <image:caption>Non-fiction humor illustration for LinkedIn remote work monitoring article by Spartac Cebanu (Plate 03)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/1705428048723.webp</image:loc>
+      <image:title>Plate 04 — Dispatch Plate 170542 by Spartac Cebanu</image:title>
+      <image:caption>Non-fiction book humor illustration for The Department of Refusal by Spartac Cebanu (Plate 04)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/1706365999228-1.webp</image:loc>
+      <image:title>Plate 05 — Process Plate 170636 by Spartac Cebanu</image:title>
+      <image:caption>Non-fiction humor illustration for Structure Is a Scar From a Recurring Process by Spartac Cebanu (Plate 05)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/1727519474226-01.webp</image:loc>
+      <image:title>Plate 06 — Quote Plate 172751 by Spartac Cebanu</image:title>
+      <image:caption>Non-fiction quote humor illustration for Steven Bartlett by Spartac Cebanu (Plate 06)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/321489241_6012539375464705_2842942694808382655_n-1.webp</image:loc>
+      <image:title>Plate 07 — Retention Hook Plate 321489 by Spartac Cebanu</image:title>
+      <image:caption>Non-fiction humor illustration by Spartac Cebanu — Retention Hook Plate 07</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/5282.jpg</image:loc>
+      <image:title>Plate 08 — Editorial Archive 5282 by Spartac Cebanu</image:title>
+      <image:caption>Square non-fiction humor editorial illustration by Spartac Cebanu — Editorial Archive 5282 (Plate 08)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/668865497_26149666644660518_8914966869377371601_n.jpg</image:loc>
+      <image:title>Plate 09 — Visual Metaphor Plate 668865 by Spartac Cebanu</image:title>
+      <image:caption>Non-fiction visual metaphor humor illustration by Spartac Cebanu (Plate 09)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/children_book_illustration_bookcover_thnkagn-1.webp</image:loc>
+      <image:title>Plate 10 — Book Cover "Thnkagn" by Spartac Cebanu</image:title>
+      <image:caption>Children's book cover illustration Thnkagn by Spartac Cebanu, illustrator (Plate 10)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/children_book_illustration_elfntkvrtr.webp</image:loc>
+      <image:title>Plate 11 — Story Spread "Elfntkvrtr" by Spartac Cebanu</image:title>
+      <image:caption>Children's book illustration Elfntkvrtr by Spartac Cebanu, illustrator (Plate 11)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/children_book_pictures_timcatbook.jpg</image:loc>
+      <image:title>Plate 12 — Tim Cat Book Picture by Spartac Cebanu</image:title>
+      <image:caption>Children's book illustration Tim Cat by Spartac Cebanu, illustrator (Plate 12)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/fb_img_1677598737109-1.webp</image:loc>
+      <image:title>Plate 13 — Editorial Study 167759 by Spartac Cebanu</image:title>
+      <image:caption>Non-fiction humor editorial illustration study by Spartac Cebanu (Plate 13)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/fb_img_1719217969483.webp</image:loc>
+      <image:title>Plate 14 — Shareability Plate 171921 by Spartac Cebanu</image:title>
+      <image:caption>Shareable non-fiction humor illustration by Spartac Cebanu (Plate 14)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/smm_humor_illustration_web-0005.webp</image:loc>
+      <image:title>Plate 15 — SMM &amp; Web Humor 0005 by Spartac Cebanu</image:title>
+      <image:caption>SMM and web humor illustration 0005 by Spartac Cebanu, illustrator (Plate 15)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/smm_humor_illustration_web-0017.webp</image:loc>
+      <image:title>Plate 16 — SMM &amp; Web Humor 0017 by Spartac Cebanu</image:title>
+      <image:caption>SMM and web humor illustration 0017 by Spartac Cebanu, illustrator (Plate 16)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://YOUR-SITE-ROOT/SpartacCebanu.jpg</image:loc>
+      <image:title>Spartac Cebanu (@shmofik) — Non-Fiction Book Illustrator</image:title>
+      <image:caption>Spartac Cebanu (@shmofik) — non-fiction book illustrator in Chisinau, Moldova</image:caption>
+    </image:image>
   </url>
 </urlset>
