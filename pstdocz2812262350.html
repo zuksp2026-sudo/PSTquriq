@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Epi–Iso–Mono Factorization of Linear Conservative Transport on Graphs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Semantic */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: var(--space-xs) 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+
+    .prose-wide p {
+      max-width: 72ch;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-bottom: var(--space-md);
+    }
+
+    .tnums {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .masthead-meta {
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead-nav a.active {
+      color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-lg);
+    }
+
+    .byline-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .byline-author {
+      font-weight: 700;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .byline-loc {
+      color: var(--on-surface-variant);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Broadsheet hairline columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Abstract strip */
+    .abstract-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      gap: 0;
+      margin-top: var(--space-md);
+    }
+
+    .abstract-main {
+      padding-right: var(--space-xl);
+      border-right: var(--rule-column);
+    }
+
+    .abstract-aside {
+      padding-left: var(--space-xl);
+    }
+
+    .abstract-aside-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .notation-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9375rem;
+    }
+
+    .notation-list li {
+      padding: var(--space-xs) 0;
+      border-bottom: var(--rule-column);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+
+    .notation-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .notation-sym {
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .notation-desc {
+      color: var(--on-surface-variant);
+      text-align: right;
+      font-size: 0.875rem;
+    }
+
+    /* Theorem & Remark blocks */
+    .theorem-frame {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      padding-block: var(--space-lg);
+      margin-block: var(--space-lg);
+    }
+
+    .theorem-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .theorem-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .theorem-list {
+      margin: var(--space-md) 0 0 0;
+      padding-left: var(--space-lg);
+      max-width: 72ch;
+    }
+
+    .theorem-list li {
+      margin-bottom: var(--space-md);
+      padding-left: var(--space-xs);
+    }
+
+    .math-display {
+      overflow-x: auto;
+      padding-block: var(--space-xs);
+      margin-block: var(--space-sm);
+    }
+
+    /* Collapsible proofs */
+    details.proof-block {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+      margin-block: var(--space-md) var(--space-lg);
+    }
+
+    details.proof-block summary {
+      cursor: pointer;
+      list-style: none;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    details.proof-block summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.proof-block summary:hover {
+      color: var(--on-primary-container);
+    }
+
+    .proof-body {
+      padding-bottom: var(--space-md);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+
+    .proof-step {
+      margin-bottom: var(--space-md);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+
+    .proof-step-title {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-right: var(--space-xs);
+    }
+
+    /* Interactive Figure & Workbench containers */
+    .figure-band {
+      margin-block: var(--space-lg);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .figure-standfirst {
+      font-size: 0.96875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 64ch;
+    }
+
+    .figure-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--rule-column);
+    }
+
+    /* Controls & Inputs */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-lg);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    select, input[type="number"] {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-lg) 0 var(--space-sm);
+      min-height: 44px;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%), linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    input[type="number"] {
+      background-image: none;
+      padding-right: var(--space-sm);
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Range slider */
+    input[type="range"] {
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Pipeline diagram */
+    .pipeline-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .pipeline-inspector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .pipeline-inspector > * {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-md);
+    }
+
+    .pipeline-inspector > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Two-column workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .workbench-left {
+      padding-right: var(--space-lg);
+      border-right: var(--rule-column);
+    }
+
+    .workbench-right {
+      padding-left: var(--space-lg);
+    }
+
+    .node-sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+
+    .node-slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .node-slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Readout tables */
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.9375rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--rule-ink);
+    }
+
+    .broadsheet-table th.num,
+    .broadsheet-table td.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    .broadsheet-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--rule-column);
+      vertical-align: middle;
+    }
+
+    .broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .broadsheet-table tr.row-highlight {
+      background-color: var(--primary-container);
+    }
+
+    .verification-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .verify-item {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .verify-label {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .verify-val {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Charts row */
+    .charts-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      margin-bottom: var(--space-lg);
+    }
+
+    .chart-pane {
+      padding-right: var(--space-lg);
+      border-right: var(--rule-column);
+      min-height: 290px;
+    }
+
+    .chart-pane:last-child {
+      padding-right: 0;
+      padding-left: var(--space-lg);
+      border-right: 0;
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0 0 2px 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Remarks layout */
+    .remarks-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 0;
+    }
+
+    .remarks-col-left {
+      padding-right: var(--space-xl);
+      border-right: var(--rule-column);
+    }
+
+    .remarks-col-right {
+      padding-left: var(--space-xl);
+    }
+
+    .pull-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.5rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-lg);
+    }
+
+    /* Bibliography */
+    .bib-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .bib-list li {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      font-size: 0.9375rem;
+    }
+
+    .bib-list li:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Interactive SVG styling */
+    .svg-interactive-node {
+      cursor: pointer;
+    }
+
+    .svg-step-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .svg-step-btn:hover {
+      opacity: 0.85;
+    }
+
+    .svg-label-sans {
+      font-family: var(--font-label);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .svg-label-serif {
+      font-family: var(--font-headline);
+      font-weight: 700;
+    }
+
+    .svg-label-body {
+      font-family: var(--font-body);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 680px) {
+      .workbench-grid,
+      .charts-two-col,
+      .remarks-grid,
+      .abstract-grid {
+        grid-template-columns: 1fr;
+      }
+      .workbench-left,
+      .chart-pane,
+      .remarks-col-left,
+      .abstract-main {
+        padding-right: 0;
+        border-right: 0;
+        border-bottom: var(--rule-column);
+        padding-bottom: var(--space-lg);
+        margin-bottom: var(--space-lg);
+      }
+      .workbench-right,
+      .chart-pane:last-child,
+      .remarks-col-right,
+      .abstract-aside {
+        padding-left: 0;
+      }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns,
+      .pipeline-inspector,
+      .bib-list {
+        grid-template-columns: 1fr;
+      }
+      .columns > *,
+      .pipeline-inspector > *,
+      .bib-list li {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child,
+      .pipeline-inspector > :first-child,
+      .bib-list li:first-child {
+        border-top: 0;
+      }
+      .verification-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span class="masthead-meta">Mathematical Monograph · MSC 2020: 05C50, 15A23, 47D06, 18A32</span>
+        <nav class="masthead-nav" aria-label="Article Sections">
+          <a href="#sec-setting" class="active">I. Setting</a>
+          <a href="#sec-theorem">II. Factorization</a>
+          <a href="#sec-semigroup">III. Semigroup</a>
+          <a href="#sec-remarks">IV. Remarks</a>
+        </nav>
+      </div>
+
+      <div style="padding-top: var(--space-lg);">
+        <h1>Epi–Iso–Mono Factorization of Linear Conservative Transport on Graphs</h1>
+        <p class="lede">
+          A four-step typed factorization through primal and dual spaces reveals how the negative generalized weighted graph Laplacian decomposes canonically into a quotient epimorphism, an isomorphism onto reachable fluxes, and an inclusion—closing under time integration into an $M$-contractive exponential semigroup.
+        </p>
+
+        <div class="byline-strip">
+          <span class="byline-author">Spartac Cebanu</span>
+          <span class="byline-loc">Chișinău, Moldova</span>
+          <span class="tag">Graph Laplacian</span>
+          <span class="tag">Epi–Iso–Mono Factorization</span>
+          <span class="tag">Contraction Semigroup</span>
+          <span class="tag">Typed Dual Spaces</span>
+        </div>
+      </div>
+
+      <div class="abstract-grid">
+        <div class="abstract-main">
+          <div class="section-label">Abstract</div>
+          <p>
+            For linear conservative passive transport on a finite connected oriented multigraph $G=(V,E)$ with $|V|\ge 2$, we exhibit a four-step typed factorization through nodal, edge-potential, edge-flux, and nodal-balance spaces. The three pointwise steps—a surjective quotient map, an injective constitutive map onto the reachable-flux subspace, and a linear isomorphism onto the zero-sum balance subspace—compose, together with the canonical inclusion of the balance subspace into the dual nodal space, to the negative generalized weighted graph Laplacian $-L$ (recovering the negative standard weighted graph Laplacian when edge conductance is diagonal).
+          </p>
+          <p style="margin-bottom: 0;">
+            Regrouping them yields the canonical epi–iso–mono factorization of $-L$ in the category of finite-dimensional real vector spaces. Time integration closes the cycle and yields a semigroup that is contractive in the norm induced by the nodal-storage operator $M$ and converges exponentially to the $M$-orthogonal projection onto constant states (the weighted-mean projection when $M$ is diagonal).
+          </p>
+        </div>
+        <aside class="abstract-aside" aria-label="Core Notation">
+          <div class="abstract-aside-title">Carrier &amp; Operator Lexicon</div>
+          <ul class="notation-list">
+            <li><span class="notation-sym">$G = (V,E)$</span><span class="notation-desc">Connected oriented multigraph, $|V| \ge 2$</span></li>
+            <li><span class="notation-sym">$B^\top : \mathbb{R}^V \to \mathbb{R}^E$</span><span class="notation-desc">Discrete gradient $(B^\top x)_e = x_{h(e)} - x_{t(e)}$</span></li>
+            <li><span class="notation-sym">$B : (\mathbb{R}^E)^* \to (\mathbb{R}^V)^*$</span><span class="notation-desc">Transpose / discrete divergence</span></li>
+            <li><span class="notation-sym">$M, C$</span><span class="notation-desc">SPD nodal storage &amp; edge conductance</span></li>
+            <li><span class="notation-sym">$L := BCB^\top$</span><span class="notation-desc">Generalized weighted Laplacian</span></li>
+            <li><span class="notation-sym">$\mathcal{F}_{\mathrm{reach}}$</span><span class="notation-desc">Reachable fluxes $-C(\operatorname{im} B^\top)$</span></li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <!-- KEY INVARIANTS STRIP -->
+    <section aria-label="Structural Invariants">
+      <div class="columns">
+        <div>
+          <div class="kpi-label">Coimage &amp; Image Rank</div>
+          <div class="kpi-value tnums">$|V| - 1$</div>
+          <div class="kpi-sub">$\dim\operatorname{im} B^\top = \dim\mathcal{F}_{\mathrm{reach}} = \dim\operatorname{im} B$</div>
+        </div>
+        <div>
+          <div class="kpi-label">Cycle Space Nullity</div>
+          <div class="kpi-value tnums">$|E| - |V| + 1$</div>
+          <div class="kpi-sub">$\dim\ker B$; $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$</div>
+        </div>
+        <div>
+          <div class="kpi-label">Conserved Integral</div>
+          <div class="kpi-value tnums">$\langle MS_T x, \mathbf{1}\rangle$</div>
+          <div class="kpi-sub">Constant $\langle Mx, \mathbf{1}\rangle$ for all $T \ge 0$</div>
+        </div>
+        <div>
+          <div class="kpi-label">Spectral Decay Bound</div>
+          <div class="kpi-value tnums">$e^{-\lambda_2 T}$</div>
+          <div class="kpi-sub">Sharp $M$-norm rate on $\mathbf{1}^{\perp_M}$</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION I: SETTING AND RESULT -->
+    <section id="sec-setting" class="section-open">
+      <div class="section-label">Section I · Setting &amp; Typed Carriers</div>
+      <h2>Primal Potentials, Dual Fluxes, and the Constitutive Bridge</h2>
+
+      <div class="prose-wide">
+        <p>
+          Let $G=(V,E)$ be a finite connected oriented multigraph (connected as an undirected multigraph, with parallel edges and self-loops allowed) with $|V|\ge 2$, following the algebraic graph Laplacian framework of Biggs (1993) and Chung (1997). Each oriented edge $e\in E$ has tail $t(e)\in V$ and head $h(e)\in V$. For any finite-dimensional real vector space $W$ and its dual $W^*$, let $\langle\varphi,w\rangle:=\varphi(w)$ denote the canonical dual pairing ($\varphi\in W^*$, $w\in W$).
+        </p>
+        <p>
+          Define the discrete gradient $B^{\top}:\mathbb{R}^V\to\mathbb{R}^E$ by
+          $$(B^{\top}x)_e := x_{h(e)} - x_{t(e)} \qquad (e\in E),$$
+          and let $B:(\mathbb{R}^E)^*\to(\mathbb{R}^V)^*$ be its transpose, uniquely determined by $\langle BF,x\rangle=\langle F,B^{\top}x\rangle$ for all $F\in(\mathbb{R}^E)^*$ and $x\in\mathbb{R}^V$. With this convention, $B$ acts as the discrete divergence up to the usual sign. Self-loops satisfy $h(e)=t(e)$ and yield zero rows of $B^{\top}$ and zero columns of $B$, contributing $1$-cycles to $\ker B$.
+        </p>
+        <p>
+          Let $M:\mathbb{R}^V\to(\mathbb{R}^V)^*$ and $C:\mathbb{R}^E\to(\mathbb{R}^E)^*$ be symmetric positive-definite linear operators representing nodal storage and edge conductance: $\langle Mx,z\rangle=\langle Mz,x\rangle$ for all $x,z\in\mathbb{R}^V$ and $\langle Mx,x\rangle>0$ for all $x\in\mathbb{R}^V\setminus\{0\}$, and analogously for $C$. Relative to the standard bases of $\mathbb{R}^V$, $\mathbb{R}^E$ and their duals, a diagonal $C$ makes the constitutive law local on edges and turns $L$ into the standard weighted graph Laplacian, while a diagonal $M$ assigns positive nodal weights; every result below holds for arbitrary symmetric positive-definite $M$ and $C$, allowing nonlocal coupling across edges.
+        </p>
+        <p>
+          The bilinear form $\langle M\cdot,\cdot\rangle$ defines an inner product on $\mathbb{R}^V$ with induced norm $\|x\|_M:=\langle Mx,x\rangle^{1/2}$. Let $\mathbf{1}\in\mathbb{R}^V$ be the constant-one vector, let $\mathbf{1}^{\perp_M}:=\{x\in\mathbb{R}^V:\langle Mx,\mathbf{1}\rangle=0\}$ be its $M$-orthogonal complement, and for any subspace $W\subseteq\mathbb{R}^V$ define the annihilator $\operatorname{ann}(W):=\{\varphi\in(\mathbb{R}^V)^*:\langle\varphi,w\rangle=0\ \forall w\in W\}$, writing $\operatorname{ann}(\mathbf{1}):=\operatorname{ann}(\operatorname{span}\{\mathbf{1}\})$. Setting
+          $$L:=BCB^{\top}:\mathbb{R}^V\to(\mathbb{R}^V)^*,\qquad \mathcal{F}_{\mathrm{reach}}:=-C(\operatorname{im} B^{\top})\subset(\mathbb{R}^E)^*,$$
+          the passive transport dynamics reads $M\dot x=-Lx$, or $\dot x=-M^{-1}BCB^{\top}x$, whose epi–mono structure follows Mac Lane (1998).
+        </p>
+      </div>
+
+      <!-- INTERACTIVE TYPED PIPELINE DIAGRAM -->
+      <div class="figure-band card-wrapper">
+        <div class="figure-header">
+          <div>
+            <h3>Figure 1. Four-Step Typed Factorization &amp; Closed-Loop Semigroup</h3>
+            <p class="figure-standfirst">
+              Select any morphism or step in the diagram to inspect its exact domain, codomain, rank, and categorical role across the four distinct carriers.
+            </p>
+          </div>
+          <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" id="pipe-btn-1" aria-pressed="true" onclick="selectPipelineStep(1)">1. Gradient Bᵀ</button>
+            <button type="button" class="btn btn-secondary" id="pipe-btn-2" aria-pressed="false" onclick="selectPipelineStep(2)">2. Constitutive −C</button>
+            <button type="button" class="btn btn-secondary" id="pipe-btn-3" aria-pressed="false" onclick="selectPipelineStep(3)">3. Divergence B</button>
+            <button type="button" class="btn btn-secondary" id="pipe-btn-4" aria-pressed="false" onclick="selectPipelineStep(4)">4. Inclusion ι</button>
+            <button type="button" class="btn btn-secondary" id="pipe-btn-5" aria-pressed="false" onclick="selectPipelineStep(5)">5. Integration</button>
+          </div>
+        </div>
+
+        <div class="pipeline-svg-wrap">
+          <svg id="pipeline-svg" viewBox="0 0 980 265" width="100%" style="min-width: 720px; height: auto; display: block;" role="img" aria-label="Commutative typed factorization diagram of -L = B(-C)B transpose">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+              </marker>
+              <marker id="arrow-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+              </marker>
+            </defs>
+
+            <!-- Top Row: Ambient Typed Carrier Spaces -->
+            <rect x="16" y="18" width="180" height="58" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="106" y="39" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--on-surface-variant)">NODAL POTENTIALS</text>
+            <text x="106" y="61" text-anchor="middle" class="svg-label-serif" font-size="16" fill="var(--on-surface)">ℝ<tspan baseline-shift="super" font-size="11">V</tspan>  [dim |V|]</text>
+
+            <rect x="272" y="18" width="180" height="58" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="362" y="39" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--on-surface-variant)">EDGE POTENTIALS</text>
+            <text x="362" y="61" text-anchor="middle" class="svg-label-serif" font-size="16" fill="var(--on-surface)">ℝ<tspan baseline-shift="super" font-size="11">E</tspan>  [dim |E|]</text>
+
+            <rect x="528" y="18" width="180" height="58" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="618" y="39" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--on-surface-variant)">EDGE FLUXES (DUAL)</text>
+            <text x="618" y="61" text-anchor="middle" class="svg-label-serif" font-size="16" fill="var(--on-surface)">(ℝ<tspan baseline-shift="super" font-size="11">E</tspan>)*  [dim |E|]</text>
+
+            <rect x="784" y="18" width="180" height="58" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="874" y="39" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--on-surface-variant)">NODAL BALANCES (DUAL)</text>
+            <text x="874" y="61" text-anchor="middle" class="svg-label-serif" font-size="16" fill="var(--on-surface)">(ℝ<tspan baseline-shift="super" font-size="11">V</tspan>)*  [dim |V|]</text>
+
+            <!-- Top horizontal arrows (Pointwise steps) -->
+            <g class="svg-step-btn" onclick="selectPipelineStep(1)" id="svg-pipe-1">
+              <line x1="196" y1="47" x2="269" y2="47" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-primary)" />
+              <text x="234" y="37" text-anchor="middle" class="svg-label-sans" font-size="12" fill="var(--primary)">Bᵀ</text>
+              <text x="234" y="63" text-anchor="middle" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">x(t) → U(t)</text>
+            </g>
+
+            <g class="svg-step-btn" onclick="selectPipelineStep(2)" id="svg-pipe-2">
+              <line x1="452" y1="47" x2="525" y2="47" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink)" />
+              <text x="490" y="37" text-anchor="middle" class="svg-label-sans" font-size="12" fill="var(--on-surface)">−C</text>
+              <text x="490" y="63" text-anchor="middle" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">U(t) → F(t)</text>
+            </g>
+
+            <g class="svg-step-btn" onclick="selectPipelineStep(3)" id="svg-pipe-3">
+              <line x1="708" y1="47" x2="781" y2="47" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink)" />
+              <text x="746" y="37" text-anchor="middle" class="svg-label-sans" font-size="12" fill="var(--on-surface)">B</text>
+              <text x="746" y="63" text-anchor="middle" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">F(t) → F'(t)</text>
+            </g>
+
+            <!-- Vertical projections / inclusions to Canonical Epi-Iso-Mono Row -->
+            <line x1="106" y1="76" x2="106" y2="132" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+            <text x="114" y="108" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">π (EPI ↠)</text>
+
+            <line x1="362" y1="135" x2="362" y2="79" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-ink)" />
+            <text x="370" y="110" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">im Bᵀ ⊂ ℝ<tspan baseline-shift="super" font-size="8">E</tspan></text>
+
+            <line x1="618" y1="135" x2="618" y2="79" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-ink)" />
+            <text x="626" y="110" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">F_reach ⊂ (ℝ<tspan baseline-shift="super" font-size="8">E</tspan>)*</text>
+
+            <g class="svg-step-btn" onclick="selectPipelineStep(4)" id="svg-pipe-4">
+              <line x1="874" y1="135" x2="874" y2="79" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arrow-ink)" />
+              <text x="882" y="110" class="svg-label-sans" font-size="10" fill="var(--on-surface)">ι (MONO ↪)</text>
+            </g>
+
+            <!-- Middle Row: Canonical Epi-Iso-Mono Factorization (dim |V|-1) -->
+            <rect x="16" y="135" width="180" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="106" y="154" text-anchor="middle" class="svg-label-sans" font-size="10" fill="var(--primary)">COIMAGE  [dim |V|−1]</text>
+            <text x="106" y="175" text-anchor="middle" class="svg-label-serif" font-size="15" fill="var(--on-surface)">ℝ<tspan baseline-shift="super" font-size="10">V</tspan> / span{1}</text>
+
+            <rect x="272" y="135" width="180" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="362" y="154" text-anchor="middle" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">GRADIENT IMAGE [|V|−1]</text>
+            <text x="362" y="175" text-anchor="middle" class="svg-label-serif" font-size="15" fill="var(--on-surface)">im Bᵀ</text>
+
+            <rect x="528" y="135" width="180" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="618" y="154" text-anchor="middle" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">REACHABLE FLUX [|V|−1]</text>
+            <text x="618" y="175" text-anchor="middle" class="svg-label-serif" font-size="15" fill="var(--on-surface)">F_reach = −C(im Bᵀ)</text>
+
+            <rect x="784" y="135" width="180" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="874" y="154" text-anchor="middle" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">ZERO-SUM BALANCE [|V|−1]</text>
+            <text x="874" y="175" text-anchor="middle" class="svg-label-serif" font-size="15" fill="var(--on-surface)">im B = ann(1)</text>
+
+            <!-- Isomorphism arrows on middle row -->
+            <line x1="196" y1="161" x2="269" y2="161" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+            <text x="234" y="153" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--on-surface)">B̄ᵀ (≅)</text>
+
+            <line x1="452" y1="161" x2="525" y2="161" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+            <text x="490" y="153" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--on-surface)">−C| (≅)</text>
+
+            <line x1="708" y1="161" x2="781" y2="161" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+            <text x="746" y="153" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--on-surface)">B| (≅)</text>
+
+            <!-- Closing Feedback Loop (Time Integration) -->
+            <g class="svg-step-btn" onclick="selectPipelineStep(5)" id="svg-pipe-5">
+              <path d="M 964 47 L 976 47 L 976 232 L 106 232 L 106 192" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-teal)" />
+              <rect x="305" y="214" width="370" height="36" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5" />
+              <text x="490" y="236" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--secondary)">
+                TIME INTEGRATION: x(T) = x(0) + M⁻¹ ∫₀ᵀ F'(t) dt  →  S_T = exp(−T M⁻¹ L)
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pipeline-inspector" id="pipeline-inspector" aria-live="polite">
+          <div>
+            <div class="kpi-label">Active Morphism</div>
+            <div class="kpi-value" id="insp-title" style="font-size: 1.15rem;">Step 1: Discrete Gradient $B^\top$</div>
+          </div>
+          <div>
+            <div class="kpi-label">Categorical &amp; Rank Role</div>
+            <div id="insp-role" style="font-weight: 600; color: var(--primary); font-family: var(--font-label); font-size: 0.9375rem;">Surjective quotient map onto $\operatorname{im} B^\top$ (dimension $|V|-1$)</div>
+          </div>
+          <div>
+            <div class="kpi-label">Structural Significance</div>
+            <div id="insp-detail" style="font-size: 0.9375rem; color: var(--on-surface-variant);">Since $G$ is connected, $B^\top x = 0$ if and only if $x$ is constant on $V$, giving $\ker B^\top = \operatorname{span}\{\mathbf{1}\}$ and inducing the coimage isomorphism $\overline{B^\top} : \mathbb{R}^V / \ker B^\top \xrightarrow{\sim} \operatorname{im} B^\top$.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: MAIN THEOREM & INTERACTIVE WORKBENCH -->
+    <section id="sec-theorem" class="section-open">
+      <div class="section-label">Section II · Main Theorem &amp; Multigraph Workbench</div>
+      <h2>The Canonical Epi–Iso–Mono Decomposition of $-L$</h2>
+
+      <article class="theorem-frame">
+        <div class="theorem-head">
+          <span class="theorem-kicker">Theorem 1</span>
+          <h3 style="margin: 0;">Typed Factorization and Contraction Semigroup</h3>
+        </div>
+        <p style="max-width: 72ch;">
+          Along every solution $x:[0,T]\to\mathbb{R}^V$ of $M\dot x=-Lx$ on $[0,T]$ with $T>0$, writing $U(t):=B^{\top}x(t)$, $F(t):=-CU(t)$, and $F'(t):=BF(t)$ (where the prime denotes the nodal balance, not a time derivative), one has
+        </p>
+        <div class="math-display">
+          $$x(t) \xrightarrow{\;B^\top\;} U(t) \xrightarrow{\;-C\;} F(t) \xrightarrow{\;B\;} F'(t), \qquad x(T) = x(0) + M^{-1}\int_0^T F'(t)\,dt,$$
+        </div>
+        <p style="max-width: 72ch;">with carriers $\mathbb{R}^V, \mathbb{R}^E, (\mathbb{R}^E)^*, (\mathbb{R}^V)^*$, and:</p>
+        <ol class="theorem-list">
+          <li>
+            $B^{\top}:\mathbb{R}^V\twoheadrightarrow\operatorname{im} B^{\top}$ is a surjective linear map with kernel $\ker B^{\top}=\operatorname{span}\{\mathbf{1}\}$, inducing a linear isomorphism $\overline{B^{\top}}:\mathbb{R}^V/\ker B^{\top}\xrightarrow{\sim}\operatorname{im} B^{\top}$, and $\dim\operatorname{im} B^{\top}=|V|-1$.
+          </li>
+          <li>
+            $-C|_{\operatorname{im} B^{\top}}:\operatorname{im} B^{\top}\hookrightarrow(\mathbb{R}^E)^*$ is injective with image $\mathcal{F}_{\mathrm{reach}}$, and $\dim\mathcal{F}_{\mathrm{reach}}=|V|-1$.
+          </li>
+          <li>
+            $B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\to\operatorname{im} B=\operatorname{ann}(\mathbf{1})$ is a linear isomorphism, and $\mathcal{F}_{\mathrm{reach}}\cap\ker B=\{0\}$, where $\ker B$ is the cycle space of dimension $|E|-|V|+1$. Moreover, $\ker(-L)=\ker B^{\top}$ and $\operatorname{im}(-L)=\operatorname{im} B$. Consequently,
+            <div class="math-display">
+              $$-L = B(-C)B^{\top}:\ \mathbb{R}^V \twoheadrightarrow \mathbb{R}^V/\ker B^{\top} \xrightarrow{\sim} \mathcal{F}_{\mathrm{reach}} \xrightarrow{\sim} \operatorname{im} B \hookrightarrow (\mathbb{R}^V)^*$$
+            </div>
+            is the canonical epi–iso–mono factorization of $-L$, realizing $\operatorname{coim} L \cong \operatorname{im} L$.
+          </li>
+          <li>
+            Eliminating $F'=-Lx$ closes the cycle: for every $x(0)\in\mathbb{R}^V$, the unique solution exists globally on $[0,\infty)$ and satisfies $x(T)=S_Tx(0)$, where $S_T:=\exp(-TM^{-1}L)$ ($T\ge 0$) is a one-parameter semigroup of endomorphisms of $\mathbb{R}^V$ ($S_0=\operatorname{id}$, $S_{T_1+T_2}=S_{T_1}S_{T_2}$). For all $x\in\mathbb{R}^V$ and $T\ge 0$, the quantity $\langle MS_Tx,\mathbf{1}\rangle=\langle Mx,\mathbf{1}\rangle$ is conserved, $\|S_Tx\|_M\le\|x\|_M$, and
+            <div class="math-display">
+              $$\lim_{T\to\infty} S_Tx = \frac{\langle Mx,\mathbf{1}\rangle}{\langle M\mathbf{1},\mathbf{1}\rangle}\mathbf{1} =: S_\infty x, \qquad S_\infty^2 = S_\infty.$$
+            </div>
+            More precisely, $\|S_Tx-S_\infty x\|_M\le e^{-\lambda_2T}\|x-S_\infty x\|_M$, where $\lambda_2>0$ is the smallest positive eigenvalue of $M^{-1}L$ (equivalently, its smallest eigenvalue on $\mathbf{1}^{\perp_M}$).
+          </li>
+        </ol>
+      </article>
+
+      <details class="proof-block">
+        <summary>
+          <span>Complete Proof of Theorem 1 (Steps 1–4)</span>
+          <span class="tag">Expand Rigorous Derivation</span>
+        </summary>
+        <div class="proof-body prose-wide">
+          <div class="proof-step">
+            <span class="proof-step-title">Step 1.</span>
+            Since $G$ is connected, $B^{\top}x=0$ if and only if $x_{h(e)}=x_{t(e)}$ for every edge $e\in E$, which holds if and only if $x$ is constant on $V$. Hence $\ker B^{\top}=\operatorname{span}\{\mathbf{1}\}$ (of dimension $1$), and by the first isomorphism theorem $B^{\top}$ induces a linear isomorphism $\overline{B^{\top}}:\mathbb{R}^V/\ker B^{\top}\xrightarrow{\sim}\operatorname{im} B^{\top}$ of dimension $|V|-1$. Since $B$ is the transpose of $B^{\top}$, we have $\operatorname{im} B=\operatorname{ann}(\ker B^{\top})=\operatorname{ann}(\mathbf{1})$ (indeed, $\operatorname{im} B\subseteq\operatorname{ann}(\ker B^{\top})$ follows from $\langle BF,x\rangle=\langle F,B^{\top}x\rangle=0$ for $x\in\ker B^{\top}$, and equality holds because $\dim\operatorname{im} B=\operatorname{rank} B=\operatorname{rank} B^{\top}=|V|-1=\dim\operatorname{ann}(\mathbf{1})$).
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-title">Step 2.</span>
+            Since $C$ is positive definite, $\ker C=\{0\}$ (if $Cu=0$ then $\langle Cu,u\rangle=0$, so $u=0$), and hence $C$ is invertible as a linear map between spaces of the same finite dimension $|E|$. Therefore $-C|_{\operatorname{im} B^{\top}}:\operatorname{im} B^{\top}\hookrightarrow(\mathbb{R}^E)^*$ is injective and corestricts to a linear isomorphism $\operatorname{im} B^{\top}\xrightarrow{\sim}\mathcal{F}_{\mathrm{reach}}$, whence $\dim\mathcal{F}_{\mathrm{reach}}=\dim\operatorname{im} B^{\top}=|V|-1$.
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-title">Step 3.</span>
+            Let $F=-CB^{\top}x\in\mathcal{F}_{\mathrm{reach}}$ satisfy $BF=0$. Then
+            $$0 = \langle BF,x\rangle = \langle F,B^{\top}x\rangle = -\langle CB^{\top}x,B^{\top}x\rangle,$$
+            so $B^{\top}x=0$ by positive definiteness of $C$, and hence $F=-CB^{\top}x=0$. Thus $B|_{\mathcal{F}_{\mathrm{reach}}}$ is injective, which is equivalent to $\mathcal{F}_{\mathrm{reach}}\cap\ker B=\{0\}$. Because $\dim\mathcal{F}_{\mathrm{reach}}=|V|-1=\dim\operatorname{im} B$, the map $B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\to\operatorname{im} B$ is a linear isomorphism. By rank–nullity, $\dim\ker B=|E|-\dim\operatorname{im} B=|E|-|V|+1$ (the cycle space, cf. Biggs 1993).
+            To identify the canonical factorization of $-L$, note that $\ker B^{\top}\subseteq\ker(-L)$ trivially; conversely, if $-Lx=0$, then $0=\langle Lx,x\rangle=\langle CB^{\top}x,B^{\top}x\rangle$, so $B^{\top}x=0$ by positive definiteness of $C$. Thus $\ker(-L)=\ker L=\ker B^{\top}$. Furthermore, Steps 1–3 give $\operatorname{im}(-L)=-L(\mathbb{R}^V)=B(-C(\operatorname{im} B^{\top}))=B(\mathcal{F}_{\mathrm{reach}})=\operatorname{im} B$, so $\operatorname{im}(-L)=\operatorname{im} L=\operatorname{im} B$. Composing the quotient projection $\mathbb{R}^V\twoheadrightarrow\mathbb{R}^V/\ker B^{\top}$, the isomorphism $(-C|_{\operatorname{im} B^{\top}})\circ\overline{B^{\top}}:\mathbb{R}^V/\ker B^{\top}\xrightarrow{\sim}\mathcal{F}_{\mathrm{reach}}$, the isomorphism $B|_{\mathcal{F}_{\mathrm{reach}}}:\mathcal{F}_{\mathrm{reach}}\xrightarrow{\sim}\operatorname{im} B$, and the canonical inclusion $\operatorname{im} B\hookrightarrow(\mathbb{R}^V)^*$ recovers $-L$ and yields its canonical epi–iso–mono factorization, realizing $\operatorname{coim} L=\mathbb{R}^V/\ker L\cong\operatorname{im} L$.
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-title">Step 4.</span>
+            Since $M$ is positive definite, it is invertible. Substituting $F'=BF=-Lx$ into $M\dot x=F'$ gives $M\dot x=-Lx$, equivalently $\dot x=-M^{-1}Lx$, which for every $x(0)\in\mathbb{R}^V$ has the unique smooth global solution $x(t)=S_tx(0)$ on $[0,\infty)$ with $S_t:=\exp(-tM^{-1}L)$. Clearly $S_0=\operatorname{id}$ and $S_{T_1+T_2}=S_{T_1}S_{T_2}$. Applying $M^{-1}$ to $M\dot x=F'$ and integrating over $[0,T]$ yields $x(T)=x(0)+M^{-1}\int_0^T F'(t)\,dt$. Moreover, since $F'(t)\in\operatorname{im} B=\operatorname{ann}(\mathbf{1})$, $\frac{d}{dt}\langle Mx(t),\mathbf{1}\rangle=\langle F'(t),\mathbf{1}\rangle=0$, so $\langle MS_Tx,\mathbf{1}\rangle=\langle Mx,\mathbf{1}\rangle$.
+            By symmetry of $C$ and $M$, $M^{-1}L$ is self-adjoint and positive semidefinite with respect to $\langle M\cdot,\cdot\rangle$, with $\ker(M^{-1}L)=\operatorname{span}\{\mathbf{1}\}$, leaving $\mathbf{1}^{\perp_M}$ invariant. Since $|V|\ge 2$, $\dim\mathbf{1}^{\perp_M}=|V|-1\ge 1$, so $M^{-1}L$ admits an $M$-orthonormal eigenbasis $\{v_1,v_2,\dots,v_n\}$ ($n=|V|$) with $v_1=\mathbf{1}/\|\mathbf{1}\|_M$, $\lambda_1=0$, and $0<\lambda_2\le\dots\le\lambda_n$. Expanding $x=\sum_{k=1}^n\langle Mx,v_k\rangle v_k$, the first term is $\langle Mx,v_1\rangle v_1 = \frac{\langle Mx,\mathbf{1}\rangle}{\langle M\mathbf{1},\mathbf{1}\rangle}\mathbf{1} = S_\infty x$, and for every $T\ge 0$,
+            $$S_Tx = S_\infty x + \sum_{k=2}^n e^{-\lambda_k T}\langle Mx,v_k\rangle v_k.$$
+            By $M$-orthonormality and $0<e^{-\lambda_k T}\le e^{-\lambda_2 T}\le 1$, we obtain $\|S_Tx-S_\infty x\|_M \le e^{-\lambda_2 T}\|x-S_\infty x\|_M$ and $\|S_Tx\|_M^2 = \|S_\infty x\|_M^2 + \|S_Tx-S_\infty x\|_M^2 \le \|x\|_M^2$.
+          </div>
+        </div>
+      </details>
+
+      <!-- INTERACTIVE MULTIGRAPH FACTORIZATION WORKBENCH -->
+      <div class="figure-band card-wrapper">
+        <div class="figure-header">
+          <div>
+            <h3>Figure 2. Multigraph Factorization Workbench</h3>
+            <p class="figure-standfirst">
+              Test the four-step factorization on concrete oriented multigraphs with parallel edges, self-loops, nonlocal edge coupling $C$, and heterogeneous nodal storage $M$. Adjust node potentials $x(0)$ directly to observe exact vectors across all four typed spaces.
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <label class="control-label" for="preset-select">Oriented Multigraph $G=(V,E)$</label>
+            <select id="preset-select" onchange="changePreset(this.value)">
+              <option value="bridge">4-Node Bridge + Parallel Edge (|V|=4, |E|=5)</option>
+              <option value="selfloop">3-Node Triangle + Self-Loop (|V|=3, |E|=4)</option>
+              <option value="ring">5-Node Ring + Chord (|V|=5, |E|=6)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="conductance-select">Edge Conductance $C$</label>
+            <select id="conductance-select" onchange="changeConductanceMode(this.value)">
+              <option value="diagonal">Diagonal C (Standard Weighted Laplacian)</option>
+              <option value="nonlocal">Nonlocal SPD C (Coupled Edges)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="storage-select">Nodal Storage $M$</label>
+            <select id="storage-select" onchange="changeStorageMode(this.value)">
+              <option value="weighted">Weighted Diagonal M</option>
+              <option value="uniform">Uniform M = I</option>
+            </select>
+          </div>
+
+          <div class="control-group" style="margin-left: auto;">
+            <span class="control-label" style="visibility: hidden;">Actions</span>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="resetInitialState()">Reset $x(0)$</button>
+              <button type="button" class="btn btn-primary" onclick="perturbInitialState()">Perturb $x(0)$</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="workbench-left">
+            <div class="kpi-label" style="margin-bottom: var(--space-sm);">Oriented Multigraph Topology &amp; Reachable Fluxes at $T =$ <span id="wb-time-label" class="tnums">0.00</span></div>
+            <svg id="graph-svg" viewBox="0 0 520 320" width="100%" style="min-height: 270px; height: auto; display: block;" role="img" aria-label="Interactive oriented multigraph showing nodal potentials and edge fluxes"></svg>
+
+            <div class="node-sliders" id="node-sliders-container" aria-label="Initial Nodal Potentials x(0)"></div>
+          </div>
+
+          <div class="workbench-right">
+            <div class="kpi-label" style="margin-bottom: var(--space-xs);">Edge Space Carrier: $\mathbb{R}^E \xrightarrow{-C} (\mathbb{R}^E)^*$</div>
+            <table class="broadsheet-table" aria-label="Edge Potentials and Fluxes">
+              <thead>
+                <tr>
+                  <th>Edge $e$</th>
+                  <th>Orientation</th>
+                  <th class="num">$U_e = (B^\top x)_e$</th>
+                  <th class="num">$F_e = (-CU)_e$</th>
+                </tr>
+              </thead>
+              <tbody id="edge-table-body"></tbody>
+            </table>
+
+            <div class="kpi-label" style="margin-bottom: var(--space-xs); margin-top: var(--space-md);">Nodal Space Carrier: $\mathbb{R}^V \xrightarrow{-L} \operatorname{im} B \subset (\mathbb{R}^V)^*$</div>
+            <table class="broadsheet-table" aria-label="Nodal Potentials and Balances">
+              <thead>
+                <tr>
+                  <th>Node $v$</th>
+                  <th class="num">$M_{vv}$</th>
+                  <th class="num">$x_v(T)$</th>
+                  <th class="num">$F'_v = (BF)_v$</th>
+                </tr>
+              </thead>
+              <tbody id="node-table-body"></tbody>
+            </table>
+
+            <div class="verification-strip" id="wb-verify-strip" aria-live="polite">
+              <div class="verify-item">
+                <span class="verify-label">Rank |V| − 1</span>
+                <span class="verify-val" id="ver-rank">3</span>
+              </div>
+              <div class="verify-item">
+                <span class="verify-label">Cycle dim ker B</span>
+                <span class="verify-val" id="ver-cycle">2</span>
+              </div>
+              <div class="verify-item">
+                <span class="verify-label">Zero-Sum ⟨F', 1⟩</span>
+                <span class="verify-val" id="ver-zerosum">0.0000</span>
+              </div>
+              <div class="verify-item">
+                <span class="verify-label">Conserved ⟨Mx, 1⟩</span>
+                <span class="verify-val" id="ver-conserved">0.0000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="figure-caption" id="wb-caption">
+          Notice how edge flux $F = -CU$ always belongs to $\mathcal{F}_{\mathrm{reach}}$ (orthogonal to $\ker B$ under $C^{-1}$), so $F' = BF \in \operatorname{ann}(\mathbf{1})$ always sums to zero across all nodes.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION III: SEMIGROUP DYNAMICS & SPECTRAL DECAY -->
+    <section id="sec-semigroup" class="section-open">
+      <div class="section-label">Section III · Time Integration &amp; Contraction Semigroup</div>
+      <h2>Closing the Loop: Exponential Convergence in the $M$-Norm</h2>
+
+      <div class="prose-wide">
+        <p>
+          Eliminating the nodal balance via $F' = BF = -Lx$ closes the typed pipeline into the autonomous linear differential equation $M\dot x = -Lx$, or $\dot x = -M^{-1}Lx$. Because $M$ and $C$ are symmetric positive definite, the generator $M^{-1}L$ is $M$-self-adjoint and positive semidefinite on $\mathbb{R}^V$, with one-dimensional kernel $\ker(M^{-1}L) = \operatorname{span}\{\mathbf{1}\}$ and an invariant $M$-orthogonal complement $\mathbf{1}^{\perp_M}$ of dimension $|V|-1 \ge 1$.
+        </p>
+        <p>
+          In an $M$-orthonormal eigenbasis $\{v_1, v_2, \dots, v_n\}$ with $v_1 = \mathbf{1}/\|\mathbf{1}\|_M$, $\lambda_1 = 0$, and $0 < \lambda_2 \le \dots \le \lambda_n$, every trajectory decomposes cleanly into its conserved projection $S_\infty x = \frac{\langle Mx,\mathbf{1}\rangle}{\langle M\mathbf{1},\mathbf{1}\rangle}\mathbf{1}$ plus decaying modes $e^{-\lambda_k T}\langle Mx,v_k\rangle v_k$. Consequently, $(S_T)_{T\ge 0}$ contracts the $M$-norm monotonically and approaches $S_\infty x$ at least as fast as $e^{-\lambda_2 T}$.
+        </p>
+      </div>
+
+      <div class="figure-band card-wrapper">
+        <div class="figure-header">
+          <div>
+            <h3>Figure 3. Semigroup Trajectories &amp; Sharp Spectral Bound</h3>
+            <p class="figure-standfirst">
+              Scrub evolution time $T \ge 0$ to watch nodal potentials relax to the $M$-weighted equilibrium $S_\infty x(0)$ while $\|S_T x - S_\infty x\|_M$ decays inside the $e^{-\lambda_2 T}$ envelope.
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="play-btn" onclick="togglePlay()">Play Evolution</button>
+            <button type="button" class="btn btn-secondary" onclick="setTimeValue(0)">Reset T = 0</button>
+          </div>
+        </div>
+
+        <div class="controls-bar" style="margin-bottom: var(--space-md);">
+          <div class="control-group" style="flex: 1 1 320px;">
+            <label class="control-label" for="time-slider">Evolution Time $T \in [0.00, 6.00]$ (Current: <span id="time-readout" class="tnums">0.00</span>)</label>
+            <input type="range" id="time-slider" min="0" max="6" step="0.05" value="0" oninput="onTimeSliderInput(this.value)">
+          </div>
+          <div class="control-group">
+            <span class="control-label">Spectral Gap $\lambda_2$</span>
+            <div class="kpi-value tnums" id="spec-lambda2" style="margin: 0; font-size: 1.25rem;">0.000</div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Weighted Equilibrium $S_\infty x$</span>
+            <div class="kpi-value tnums" id="spec-sinf" style="margin: 0; font-size: 1.25rem; color: var(--secondary);">0.000</div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Contraction $\|S_T x\|_M / \|x\|_M$</span>
+            <div class="kpi-value tnums" id="spec-ratio" style="margin: 0; font-size: 1.25rem; color: var(--primary);">1.000</div>
+          </div>
+        </div>
+
+        <div class="charts-two-col">
+          <div class="chart-pane">
+            <h4 class="chart-title">Nodal States $x_v(T) = (S_T x(0))_v$</h4>
+            <div class="chart-sub">Convergence of every node toward the conserved $M$-weighted mean $S_\infty x(0)$</div>
+            <svg id="traj-chart-svg" viewBox="0 0 480 245" width="100%" style="min-height: 235px; height: auto; display: block;" role="img" aria-label="Nodal state trajectories over time T"></svg>
+          </div>
+          <div class="chart-pane">
+            <h4 class="chart-title">$M$-Norm Distance &amp; Exponential Envelope</h4>
+            <div class="chart-sub">Actual distance $\|S_T x - S_\infty x\|_M$ (claret) vs. bound $e^{-\lambda_2 T}\|x - S_\infty x\|_M$ (teal)</div>
+            <svg id="decay-chart-svg" viewBox="0 0 480 245" width="100%" style="min-height: 235px; height: auto; display: block;" role="img" aria-label="M-norm exponential decay curve and bound"></svg>
+          </div>
+        </div>
+
+        <div class="kpi-label" style="margin-bottom: var(--space-xs);">Eigenstructure of $M^{-1}L$ in the $M$-Orthonormal Basis</div>
+        <table class="broadsheet-table" aria-label="Eigenvalues of M inverse L">
+          <thead>
+            <tr>
+              <th>Mode $k$</th>
+              <th>Subspace</th>
+              <th class="num">Eigenvalue $\lambda_k$</th>
+              <th class="num">Projection $\langle Mx(0), v_k\rangle$</th>
+              <th class="num">Damping $e^{-\lambda_k T}$</th>
+            </tr>
+          </thead>
+          <tbody id="spectrum-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION IV: REMARKS ON TYPING & NONLINEAR CONSTITUTIVE LAWS -->
+    <section id="sec-remarks" class="section-open">
+      <div class="section-label">Section IV · Structural Remarks</div>
+      <h2>On Categorical Typing and Nonlinear Monotone Transport</h2>
+
+      <div class="remarks-grid">
+        <div class="remarks-col-left prose-wide">
+          <h3>Remark 1 (On Typing)</h3>
+          <p>
+            The four carriers $\mathbb{R}^V$, $\mathbb{R}^E$, $(\mathbb{R}^E)^*$, and $(\mathbb{R}^V)^*$ are distinct as <em>typed</em> spaces: $B^{\top}$ and $B$ act between primal and dual spaces and compose only through a constitutive map $\mathbb{R}^E\to(\mathbb{R}^E)^*$.
+          </p>
+          <p>
+            If one fixes identifications $\mathbb{R}^V\cong(\mathbb{R}^V)^*$ and $\mathbb{R}^E\cong(\mathbb{R}^E)^*$ via inner products, the primal and dual types coincide (while the nodal and edge spaces remain distinct), and only the linear-algebraic and dynamical content of Theorem 1 remains. Moreover, the integration step $F'\mapsto x(0)+M^{-1}\int_0^T F'(t)\,dt$ acts on the infinite-dimensional space $C([0,T],(\mathbb{R}^V)^*)$ (and is affine whenever $x(0)\neq 0$), so it lies outside the finite-dimensional linear category.
+          </p>
+
+          <blockquote class="pull-quote">
+            “At every state $x\in\mathbb{R}^V$, Theorem 1 applies to the frozen-coefficient tangent system $\dot h = -M^{-1}B\,D\mathcal{R}(B^\top x)\,B^\top h$ with $C$ replaced by $D\mathcal{R}(B^\top x)$.”
+          </blockquote>
+
+          <h3>Remark 2 (Nonlinear Constitutive Law)</h3>
+          <p>
+            Let $\Psi:(\mathbb{R}^E)^*\to\mathbb{R}$ be $C^2$ and superlinear ($\Psi(j)/\|j\|_*\to+\infty$ as $\|j\|_*\to\infty$) with $\nabla\Psi(0)=0$ and positive-definite Hessian $\nabla^2\Psi(j):(\mathbb{R}^E)^*\to\mathbb{R}^E$ at every $j\in(\mathbb{R}^E)^*$. By strict monotonicity and coercivity, $\nabla\Psi$ is a global $C^1$-diffeomorphism onto $\mathbb{R}^E$.
+          </p>
+          <p>
+            Setting $\mathcal{R}:=(\nabla\Psi)^{-1}:\mathbb{R}^E\to(\mathbb{R}^E)^*$ and replacing the constitutive step by $U\mapsto F=-\mathcal{R}(U)$, its derivative $D\mathcal{R}(U)=(\nabla^2\Psi(\mathcal{R}(U)))^{-1}$ is symmetric positive definite everywhere, and $\mathcal{R}$ is strictly monotone. Consequently, the divergence $B$ remains injective on $-\mathcal{R}(\operatorname{im} B^{\top})$: if $BF_1=BF_2$ for $F_i=-\mathcal{R}(B^\top x_i)$, then
+            $$0 = \langle B(F_1-F_2), x_1-x_2\rangle = -\langle \mathcal{R}(U_1)-\mathcal{R}(U_2), U_1-U_2\rangle,$$
+            forcing $U_1=U_2$ and hence $F_1=F_2$.
+          </p>
+        </div>
+
+        <div class="remarks-col-right">
+          <div class="figure-band" style="margin-top: 0;">
+            <h3 style="margin-bottom: var(--space-xs);">Figure 4. Monotone Law $F = -\mathcal{R}(U)$ &amp; Tangent $D\mathcal{R}(U_0)$</h3>
+            <p class="figure-standfirst" style="margin-bottom: var(--space-md);">
+              Model potential $\Psi(j) = \frac{1}{2c}j^2 + \frac{\alpha}{4}j^4$ ($c=1$). Adjusting $\alpha > 0$ preserves strict monotonicity while varying the frozen tangent conductance $D\mathcal{R}(U_0) > 0$.
+            </p>
+
+            <div class="controls-bar" style="margin-bottom: var(--space-md);">
+              <div class="control-group" style="flex: 1 1 150px;">
+                <label class="control-label" for="nl-alpha-slider">Nonlinearity $\alpha$: <span id="nl-alpha-val" class="tnums">0.35</span></label>
+                <input type="range" id="nl-alpha-slider" min="0" max="0.8" step="0.05" value="0.35" oninput="updateNonlinearPlot()">
+              </div>
+              <div class="control-group" style="flex: 1 1 150px;">
+                <label class="control-label" for="nl-u0-slider">Operating $U_0$: <span id="nl-u0-val" class="tnums">1.20</span></label>
+                <input type="range" id="nl-u0-slider" min="-2.4" max="2.4" step="0.1" value="1.2" oninput="updateNonlinearPlot()">
+              </div>
+            </div>
+
+            <svg id="nonlinear-svg" viewBox="0 0 460 260" width="100%" style="min-height: 245px; height: auto; display: block;" role="img" aria-label="Nonlinear monotone constitutive law and tangent linearization"></svg>
+
+            <div class="verification-strip" style="margin-top: var(--space-sm);">
+              <div class="verify-item">
+                <span class="verify-label">Flux F(U₀) = −R(U₀)</span>
+                <span class="verify-val" id="nl-flux-val">−0.891</span>
+              </div>
+              <div class="verify-item">
+                <span class="verify-label">Tangent DR(U₀) &gt; 0</span>
+                <span class="verify-val" id="nl-tangent-val" style="color: var(--secondary);">0.545</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES & COLOPHON -->
+    <footer class="section-open" style="padding-bottom: var(--space-2xl);">
+      <div class="section-label">References &amp; Colophon</div>
+      <ul class="bib-list">
+        <li>
+          <strong>Biggs, N.</strong> (1993). <em>Algebraic Graph Theory</em>, 2nd ed., Cambridge University Press. Foundational framework for incidence matrices, cycle spaces, and algebraic Laplacians.
+        </li>
+        <li>
+          <strong>Chung, F. R. K.</strong> (1997). <em>Spectral Graph Theory</em>, CBMS Regional Conference Series in Mathematics, vol. 92, American Mathematical Society. Spectral bounds and weighted graph Laplacians.
+        </li>
+        <li>
+          <strong>Mac Lane, S.</strong> (1998). <em>Categories for the Working Mathematician</em>, 2nd ed., Springer. Categorical epi–mono factorizations and canonical coimage–image isomorphisms.
+        </li>
+      </ul>
+      <p class="figure-caption" style="margin-top: var(--space-lg);">
+        Adapted from the mathematical monograph <em>Epi–Iso–Mono Factorization of Linear Conservative Transport on Graphs</em> by Spartac Cebanu (Chișinău, Moldova). All numerical simulations compute exact spectral decompositions of $M^{-1}BCB^\top$ in real time.
+      </p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (using template literals for safety)
+       ========================================================================= */
+    const PIPELINE_STEPS = {
+      1: {
+        title: `Step 1: Discrete Gradient $B^\\top$`,
+        role: `Surjective quotient map $\\mathbb{R}^V \\twoheadrightarrow \\operatorname{im} B^\\top$ ($\\dim = |V| - 1$)`,
+        detail: `Since $G$ is connected, $B^\\top x = 0$ iff $x$ is constant on $V$. Thus $\\ker B^\\top = \\operatorname{span}\\{\\mathbf{1}\\}$ (dim $1$), inducing the coimage isomorphism $\\overline{B^\\top} : \\mathbb{R}^V / \\ker B^\\top \\xrightarrow{\\sim} \\operatorname{im} B^\\top$.`
+      },
+      2: {
+        title: `Step 2: Constitutive Map $-C$`,
+        role: `Injective embedding $\\operatorname{im} B^\\top \\hookrightarrow (\\mathbb{R}^E)^*$ ($\\dim = |V| - 1$)`,
+        detail: `Because $C$ is positive definite, $\\ker C = \\{0\\}$ and $C$ is invertible. Restricting $-C$ to $\\operatorname{im} B^\\top$ yields an isomorphism onto the reachable-flux subspace $\\mathcal{F}_{\\mathrm{reach}} := -C(\\operatorname{im} B^\\top)$.`
+      },
+      3: {
+        title: `Step 3: Discrete Divergence $B$`,
+        role: `Linear isomorphism $\\mathcal{F}_{\\mathrm{reach}} \\xrightarrow{\\sim} \\operatorname{im} B = \\operatorname{ann}(\\mathbf{1})$`,
+        detail: `For $F = -CB^\\top x \\in \\mathcal{F}_{\\mathrm{reach}}$, $BF = 0$ implies $\\langle CB^\\top x, B^\\top x\\rangle = 0$, hence $F = 0$. Thus $\\mathcal{F}_{\\mathrm{reach}} \\cap \\ker B = \\{0\\}$, where $\\ker B$ is the cycle space of dimension $|E| - |V| + 1$.`
+      },
+      4: {
+        title: `Step 4: Canonical Inclusion $\\iota$`,
+        role: `Monomorphism $\\operatorname{im} B \\hookrightarrow (\\mathbb{R}^V)^*$ closing epi–iso–mono`,
+        detail: `Composing the quotient projection, the isomorphism $(-C|) \\circ \\overline{B^\\top}$, the isomorphism $B|$, and $\\iota : \\operatorname{im} B \\hookrightarrow (\\mathbb{R}^V)^*$ recovers $-L = B(-C)B^\\top$ and realizes $\\operatorname{coim} L \\cong \\operatorname{im} L$.`
+      },
+      5: {
+        title: `Step 5: Time Integration & Semigroup $S_T$`,
+        role: `Affine map on $C([0,T], (\\mathbb{R}^V)^*) \\to \\exp(-TM^{-1}L)$`,
+        detail: `Eliminating $F' = -Lx$ yields $M\\dot x = -Lx$. Integration closes the loop outside the finite-dimensional linear category, preserving $\\langle MS_T x, \\mathbf{1}\\rangle$ and contracting $\\|S_T x - S_\\infty x\\|_M \\le e^{-\\lambda_2 T}\\|x - S_\\infty x\\|_M$.`
+      }
+    };
+
+    const PRESETS = {
+      bridge: {
+        name: `4-Node Bridge + Parallel Edge`,
+        nodes: [
+          { id: 0, label: `v₁`, x: 145, y: 80, mWeight: 1.0, x0: 2.4 },
+          { id: 1, label: `v₂`, x: 260, y: 165, mWeight: 1.6, x0: -0.6 },
+          { id: 2, label: `v₃`, x: 145, y: 250, mWeight: 1.1, x0: 1.2 },
+          { id: 3, label: `v₄`, x: 415, y: 165, mWeight: 0.9, x0: -2.0 }
+        ],
+        edges: [
+          { id: 0, label: `e₁`, tail: 0, head: 1, c: 1.4, curve: 0 },
+          { id: 1, label: `e₂`, tail: 1, head: 2, c: 1.1, curve: 0 },
+          { id: 2, label: `e₃`, tail: 2, head: 0, c: 1.2, curve: 0 },
+          { id: 3, label: `e₄`, tail: 1, head: 3, c: 1.8, curve: -36 },
+          { id: 4, label: `e₅`, tail: 1, head: 3, c: 0.8, curve: 36 }
+        ],
+        nonlocalPair: [0, 1, 0.45]
+      },
+      selfloop: {
+        name: `3-Node Triangle + Self-Loop`,
+        nodes: [
+          { id: 0, label: `v₁`, x: 150, y: 85, mWeight: 1.2, x0: 2.2 },
+          { id: 1, label: `v₂`, x: 325, y: 165, mWeight: 1.5, x0: -1.6 },
+          { id: 2, label: `v₃`, x: 150, y: 245, mWeight: 0.9, x0: 0.4 }
+        ],
+        edges: [
+          { id: 0, label: `e₁`, tail: 0, head: 1, c: 1.3, curve: 0 },
+          { id: 1, label: `e₂`, tail: 1, head: 2, c: 1.0, curve: 0 },
+          { id: 2, label: `e₃`, tail: 2, head: 0, c: 1.2, curve: 0 },
+          { id: 3, label: `e₄`, tail: 1, head: 1, c: 1.5, curve: 0 }
+        ],
+        nonlocalPair: [0, 3, 0.55]
+      },
+      ring: {
+        name: `5-Node Ring + Chord`,
+        nodes: [
+          { id: 0, label: `v₁`, x: 260, y: 58, mWeight: 1.0, x0: 2.8 },
+          { id: 1, label: `v₂`, x: 390, y: 132, mWeight: 1.4, x0: 0.4 },
+          { id: 2, label: `v₃`, x: 342, y: 262, mWeight: 1.2, x0: -1.4 },
+          { id: 3, label: `v₄`, x: 178, y: 262, mWeight: 0.8, x0: -2.2 },
+          { id: 4, label: `v₅`, x: 130, y: 132, mWeight: 1.5, x0: 1.1 }
+        ],
+        edges: [
+          { id: 0, label: `e₁`, tail: 0, head: 1, c: 1.2, curve: 0 },
+          { id: 1, label: `e₂`, tail: 1, head: 2, c: 1.0, curve: 0 },
+          { id: 2, label: `e₃`, tail: 2, head: 3, c: 1.4, curve: 0 },
+          { id: 3, label: `e₄`, tail: 3, head: 4, c: 0.9, curve: 0 },
+          { id: 4, label: `e₅`, tail: 4, head: 0, c: 1.1, curve: 0 },
+          { id: 5, label: `e₆`, tail: 0, head: 2, c: 1.3, curve: 0 }
+        ],
+        nonlocalPair: [0, 5, 0.48]
+      }
+    };
+
+    /* =========================================================================
+       STATE
+       ========================================================================= */
+    const state = {
+      presetId: `bridge`,
+      conductanceMode: `diagonal`,
+      storageMode: `weighted`,
+      x0: [2.4, -0.6, 1.2, -2.0],
+      timeT: 0.0,
+      playing: false,
+      animFrame: null,
+      lastTimestamp: null,
+      spectralCache: null
+    };
+
+    /* =========================================================================
+       LINEAR ALGEBRA ENGINE
+       ========================================================================= */
+    function buildOperators() {
+      const preset = PRESETS[state.presetId];
+      const n = preset.nodes.length;
+      const m = preset.edges.length;
+
+      // B^T is m x n
+      const BT = Array.from({ length: m }, () => new Array(n).fill(0));
+      for (let e = 0; e < m; e++) {
+        const edge = preset.edges[e];
+        BT[e][edge.head] += 1;
+        BT[e][edge.tail] -= 1;
+      }
+
+      // B is n x m (transpose of BT)
+      const B = Array.from({ length: n }, () => new Array(m).fill(0));
+      for (let e = 0; e < m; e++) {
+        for (let v = 0; v < n; v++) {
+          B[v][e] = BT[e][v];
+        }
+      }
+
+      // C is m x m SPD
+      const C = Array.from({ length: m }, () => new Array(m).fill(0));
+      for (let e = 0; e < m; e++) {
+        C[e][e] = preset.edges[e].c;
+      }
+      if (state.conductanceMode === `nonlocal`) {
+        const pair = preset.nonlocalPair;
+        C[pair[0]][pair[1]] = pair[2];
+        C[pair[1]][pair[0]] = pair[2];
+      }
+
+      // M is diagonal positive definite (n)
+      const Mdiag = preset.nodes.map((nd) =>
+        state.storageMode === `weighted` ? nd.mWeight : 1.0
+      );
+
+      // L = B C BT (n x n)
+      const CB = Array.from({ length: m }, () => new Array(n).fill(0));
+      for (let e = 0; e < m; e++) {
+        for (let v = 0; v < n; v++) {
+          let sum = 0;
+          for (let k = 0; k < m; k++) sum += C[e][k] * BT[k][v];
+          CB[e][v] = sum;
+        }
+      }
+      const L = Array.from({ length: n }, () => new Array(n).fill(0));
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          let sum = 0;
+          for (let e = 0; e < m; e++) sum += B[i][e] * CB[e][j];
+          L[i][j] = sum;
+        }
+      }
+
+      return { preset, n, m, BT, B, C, Mdiag, L };
+    }
+
+    function jacobiSymmetric(A) {
+      const n = A.length;
+      const mat = A.map((row) => row.slice());
+      const V = Array.from({ length: n }, (_, i) =>
+        Array.from({ length: n }, (__, j) => (i === j ? 1 : 0))
+      );
+
+      for (let sweep = 0; sweep < 35; sweep++) {
+        let maxOff = 0;
+        let p = 0;
+        let q = 1;
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const val = Math.abs(mat[i][j]);
+            if (val > maxOff) {
+              maxOff = val;
+              p = i;
+              q = j;
+            }
+          }
+        }
+        if (maxOff < 1e-13) break;
+
+        const app = mat[p][p];
+        const aqq = mat[q][q];
+        const apq = mat[p][q];
+        const tau = (aqq - app) / (2 * apq);
+        const t = tau >= 0
+          ? 1 / (tau + Math.sqrt(1 + tau * tau))
+          : -1 / (-tau + Math.sqrt(1 + tau * tau));
+        const c = 1 / Math.sqrt(1 + t * t);
+        const s = t * c;
+
+        mat[p][p] = app - t * apq;
+        mat[q][q] = aqq + t * apq;
+        mat[p][q] = 0;
+        mat[q][p] = 0;
+
+        for (let r = 0; r < n; r++) {
+          if (r !== p && r !== q) {
+            const arp = mat[r][p];
+            const arq = mat[r][q];
+            mat[r][p] = c * arp - s * arq;
+            mat[p][r] = mat[r][p];
+            mat[r][q] = s * arp + c * arq;
+            mat[q][r] = mat[r][q];
+          }
+        }
+
+        for (let r = 0; r < n; r++) {
+          const vrp = V[r][p];
+          const vrq = V[r][q];
+          V[r][p] = c * vrp - s * vrq;
+          V[r][q] = s * vrp + c * vrq;
+        }
+      }
+
+      const pairs = [];
+      for (let i = 0; i < n; i++) {
+        pairs.push({
+          val: Math.abs(mat[i][i]) < 1e-11 ? 0 : mat[i][i],
+          vec: V.map((row) => row[i])
+        });
+      }
+      pairs.sort((a, b) => a.val - b.val);
+      return pairs;
+    }
+
+    function computeSpectralDecomposition() {
+      const ops = buildOperators();
+      const { n, Mdiag, L } = ops;
+
+      // Symmetric similarity matrix A = M^{-1/2} L M^{-1/2}
+      const invSqrtM = Mdiag.map((m) => 1 / Math.sqrt(m));
+      const A = Array.from({ length: n }, (_, i) =>
+        Array.from({ length: n }, (__, j) => invSqrtM[i] * L[i][j] * invSqrtM[j])
+      );
+
+      const pairs = jacobiSymmetric(A);
+      // Enforce exact v_1 = 1 / ||1||_M and lambda_1 = 0
+      const totalM = Mdiag.reduce((acc, val) => acc + val, 0);
+      const norm1M = Math.sqrt(totalM);
+      const eigenmodes = pairs.map((pair, idx) => {
+        if (idx === 0) {
+          return {
+            lambda: 0,
+            v: new Array(n).fill(1 / norm1M)
+          };
+        }
+        return {
+          lambda: pair.val,
+          v: pair.vec.map((w, i) => w * invSqrtM[i])
+        };
+      });
+
+      // Compute modal projections <M x0, v_k>
+      const coeffs = eigenmodes.map((mode) => {
+        let s = 0;
+        for (let i = 0; i < n; i++) s += Mdiag[i] * state.x0[i] * mode.v[i];
+        return s;
+      });
+
+      // S_inf x0
+      let sumMx0 = 0;
+      for (let i = 0; i < n; i++) sumMx0 += Mdiag[i] * state.x0[i];
+      const meanVal = sumMx0 / totalM;
+      const xInf = new Array(n).fill(meanVal);
+
+      state.spectralCache = {
+        ops,
+        eigenmodes,
+        coeffs,
+        totalM,
+        sumMx0,
+        meanVal,
+        xInf
+      };
+      return state.spectralCache;
+    }
+
+    function evaluateAtTime(T) {
+      const cache = state.spectralCache || computeSpectralDecomposition();
+      const { ops, eigenmodes, coeffs, xInf } = cache;
+      const { n, m, BT, B, C, Mdiag } = ops;
+
+      const xT = xInf.slice();
+      for (let k = 1; k < n; k++) {
+        const factor = Math.exp(-eigenmodes[k].lambda * T) * coeffs[k];
+        for (let i = 0; i < n; i++) {
+          xT[i] += factor * eigenmodes[k].v[i];
+        }
+      }
+
+      // U = B^T xT
+      const U = new Array(m).fill(0);
+      for (let e = 0; e < m; e++) {
+        let s = 0;
+        for (let v = 0; v < n; v++) s += BT[e][v] * xT[v];
+        U[e] = s;
+      }
+
+      // F = -C U
+      const F = new Array(m).fill(0);
+      for (let e = 0; e < m; e++) {
+        let s = 0;
+        for (let k = 0; k < m; k++) s -= C[e][k] * U[k];
+        F[e] = s;
+      }
+
+      // F' = B F
+      const Fprime = new Array(n).fill(0);
+      for (let v = 0; v < n; v++) {
+        let s = 0;
+        for (let e = 0; e < m; e++) s += B[v][e] * F[e];
+        Fprime[v] = s;
+      }
+
+      // Norms
+      let normSq = 0;
+      let diffNormSq = 0;
+      let diff0NormSq = 0;
+      let conserved = 0;
+      let zeroSum = 0;
+
+      for (let v = 0; v < n; v++) {
+        normSq += Mdiag[v] * xT[v] * xT[v];
+        const dv = xT[v] - xInf[v];
+        diffNormSq += Mdiag[v] * dv * dv;
+        const d0 = state.x0[v] - xInf[v];
+        diff0NormSq += Mdiag[v] * d0 * d0;
+        conserved += Mdiag[v] * xT[v];
+        zeroSum += Fprime[v];
+      }
+
+      return {
+        xT,
+        U,
+        F,
+        Fprime,
+        normM: Math.sqrt(normSq),
+        norm0M: Math.sqrt(
+          Mdiag.reduce((acc, mv, i) => acc + mv * state.x0[i] * state.x0[i], 0)
+        ),
+        diffNormM: Math.sqrt(diffNormSq),
+        diff0NormM: Math.sqrt(diff0NormSq),
+        conserved,
+        zeroSum
+      };
+    }
+
+    /* =========================================================================
+       RENDERING: PIPELINE INSPECTOR
+       ========================================================================= */
+    function selectPipelineStep(stepId) {
+      const info = PIPELINE_STEPS[stepId];
+      if (!info) return;
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`pipe-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === stepId ? `true` : `false`);
+      }
+
+      const insp = document.getElementById(`pipeline-inspector`);
+      const titleEl = document.getElementById(`insp-title`);
+      const roleEl = document.getElementById(`insp-role`);
+      const detailEl = document.getElementById(`insp-detail`);
+
+      if (titleEl) titleEl.textContent = info.title;
+      if (roleEl) roleEl.textContent = info.role;
+      if (detailEl) detailEl.textContent = info.detail;
+
+      if (insp && typeof renderMathInElement === `function`) {
+        renderMathInElement(insp, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* =========================================================================
+       RENDERING: MULTIGRAPH SVG & TABLES
+       ========================================================================= */
+    function renderNodeSliders() {
+      const container = document.getElementById(`node-sliders-container`);
+      if (!container) return;
+      const preset = PRESETS[state.presetId];
+      container.innerHTML = preset.nodes.map((nd, idx) => `
+        <div class="node-slider-item">
+          <div class="node-slider-head">
+            <label for="node-x0-${idx}">Node ${nd.label} x₀</label>
+            <span class="tnums" id="node-x0-val-${idx}">${state.x0[idx].toFixed(2)}</span>
+          </div>
+          <input type="range" id="node-x0-${idx}" min="-3" max="3" step="0.1" value="${state.x0[idx]}" oninput="onNodeSliderChange(${idx}, this.value)">
+        </div>
+      `).join(``);
+    }
+
+    function renderGraphSVG(evalRes) {
+      const svg = document.getElementById(`graph-svg`);
+      if (!svg) return;
+      const { ops } = state.spectralCache;
+      const { preset, Mdiag } = ops;
+      const { xT, U, F } = evalRes;
+
+      const maxAbsF = Math.max(0.5, ...F.map((val) => Math.abs(val)));
+      const parts = [];
+
+      parts.push(`
+        <defs>
+          <marker id="edge-arr-pos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+          </marker>
+          <marker id="edge-arr-flux" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+          </marker>
+        </defs>
+      `);
+
+      // Edges
+      preset.edges.forEach((edge, eIdx) => {
+        const tNode = preset.nodes[edge.tail];
+        const hNode = preset.nodes[edge.head];
+        const flux = F[eIdx];
+        const absF = Math.abs(flux);
+        const strokeW = 1.5 + (absF / maxAbsF) * 3.0;
+        const isSignificant = absF > 0.04;
+        const strokeColor = isSignificant ? `var(--primary)` : `var(--outline-variant)`;
+        const marker = isSignificant ? `url(#edge-arr-flux)` : `url(#edge-arr-pos)`;
+
+        if (edge.tail === edge.head) {
+          // Self-loop above-right of node
+          const cx = tNode.x + 36;
+          const cy = tNode.y - 36;
+          parts.push(`
+            <path d="M ${tNode.x + 14} ${tNode.y - 16} C ${tNode.x + 48} ${tNode.y - 68}, ${tNode.x + 82} ${tNode.y - 8}, ${tNode.x + 22} ${tNode.y + 4}"
+              fill="none" stroke="${strokeColor}" stroke-width="${strokeW.toFixed(2)}" marker-end="${marker}" />
+            <text x="${cx + 28}" y="${cy - 4}" text-anchor="start" class="svg-label-sans" font-size="11" fill="${isSignificant ? 'var(--primary)' : 'var(--on-surface-variant)'}">
+              ${edge.label} (self-loop): F=${flux.toFixed(2)}
+            </text>
+          `);
+          return;
+        }
+
+        const dx = hNode.x - tNode.x;
+        const dy = hNode.y - tNode.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist;
+        const uy = dy / dist;
+        const nx = -uy;
+        const ny = ux;
+
+        const rNode = 23;
+        const sx = tNode.x + ux * rNode;
+        const sy = tNode.y + uy * rNode;
+        const ex = hNode.x - ux * (rNode + 3);
+        const ey = hNode.y - uy * (rNode + 3);
+
+        const cOffset = edge.curve || 0;
+        const mx = (sx + ex) / 2 + nx * cOffset;
+        const my = (sy + ey) / 2 + ny * cOffset;
+
+        const pathD = cOffset === 0
+          ? `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)}`
+          : `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+
+        const lx = (sx + ex) / 2 + nx * (cOffset * 0.55 + (cOffset >= 0 ? 14 : -14));
+        const ly = (sy + ey) / 2 + ny * (cOffset * 0.55 + (cOffset >= 0 ? 14 : -14));
+
+        parts.push(`
+          <path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW.toFixed(2)}" marker-end="${marker}" />
+          <rect x="${lx - 28}" y="${ly - 9}" width="56" height="17" fill="var(--background)" opacity="0.9" />
+          <text x="${lx}" y="${ly + 3}" text-anchor="middle" class="svg-label-sans" font-size="11" fill="${isSignificant ? 'var(--primary)' : 'var(--on-surface-variant)'}">
+            ${edge.label}: ${flux.toFixed(2)}
+          </text>
+        `);
+      });
+
+      // Nodes
+      preset.nodes.forEach((nd, idx) => {
+        const val = xT[idx];
+        const radius = 19 + Mdiag[idx] * 3.5;
+        const fillCol = val >= 0.05
+          ? `var(--primary-container)`
+          : val <= -0.05
+            ? `var(--surface-container-high)`
+            : `var(--background)`;
+
+        parts.push(`
+          <g class="svg-interactive-node" onclick="nudgeNode(${idx})">
+            <circle cx="${nd.x}" cy="${nd.y}" r="${radius.toFixed(1)}" fill="${fillCol}" stroke="var(--on-surface)" stroke-width="2" />
+            <text x="${nd.x}" y="${nd.y - 2}" text-anchor="middle" class="svg-label-sans" font-size="11" fill="var(--on-surface-variant)">${nd.label}</text>
+            <text x="${nd.x}" y="${nd.y + 13}" text-anchor="middle" class="svg-label-serif tnums" font-size="13" fill="var(--on-surface)">${val.toFixed(2)}</text>
+          </g>
+        `);
+      });
+
+      svg.innerHTML = parts.join(``);
+    }
+
+    function renderTablesAndChecks(evalRes) {
+      const { ops } = state.spectralCache;
+      const { preset, Mdiag } = ops;
+      const { xT, U, F, Fprime, zeroSum, conserved } = evalRes;
+
+      const edgeBody = document.getElementById(`edge-table-body`);
+      if (edgeBody) {
+        edgeBody.innerHTML = preset.edges.map((edge, idx) => {
+          const isLoop = edge.tail === edge.head;
+          const orient = `${preset.nodes[edge.tail].label} → ${preset.nodes[edge.head].label}${isLoop ? ` (loop)` : ``}`;
+          const highlight = state.conductanceMode === `nonlocal` && isLoop && Math.abs(F[idx]) > 1e-4 ? `class="row-highlight"` : ``;
+          return `
+            <tr ${highlight}>
+              <td><strong>${edge.label}</strong></td>
+              <td>${orient}</td>
+              <td class="num">${U[idx].toFixed(3)}</td>
+              <td class="num" style="color: var(--primary); font-weight: 700;">${F[idx].toFixed(3)}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      const nodeBody = document.getElementById(`node-table-body`);
+      if (nodeBody) {
+        nodeBody.innerHTML = preset.nodes.map((nd, idx) => `
+          <tr>
+            <td><strong>${nd.label}</strong></td>
+            <td class="num">${Mdiag[idx].toFixed(2)}</td>
+            <td class="num">${xT[idx].toFixed(3)}</td>
+            <td class="num" style="color: var(--secondary); font-weight: 700;">${Fprime[idx].toFixed(3)}</td>
+          </tr>
+        `).join(``);
+      }
+
+      const n = preset.nodes.length;
+      const m = preset.edges.length;
+      const rankEl = document.getElementById(`ver-rank`);
+      const cycEl = document.getElementById(`ver-cycle`);
+      const zsEl = document.getElementById(`ver-zerosum`);
+      const conEl = document.getElementById(`ver-conserved`);
+
+      if (rankEl) rankEl.textContent = `${n - 1}`;
+      if (cycEl) cycEl.textContent = `${m - n + 1}`;
+      if (zsEl) zsEl.textContent = `${Math.abs(zeroSum) < 1e-10 ? `0.0000` : zeroSum.toFixed(4)}`;
+      if (conEl) conEl.textContent = `${conserved.toFixed(4)}`;
+
+      const timeLabel = document.getElementById(`wb-time-label`);
+      if (timeLabel) timeLabel.textContent = state.timeT.toFixed(2);
+    }
+
+    /* =========================================================================
+       RENDERING: SEMIGROUP CHARTS & SPECTRUM TABLE
+       ========================================================================= */
+    function renderTrajectoryChart() {
+      const svg = document.getElementById(`traj-chart-svg`);
+      if (!svg || !state.spectralCache) return;
+      const { ops, eigenmodes, coeffs, xInf, meanVal } = state.spectralCache;
+      const n = ops.n;
+      const tMax = 6.0;
+      const steps = 60;
+
+      const pad = { l: 44, r: 44, t: 18, b: 30 };
+      const w = 480;
+      const h = 245;
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+
+      const seriesColors = [`var(--data-1)`, `var(--data-2)`, `var(--data-3)`, `var(--data-4)`, `var(--on-surface)`];
+      const series = Array.from({ length: n }, () => []);
+
+      let yMin = meanVal;
+      let yMax = meanVal;
+
+      for (let s = 0; s <= steps; s++) {
+        const t = (s / steps) * tMax;
+        for (let i = 0; i < n; i++) {
+          let val = xInf[i];
+          for (let k = 1; k < n; k++) {
+            val += Math.exp(-eigenmodes[k].lambda * t) * coeffs[k] * eigenmodes[k].v[i];
+          }
+          series[i].push({ t, val });
+          if (val < yMin) yMin = val;
+          if (val > yMax) yMax = val;
+        }
+      }
+
+      const span = Math.max(0.8, yMax - yMin);
+      yMin -= span * 0.12;
+      yMax += span * 0.12;
+
+      const xScale = (t) => pad.l + (t / tMax) * plotW;
+      const yScale = (y) => pad.t + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+      const out = [];
+      // Horizontal gridlines
+      for (let g = 0; g <= 4; g++) {
+        const yVal = yMin + (g / 4) * (yMax - yMin);
+        const yp = yScale(yVal);
+        out.push(`<line x1="${pad.l}" y1="${yp.toFixed(1)}" x2="${w - pad.r}" y2="${yp.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1" />`);
+        out.push(`<text x="${pad.l - 6}" y="${(yp + 4).toFixed(1)}" text-anchor="end" class="svg-label-sans tnums" font-size="10" fill="var(--on-surface-variant)">${yVal.toFixed(1)}</text>`);
+      }
+
+      // Zero baseline if inside range
+      if (yMin < 0 && yMax > 0) {
+        const y0 = yScale(0);
+        out.push(`<line x1="${pad.l}" y1="${y0.toFixed(1)}" x2="${w - pad.r}" y2="${y0.toFixed(1)}" stroke="var(--on-surface)" stroke-width="1" />`);
+      }
+
+      // S_inf reference dashed line
+      const yInf = yScale(meanVal);
+      out.push(`<line x1="${pad.l}" y1="${yInf.toFixed(1)}" x2="${w - pad.r}" y2="${yInf.toFixed(1)}" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 3" />`);
+
+      // Trajectories
+      for (let i = 0; i < n; i++) {
+        const col = seriesColors[i % seriesColors.length];
+        const pts = series[i].map((p) => `${xScale(p.t).toFixed(1)},${yScale(p.val).toFixed(1)}`).join(` `);
+        out.push(`<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts}" />`);
+        const last = series[i][series[i].length - 1];
+        out.push(`<text x="${w - pad.r + 5}" y="${(yScale(last.val) + 3).toFixed(1)}" class="svg-label-sans" font-size="10" fill="${col}">${ops.preset.nodes[i].label}</text>`);
+      }
+
+      // Current T marker
+      const xt = xScale(state.timeT);
+      out.push(`<line x1="${xt.toFixed(1)}" y1="${pad.t}" x2="${xt.toFixed(1)}" y2="${pad.t + plotH}" stroke="var(--primary)" stroke-width="1.5" />`);
+
+      // X-axis ticks
+      [0, 2, 4, 6].forEach((tk) => {
+        const xp = xScale(tk);
+        out.push(`<text x="${xp.toFixed(1)}" y="${h - 8}" text-anchor="middle" class="svg-label-sans tnums" font-size="10" fill="var(--on-surface-variant)">T=${tk}</text>`);
+      });
+
+      svg.innerHTML = out.join(``);
+    }
+
+    function renderDecayChart(evalRes) {
+      const svg = document.getElementById(`decay-chart-svg`);
+      if (!svg || !state.spectralCache) return;
+      const { eigenmodes, coeffs } = state.spectralCache;
+      const n = eigenmodes.length;
+      const lambda2 = eigenmodes[1].lambda;
+      const diff0 = evalRes.diff0NormM;
+
+      const tMax = 6.0;
+      const steps = 60;
+      const pad = { l: 44, r: 64, t: 18, b: 30 };
+      const w = 480;
+      const h = 245;
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+
+      const actualPts = [];
+      const boundPts = [];
+      const yMax = Math.max(0.5, diff0 * 1.08);
+
+      for (let s = 0; s <= steps; s++) {
+        const t = (s / steps) * tMax;
+        let sq = 0;
+        for (let k = 1; k < n; k++) {
+          const term = Math.exp(-eigenmodes[k].lambda * t) * coeffs[k];
+          sq += term * term;
+        }
+        actualPts.push({ t, val: Math.sqrt(sq) });
+        boundPts.push({ t, val: diff0 * Math.exp(-lambda2 * t) });
+      }
+
+      const xScale = (t) => pad.l + (t / tMax) * plotW;
+      const yScale = (y) => pad.t + plotH - (y / yMax) * plotH;
+
+      const out = [];
+      for (let g = 0; g <= 4; g++) {
+        const yVal = (g / 4) * yMax;
+        const yp = yScale(yVal);
+        out.push(`<line x1="${pad.l}" y1="${yp.toFixed(1)}" x2="${w - pad.r}" y2="${yp.toFixed(1)}" stroke="${g === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="1" />`);
+        out.push(`<text x="${pad.l - 6}" y="${(yp + 4).toFixed(1)}" text-anchor="end" class="svg-label-sans tnums" font-size="10" fill="var(--on-surface-variant)">${yVal.toFixed(1)}</text>`);
+      }
+
+      const boundStr = boundPts.map((p) => `${xScale(p.t).toFixed(1)},${yScale(p.val).toFixed(1)}`).join(` `);
+      const actualStr = actualPts.map((p) => `${xScale(p.t).toFixed(1)},${yScale(p.val).toFixed(1)}`).join(` `);
+
+      out.push(`<polyline fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 3" points="${boundStr}" />`);
+      out.push(`<polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" points="${actualStr}" />`);
+
+      // Direct line-end labels
+      const lastB = boundPts[boundPts.length - 1];
+      const lastA = actualPts[actualPts.length - 1];
+      out.push(`<text x="${w - pad.r + 5}" y="${(yScale(lastB.val) - 3).toFixed(1)}" class="svg-label-sans" font-size="10" fill="var(--data-2)">e^(−λ₂T) bound</text>`);
+      out.push(`<text x="${w - pad.r + 5}" y="${(yScale(lastA.val) + 10).toFixed(1)}" class="svg-label-sans" font-size="10" fill="var(--data-1)">||S_T x − S_∞ x||_M</text>`);
+
+      // Current T marker + dot
+      const xt = xScale(state.timeT);
+      const yt = yScale(evalRes.diffNormM);
+      out.push(`<line x1="${xt.toFixed(1)}" y1="${pad.t}" x2="${xt.toFixed(1)}" y2="${pad.t + plotH}" stroke="var(--primary)" stroke-width="1.5" />`);
+      out.push(`<rect x="${(xt - 4).toFixed(1)}" y="${(yt - 4).toFixed(1)}" width="8" height="8" fill="var(--primary)" />`);
+
+      [0, 2, 4, 6].forEach((tk) => {
+        const xp = xScale(tk);
+        out.push(`<text x="${xp.toFixed(1)}" y="${h - 8}" text-anchor="middle" class="svg-label-sans tnums" font-size="10" fill="var(--on-surface-variant)">T=${tk}</text>`);
+      });
+
+      svg.innerHTML = out.join(``);
+    }
+
+    function renderSpectrumTableAndMetrics(evalRes) {
+      const cache = state.spectralCache;
+      if (!cache) return;
+      const { eigenmodes, coeffs, meanVal } = cache;
+
+      const l2El = document.getElementById(`spec-lambda2`);
+      const sinfEl = document.getElementById(`spec-sinf`);
+      const ratioEl = document.getElementById(`spec-ratio`);
+
+      if (l2El) l2El.textContent = eigenmodes[1].lambda.toFixed(4);
+      if (sinfEl) sinfEl.textContent = meanVal.toFixed(3);
+      if (ratioEl) {
+        const ratio = evalRes.norm0M > 1e-9 ? evalRes.normM / evalRes.norm0M : 1.0;
+        ratioEl.textContent = ratio.toFixed(4);
+      }
+
+      const tbody = document.getElementById(`spectrum-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = eigenmodes.map((mode, idx) => {
+        const damp = Math.exp(-mode.lambda * state.timeT);
+        const subspace = idx === 0
+          ? `ker(<em>L</em>) = span{<strong>1</strong>}`
+          : idx === 1
+            ? `<strong>1</strong><sup>⊥<sub>M</sub></sup> (Spectral Gap λ₂)`
+            : `<strong>1</strong><sup>⊥<sub>M</sub></sup>`;
+        const rowCls = idx === 1 ? `class="row-highlight"` : ``;
+        return `
+          <tr ${rowCls}>
+            <td><strong>v<sub>${idx + 1}</sub></strong></td>
+            <td>${subspace}</td>
+            <td class="num">${mode.lambda.toFixed(4)}</td>
+            <td class="num">${coeffs[idx].toFixed(3)}</td>
+            <td class="num" style="color: ${idx === 0 ? 'var(--secondary)' : 'var(--primary)'}; font-weight: 700;">${damp.toFixed(4)}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       RENDERING: NONLINEAR CONSTITUTIVE LAW (REMARK 2)
+       ========================================================================= */
+    function solveNonlinearR(U, alpha, c) {
+      // Solve alpha * j^3 + (1/c) * j = U for j via Newton's method
+      if (alpha <= 1e-9) return c * U;
+      let j = c * U / (1 + alpha * c * c * U * U * 0.5);
+      for (let it = 0; it < 14; it++) {
+        const f = alpha * j * j * j + j / c - U;
+        const df = 3 * alpha * j * j + 1 / c;
+        j -= f / df;
+      }
+      return j;
+    }
+
+    function updateNonlinearPlot() {
+      const alphaSlider = document.getElementById(`nl-alpha-slider`);
+      const u0Slider = document.getElementById(`nl-u0-slider`);
+      const svg = document.getElementById(`nonlinear-svg`);
+      if (!alphaSlider || !u0Slider || !svg) return;
+
+      const alpha = parseFloat(alphaSlider.value);
+      const u0 = parseFloat(u0Slider.value);
+      const c = 1.0;
+
+      const alphaValEl = document.getElementById(`nl-alpha-val`);
+      const u0ValEl = document.getElementById(`nl-u0-val`);
+      if (alphaValEl) alphaValEl.textContent = alpha.toFixed(2);
+      if (u0ValEl) u0ValEl.textContent = u0.toFixed(2);
+
+      const j0 = solveNonlinearR(u0, alpha, c);
+      const f0 = -j0;
+      const dr0 = 1 / (1 / c + 3 * alpha * j0 * j0);
+
+      const fluxValEl = document.getElementById(`nl-flux-val`);
+      const tanValEl = document.getElementById(`nl-tangent-val`);
+      if (fluxValEl) fluxValEl.textContent = f0.toFixed(3);
+      if (tanValEl) tanValEl.textContent = dr0.toFixed(3);
+
+      const pad = { l: 42, r: 22, t: 18, b: 28 };
+      const w = 460;
+      const h = 260;
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+
+      const uMin = -2.8;
+      const uMax = 2.8;
+      const fMin = -2.8;
+      const fMax = 2.8;
+
+      const xScale = (u) => pad.l + ((u - uMin) / (uMax - uMin)) * plotW;
+      const yScale = (f) => pad.t + plotH - ((f - fMin) / (fMax - fMin)) * plotH;
+
+      const out = [];
+      // Gridlines
+      [-2, -1, 0, 1, 2].forEach((fv) => {
+        const yp = yScale(fv);
+        out.push(`<line x1="${pad.l}" y1="${yp.toFixed(1)}" x2="${w - pad.r}" y2="${yp.toFixed(1)}" stroke="${fv === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="1" />`);
+        out.push(`<text x="${pad.l - 6}" y="${(yp + 4).toFixed(1)}" text-anchor="end" class="svg-label-sans tnums" font-size="10" fill="var(--on-surface-variant)">${fv}</text>`);
+      });
+
+      const x0Line = xScale(0);
+      out.push(`<line x1="${x0Line.toFixed(1)}" y1="${pad.t}" x2="${x0Line.toFixed(1)}" y2="${pad.t + plotH}" stroke="var(--on-surface)" stroke-width="1" />`);
+
+      // Linear reference F = -c U
+      out.push(`<line x1="${xScale(-2.6).toFixed(1)}" y1="${yScale(2.6).toFixed(1)}" x2="${xScale(2.6).toFixed(1)}" y2="${yScale(-2.6).toFixed(1)}" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3" />`);
+
+      // Nonlinear curve F = -R(U)
+      const curvePts = [];
+      for (let s = 0; s <= 70; s++) {
+        const u = uMin + (s / 70) * (uMax - uMin);
+        const f = -solveNonlinearR(u, alpha, c);
+        curvePts.push(`${xScale(u).toFixed(1)},${yScale(f).toFixed(1)}`);
+      }
+      out.push(`<polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" points="${curvePts.join(` `)}" />`);
+
+      // Frozen tangent line at U0: F_tan(U) = f0 - dr0 * (U - u0)
+      const du = 1.25;
+      const uL = Math.max(uMin, u0 - du);
+      const uR = Math.min(uMax, u0 + du);
+      const fL = f0 - dr0 * (uL - u0);
+      const fR = f0 - dr0 * (uR - u0);
+      out.push(`<line x1="${xScale(uL).toFixed(1)}" y1="${yScale(fL).toFixed(1)}" x2="${xScale(uR).toFixed(1)}" y2="${yScale(fR).toFixed(1)}" stroke="var(--data-2)" stroke-width="2" />`);
+
+      // Operating point square marker
+      out.push(`<rect x="${(xScale(u0) - 4.5).toFixed(1)}" y="${(yScale(f0) - 4.5).toFixed(1)}" width="9" height="9" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5" />`);
+
+      // Labels
+      out.push(`<text x="${xScale(-2.5)}" y="${yScale(2.45)}" class="svg-label-sans" font-size="10" fill="var(--on-surface-variant)">Linear F = −cU</text>`);
+      out.push(`<text x="${xScale(1.2)}" y="${yScale(-2.2)}" class="svg-label-sans" font-size="10" fill="var(--data-1)">Monotone −R(U)</text>`);
+      out.push(`<text x="${xScale(u0) + 8}" y="${yScale(f0) - 8}" class="svg-label-sans" font-size="10" fill="var(--data-2)">Tangent −DR(U₀)</text>`);
+
+      svg.innerHTML = out.join(``);
+    }
+
+    /* =========================================================================
+       MASTER UPDATE & HOISTED EVENT HANDLERS
+       ========================================================================= */
+    function refreshAll() {
+      computeSpectralDecomposition();
+      const evalRes = evaluateAtTime(state.timeT);
+      renderGraphSVG(evalRes);
+      renderTablesAndChecks(evalRes);
+      renderTrajectoryChart();
+      renderDecayChart(evalRes);
+      renderSpectrumTableAndMetrics(evalRes);
+    }
+
+    function changePreset(presetId) {
+      if (!PRESETS[presetId]) return;
+      stopPlayback();
+      state.presetId = presetId;
+      state.x0 = PRESETS[presetId].nodes.map((nd) => nd.x0);
+      state.timeT = 0.0;
+      const slider = document.getElementById(`time-slider`);
+      const readout = document.getElementById(`time-readout`);
+      if (slider) slider.value = `0`;
+      if (readout) readout.textContent = `0.00`;
+      renderNodeSliders();
+      refreshAll();
+    }
+
+    function changeConductanceMode(mode) {
+      state.conductanceMode = mode === `nonlocal` ? `nonlocal` : `diagonal`;
+      refreshAll();
+    }
+
+    function changeStorageMode(mode) {
+      state.storageMode = mode === `uniform` ? `uniform` : `weighted`;
+      refreshAll();
+    }
+
+    function resetInitialState() {
+      stopPlayback();
+      state.x0 = PRESETS[state.presetId].nodes.map((nd) => nd.x0);
+      state.timeT = 0.0;
+      const slider = document.getElementById(`time-slider`);
+      const readout = document.getElementById(`time-readout`);
+      if (slider) slider.value = `0`;
+      if (readout) readout.textContent = `0.00`;
+      renderNodeSliders();
+      refreshAll();
+    }
+
+    function perturbInitialState() {
+      stopPlayback();
+      const n = state.x0.length;
+      state.x0 = state.x0.map((_, idx) => {
+        const val = (Math.sin((idx + 1) * 1.9 + Math.random() * 4.0) * 2.5);
+        return Math.round(val * 10) / 10;
+      });
+      renderNodeSliders();
+      refreshAll();
+    }
+
+    function nudgeNode(idx) {
+      if (idx < 0 || idx >= state.x0.length) return;
+      const next = state.x0[idx] + 0.5;
+      state.x0[idx] = next > 3.0 ? -2.5 : Math.round(next * 10) / 10;
+      const sl = document.getElementById(`node-x0-${idx}`);
+      const lbl = document.getElementById(`node-x0-val-${idx}`);
+      if (sl) sl.value = String(state.x0[idx]);
+      if (lbl) lbl.textContent = state.x0[idx].toFixed(2);
+      refreshAll();
+    }
+
+    function onNodeSliderChange(idx, val) {
+      const num = parseFloat(val);
+      if (Number.isNaN(num)) return;
+      state.x0[idx] = num;
+      const lbl = document.getElementById(`node-x0-val-${idx}`);
+      if (lbl) lbl.textContent = num.toFixed(2);
+      refreshAll();
+    }
+
+    function onTimeSliderInput(val) {
+      stopPlayback();
+      setTimeValue(parseFloat(val));
+    }
+
+    function setTimeValue(t) {
+      const clamped = Math.max(0, Math.min(6, Number.isNaN(t) ? 0 : t));
+      state.timeT = clamped;
+      const slider = document.getElementById(`time-slider`);
+      const readout = document.getElementById(`time-readout`);
+      if (slider) slider.value = String(clamped);
+      if (readout) readout.textContent = clamped.toFixed(2);
+
+      const evalRes = evaluateAtTime(clamped);
+      renderGraphSVG(evalRes);
+      renderTablesAndChecks(evalRes);
+      renderTrajectoryChart();
+      renderDecayChart(evalRes);
+      renderSpectrumTableAndMetrics(evalRes);
+    }
+
+    function stopPlayback() {
+      state.playing = false;
+      if (state.animFrame) {
+        cancelAnimationFrame(state.animFrame);
+        state.animFrame = null;
+      }
+      state.lastTimestamp = null;
+      const btn = document.getElementById(`play-btn`);
+      if (btn) btn.textContent = `Play Evolution`;
+    }
+
+    function togglePlay() {
+      if (state.playing) {
+        stopPlayback();
+        return;
+      }
+      if (state.timeT >= 5.95) {
+        setTimeValue(0);
+      }
+      state.playing = true;
+      const btn = document.getElementById(`play-btn`);
+      if (btn) btn.textContent = `Pause Evolution`;
+
+      function tick(ts) {
+        if (!state.playing) return;
+        if (state.lastTimestamp === null) state.lastTimestamp = ts;
+        const dt = (ts - state.lastTimestamp) / 1000;
+        state.lastTimestamp = ts;
+
+        const nextT = state.timeT + dt * 1.1;
+        if (nextT >= 6.0) {
+          setTimeValue(6.0);
+          stopPlayback();
+          return;
+        }
+        setTimeValue(nextT);
+        state.animFrame = requestAnimationFrame(tick);
+      }
+
+      state.animFrame = requestAnimationFrame(tick);
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    document.addEventListener(`DOMContentLoaded`, () => {
+      if (typeof renderMathInElement === `function`) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      selectPipelineStep(1);
+      renderNodeSliders();
+      refreshAll();
+      updateNonlinearPlot();
+
+      // Update active masthead nav highlight on click
+      const navLinks = document.querySelectorAll(`.masthead-nav a`);
+      navLinks.forEach((link) => {
+        link.addEventListener(`click`, () => {
+          navLinks.forEach((l) => l.classList.remove(`active`));
+          link.classList.add(`active`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
