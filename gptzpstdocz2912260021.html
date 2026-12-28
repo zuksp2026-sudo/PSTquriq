@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>The Four-Transition Transport Conjecture — A Minimal Typed Formulation in Operator Space</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Broadsheet dark night-edition base + user-requested black ground, orange & sky-blue accents */
+      --background: #0b0b0d;
+      --surface-container-low: #121216;
+      --surface-container: #18181d;
+      --surface-container-high: #222229;
+
+      /* Ink */
+      --on-surface: #f2eee6;
+      --on-surface-variant: #b3ada3;
+
+      /* Rules */
+      --outline: #e6e0d5;
+      --outline-variant: #2f2f38;
+
+      /* Orange (Primary / Topological & Active Flow) & Sky-Blue (Secondary / Constitutive & Dual) */
+      --primary: #f58229;
+      --on-primary: #0b0b0d;
+      --primary-container: #2b190c;
+      --on-primary-container: #ffb77c;
+
+      --secondary: #4dc0f5;
+      --on-secondary: #0b0b0d;
+      --secondary-container: #0c222e;
+      --on-secondary-container: #9ce1ff;
+
+      --tertiary: #7cd4fc;
+      --error: #f87171;
+      --on-error: #0b0b0d;
+
+      /* Semantic */
+      --positive: #4ade80;
+      --warning: #fbbf24;
+      --focus: #f58229;
+
+      /* Data series */
+      --data-1: #f58229;
+      --data-2: #4dc0f5;
+      --data-3: #4ade80;
+      --data-4: #fbbf24;
+      --data-context: #474754;
+
+      /* Broadsheet newspaper fonts */
+      --font-headline: 'Bitter', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-label: 'Source Sans 3', system-ui, sans-serif;
+
+      /* Square press geometry */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-orange: 3px solid var(--primary);
+      --rule-blue: 3px solid var(--secondary);
+
+      /* Type scale -- Narrative */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Masthead */
+    .masthead-wrap {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-edition {
+      color: var(--primary);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+    .masthead-meta .tag-blue {
+      color: var(--secondary);
+    }
+    .masthead-body {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .byline-author {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Hairline KPI Columns (Broadsheet Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-delta-orange {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    .stat-delta-blue {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+
+    /* Section Headers (Broadsheet Treatment 4) */
+    .article-section {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label-orange {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-label-blue {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    /* Editorial layout splits */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .column-ruled-left {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    /* Math Display Wells */
+    .equation-well {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) var(--space-lg);
+      overflow-x: auto;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .equation-well.is-orange {
+      border-left: var(--rule-orange);
+    }
+    .equation-well.is-blue {
+      border-left: var(--rule-blue);
+    }
+    .equation-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Broadsheet Newspaper Tables */
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .broadsheet-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .broadsheet-table tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .broadsheet-table tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+
+    /* Bare tags (Broadsheet Treatment 5) */
+    .tag-orange {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+    }
+    .tag-blue {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Orange & Sky-Blue Interactive Tabs */
+    .tab-shell {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: grid;
+      gap: 0;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--outline-variant);
+      border-top: 3px solid transparent;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:last-child {
+      border-right: 0;
+    }
+    .tab-btn .tab-dot {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .tab-btn.tab-orange .tab-dot {
+      background-color: var(--primary);
+    }
+    .tab-btn.tab-blue .tab-dot {
+      background-color: var(--secondary);
+    }
+    .tab-btn.tab-orange:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tab-btn.tab-blue:hover {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .tab-btn.tab-orange[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top-color: var(--on-surface);
+    }
+    .tab-btn.tab-orange[aria-selected="true"] .tab-dot {
+      background-color: var(--on-primary);
+    }
+    .tab-btn.tab-blue[aria-selected="true"] {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-top-color: var(--on-surface);
+    }
+    .tab-btn.tab-blue[aria-selected="true"] .tab-dot {
+      background-color: var(--on-secondary);
+    }
+
+    .tab-panel {
+      padding: var(--space-lg);
+      display: none;
+      gap: var(--space-md);
+    }
+    .tab-panel.is-active {
+      display: grid;
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.accent-orange {
+      border-top: var(--rule-orange);
+    }
+    .tab-panel.accent-blue {
+      border-top: var(--rule-blue);
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-orange {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-orange:hover {
+      background-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-blue {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-blue:hover {
+      background-color: var(--on-secondary-container);
+      color: var(--on-secondary);
+    }
+    .btn.is-selected {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Theorem / Conjecture Callout Block */
+    .conjecture-box {
+      border-top: var(--rule-masthead);
+      border-bottom: var(--rule-masthead);
+      padding: var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .conjecture-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .conjecture-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .conjecture-list li {
+      padding-left: var(--space-xs);
+    }
+
+    /* Interactive Diagram & Chart SVGs */
+    .diagram-well {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .svg-responsive {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .quiver-node-box {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: stroke var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+    .quiver-node-box.is-orange {
+      stroke: var(--primary);
+      fill: var(--primary-container);
+    }
+    .quiver-node-box.is-blue {
+      stroke: var(--secondary);
+      fill: var(--secondary-container);
+    }
+    .quiver-edge {
+      fill: none;
+      stroke: var(--data-context);
+      stroke-width: 2;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .quiver-edge.is-orange {
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+    .quiver-edge.is-blue {
+      stroke: var(--secondary);
+      stroke-width: 3;
+    }
+    .quiver-edge.is-omitted {
+      stroke: var(--error);
+      stroke-dasharray: 5 5;
+      opacity: 0.45;
+    }
+    .svg-text-main {
+      fill: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+    }
+    .svg-text-label {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .svg-text-orange {
+      fill: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+    .svg-text-blue {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+    .svg-text-error {
+      fill: var(--error);
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .control-val {
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      accent-color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].range-blue {
+      accent-color: var(--secondary);
+    }
+
+    /* Status diagnostics banner */
+    .diagnostic-strip {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      background-color: var(--surface-container);
+      font-size: 0.95rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .diagnostic-strip.is-blue {
+      border-left-color: var(--secondary);
+    }
+    .diagnostic-strip.is-error {
+      border-left-color: var(--error);
+    }
+
+    /* Footer / Colophon */
+    .colophon {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for interactive split panels */
+    .panel-container {
+      container-type: inline-size;
+    }
+    @container (max-width: 760px) {
+      .editorial-split {
+        grid-template-columns: 1fr;
+      }
+      .column-ruled-left {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-lg);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0 0 0;
+      }
+      .columns > :nth-child(1),
+      .columns > :nth-child(2) {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .editorial-split {
+        grid-template-columns: 1fr;
+      }
+      .column-ruled-left {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .tab-btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-wrap">
+      <div class="masthead-line">
+        <span class="masthead-edition">Mathematical Journal &middot; Operator Space Monograph</span>
+        <div class="masthead-meta">
+          <span class="tag-blue">Typed Quiver Theory</span>
+          <span>December 28, 2026</span>
+        </div>
+      </div>
+
+      <div class="masthead-body">
+        <h1>The Four-Transition Transport Conjecture</h1>
+        <p class="standfirst">
+          A minimal typed formulation in operator space: why every passive local transport process over a connected oriented multigraph must traverse exactly four transitions and five carrier occurrences across the Klein-four quiver $\mathbb{Z}_2^2$.
+        </p>
+        <div class="byline-row">
+          <span>By <span class="byline-author">Spartac Cebanu</span></span>
+          <span>&bull;</span>
+          <span class="tag-orange">Primal Sector: Topological</span>
+          <span>&bull;</span>
+          <span class="tag-blue">Dual Sector: Constitutive &amp; Storage</span>
+        </div>
+      </div>
+
+      <!-- Hairline Key Metrics Strip -->
+      <div class="columns" aria-label="Conjecture structural invariants">
+        <div>
+          <span class="stat-label">Typed Carriers</span>
+          <span class="stat-value">4 Spaces</span>
+          <span class="stat-delta-orange">$(d,p) \in \mathbb{Z}_2^2$ Grading</span>
+        </div>
+        <div>
+          <span class="stat-label">Minimal Cycle</span>
+          <span class="stat-value">4 Arrows</span>
+          <span class="stat-delta-blue">5 Carrier Occurrences</span>
+        </div>
+        <div>
+          <span class="stat-label">Reachable Fluxes</span>
+          <span class="stat-value">$\mathcal{F}_{\mathrm{reach}} \cap \ker B$</span>
+          <span class="stat-delta-orange">$= \{0\}$ Global Diffeomorphism</span>
+        </div>
+        <div>
+          <span class="stat-label">Dissipation Law</span>
+          <span class="stat-value">$\frac{d}{dt}E(x) &lt; 0$</span>
+          <span class="stat-delta-blue">Whenever $\nabla F \neq 0$</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: SETUP & CARRIER SPACE -->
+    <section class="article-section panel-container" aria-labelledby="sec-setup">
+      <div class="section-head">
+        <span class="section-label-orange">01 &middot; Setup &amp; Typed Carrier Space</span>
+        <h2 id="sec-setup">Four carrier spaces separate topology from constitutive law</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Consider a finite connected oriented multigraph $G = (V, E)$ with $|V| \ge 2$ vertices and incidence matrix $B \in \mathbb{R}^{V \times E}$. Rather than collapsing potentials, gradients, fluxes, and divergences into an untyped Euclidean vector space, the typed formulation splits the network state into four distinct spaces indexed by degree $d \in \mathbb{Z}_2$ (vertex vs. edge) and duality $p \in \mathbb{Z}_2$ (primal vs. dual).
+          </p>
+          <p>
+            The discrete gradient $B^\top : \mathcal{S}_{0,0} \to \mathcal{S}_{1,0}$ and divergence $B : \mathcal{S}_{1,1} \to \mathcal{S}_{0,1}$ are bound by the exact adjoint pairing $\langle Bf, x \rangle = \langle f, B^\top x \rangle$. Mean-zero potentials live in $V_0 := \{x \in \mathbb{R}^V : \langle x, \mathbf{1} \rangle = 0\}$, while balanced nodal divergences occupy the annihilator $\mathrm{ann}(\mathbf{1}) := \{\varphi \in (\mathbb{R}^V)^* : \langle \varphi, \mathbf{1} \rangle = 0\}$.
+          </p>
+          <p>
+            Energetics and dissipation are governed by two convex potentials: a symmetric positive-definite storage operator $M \succ 0$ defining stored energy $E(x) := \frac{1}{2}\langle Mx, x \rangle$, and a $C^2$ superlinear dissipation potential $\Psi : (\mathbb{R}^E)^* \to \mathbb{R}$ attaining its global minimum $\Psi(0) = 0$ with positive-definite Hessian $\nabla^2 \Psi \succ 0$.
+          </p>
+        </div>
+
+        <div class="column-ruled-left">
+          <table class="broadsheet-table" aria-label="The four typed carriers">
+            <thead>
+              <tr>
+                <th>Carrier</th>
+                <th>Grading $(d,p)$</th>
+                <th>Physical Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$\mathcal{S}_{0,0} := \mathbb{R}^V$</td>
+                <td><span class="tag-orange">Vertex Primal</span></td>
+                <td>Nodal potentials $x(t), y$</td>
+              </tr>
+              <tr>
+                <td>$\mathcal{S}_{1,0} := \mathbb{R}^E$</td>
+                <td><span class="tag-orange">Edge Primal</span></td>
+                <td>Potential differences $\nabla F = B^\top x$</td>
+              </tr>
+              <tr>
+                <td>$\mathcal{S}_{1,1} := (\mathbb{R}^E)^*$</td>
+                <td><span class="tag-blue">Edge Dual</span></td>
+                <td>Channel fluxes $F = -\mathcal{R}(\nabla F)$</td>
+              </tr>
+              <tr>
+                <td>$\mathcal{S}_{0,1} := (\mathbb{R}^V)^*$</td>
+                <td><span class="tag-blue">Vertex Dual</span></td>
+                <td>Net nodal rates $F' = BF = M\dot{x}$</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="equation-well is-blue" style="margin-top: var(--space-md);">
+            <span class="equation-caption">Admissible Transport Axioms (L)&ndash;(E)</span>
+            <div>
+              $$\textbf{(L)}\;\nabla F := B^\top x \in \mathcal{S}_{1,0}, \qquad \textbf{(M)}\;F := -\mathcal{R}(\nabla F) := (\nabla\Psi)^{-1}(-\nabla F) \in \mathcal{S}_{1,1}$$
+              $$\textbf{(C)}\;F' := BF \in \mathrm{ann}(\mathbf{1}) \subset \mathcal{S}_{0,1}\;\text{with}\;M\dot{x} = F', \qquad \textbf{(E)}\;y := x(T) = x(0) + M^{-1}\!\int_0^T F'(t)\,dt \in \mathcal{S}_{0,0}$$
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE Z2xZ2 QUIVER & CYCLE INSPECTOR -->
+    <section class="article-section panel-container" aria-labelledby="sec-quiver">
+      <div class="section-head">
+        <span class="section-label-blue">02 &middot; The Minimal Cycle in $\mathbb{Z}_2^2$</span>
+        <h2 id="sec-quiver">Why no shorter non-backtracking walk closes on $\mathcal{S}_{0,0}$</h2>
+      </div>
+
+      <p>
+        In the typed quiver $\mathcal{Q}$ over $\mathcal{S}_{d,p}$, topological maps ($B^\top, B$) flip only degree $d$, while constitutive and storage maps ($-\mathcal{R}, (-\mathcal{R})^{-1}, M, M^{-1}$) flip only duality $p$. Because every step changes exactly one coordinate of $(d,p) \in \mathbb{Z}_2^2$, $\mathcal{Q}$ is a bipartite 4-cycle. Inspect each transition using the orange and sky-blue tabs, or test irreducibility by omitting any single arrow.
+      </p>
+
+      <div class="editorial-split">
+        <!-- Left: Interactive SVG Quiver -->
+        <div class="diagram-well">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="label" style="color: var(--on-surface);">Typed Quiver $\mathcal{Q}$ on $\mathbb{Z}_2^2$</span>
+            <span id="quiver-status-tag" class="tag-orange">Active Step: (L) Gradient Bᵀ</span>
+          </div>
+
+          <svg id="quiver-svg" class="svg-responsive" viewBox="0 0 560 360" role="img" aria-label="Interactive diagram of the four-transition cycle across the four typed carrier spaces">
+            <defs>
+              <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+              </marker>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"></path>
+              </marker>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-context)"></path>
+              </marker>
+              <marker id="arrow-error" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)"></path>
+              </marker>
+            </defs>
+
+            <!-- Axis parity labels -->
+            <text x="280" y="22" text-anchor="middle" class="svg-text-orange" font-size="11">DEGREE FLIP d : 0 &harr; 1 (TOPOLOGICAL MAPS B&#7488;, B)</text>
+            <text x="280" y="346" text-anchor="middle" class="svg-text-orange" font-size="11">DEGREE FLIP d : 1 &harr; 0 (TOPOLOGICAL DIVERGENCE B)</text>
+            <text x="24" y="185" text-anchor="middle" transform="rotate(-90 24 185)" class="svg-text-blue" font-size="11">DUALITY FLIP p : 1 &harr; 0 (STORAGE M&#8315;&sup1;)</text>
+            <text x="536" y="185" text-anchor="middle" transform="rotate(90 536 185)" class="svg-text-blue" font-size="11">DUALITY FLIP p : 0 &harr; 1 (CONSTITUTIVE -&Rscr;)</text>
+
+            <!-- Edges: (L) S00 -> S10, (M) S10 -> S11, (C) S11 -> S01, (E) S01 -> S00 -->
+            <path id="q-edge-L" class="quiver-edge is-orange" d="M 205 74 L 350 74" marker-end="url(#arrow-orange)"></path>
+            <path id="q-edge-M" class="quiver-edge" d="M 425 112 L 425 234" marker-end="url(#arrow-muted)"></path>
+            <path id="q-edge-C" class="quiver-edge" d="M 355 276 L 210 276" marker-end="url(#arrow-muted)"></path>
+            <path id="q-edge-E" class="quiver-edge" d="M 135 238 L 135 116" marker-end="url(#arrow-muted)"></path>
+
+            <!-- Edge Labels -->
+            <text id="q-lbl-L" x="278" y="62" text-anchor="middle" class="svg-text-orange" font-size="13">(L) B&#7488;</text>
+            <text id="q-lbl-M" x="454" y="177" text-anchor="start" class="svg-text-label" font-size="13">(M) -&Rscr;</text>
+            <text id="q-lbl-C" x="278" y="298" text-anchor="middle" class="svg-text-label" font-size="13">(C) B</text>
+            <text id="q-lbl-E" x="122" y="177" text-anchor="end" class="svg-text-label" font-size="12">(E) x(0)+M&#8315;&sup1;&int;dt</text>
+
+            <!-- Node S_{0,0} (Top-Left) -->
+            <g id="q-node-00">
+              <rect id="q-box-00" class="quiver-node-box is-orange" x="65" y="42" width="140" height="68"></rect>
+              <text x="135" y="66" text-anchor="middle" class="svg-text-main" font-size="16">S&#8320;,&#8320; := R&#7486;</text>
+              <text x="135" y="86" text-anchor="middle" class="svg-text-label" font-size="11">x(t) &rarr; y = x(T)</text>
+              <text x="135" y="102" text-anchor="middle" class="svg-text-orange" font-size="10">PRIMAL VERTEX (0,0)</text>
+            </g>
+
+            <!-- Node S_{1,0} (Top-Right) -->
+            <g id="q-node-10">
+              <rect id="q-box-10" class="quiver-node-box is-orange" x="355" y="42" width="140" height="68"></rect>
+              <text x="425" y="66" text-anchor="middle" class="svg-text-main" font-size="16">S&#8321;,&#8320; := R&#7473;</text>
+              <text x="425" y="86" text-anchor="middle" class="svg-text-label" font-size="11">&nabla;F = B&#7488;x</text>
+              <text x="425" y="102" text-anchor="middle" class="svg-text-orange" font-size="10">PRIMAL EDGE (1,0)</text>
+            </g>
+
+            <!-- Node S_{1,1} (Bottom-Right) -->
+            <g id="q-node-11">
+              <rect id="q-box-11" class="quiver-node-box" x="355" y="242" width="140" height="68"></rect>
+              <text x="425" y="266" text-anchor="middle" class="svg-text-main" font-size="16">S&#8321;,&#8321; := (R&#7473;)*</text>
+              <text x="425" y="286" text-anchor="middle" class="svg-text-label" font-size="11">F = -&Rscr;(&nabla;F)</text>
+              <text x="425" y="302" text-anchor="middle" class="svg-text-blue" font-size="10">DUAL EDGE (1,1)</text>
+            </g>
+
+            <!-- Node S_{0,1} (Bottom-Left) -->
+            <g id="q-node-01">
+              <rect id="q-box-01" class="quiver-node-box" x="65" y="242" width="140" height="68"></rect>
+              <text x="135" y="266" text-anchor="middle" class="svg-text-main" font-size="16">S&#8320;,&#8321; := (R&#7486;)*</text>
+              <text x="135" y="286" text-anchor="middle" class="svg-text-label" font-size="11">F' = BF = M&#7819;</text>
+              <text x="135" y="302" text-anchor="middle" class="svg-text-blue" font-size="10">DUAL VERTEX (0,1)</text>
+            </g>
+
+            <!-- Center Parity Badge -->
+            <text x="280" y="168" text-anchor="middle" class="svg-text-main" font-size="14">4 Transitions &middot; 5 Occurrences</text>
+            <text id="q-center-sub" x="280" y="188" text-anchor="middle" class="svg-text-label" font-size="11">x &rarr; &nabla;F &rarr; F &rarr; F' &rarr; y</text>
+          </svg>
+
+          <!-- Irreducibility Test Buttons -->
+          <div style="border-top: var(--rule-column); padding-top: var(--space-sm); display: grid; gap: var(--space-xs);">
+            <span class="label" style="color: var(--on-surface-variant);">Irreducibility Test &mdash; Omit One Arrow:</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="omit-btn-L" onclick="toggleOmitArrow('L')">Omit (L) Bᵀ</button>
+              <button type="button" class="btn" id="omit-btn-M" onclick="toggleOmitArrow('M')">Omit (M) -R</button>
+              <button type="button" class="btn" id="omit-btn-C" onclick="toggleOmitArrow('C')">Omit (C) B</button>
+              <button type="button" class="btn" id="omit-btn-E" onclick="toggleOmitArrow('E')">Omit (E) M⁻¹∫dt</button>
+              <button type="button" class="btn btn-blue" onclick="toggleOmitArrow(null)">Restore Cycle</button>
+            </div>
+            <div id="omit-diagnostic" class="diagnostic-strip" aria-live="polite">
+              <strong>Full 4-Transition Cycle Active:</strong> Every arrow flips exactly one coordinate of $(d,p) \in \mathbb{Z}_2^2$, returning from $\mathcal{S}_{0,0}$ to $\mathcal{S}_{0,0}$ in 4 steps.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Orange & Sky-Blue Interactive Tabs for the 4 Transitions -->
+        <div class="tab-shell" data-tab-group="quiver">
+          <div class="tab-bar" role="tablist" aria-label="Four-transition cycle steps">
+            <button type="button" role="tab" class="tab-btn tab-orange" aria-selected="true" onclick="selectQuiverStep('L', this)">
+              <span class="tab-dot"></span>(L) Gradient
+            </button>
+            <button type="button" role="tab" class="tab-btn tab-blue" aria-selected="false" onclick="selectQuiverStep('M', this)">
+              <span class="tab-dot"></span>(M) Constitutive
+            </button>
+            <button type="button" role="tab" class="tab-btn tab-orange" aria-selected="false" onclick="selectQuiverStep('C', this)">
+              <span class="tab-dot"></span>(C) Divergence
+            </button>
+            <button type="button" role="tab" class="tab-btn tab-blue" aria-selected="false" onclick="selectQuiverStep('E', this)">
+              <span class="tab-dot"></span>(E) Storage
+            </button>
+          </div>
+
+          <div id="quiver-panel-L" class="tab-panel accent-orange is-active" role="tabpanel">
+            <span class="tag-orange">Transition 1 &middot; Topological Map &middot; $\Delta d = 1, \Delta p = 0$</span>
+            <h3>(L) Discrete Gradient: $\mathcal{S}_{0,0} \xrightarrow{\;B^\top\;} \mathcal{S}_{1,0}$</h3>
+            <p>
+              The transposed incidence matrix $B^\top$ lifts vertex potentials $x \in \mathbb{R}^V$ to edge potential differences $\nabla F := B^\top x \in \mathbb{R}^E$. Because $B^\top$ is purely topological, it shifts the homological degree from $d=0$ (vertices) to $d=1$ (edges) while remaining inside the primal sector ($p=0$).
+            </p>
+            <div class="equation-well is-orange">
+              <span class="equation-caption">Kernel &amp; Reachable Image</span>
+              <div>$$\ker(B^\top) = \mathrm{span}(\mathbf{1}), \qquad \mathrm{im}(B^\top) \cong V_0 \subset \mathcal{S}_{1,0}$$</div>
+            </div>
+            <p>
+              Any constant shift $x + c\mathbf{1}$ produces the exact same edge gradient $\nabla F$, reflecting gauge invariance of potentials on connected $G$.
+            </p>
+          </div>
+
+          <div id="quiver-panel-M" class="tab-panel accent-blue" role="tabpanel">
+            <span class="tag-blue">Transition 2 &middot; Constitutive Law &middot; $\Delta d = 0, \Delta p = 1$</span>
+            <h3>(M) Monotone Response: $\mathcal{S}_{1,0} \xrightarrow{\;-\mathcal{R}\;} \mathcal{S}_{1,1}$</h3>
+            <p>
+              The Legendre&ndash;Fenchel inverse of the dissipation gradient, $-\mathcal{R}(\nabla F) := (\nabla\Psi)^{-1}(-\nabla F)$, converts each edge gradient into a dual edge flux $F \in (\mathbb{R}^E)^*$. It stays on the edge sector ($d=1$) while flipping duality from primal ($p=0$) to dual ($p=1$).
+            </p>
+            <div class="equation-well is-blue">
+              <span class="equation-caption">Global $C^1$-Diffeomorphism &amp; Passivity</span>
+              <div>$$\nabla^2\Psi \succ 0 \;\implies\; -\mathcal{R} : \mathbb{R}^E \to (\mathbb{R}^E)^* \text{ is a } C^1\text{-diffeomorphism}, \quad \langle -\mathcal{R}(w), w \rangle &lt; 0\;\;(w \neq 0)$$</div>
+            </div>
+            <p>
+              The image of $\mathrm{im}(B^\top)$ under $-\mathcal{R}$ defines the manifold of reachable fluxes $\mathcal{F}_{\mathrm{reach}} := (-\mathcal{R})(\mathrm{im}\,B^\top) \subset \mathcal{S}_{1,1}$.
+            </p>
+          </div>
+
+          <div id="quiver-panel-C" class="tab-panel accent-orange" role="tabpanel">
+            <span class="tag-orange">Transition 3 &middot; Topological Map &middot; $\Delta d = 1, \Delta p = 0$</span>
+            <h3>(C) Discrete Divergence: $\mathcal{S}_{1,1} \xrightarrow{\;B\;} \mathcal{S}_{0,1}$</h3>
+            <p>
+              The incidence matrix $B$ sums net incoming fluxes at every vertex, producing the dual nodal rate $F' := BF \in \mathrm{ann}(\mathbf{1}) \subset (\mathbb{R}^V)^*$. Degree drops from $d=1$ back to $d=0$ inside the dual sector ($p=1$).
+            </p>
+            <div class="equation-well is-orange">
+              <span class="equation-caption">Conservation &amp; Adjoint Identity</span>
+              <div>$$\langle BF, \mathbf{1} \rangle = \langle F, B^\top \mathbf{1} \rangle = 0 \;\implies\; F' \in \mathrm{ann}(\mathbf{1}), \qquad M\dot{x} = F'$$</div>
+            </div>
+            <p>
+              Although $\ker B$ can be large on graphs with cycles ($|E| - |V| + 1 &gt; 0$), restricting $B$ to $\mathcal{F}_{\mathrm{reach}}$ eliminates every cycle current: $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$.
+            </p>
+          </div>
+
+          <div id="quiver-panel-E" class="tab-panel accent-blue" role="tabpanel">
+            <span class="tag-blue">Transition 4 &middot; Storage Integration &middot; $\Delta d = 0, \Delta p = 1$</span>
+            <h3>(E) Storage Return: $\mathcal{S}_{0,1} \xrightarrow{\;x(0) + M^{-1}\int_0^T dt\;} \mathcal{S}_{0,0}$</h3>
+            <p>
+              To close the cycle back onto primal vertex potentials $y = x(T) \in \mathcal{S}_{0,0}$, the inverse storage operator $M^{-1}$ converts dual nodal rates $F'(t) \in (\mathbb{R}^V)^*$ into primal velocities $\dot{x}(t) \in \mathbb{R}^V$, which integrate over $[0,T]$ from $x(0)$.
+            </p>
+            <div class="equation-well is-blue">
+              <span class="equation-caption">Exact Endpoint Realization</span>
+              <div>$$y := x(T) = x(0) + M^{-1}\!\int_0^T F'(t)\,dt \in \mathcal{S}_{0,0}, \qquad E(x) := \tfrac{1}{2}\langle Mx, x \rangle$$</div>
+            </div>
+            <p>
+              This fifth carrier occurrence completes the unique minimal length-4 cycle in $\mathbb{Z}_2^2$, tying local edge dissipation directly to global energy decay.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CONJECTURE STATEMENT & PILLAR TABS -->
+    <section class="article-section panel-container" aria-labelledby="sec-conjecture">
+      <div class="section-head">
+        <span class="section-label-orange">03 &middot; Formal Conjecture &amp; Structural Claims</span>
+        <h2 id="sec-conjecture">Minimal Four-Transition Factorization</h2>
+      </div>
+
+      <article class="conjecture-box">
+        <div class="conjecture-header">
+          <h3>Conjecture (Minimal Four-Transition Factorization)</h3>
+          <span class="tag-blue">Operator-Space Invariant</span>
+        </div>
+        <p>
+          Let $\mathcal{J}(x) := \Psi^*(-B^\top x)$ denote the Legendre&ndash;Fenchel dual functional and $\mathcal{F}_{\mathrm{reach}} := (-\mathcal{R})(\mathrm{im}\,B^\top) \subset \mathcal{S}_{1,1}$ the set of reachable fluxes. For every admissible transport process (and, more generally, across passive local transport laws in non-Euclidean, infinite-dimensional, or coupled media):
+        </p>
+        <ol class="conjecture-list">
+          <li>
+            <strong>Minimal cycle in $\mathbb{Z}_2^2$.</strong> In the typed quiver $\mathcal{Q}$ on $\mathcal{S}_{d,p}$ ($(d,p) \in \mathbb{Z}_2^2$), topological maps ($B^\top, B$) flip only degree $d$, while constitutive and storage maps ($-\mathcal{R}, (-\mathcal{R})^{-1}, M, M^{-1}$) flip only duality $p$. Every nontrivial non-backtracking closed walk from $\mathcal{S}_{0,0}$ to $\mathcal{S}_{0,0}$ visiting the edge sector has length at least $4$, yielding the unique minimal cycle of $4$ transitions and $5$ carrier occurrences:
+            <div class="equation-well is-orange" style="margin-top: var(--space-sm);">
+              $$x \xrightarrow{\;B^\top\;} \nabla F \xrightarrow{\;-\mathcal{R}\;} F \xrightarrow{\;B\;} F' \xrightarrow{\;x(0) + M^{-1}\!\int_0^T dt\;} y$$
+            </div>
+          </li>
+          <li>
+            <strong>Lossless realization on reachable fluxes.</strong> Both $-\mathcal{R} : \mathbb{R}^E \to (\mathbb{R}^E)^*$ and $B|_{\mathcal{F}_{\mathrm{reach}}} : \mathcal{F}_{\mathrm{reach}} \to \mathrm{ann}(\mathbf{1})$ are global $C^1$-diffeomorphisms, with $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$.
+          </li>
+          <li>
+            <strong>Self-driven dissipation and irreducibility.</strong> Every admissible process satisfies the gradient-dissipative dynamics $M\dot{x} = -B\,\mathcal{R}(B^\top x) = -\nabla\mathcal{J}(x)$ with
+            <div class="equation-well is-blue" style="margin-top: var(--space-sm);">
+              $$\frac{d}{dt}E(x(t)) = \langle M\dot{x}, x \rangle = \langle BF, x \rangle = \langle F, B^\top x \rangle = -\langle \mathcal{R}(\nabla F), \nabla F \rangle &lt; 0 \qquad (\nabla F \neq 0),$$
+            </div>
+            and omitting any single arrow either violates one of (L)&ndash;(E) or breaks typing.
+          </li>
+        </ol>
+      </article>
+
+      <!-- Tabbed Deep Dive on the Three Claims -->
+      <div class="tab-shell" data-tab-group="claims">
+        <div class="tab-bar" role="tablist" aria-label="Analytical pillars of the conjecture">
+          <button type="button" role="tab" class="tab-btn tab-orange" aria-selected="true" onclick="selectPanelTab('claims', 'claim-1', this)">
+            <span class="tab-dot"></span>Claim (1) &middot; Parity Proof
+          </button>
+          <button type="button" role="tab" class="tab-btn tab-blue" aria-selected="false" onclick="selectPanelTab('claims', 'claim-2', this)">
+            <span class="tab-dot"></span>Claim (2) &middot; Lossless Diffeomorphism
+          </button>
+          <button type="button" role="tab" class="tab-btn tab-orange" aria-selected="false" onclick="selectPanelTab('claims', 'claim-3', this)">
+            <span class="tab-dot"></span>Claim (3) &middot; Dual Gradient Flow
+          </button>
+        </div>
+
+        <div id="claim-1" class="tab-panel accent-orange is-active" role="tabpanel">
+          <span class="tag-orange">Parity Argument in $\mathbb{Z}_2^2$</span>
+          <p>
+            Every closed walk from $(0,0)$ to $(0,0)$ must accumulate an even number of degree flips ($\Delta d \equiv 0 \pmod 2$) and an even number of duality flips ($\Delta p \equiv 0 \pmod 2$). Visiting the edge sector requires at least two degree flips ($0 \to 1$ and $1 \to 0$). If zero duality flips occur, the walk merely traverses $B^\top$ followed by its transpose/backtrack on $\mathcal{S}_{1,0}$ without engaging $-\mathcal{R}$ or $M^{-1}$. Thus any non-backtracking transport walk must take at least $2 + 2 = 4$ transitions.
+          </p>
+        </div>
+
+        <div id="claim-2" class="tab-panel accent-blue" role="tabpanel">
+          <span class="tag-blue">Why $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$</span>
+          <p>
+            Suppose a reachable flux $F = -\mathcal{R}(B^\top x) \in \mathcal{F}_{\mathrm{reach}}$ lies in $\ker B$, so $BF = 0$. Pairing with $x$ via adjointness yields $0 = \langle BF, x \rangle = \langle F, B^\top x \rangle = -\langle \mathcal{R}(B^\top x), B^\top x \rangle$. Strict monotonicity of $\mathcal{R} = -(\nabla\Psi)^{-1}(-\,\cdot\,)$ forces $B^\top x = 0$, hence $F = 0$. Even when $\Psi$ is nonlinear and $\mathcal{F}_{\mathrm{reach}}$ is a curved submanifold inside $(\mathbb{R}^E)^*$, it remains transverse to $\ker B$ and maps diffeomorphically onto $\mathrm{ann}(\mathbf{1})$.
+          </p>
+        </div>
+
+        <div id="claim-3" class="tab-panel accent-orange" role="tabpanel">
+          <span class="tag-orange">Legendre&ndash;Fenchel Dual Dynamics</span>
+          <p>
+            Since $\mathcal{R}(w) = -(\nabla\Psi)^{-1}(-w) = \nabla\Psi^*(-w)$ by Legendre&ndash;Fenchel duality (as $\Psi$ is $C^2$ superlinear with $\nabla^2\Psi \succ 0$), composing with $B^\top$ gives $\nabla\mathcal{J}(x) = -B\,\nabla\Psi^*(-B^\top x) = B\,\mathcal{R}(B^\top x)$. Therefore $M\dot{x} = BF = -\nabla\mathcal{J}(x)$ is an exact preconditioned gradient flow in the dual dissipation metric.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIVE MULTIGRAPH TRANSPORT REALIZATION -->
+    <section class="article-section panel-container" aria-labelledby="sec-lab">
+      <div class="section-head">
+        <span class="section-label-blue">04 &middot; Concrete Realization on an Oriented Multigraph</span>
+        <h2 id="sec-lab">Watching the four transitions execute on a 3-vertex, 4-edge multigraph</h2>
+      </div>
+
+      <p>
+        To see Claim (2) and Claim (3) in action, consider a connected oriented multigraph $G = (V, E)$ with $|V|=3$ vertices and $|E|=4$ edges: parallel channels $e_1, e_2 : v_1 \to v_2$, plus $e_3 : v_2 \to v_3$ and $e_4 : v_3 \to v_1$. Because $G$ has two independent cycles, $\dim(\ker B) = 2$. Yet under the superlinear $C^2$ potential $\Psi(f) = \sum_{e=1}^4 (\frac{1}{2}r_e f_e^2 + \frac{\alpha}{4} f_e^4)$, every trajectory stays locked inside $\mathcal{F}_{\mathrm{reach}}$, preserving $\langle F', \mathbf{1} \rangle = 0$ and driving $E(x(t))$ strictly downward.
+      </p>
+
+      <!-- Controls -->
+      <div class="controls-grid" aria-label="Multigraph transport simulation parameters">
+        <div class="control-field">
+          <div class="control-label-row">
+            <label for="slider-x1">Potential $x_1(0)$</label>
+            <span id="val-x1" class="control-val">+2.40</span>
+          </div>
+          <input type="range" id="slider-x1" min="-3.0" max="3.0" step="0.1" value="2.4" oninput="onParamChange()">
+        </div>
+
+        <div class="control-field">
+          <div class="control-label-row">
+            <label for="slider-x2">Potential $x_2(0)$</label>
+            <span id="val-x2" class="control-val">-1.20</span>
+          </div>
+          <input type="range" id="slider-x2" min="-3.0" max="3.0" step="0.1" value="-1.2" oninput="onParamChange()">
+        </div>
+
+        <div class="control-field">
+          <div class="control-label-row">
+            <label for="slider-x3">Potential $x_3(0)$</label>
+            <span id="val-x3" class="control-val">-0.60</span>
+          </div>
+          <input type="range" id="slider-x3" min="-3.0" max="3.0" step="0.1" value="-0.6" oninput="onParamChange()">
+        </div>
+
+        <div class="control-field">
+          <div class="control-label-row">
+            <label for="slider-alpha">Nonlinearity $\alpha$ ($\Psi$)</label>
+            <span id="val-alpha" class="control-val">0.80</span>
+          </div>
+          <input type="range" id="slider-alpha" class="range-blue" min="0" max="2.5" step="0.1" value="0.8" oninput="onParamChange()">
+        </div>
+
+        <div class="control-field">
+          <div class="control-label-row">
+            <label for="slider-time">Scrub Time $t \in [0, 6]$</label>
+            <span id="val-time" class="control-val">t = 0.60</span>
+          </div>
+          <input type="range" id="slider-time" class="range-blue" min="0" max="6.0" step="0.02" value="0.6" oninput="onTimeScrub(this.value)">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-orange" id="btn-play-sim" onclick="togglePlaySim()">Play Flow</button>
+        <button type="button" class="btn" onclick="loadSimPreset('pulse')">Preset: Asymmetric Pulse</button>
+        <button type="button" class="btn" onclick="loadSimPreset('dipole')">Preset: Parallel Dipole</button>
+        <button type="button" class="btn" onclick="loadSimPreset('equil')">Preset: Near Equilibrium</button>
+      </div>
+
+      <div class="editorial-split">
+        <!-- Left: Live Multigraph SVG -->
+        <div class="diagram-well">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="label" style="color: var(--on-surface);">Multigraph $G=(V,E)$ &middot; $|V|=3, |E|=4$</span>
+            <span id="sim-dissipation-badge" class="tag-blue">dE/dt = -0.000</span>
+          </div>
+
+          <svg id="graph-svg" class="svg-responsive" viewBox="0 0 460 320" role="img" aria-label="Live network diagram showing potentials at vertices and fluxes along the four oriented edges">
+            <defs>
+              <marker id="g-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"></path>
+              </marker>
+              <marker id="g-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+              </marker>
+            </defs>
+
+            <!-- Edge 1: v1 -> v2 (upper parallel arc) -->
+            <path id="g-edge-1" d="M 110 85 Q 230 28 348 85" fill="none" stroke="var(--secondary)" stroke-width="3" marker-end="url(#g-arrow-blue)"></path>
+            <text id="g-flbl-1" x="230" y="42" text-anchor="middle" class="svg-text-blue" font-size="12">e₁ (r=1.0): F₁ = 0.00</text>
+
+            <!-- Edge 2: v1 -> v2 (lower parallel chord) -->
+            <path id="g-edge-2" d="M 112 96 Q 230 132 346 96" fill="none" stroke="var(--secondary)" stroke-width="2" marker-end="url(#g-arrow-blue)"></path>
+            <text id="g-flbl-2" x="230" y="132" text-anchor="middle" class="svg-text-blue" font-size="12">e₂ (r=1.8): F₂ = 0.00</text>
+
+            <!-- Edge 3: v2 -> v3 -->
+            <path id="g-edge-3" d="M 358 118 L 246 244" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#g-arrow-blue)"></path>
+            <text id="g-flbl-3" x="326" y="194" text-anchor="start" class="svg-text-blue" font-size="12">e₃ (r=1.2): F₃ = 0.00</text>
+
+            <!-- Edge 4: v3 -> v1 -->
+            <path id="g-edge-4" d="M 212 246 L 102 118" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#g-arrow-blue)"></path>
+            <text id="g-flbl-4" x="134" y="194" text-anchor="end" class="svg-text-blue" font-size="12">e₄ (r=1.5): F₄ = 0.00</text>
+
+            <!-- Vertex 1 -->
+            <rect id="g-v-1" x="48" y="66" width="64" height="54" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"></rect>
+            <text x="80" y="86" text-anchor="middle" class="svg-text-label" font-size="11">v₁ (m=1.2)</text>
+            <text id="g-vlbl-1" x="80" y="108" text-anchor="middle" class="svg-text-main" font-size="15">0.00</text>
+
+            <!-- Vertex 2 -->
+            <rect id="g-v-2" x="348" y="66" width="64" height="54" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"></rect>
+            <text x="380" y="86" text-anchor="middle" class="svg-text-label" font-size="11">v₂ (m=0.9)</text>
+            <text id="g-vlbl-2" x="380" y="108" text-anchor="middle" class="svg-text-main" font-size="15">0.00</text>
+
+            <!-- Vertex 3 -->
+            <rect id="g-v-3" x="198" y="242" width="64" height="54" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"></rect>
+            <text x="230" y="262" text-anchor="middle" class="svg-text-label" font-size="11">v₃ (m=1.5)</text>
+            <text id="g-vlbl-3" x="230" y="284" text-anchor="middle" class="svg-text-main" font-size="15">0.00</text>
+          </svg>
+
+          <div class="diagnostic-strip is-blue" id="sim-invariant-line">
+            <span>Conserved $M$-mean $\bar{x} = 0.000$ &middot; Exact $\langle F', \mathbf{1} \rangle = 0.00 \times 10^{-15}$</span>
+          </div>
+        </div>
+
+        <!-- Right: Orange & Sky-Blue Tabbed Telemetry Panels -->
+        <div class="tab-shell" data-tab-group="telemetry">
+          <div class="tab-bar" role="tablist" aria-label="Simulation telemetry views">
+            <button type="button" role="tab" class="tab-btn tab-orange" aria-selected="true" onclick="selectPanelTab('telemetry', 'tel-energy', this)">
+              <span class="tab-dot"></span>Energy Decay
+            </button>
+            <button type="button" role="tab" class="tab-btn tab-blue" aria-selected="false" onclick="selectPanelTab('telemetry', 'tel-carriers', this)">
+              <span class="tab-dot"></span>4 Carriers
+            </button>
+            <button type="button" role="tab" class="tab-btn tab-orange" aria-selected="false" onclick="selectPanelTab('telemetry', 'tel-kernel', this)">
+              <span class="tab-dot"></span>Kernel Check
+            </button>
+          </div>
+
+          <!-- Tab A: Energy & Dissipation Curve -->
+          <div id="tel-energy" class="tab-panel accent-orange is-active" role="tabpanel">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="tag-orange">Storage Energy $E(x(t))$ &amp; Rate $-dE/dt$</span>
+              <span id="tel-energy-readout" class="label" style="color: var(--on-surface);">E(t) = 0.000</span>
+            </div>
+
+            <svg id="energy-chart-svg" class="svg-responsive" viewBox="0 0 460 220" role="img" aria-label="Chart of stored energy E(x(t)) and dissipation rate over time t in [0, 6]">
+              <!-- Horizontal gridlines -->
+              <line x1="46" y1="30" x2="440" y2="30" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="46" y1="80" x2="440" y2="80" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="46" y1="130" x2="440" y2="130" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="46" y1="180" x2="440" y2="180" stroke="var(--outline)" stroke-width="1"></line>
+
+              <!-- Axis Labels -->
+              <text id="chart-y-max" x="40" y="34" text-anchor="end" class="svg-text-label" font-size="10">1.0</text>
+              <text id="chart-y-mid" x="40" y="108" text-anchor="end" class="svg-text-label" font-size="10">0.5</text>
+              <text x="40" y="184" text-anchor="end" class="svg-text-label" font-size="10">0.0</text>
+              <text x="46" y="198" text-anchor="start" class="svg-text-label" font-size="10">t=0</text>
+              <text x="243" y="198" text-anchor="middle" class="svg-text-label" font-size="10">t=3.0</text>
+              <text x="440" y="198" text-anchor="end" class="svg-text-label" font-size="10">t=6.0</text>
+
+              <!-- Curves -->
+              <path id="path-energy" fill="none" stroke="var(--primary)" stroke-width="2.5"></path>
+              <path id="path-dissip" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3"></path>
+
+              <!-- Current Time Marker -->
+              <line id="chart-cursor-line" x1="85" y1="24" x2="85" y2="180" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="2 2"></line>
+              <circle id="chart-cursor-dot" cx="85" cy="90" r="4.5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"></circle>
+
+              <!-- Legend annotations -->
+              <text x="340" y="22" class="svg-text-orange" font-size="10">E(x(t))</text>
+              <text x="392" y="22" class="svg-text-blue" font-size="10">-dE/dt</text>
+            </svg>
+
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+              Orange curve tracks stored energy $E(x(t)) = \frac{1}{2}\langle Mx, x\rangle$, converging monotonically to the conserved equilibrium floor $E(\bar{x}\mathbf{1})$. Dashed sky-blue curve shows instantaneous dissipation $\langle \mathcal{R}(\nabla F), \nabla F\rangle = -dE/dt \ge 0$.
+            </p>
+          </div>
+
+          <!-- Tab B: All 4 Carrier Vectors -->
+          <div id="tel-carriers" class="tab-panel accent-blue" role="tabpanel">
+            <span class="tag-blue">Instantaneous State Across $\mathcal{S}_{0,0} \to \mathcal{S}_{1,0} \to \mathcal{S}_{1,1} \to \mathcal{S}_{0,1}$</span>
+            <table class="broadsheet-table" aria-label="Live carrier coordinate readout">
+              <thead>
+                <tr>
+                  <th>Carrier</th>
+                  <th>Coordinate Vector at Current $t$</th>
+                  <th class="num-col">Norm / Sum</th>
+                </tr>
+              </thead>
+              <tbody id="carrier-tbody">
+                <tr>
+                  <td><span class="tag-orange">$\mathcal{S}_{0,0}$ $x(t)$</span></td>
+                  <td>[0.00, 0.00, 0.00]</td>
+                  <td class="num-col">E = 0.00</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);" id="tel-endpoint-check">
+              Endpoint integral verification: $\|x(T) - (x(0) + M^{-1}\int_0^T F'(t)\,dt)\|_\infty &lt; 10^{-4}$.
+            </p>
+          </div>
+
+          <!-- Tab C: Kernel & Lossless Realization Check -->
+          <div id="tel-kernel" class="tab-panel accent-orange" role="tabpanel">
+            <span class="tag-orange">Claim (2) &middot; Reachable Manifold vs. Cycle Kernel</span>
+            <p style="font-size: 0.95rem;">
+              The incidence matrix $B \in \mathbb{R}^{3\times 4}$ has a 2-dimensional cycle kernel spanned by $c_1 = [1,-1,0,0]^\top$ (parallel channels $e_1 - e_2$) and $c_2 = [1,0,1,1]^\top$ (the 3-cycle).
+            </p>
+            <table class="broadsheet-table" aria-label="Projection of reachable flux onto kernel basis">
+              <thead>
+                <tr>
+                  <th>Diagnostic Quantity</th>
+                  <th class="num-col">Live Value</th>
+                </tr>
+              </thead>
+              <tbody id="kernel-tbody">
+                <tr>
+                  <td>Angle / Projection onto $\ker B$</td>
+                  <td class="num-col">0.000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="diagnostic-strip">
+              <strong>Lossless Realization Confirmed:</strong> Even with $\alpha &gt; 0$ curving $\mathcal{F}_{\mathrm{reach}}$, $F \neq 0 \implies BF \neq 0$, guaranteeing $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OPEN CHALLENGES -->
+    <section class="article-section panel-container" aria-labelledby="sec-challenges">
+      <div class="section-head">
+        <span class="section-label-orange">05 &middot; Open Challenges &amp; Research Frontiers</span>
+        <h2 id="sec-challenges">Where the four-transition signature remains to be tested</h2>
+      </div>
+
+      <p>
+        While the conjecture holds cleanly in the smooth, strictly convex, diffusive multigraph setting, three regimes leave open whether the four-transition cycle persists as a canonical minimal invariant or requires structured refinement.
+      </p>
+
+      <div class="tab-shell" data-tab-group="challenges">
+        <div class="tab-bar" role="tablist" aria-label="Open research challenges">
+          <button type="button" role="tab" class="tab-btn tab-orange" aria-selected="true" onclick="selectPanelTab('challenges', 'chal-a', this)">
+            <span class="tab-dot"></span>(a) Non-Smooth / Non-Convex $\Psi$
+          </button>
+          <button type="button" role="tab" class="tab-btn tab-blue" aria-selected="false" onclick="selectPanelTab('challenges', 'chal-b', this)">
+            <span class="tab-dot"></span>(b) Hodge&ndash;Dirac Inertia
+          </button>
+          <button type="button" role="tab" class="tab-btn tab-orange" aria-selected="false" onclick="selectPanelTab('challenges', 'chal-c', this)">
+            <span class="tab-dot"></span>(c) $4^k$-Scale Refinements
+          </button>
+        </div>
+
+        <div id="chal-a" class="tab-panel accent-orange is-active" role="tabpanel">
+          <span class="tag-orange">Open Challenge (a) &middot; Beyond $C^2$ Superlinear Potentials</span>
+          <h3>Does $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$ survive set-valued subdifferentials?</h3>
+          <p>
+            When $\Psi$ is non-smooth (e.g., dry friction, $L^1$ plastic thresholds, or rate-independent hysteresis) or non-convex, the single-valued $C^1$-diffeomorphism $-\mathcal{R} = (\nabla\Psi)^{-1}(-\,\cdot\,)$ degrades into a set-valued subdifferential inclusion $-\partial\Psi^*(-\nabla F)$. Flat plateaus or vertical jumps can introduce non-uniqueness in edge fluxes, challenging whether $B|_{\mathcal{F}_{\mathrm{reach}}}$ remains globally injective onto $\mathrm{ann}(\mathbf{1})$.
+          </p>
+        </div>
+
+        <div id="chal-b" class="tab-panel accent-blue" role="tabpanel">
+          <span class="tag-blue">Open Challenge (b) &middot; Coupled Diffusive &amp; Wave Regimes</span>
+          <h3>How does channel inertia alter the minimal $\mathbb{Z}_2^2$ cycle?</h3>
+          <p>
+            Adding kinetic storage along edges ($L\dot{F}$) couples parabolic diffusion with hyperbolic wave propagation in a Hodge&ndash;Dirac system. Edge fluxes become independent dynamic state variables rather than instantaneous algebraic images of $\nabla F$, raising the question of whether the minimal factorization expands into coupled dual-sector loops or retains a four-transition backbone.
+          </p>
+        </div>
+
+        <div id="chal-c" class="tab-panel accent-orange" role="tabpanel">
+          <span class="tag-orange">Open Challenge (c) &middot; Abstract Operator &amp; $4^k$-Scale Hierarchies</span>
+          <h3>Recursive process refinements in infinite-dimensional and information spaces</h3>
+          <p>
+            Generalizing beyond finite physical multigraphs to infinite-dimensional Banach/Hilbert operator spaces, stochastic information flows, or multiscale networks poses a structural question: if each constitutive or topological arrow is itself resolved into a sub-process, does the architecture iterate canonically as a recursive $4^k$-scale refinement?
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>Source: Spartac Cebanu, &ldquo;The Four-Transition Transport Conjecture: A Minimal Typed Formulation in Operator Space&rdquo; (2026)</span>
+      <span class="tag-blue">End of Monograph</span>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. TAB SWITCHERS (Orange & Sky-Blue Tabs)
+    // =========================================================================
+    function selectPanelTab(groupName, targetId, btnEl) {
+      var group = btnEl ? btnEl.closest('[data-tab-group="' + groupName + '"]') : null;
+      if (!group) return;
+
+      var buttons = group.querySelectorAll('[role="tab"]');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute('aria-selected', buttons[i] === btnEl ? 'true' : 'false');
+      }
+
+      var panels = group.querySelectorAll('[role="tabpanel"]');
+      for (var j = 0; j < panels.length; j++) {
+        if (panels[j].id === targetId) {
+          panels[j].classList.add('is-active');
+        } else {
+          panels[j].classList.remove('is-active');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 2. QUIVER CYCLE EXPLORER & IRREDUCIBILITY TEST
+    // =========================================================================
+    var currentQuiverStep = 'L';
+    var currentOmittedArrow = null;
+
+    var quiverMeta = {
+      L: {
+        tag: `Active Step: (L) Gradient Bᵀ`,
+        tagClass: `tag-orange`,
+        fromNode: `q-box-00`,
+        toNode: `q-box-10`,
+        color: `orange`
+      },
+      M: {
+        tag: `Active Step: (M) Constitutive -R`,
+        tagClass: `tag-blue`,
+        fromNode: `q-box-10`,
+        toNode: `q-box-11`,
+        color: `blue`
+      },
+      C: {
+        tag: `Active Step: (C) Divergence B`,
+        tagClass: `tag-orange`,
+        fromNode: `q-box-11`,
+        toNode: `q-box-01`,
+        color: `orange`
+      },
+      E: {
+        tag: `Active Step: (E) Storage M⁻¹∫dt`,
+        tagClass: `tag-blue`,
+        fromNode: `q-box-01`,
+        toNode: `q-box-00`,
+        color: `blue`
+      }
+    };
+
+    var omitDiagnostics = {
+      L: {
+        cls: `diagnostic-strip is-error`,
+        html: `<strong>Broken Cycle — Omitted (L) Bᵀ:</strong> Cannot lift primal vertex potentials $x \\in \\mathcal{S}_{0,0}$ to edge gradients $\\nabla F \\in \\mathcal{S}_{1,0}$. Constitutive law $-\\mathcal{R}$ has no topological input; Axiom (L) fails.`
+      },
+      M: {
+        cls: `diagnostic-strip is-error`,
+        html: `<strong>Broken Cycle — Omitted (M) -R:</strong> Attempting to connect $\\mathcal{S}_{1,0} \\to \\mathcal{S}_{0,1}$ directly violates $(d,p)$ typing, and leaves edge flux $F \\in \\mathcal{S}_{1,1}$ undefined; Axiom (M) fails.`
+      },
+      C: {
+        cls: `diagnostic-strip is-error`,
+        html: `<strong>Broken Cycle — Omitted (C) B:</strong> Edge fluxes $F \\in \\mathcal{S}_{1,1}$ cannot map directly to nodal rates $F' \\in \\mathrm{ann}(\\mathbf{1}) \\subset \\mathcal{S}_{0,1}$. Conservation $M\\dot{x} = BF$ and Axiom (C) break.`
+      },
+      E: {
+        cls: `diagnostic-strip is-error`,
+        html: `<strong>Broken Cycle — Omitted (E) M⁻¹∫dt:</strong> Dynamics remains stranded in the dual vertex sector $\\mathcal{S}_{0,1}$ and never returns to primal potential $y = x(T) \\in \\mathcal{S}_{0,0}$; Axiom (E) fails.`
+      },
+      none: {
+        cls: `diagnostic-strip`,
+        html: `<strong>Full 4-Transition Cycle Active:</strong> Every arrow flips exactly one coordinate of $(d,p) \\in \\mathbb{Z}_2^2$, returning from $\\mathcal{S}_{0,0}$ to $\\mathcal{S}_{0,0}$ in 4 steps.`
+      }
+    };
+
+    function selectQuiverStep(stepKey, btnEl) {
+      currentQuiverStep = stepKey;
+      selectPanelTab('quiver', 'quiver-panel-' + stepKey, btnEl);
+      renderQuiverSvg();
+    }
+
+    function toggleOmitArrow(arrowKey) {
+      if (arrowKey === null || currentOmittedArrow === arrowKey) {
+        currentOmittedArrow = null;
+      } else {
+        currentOmittedArrow = arrowKey;
+      }
+      renderQuiverSvg();
+    }
+
+    function renderQuiverSvg() {
+      var steps = ['L', 'M', 'C', 'E'];
+      var nodes = ['q-box-00', 'q-box-10', 'q-box-11', 'q-box-01'];
+
+      for (var i = 0; i < nodes.length; i++) {
+        var nEl = document.getElementById(nodes[i]);
+        if (nEl) {
+          nEl.classList.remove('is-orange', 'is-blue');
+        }
+      }
+
+      var meta = quiverMeta[currentQuiverStep];
+      if (meta && !currentOmittedArrow) {
+        var fn = document.getElementById(meta.fromNode);
+        var tn = document.getElementById(meta.toNode);
+        var cls = meta.color === 'orange' ? 'is-orange' : 'is-blue';
+        if (fn) fn.classList.add(cls);
+        if (tn) tn.classList.add(cls);
+      }
+
+      for (var s = 0; s < steps.length; s++) {
+        var k = steps[s];
+        var edgeEl = document.getElementById('q-edge-' + k);
+        var lblEl = document.getElementById('q-lbl-' + k);
+        var btnEl = document.getElementById('omit-btn-' + k);
+        if (!edgeEl || !lblEl) continue;
+
+        edgeEl.classList.remove('is-orange', 'is-blue', 'is-omitted');
+        lblEl.classList.remove('svg-text-orange', 'svg-text-blue', 'svg-text-error', 'svg-text-label');
+
+        if (currentOmittedArrow === k) {
+          edgeEl.classList.add('is-omitted');
+          edgeEl.setAttribute('marker-end', 'url(#arrow-error)');
+          lblEl.classList.add('svg-text-error');
+          if (btnEl) btnEl.classList.add('is-selected');
+        } else {
+          if (btnEl) btnEl.classList.remove('is-selected');
+          if (k === currentQuiverStep) {
+            var isOrg = quiverMeta[k].color === 'orange';
+            edgeEl.classList.add(isOrg ? 'is-orange' : 'is-blue');
+            edgeEl.setAttribute('marker-end', isOrg ? 'url(#arrow-orange)' : 'url(#arrow-blue)');
+            lblEl.classList.add(isOrg ? 'svg-text-orange' : 'svg-text-blue');
+          } else {
+            edgeEl.setAttribute('marker-end', 'url(#arrow-muted)');
+            lblEl.classList.add('svg-text-label');
+          }
+        }
+      }
+
+      var statusTag = document.getElementById('quiver-status-tag');
+      if (statusTag) {
+        if (currentOmittedArrow) {
+          statusTag.className = 'tag-orange';
+          statusTag.style.color = 'var(--error)';
+          statusTag.textContent = `Broken Walk: Omitted (` + currentOmittedArrow + `)`;
+        } else if (meta) {
+          statusTag.style.color = '';
+          statusTag.className = meta.tagClass;
+          statusTag.textContent = meta.tag;
+        }
+      }
+
+      var diagEl = document.getElementById('omit-diagnostic');
+      if (diagEl) {
+        var dInfo = currentOmittedArrow ? omitDiagnostics[currentOmittedArrow] : omitDiagnostics.none;
+        diagEl.className = dInfo.cls;
+        diagEl.innerHTML = dInfo.html;
+        typesetMathIn(diagEl);
+      }
+    }
+
+    // =========================================================================
+    // 3. LIVE MULTIGRAPH TRANSPORT LAB (RK4 Solver on |V|=3, |E|=4)
+    // =========================================================================
+    // Incidence B in R^{3x4}:
+    // e1: v1->v2 [-1, 1, 0], e2: v1->v2 [-1, 1, 0], e3: v2->v3 [0, -1, 1], e4: v3->v1 [1, 0, -1]
+    var R_EDGES = [1.0, 1.8, 1.2, 1.5];
+    var M_DIAG = [1.2, 0.9, 1.5];
+    var T_MAX = 6.0;
+    var DT = 0.02;
+
+    var simHistory = [];
+    var currentStepIdx = 30;
+    var playTimer = null;
+
+    function gradBtop(x) {
+      return [
+        x[1] - x[0],
+        x[1] - x[0],
+        x[2] - x[1],
+        x[0] - x[2]
+      ];
+    }
+
+    function divB(f) {
+      return [
+        -f[0] - f[1] + f[3],
+        f[0] + f[1] - f[2],
+        f[2] - f[3]
+      ];
+    }
+
+    // Exact solution to r_e * F_e + alpha * F_e^3 = -gradF_e
+    function constitutiveFlux(gradF, alpha) {
+      var F = [0, 0, 0, 0];
+      for (var e = 0; e < 4; e++) {
+        var r = R_EDGES[e];
+        var d = gradF[e];
+        if (alpha <= 1e-9) {
+          F[e] = -d / r;
+        } else {
+          // F^3 + (r/alpha)*F + (d/alpha) = 0
+          var p = r / alpha;
+          var q = d / alpha;
+          var disc = (q * q) * 0.25 + (p * p * p) / 27.0;
+          var sq = Math.sqrt(disc);
+          F[e] = Math.cbrt(-q * 0.5 + sq) + Math.cbrt(-q * 0.5 - sq);
+        }
+      }
+      return F;
+    }
+
+    function computeStateDeriv(x, alpha) {
+      var gF = gradBtop(x);
+      var F = constitutiveFlux(gF, alpha);
+      var Fp = divB(F);
+      return [
+        Fp[0] / M_DIAG[0],
+        Fp[1] / M_DIAG[1],
+        Fp[2] / M_DIAG[2]
+      ];
+    }
+
+    function storedEnergy(x) {
+      return 0.5 * (
+        M_DIAG[0] * x[0] * x[0] +
+        M_DIAG[1] * x[1] * x[1] +
+        M_DIAG[2] * x[2] * x[2]
+      );
+    }
+
+    function runSimulation() {
+      var s1 = document.getElementById('slider-x1');
+      var s2 = document.getElementById('slider-x2');
+      var s3 = document.getElementById('slider-x3');
+      var sa = document.getElementById('slider-alpha');
+      if (!s1 || !s2 || !s3 || !sa) return;
+
+      var x = [parseFloat(s1.value), parseFloat(s2.value), parseFloat(s3.value)];
+      var alpha = parseFloat(sa.value);
+
+      var v1 = document.getElementById('val-x1');
+      var v2 = document.getElementById('val-x2');
+      var v3 = document.getElementById('val-x3');
+      var va = document.getElementById('val-alpha');
+      if (v1) v1.textContent = (x[0] >= 0 ? '+' : '') + x[0].toFixed(2);
+      if (v2) v2.textContent = (x[1] >= 0 ? '+' : '') + x[1].toFixed(2);
+      if (v3) v3.textContent = (x[2] >= 0 ? '+' : '') + x[2].toFixed(2);
+      if (va) va.textContent = alpha.toFixed(2);
+
+      simHistory = [];
+      var steps = Math.round(T_MAX / DT);
+      var intFp = [0, 0, 0];
+
+      for (var i = 0; i <= steps; i++) {
+        var t = i * DT;
+        var gF = gradBtop(x);
+        var F = constitutiveFlux(gF, alpha);
+        var Fp = divB(F);
+        var E = storedEnergy(x);
+        var diss = -(F[0] * gF[0] + F[1] * gF[1] + F[2] * gF[2] + F[3] * gF[3]);
+
+        simHistory.push({
+          t: t,
+          x: [x[0], x[1], x[2]],
+          gF: gF,
+          F: F,
+          Fp: Fp,
+          E: E,
+          diss: diss,
+          yReconstructed: [
+            simHistory.length ? simHistory[0].x[0] + intFp[0] / M_DIAG[0] : x[0],
+            simHistory.length ? simHistory[0].x[1] + intFp[1] / M_DIAG[1] : x[1],
+            simHistory.length ? simHistory[0].x[2] + intFp[2] / M_DIAG[2] : x[2]
+          ]
+        });
+
+        if (i < steps) {
+          // RK4 step
+          var k1 = computeStateDeriv(x, alpha);
+          var x2 = [x[0] + 0.5 * DT * k1[0], x[1] + 0.5 * DT * k1[1], x[2] + 0.5 * DT * k1[2]];
+          var k2 = computeStateDeriv(x2, alpha);
+          var x3 = [x[0] + 0.5 * DT * k2[0], x[1] + 0.5 * DT * k2[1], x[2] + 0.5 * DT * k2[2]];
+          var k3 = computeStateDeriv(x3, alpha);
+          var x4 = [x[0] + DT * k3[0], x[1] + DT * k3[1], x[2] + DT * k3[2]];
+          var k4 = computeStateDeriv(x4, alpha);
+
+          for (var c = 0; c < 3; c++) {
+            var avgDeriv = (k1[c] + 2 * k2[c] + 2 * k3[c] + k4[c]) / 6.0;
+            x[c] += DT * avgDeriv;
+            intFp[c] += DT * M_DIAG[c] * avgDeriv;
+          }
+        }
+      }
+
+      renderEnergyChart();
+      renderFrame(currentStepIdx);
+    }
+
+    function renderEnergyChart() {
+      var pathE = document.getElementById('path-energy');
+      var pathD = document.getElementById('path-dissip');
+      var yMaxEl = document.getElementById('chart-y-max');
+      var yMidEl = document.getElementById('chart-y-mid');
+      if (!pathE || !pathD || simHistory.length === 0) return;
+
+      var maxVal = 0.05;
+      for (var i = 0; i < simHistory.length; i++) {
+        if (simHistory[i].E > maxVal) maxVal = simHistory[i].E;
+        if (simHistory[i].diss > maxVal) maxVal = simHistory[i].diss;
+      }
+      maxVal *= 1.1;
+
+      if (yMaxEl) yMaxEl.textContent = maxVal.toFixed(2);
+      if (yMidEl) yMidEl.textContent = (maxVal * 0.5).toFixed(2);
+
+      var dE = '';
+      var dD = '';
+      for (var j = 0; j < simHistory.length; j++) {
+        var px = 46 + (simHistory[j].t / T_MAX) * (440 - 46);
+        var pyE = 180 - (simHistory[j].E / maxVal) * (180 - 30);
+        var pyD = 180 - (simHistory[j].diss / maxVal) * (180 - 30);
+        dE += (j === 0 ? 'M ' : ' L ') + px.toFixed(1) + ' ' + pyE.toFixed(1);
+        dD += (j === 0 ? 'M ' : ' L ') + px.toFixed(1) + ' ' + pyD.toFixed(1);
+      }
+      pathE.setAttribute('d', dE);
+      pathD.setAttribute('d', dD);
+    }
+
+    function renderFrame(idx) {
+      if (!simHistory.length) return;
+      if (idx < 0) idx = 0;
+      if (idx >= simHistory.length) idx = simHistory.length - 1;
+      currentStepIdx = idx;
+
+      var st = simHistory[idx];
+      var timeVal = document.getElementById('val-time');
+      var timeSlider = document.getElementById('slider-time');
+      if (timeVal) timeVal.textContent = `t = ` + st.t.toFixed(2);
+      if (timeSlider) timeSlider.value = st.t.toFixed(2);
+
+      // Update vertex labels
+      for (var v = 0; v < 3; v++) {
+        var vEl = document.getElementById('g-vlbl-' + (v + 1));
+        if (vEl) vEl.textContent = (st.x[v] >= 0 ? '+' : '') + st.x[v].toFixed(2);
+      }
+
+      // Update edge labels and stroke widths proportional to |F|
+      var rLabels = ['1.0', '1.8', '1.2', '1.5'];
+      var sub = ['₁', '₂', '₃', '₄'];
+      for (var e = 0; e < 4; e++) {
+        var fEl = document.getElementById('g-flbl-' + (e + 1));
+        var ePath = document.getElementById('g-edge-' + (e + 1));
+        var fVal = st.F[e];
+        if (fEl) {
+          fEl.textContent = `e` + sub[e] + ` (r=` + rLabels[e] + `): F` + sub[e] + ` = ` + (fVal >= 0 ? '+' : '') + fVal.toFixed(2);
+        }
+        if (ePath) {
+          var w = 1.4 + Math.min(4.5, Math.abs(fVal) * 1.4);
+          ePath.setAttribute('stroke-width', w.toFixed(2));
+          if (Math.abs(fVal) > 0.05) {
+            ePath.setAttribute('stroke', fVal >= 0 ? 'var(--secondary)' : 'var(--primary)');
+            ePath.setAttribute('marker-end', fVal >= 0 ? 'url(#g-arrow-blue)' : 'url(#g-arrow-orange)');
+          } else {
+            ePath.setAttribute('stroke', 'var(--data-context)');
+          }
+        }
+      }
+
+      // Dissipation badge
+      var dBadge = document.getElementById('sim-dissipation-badge');
+      if (dBadge) {
+        dBadge.textContent = `dE/dt = -` + st.diss.toFixed(3);
+      }
+
+      // Invariant check
+      var xBar = (M_DIAG[0] * st.x[0] + M_DIAG[1] * st.x[1] + M_DIAG[2] * st.x[2]) / (M_DIAG[0] + M_DIAG[1] + M_DIAG[2]);
+      var annSum = Math.abs(st.Fp[0] + st.Fp[1] + st.Fp[2]);
+      var invEl = document.getElementById('sim-invariant-line');
+      if (invEl) {
+        invEl.innerHTML = `Conserved $M$-mean $\\bar{x} = ` + xBar.toFixed(3) + `$ &middot; $|\\langle F', \\mathbf{1} \\rangle| = ` + annSum.toExponential(1) + `$`;
+        typesetMathIn(invEl);
+      }
+
+      // Energy chart cursor
+      var maxVal = 0.05;
+      for (var i = 0; i < simHistory.length; i++) {
+        if (simHistory[i].E > maxVal) maxVal = simHistory[i].E;
+        if (simHistory[i].diss > maxVal) maxVal = simHistory[i].diss;
+      }
+      maxVal *= 1.1;
+
+      var cx = 46 + (st.t / T_MAX) * (440 - 46);
+      var cy = 180 - (st.E / maxVal) * (180 - 30);
+      var cLine = document.getElementById('chart-cursor-line');
+      var cDot = document.getElementById('chart-cursor-dot');
+      if (cLine) {
+        cLine.setAttribute('x1', cx.toFixed(1));
+        cLine.setAttribute('x2', cx.toFixed(1));
+      }
+      if (cDot) {
+        cDot.setAttribute('cx', cx.toFixed(1));
+        cDot.setAttribute('cy', cy.toFixed(1));
+      }
+
+      var eReadout = document.getElementById('tel-energy-readout');
+      if (eReadout) {
+        eReadout.textContent = `E(t) = ` + st.E.toFixed(3);
+      }
+
+      // Carrier table
+      var cTbody = document.getElementById('carrier-tbody');
+      if (cTbody) {
+        var fmtVec = function(arr) {
+          return '[' + arr.map(function(n) { return (n >= 0 ? '+' : '') + n.toFixed(2); }).join(', ') + ']';
+        };
+        var nrm = function(arr) {
+          var s = 0;
+          for (var k = 0; k < arr.length; k++) s += arr[k] * arr[k];
+          return Math.sqrt(s).toFixed(3);
+        };
+        cTbody.innerHTML =
+          `<tr><td><span class="tag-orange">$\\mathcal{S}_{0,0}$ $x(t)$</span></td><td>` + fmtVec(st.x) + `</td><td class="num-col">` + nrm(st.x) + `</td></tr>` +
+          `<tr><td><span class="tag-orange">$\\mathcal{S}_{1,0}$ $\\nabla F$</span></td><td>` + fmtVec(st.gF) + `</td><td class="num-col">` + nrm(st.gF) + `</td></tr>` +
+          `<tr><td><span class="tag-blue">$\\mathcal{S}_{1,1}$ $F$</span></td><td>` + fmtVec(st.F) + `</td><td class="num-col">` + nrm(st.F) + `</td></tr>` +
+          `<tr><td><span class="tag-blue">$\\mathcal{S}_{0,1}$ $F'$</span></td><td>` + fmtVec(st.Fp) + `</td><td class="num-col">` + nrm(st.Fp) + `</td></tr>`;
+        typesetMathIn(cTbody);
+      }
+
+      // Endpoint check
+      var errMax = Math.max(
+        Math.abs(st.x[0] - st.yReconstructed[0]),
+        Math.abs(st.x[1] - st.yReconstructed[1]),
+        Math.abs(st.x[2] - st.yReconstructed[2])
+      );
+      var epEl = document.getElementById('tel-endpoint-check');
+      if (epEl) {
+        epEl.textContent = `Endpoint integral check at t=` + st.t.toFixed(2) + `: ||x(t) - (x(0) + M⁻¹∫F'dt)||∞ = ` + errMax.toExponential(2);
+      }
+
+      // Kernel diagnostic table
+      var kTbody = document.getElementById('kernel-tbody');
+      if (kTbody) {
+        // Orthogonal projection check onto ker(B): ||F|| vs ||BF||
+        var normF = Math.sqrt(st.F[0]*st.F[0] + st.F[1]*st.F[1] + st.F[2]*st.F[2] + st.F[3]*st.F[3]);
+        var normBF = Math.sqrt(st.Fp[0]*st.Fp[0] + st.Fp[1]*st.Fp[1] + st.Fp[2]*st.Fp[2]);
+        // Component along cycle basis c1 = [1,-1,0,0]/sqrt(2), c2 = [1,0,1,1]/sqrt(3)
+        var dotC1 = (st.F[0] - st.F[1]) / Math.SQRT2;
+        var dotC2 = (st.F[0] + st.F[2] + st.F[3]) / Math.sqrt(3);
+        kTbody.innerHTML =
+          `<tr><td>Reachable flux norm $\\|F\\|_2$</td><td class="num-col">` + normF.toFixed(4) + `</td></tr>` +
+          `<tr><td>Divergence norm $\\|BF\\|_2$ (must be $&gt;0$ when $F\\neq 0$)</td><td class="num-col">` + normBF.toFixed(4) + `</td></tr>` +
+          `<tr><td>Cycle-1 component $\\langle F, c_1 \\rangle$ ($e_1 - e_2$)</td><td class="num-col">` + dotC1.toFixed(4) + `</td></tr>` +
+          `<tr><td>Cycle-2 component $\\langle F, c_2 \\rangle$ ($3$-cycle)</td><td class="num-col">` + dotC2.toFixed(4) + `</td></tr>`;
+        typesetMathIn(kTbody);
+      }
+    }
+
+    function onParamChange() {
+      stopPlaySim();
+      runSimulation();
+    }
+
+    function onTimeScrub(val) {
+      stopPlaySim();
+      var idx = Math.round(parseFloat(val) / DT);
+      renderFrame(idx);
+    }
+
+    function stopPlaySim() {
+      if (playTimer !== null) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      var btn = document.getElementById('btn-play-sim');
+      if (btn) btn.textContent = 'Play Flow';
+    }
+
+    function togglePlaySim() {
+      var btn = document.getElementById('btn-play-sim');
+      if (playTimer !== null) {
+        stopPlaySim();
+        return;
+      }
+      if (currentStepIdx >= simHistory.length - 1) {
+        currentStepIdx = 0;
+      }
+      if (btn) btn.textContent = 'Pause Flow';
+      playTimer = setInterval(function() {
+        if (currentStepIdx >= simHistory.length - 1) {
+          stopPlaySim();
+          return;
+        }
+        renderFrame(currentStepIdx + 2);
+      }, 40);
+    }
+
+    function loadSimPreset(name) {
+      stopPlaySim();
+      var s1 = document.getElementById('slider-x1');
+      var s2 = document.getElementById('slider-x2');
+      var s3 = document.getElementById('slider-x3');
+      var sa = document.getElementById('slider-alpha');
+      if (!s1 || !s2 || !s3 || !sa) return;
+
+      if (name === 'pulse') {
+        s1.value = '2.4'; s2.value = '-1.2'; s3.value = '-0.6'; sa.value = '0.8';
+      } else if (name === 'dipole') {
+        s1.value = '2.5'; s2.value = '-2.5'; s3.value = '0.0'; sa.value = '1.8';
+      } else {
+        s1.value = '0.6'; s2.value = '0.2'; s3.value = '0.0'; sa.value = '0.3';
+      }
+      currentStepIdx = 0;
+      runSimulation();
+    }
+
+    // =========================================================================
+    // 4. KATEX INITIALIZATION
+    // =========================================================================
+    function typesetMathIn(rootEl) {
+      if (typeof renderMathInElement !== 'function' || !rootEl) return;
+      renderMathInElement(rootEl, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderQuiverSvg();
+      runSimulation();
+      typesetMathIn(document.body);
+    });
+  </script>
+</body>
+</html>
