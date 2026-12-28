@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>The Minimal Typed Proof of Four-Transition Transport</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: black editorial broadsheet */
+      --background: #0b0b0c;
+      --surface-container-low: #121214;
+      --surface-container: #18181b;
+      --surface-container-high: #222227;
+
+      /* Ink */
+      --on-surface: #f2ede3;
+      --on-surface-variant: #b5aea2;
+
+      /* Rules */
+      --outline: #524e48;
+      --outline-variant: #2c2b29;
+
+      /* Accents: luminous editorial orange & sky blue */
+      --primary: #f58232;
+      --on-primary: #0b0b0c;
+      --primary-container: #2e1b0e;
+      --on-primary-container: #ffc599;
+      --secondary: #5cc8f5;
+      --on-secondary: #0b0b0c;
+      --secondary-container: #0f2530;
+      --on-secondary-container: #b0e5fc;
+      --tertiary: #5cc8f5;
+      --error: #f26b6b;
+      --on-error: #0b0b0c;
+
+      /* Semantic & Data */
+      --positive: #6ad49b;
+      --warning: #f5b942;
+      --focus: #f58232;
+
+      --data-1: #f58232;
+      --data-2: #5cc8f5;
+      --data-3: #6ad49b;
+      --data-4: #e8b954;
+      --data-context: #47443f;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape: square broadsheet geometry */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --orange-tint: color-mix(in srgb, var(--primary) 12%, transparent);
+      --blue-tint: color-mix(in srgb, var(--secondary) 12%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.8vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.018em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.012em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .orange-text { color: var(--primary); }
+    .blue-text { color: var(--secondary); }
+    .mint-text { color: var(--positive); }
+    .muted-text { color: var(--on-surface-variant); }
+
+    /* Masthead (Broadsheet Treatment 1) */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .tag-blue {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      background: transparent;
+    }
+    .tag-orange {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      background: transparent;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.32rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0;
+    }
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .byline-author {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Key Figures Hairline Strip (Broadsheet Treatment 3) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .key-fig-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.3rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .key-fig-note {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Openings (Broadsheet Treatment 4) */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+    }
+    .section-desk-blue {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+    }
+
+    /* Editorial Columns */
+    .two-col-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .three-col-ruled {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .three-col-ruled > * {
+      border-left: var(--rule-column);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .three-col-ruled > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Panels & Broadsheet Boxes */
+    .dossier-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .theorem-box {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--primary);
+      border-bottom: 2px solid var(--secondary);
+      border-left: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .axiom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .axiom-item {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .axiom-item.is-blue { border-top-color: var(--secondary); }
+    .axiom-item.is-orange { border-top-color: var(--primary); }
+
+    /* Orange & Sky-Blue Tab Bars */
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      align-items: end;
+    }
+    .tab-btn {
+      appearance: none;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 3px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn.tab-orange {
+      border-bottom-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+    .tab-btn.tab-blue {
+      border-bottom-color: color-mix(in srgb, var(--secondary) 45%, transparent);
+    }
+    .tab-btn.tab-orange.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-btn.tab-blue.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .tab-btn.tab-dual.is-active {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-top: 2px solid var(--primary);
+      border-bottom: 3px solid var(--secondary);
+      border-left-color: var(--outline);
+      border-right-color: var(--outline);
+    }
+
+    /* Action Buttons */
+    .btn {
+      appearance: none;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn-orange {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-orange:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-blue {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-blue:hover {
+      background: var(--on-secondary-container);
+      border-color: var(--on-secondary-container);
+    }
+
+    /* Quiver Diagram */
+    .quiver-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiver-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .quiver-node-box {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: stroke var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+    .quiver-node-box.active-blue {
+      fill: var(--secondary-container);
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+    .quiver-node-box.active-orange {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .quiver-arrow {
+      fill: none;
+      stroke-width: 2.2;
+      transition: opacity var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .quiver-arrow.is-blue { stroke: var(--secondary); }
+    .quiver-arrow.is-orange { stroke: var(--primary); }
+    .quiver-arrow.is-dim { opacity: 0.22; }
+    .quiver-arrow.is-omitted {
+      stroke: var(--error);
+      stroke-dasharray: 5 5;
+      opacity: 0.85;
+    }
+
+    /* Proof Stepper / Inspector */
+    .step-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px var(--space-sm);
+    }
+    .step-badge-orange {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 3px solid var(--primary);
+    }
+    .step-badge-blue {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-left: 3px solid var(--secondary);
+    }
+
+    /* Simulator Controls & Readouts */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .control-stack {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+    }
+    input[type="range"].slider-blue {
+      accent-color: var(--secondary);
+    }
+
+    .viz-well {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+    }
+    canvas.sim-canvas {
+      width: 100%;
+      height: 280px;
+      display: block;
+    }
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .readout-cell {
+      border-left: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .readout-cell:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Tables (Broadsheet rule-only) */
+    .broadsheet-table-wrap {
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.95rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.broadsheet-table tr:last-child td { border-bottom: 0; }
+
+    /* Conjecture Card */
+    .conjecture-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .conjecture-panel.accent-orange { border-left: 3px solid var(--primary); }
+    .conjecture-panel.accent-blue { border-left: 3px solid var(--secondary); }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: 1px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
+      padding: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.45rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+
+    /* Math overrides for dark ground */
+    .katex { font-size: 1.02em; color: var(--on-surface); }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-xs) 0;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .two-col-editorial,
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0 0 0;
+      }
+      .columns > :nth-child(1),
+      .columns > :nth-child(2) {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .three-col-ruled {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .three-col-ruled > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0 0 0;
+      }
+      .three-col-ruled > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns,
+      .axiom-grid,
+      .readout-strip {
+        grid-template-columns: 1fr;
+      }
+      .readout-cell {
+        border-left: 0;
+        border-top: 1px solid var(--outline-variant);
+        padding: var(--space-xs) 0;
+      }
+      .readout-cell:first-child { border-top: 0; }
+      .theorem-box { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Journal of Typed Dynamics &amp; Graph Transport &middot; Monograph &amp; Conjecture</span>
+        <nav class="masthead-nav" aria-label="Sections">
+          <a href="#sec-setup">I. Typed Quiver</a>
+          <a href="#sec-proof">II. Theorem &amp; Proof</a>
+          <a href="#sec-simulator">III. Flow Experiment</a>
+          <a href="#sec-conjectures">IV. Conjectures</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-kicker-row">
+          <span class="tag-blue">Topological Degree $d \in \mathbb{Z}_2$</span>
+          <span class="muted-text">&middot;</span>
+          <span class="tag-orange">Constitutive Duality $p \in \mathbb{Z}_2$</span>
+        </div>
+        <h1>The Minimal Typed Proof of Four-Transition Transport</h1>
+        <p class="standfirst">
+          Why any admissible energy-dissipating transport process on an oriented multigraph is algebraically forced through a unique four-arrow cycle in $\mathbb{Z}_2^2$&mdash;and the three open conjectures that extend this rigidity to cellular complexes, non-autonomous operators, and variational integrators.
+        </p>
+        <div class="byline-row">
+          <span>Proof by <span class="byline-author">Spartac Cebanu</span></span>
+          <span>Edition &middot; December 28, 2026</span>
+          <span class="blue-text">Verified Proof + Open Journal Conjectures</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KEY STRUCTURAL INVARIANTS -->
+    <section class="columns" aria-label="Core Theorem Invariants">
+      <div>
+        <div class="label-voice blue-text">Typed Carriers</div>
+        <div class="key-fig-val">4</div>
+        <div class="key-fig-note">Spaces $\mathcal{S}_{d,p}$ indexed by degree $d$ and duality $p$ in $\mathbb{Z}_2^2$.</div>
+      </div>
+      <div>
+        <div class="label-voice orange-text">Forced Cycle Length</div>
+        <div class="key-fig-val">4 &rarr; 5</div>
+        <div class="key-fig-note">Minimum $4$ transitions ($5$ carrier occurrences) for any non-backtracking walk visiting edges.</div>
+      </div>
+      <div>
+        <div class="label-voice blue-text">Kernel Overlap</div>
+        <div class="key-fig-val">$\{0\}$</div>
+        <div class="key-fig-note">$\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$ guarantees a global $C^1$-diffeomorphism onto $\operatorname{ann}(\mathbf{1})$.</div>
+      </div>
+      <div>
+        <div class="label-voice orange-text">Journal Program</div>
+        <div class="key-fig-val">3</div>
+        <div class="key-fig-note">Open conjectures extending the proved $\mathbb{Z}_2^2$ factorization beyond static graphs.</div>
+      </div>
+    </section>
+
+    <!-- SECTION I: SETUP & TYPED QUIVER -->
+    <section id="sec-setup" class="section-open reveal-on-scroll">
+      <div class="section-header-bar">
+        <span class="section-label">Section I &middot; Architectural Setup</span>
+        <span class="section-desk-blue">Bipartite Typing on $\mathbb{Z}_2^2$</span>
+      </div>
+
+      <div class="two-col-editorial">
+        <div>
+          <h2>A bipartite square separates topology from constitutive law</h2>
+          <p>
+            Let $G=(V,E)$ be a finite connected oriented multigraph with $|V| \ge 2$ and incidence matrix $B \in \mathbb{R}^{V \times E}$. Rather than collapsing vertex states and edge fluxes into an untyped Euclidean vector space, the framework assigns every physical quantity to one of four typed carriers indexed by $(d,p) \in \mathbb{Z}_2^2$:
+          </p>
+          <p>
+            $$\mathcal{S}_{0,0} := \mathbb{R}^V, \qquad \mathcal{S}_{1,0} := \mathbb{R}^E, \qquad \mathcal{S}_{1,1} := (\mathbb{R}^E)^*, \qquad \mathcal{S}_{0,1} := (\mathbb{R}^V)^*.$$
+          </p>
+          <p>
+            Here <span class="blue-text"><strong>degree $d \in \{0,1\}$</strong></span> distinguishes vertex quantities ($d=0$) from edge quantities ($d=1$), while <span class="orange-text"><strong>duality $p \in \{0,1\}$</strong></span> distinguishes primal potentials and forces ($p=0$) from dual fluxes and impulses ($p=1$).
+          </p>
+          <p>
+            The discrete gradient $B^\top : \mathcal{S}_{0,0} \to \mathcal{S}_{1,0}$ and divergence $B : \mathcal{S}_{1,1} \to \mathcal{S}_{0,1}$ obey the exact adjoint pairing $\langle Bf, x \rangle = \langle f, B^\top x \rangle$. Define the zero-mean subspace $V_0 := \{x \in \mathbb{R}^V : \langle x, \mathbf{1} \rangle = 0\}$ and its dual annihilator $\operatorname{ann}(\mathbf{1}) := \{\varphi \in (\mathbb{R}^V)^* : \langle \varphi, \mathbf{1} \rangle = 0\}$.
+          </p>
+          <p>
+            Storage is governed by a symmetric positive-definite operator $M \succ 0$ with stored energy $E(x) := \tfrac{1}{2}\langle Mx, x \rangle$. Dissipation is governed by a $C^2$ superlinear potential $\Psi : (\mathbb{R}^E)^* \to \mathbb{R}$ attaining its global minimum $\Psi(0) = 0$ with strictly positive-definite Hessian $\nabla^2\Psi \succ 0$.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE QUIVER & ORANGE/BLUE TABBED INSPECTOR -->
+        <div class="dossier-panel">
+          <div class="tab-strip" role="tablist" aria-label="Quiver Sector Tabs">
+            <button type="button" class="tab-btn tab-dual is-active" id="qtab-cycle" onclick="setQuiverMode('cycle')" role="tab" aria-selected="true">Full 4-Cycle</button>
+            <button type="button" class="tab-btn tab-blue" id="qtab-topo" onclick="setQuiverMode('topo')" role="tab" aria-selected="false">Topological ($d$-flips)</button>
+            <button type="button" class="tab-btn tab-orange" id="qtab-const" onclick="setQuiverMode('const')" role="tab" aria-selected="false">Constitutive ($p$-flips)</button>
+          </div>
+
+          <div class="quiver-frame">
+            <svg class="quiver-svg" viewBox="0 0 540 310" role="img" aria-label="Typed quiver Q on Z2 x Z2">
+              <defs>
+                <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="var(--secondary)" />
+                </marker>
+                <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="var(--primary)" />
+                </marker>
+                <marker id="arrow-error" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="var(--error)" />
+                </marker>
+              </defs>
+
+              <!-- Sector Grid Labels -->
+              <text x="115" y="22" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700" letter-spacing="1.2">VERTEX SECTOR (d = 0)</text>
+              <text x="425" y="22" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700" letter-spacing="1.2">EDGE SECTOR (d = 1)</text>
+              <line x1="270" y1="12" x2="270" y2="298" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+
+              <!-- Top Horizontal Arrow: (L) B^T : S_{0,0} -> S_{1,0} -->
+              <path id="qarrow-L" class="quiver-arrow is-blue" d="M 190 76 L 344 76" marker-end="url(#arrow-blue)" />
+              <text x="270" y="64" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="12" font-weight="700">(L) B&#x22A4; &nbsp;[d: 0 &#x2192; 1]</text>
+
+              <!-- Right Vertical Arrow: (M) -R : S_{1,0} -> S_{1,1} -->
+              <path id="qarrow-M" class="quiver-arrow is-orange" d="M 425 112 L 425 202" marker-end="url(#arrow-orange)" />
+              <text x="436" y="160" text-anchor="start" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="700">(M) &#x2212;R</text>
+              <text x="436" y="176" text-anchor="start" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">[p: 0 &#x2192; 1]</text>
+
+              <!-- Bottom Horizontal Arrow: (C) B : S_{1,1} -> S_{0,1} -->
+              <path id="qarrow-C" class="quiver-arrow is-blue" d="M 350 242 L 196 242" marker-end="url(#arrow-blue)" />
+              <text x="270" y="264" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="12" font-weight="700">(C) B &nbsp;[d: 1 &#x2192; 0]</text>
+
+              <!-- Left Vertical Arrow: (E) x(0)+M^-1 int : S_{0,1} -> S_{0,0} -->
+              <path id="qarrow-E" class="quiver-arrow is-orange" d="M 115 208 L 115 118" marker-end="url(#arrow-orange)" />
+              <text x="102" y="156" text-anchor="end" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="700">(E) M&#x207B;&#xB9;&#x222B;dt</text>
+              <text x="102" y="172" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">[p: 1 &#x2192; 0]</text>
+
+              <!-- Nodes -->
+              <!-- S_{0,0} -->
+              <g onclick="selectQuiverStep(0)" style="cursor:pointer;">
+                <rect id="qnode-00" class="quiver-node-box active-blue" x="40" y="42" width="150" height="68" />
+                <text x="115" y="66" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">S&#x2080;,&#x2080; := &#x211D;&#x1D5B;</text>
+                <text x="115" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="700">STATE x(t), y = x(T)</text>
+              </g>
+
+              <!-- S_{1,0} -->
+              <g onclick="selectQuiverStep(1)" style="cursor:pointer;">
+                <rect id="qnode-10" class="quiver-node-box" x="350" y="42" width="150" height="68" />
+                <text x="425" y="66" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">S&#x2081;,&#x2080; := &#x211D;&#x1D31;</text>
+                <text x="425" y="88" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">DRIVING FORCE &#x2207;F</text>
+              </g>
+
+              <!-- S_{1,1} -->
+              <g onclick="selectQuiverStep(2)" style="cursor:pointer;">
+                <rect id="qnode-11" class="quiver-node-box" x="350" y="208" width="150" height="68" />
+                <text x="425" y="232" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">S&#x2081;,&#x2081; := (&#x211D;&#x1D31;)*</text>
+                <text x="425" y="254" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="700">EDGE FLUX F = &#x2212;R(&#x2207;F)</text>
+              </g>
+
+              <!-- S_{0,1} -->
+              <g onclick="selectQuiverStep(3)" style="cursor:pointer;">
+                <rect id="qnode-01" class="quiver-node-box" x="40" y="208" width="150" height="68" />
+                <text x="115" y="232" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">S&#x2080;,&#x2081; := (&#x211D;&#x1D5B;)*</text>
+                <text x="115" y="254" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">IMPULSE F&#x2032; &#x2208; ann(1)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="quiver-inspector-box">
+            <div class="label-voice blue-text" id="quiver-inspector-kicker">Full Cycle &middot; 4 Transitions, 5 Carrier Occurrences</div>
+            <p id="quiver-inspector-body">
+              Each arrow changes exactly one coordinate of $(d,p) \in \mathbb{Z}_2^2$. Because $\mathcal{Q}$ is bipartite with respect to parity $d+p \pmod 2$, any closed walk from $\mathcal{S}_{0,0}$ back to $\mathcal{S}_{0,0}$ has even length. Entering the edge sector $\{(1,0),(1,1)\}$ forces both a forward and reverse degree flip plus a primal-to-dual and dual-to-primal flip: at least $4$ arrows and $5$ carrier occurrences.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <span class="label-voice muted-text" style="margin-right:var(--space-xs);">Walk Step:</span>
+            <button type="button" class="btn btn-blue" onclick="selectQuiverStep(0)">1. x &rarr; &nabla;F (L)</button>
+            <button type="button" class="btn btn-orange" onclick="selectQuiverStep(1)">2. &nabla;F &rarr; F (M)</button>
+            <button type="button" class="btn btn-blue" onclick="selectQuiverStep(2)">3. F &rarr; F&prime; (C)</button>
+            <button type="button" class="btn btn-orange" onclick="selectQuiverStep(3)">4. F&prime; &rarr; y (E)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: THEOREM, PROOF & IRREDUCIBILITY -->
+    <section id="sec-proof" class="section-open reveal-on-scroll">
+      <div class="section-header-bar">
+        <span class="section-label">Section II &middot; Main Theorem &amp; Proof</span>
+        <span class="section-desk-orange">Forced Four-Transition Factorization</span>
+      </div>
+
+      <!-- Admissibility Axioms & Theorem Statement -->
+      <div class="theorem-box">
+        <div>
+          <span class="tag-orange">Definition &middot; Admissible Transport Process</span>
+          <h3 style="margin-top:var(--space-xs);">A $C^1$ curve $x : [0,T] \to \mathbb{R}^V$ is admissible iff it satisfies (L)&ndash;(E):</h3>
+        </div>
+        <div class="axiom-grid">
+          <div class="axiom-item is-blue">
+            <div class="label-voice blue-text">(L) Law of Topological Gradient</div>
+            <div>$\nabla F := B^\top x \in \mathcal{S}_{1,0}$</div>
+          </div>
+          <div class="axiom-item is-orange">
+            <div class="label-voice orange-text">(M) Material / Constitutive Map</div>
+            <div>$F := -\mathcal{R}(\nabla F) := (\nabla\Psi)^{-1}(-\nabla F) \in \mathcal{S}_{1,1}$</div>
+          </div>
+          <div class="axiom-item is-blue">
+            <div class="label-voice blue-text">(C) Conservation &amp; Divergence</div>
+            <div>$F' := BF \in \operatorname{ann}(\mathbf{1}) \subset \mathcal{S}_{0,1}$ with $M\dot{x} = F'$</div>
+          </div>
+          <div class="axiom-item is-orange">
+            <div class="label-voice orange-text">(E) Energy-Storage Closure</div>
+            <div>$y := x(T) = x(0) + M^{-1}\!\int_0^T F'(t)\,dt \in \mathcal{S}_{0,0}$</div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--outline); padding-top:var(--space-md);">
+          <span class="tag-blue">Theorem 1 &middot; Forced Four-Transition Factorization</span>
+          <p style="margin-top:var(--space-xs);">
+            Let $\mathcal{J}(x) := \Psi^*(-B^\top x)$ be the Legendre&ndash;Fenchel dual potential and let $\mathcal{F}_{\mathrm{reach}} := (-\mathcal{R})(\operatorname{im} B^\top) \subset \mathcal{S}_{1,1}$ be the reachable flux manifold. Then:
+          </p>
+          <ol style="margin:0; padding-left:1.35rem; display:grid; gap:var(--space-sm);">
+            <li>
+              <strong>Minimal cycle in $\mathbb{Z}_2^2$.</strong> In the typed quiver $\mathcal{Q}$ on $\mathcal{S}_{d,p}$ ($(d,p)\in\mathbb{Z}_2^2$), topological maps ($B^\top, B$) flip only degree $d$, while constitutive and storage maps ($-\mathcal{R}, (-\mathcal{R})^{-1}, M, M^{-1}$) flip only duality $p$. Hence $\mathcal{Q}$ is bipartite: every nontrivial non-backtracking closed walk from $\mathcal{S}_{0,0}$ to $\mathcal{S}_{0,0}$ visiting the edge sector has length at least $4$, with unique minimal cycle of length $4$ and $5$ carrier occurrences:
+              $$x \xrightarrow{\;B^\top\;} \nabla F \xrightarrow{\;-\mathcal{R}\;} F \xrightarrow{\;B\;} F' \xrightarrow{\;x(0) + M^{-1}\!\int_0^T dt\;} y.$$
+            </li>
+            <li>
+              <strong>Lossless realization.</strong> Both $-\mathcal{R} : \mathbb{R}^E \to (\mathbb{R}^E)^*$ and $B|_{\mathcal{F}_{\mathrm{reach}}} : \mathcal{F}_{\mathrm{reach}} \to \operatorname{ann}(\mathbf{1})$ are global $C^1$-diffeomorphisms, with $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$.
+            </li>
+            <li>
+              <strong>Self-driven flow and irreducibility.</strong> Every admissible process solves the gradient-dissipative ODE $M\dot{x} = -B\,\mathcal{R}(B^\top x) = -\nabla\mathcal{J}(x)$ globally on $[0,\infty)$ with
+              $$\frac{d}{dt}E(x(t)) = \langle M\dot{x}, x \rangle = \langle BF, x \rangle = \langle F, B^\top x \rangle = -\langle \mathcal{R}(\nabla F), \nabla F \rangle < 0 \qquad (\nabla F \neq 0).$$
+              Omitting any single arrow violates one of (L)&ndash;(E) or breaks typing.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Full Three-Part Proof in Broadsheet Columns -->
+      <div>
+        <h3 style="margin-bottom:var(--space-sm);">Complete Proof of Theorem 1</h3>
+        <div class="three-col-ruled">
+          <div>
+            <span class="step-badge step-badge-blue">Proof of (1) &middot; Parity</span>
+            <p style="margin-top:var(--space-sm);">
+              Each arrow alters exactly one bit of $(d,p) \in \mathbb{Z}_2^2$, so any closed walk from $(0,0)$ to $(0,0)$ has even length. Visiting the edge sector $\{(1,0),(1,1)\}$ without backtracking forces both degree flips ($0 \to 1$ and $1 \to 0$) and both duality flips ($0 \to 1$ and $1 \to 0$)&mdash;yielding at least $4$ arrows and $5$ carrier occurrences.
+            </p>
+          </div>
+          <div>
+            <span class="step-badge step-badge-orange">Proof of (2) &middot; Two-out-of-Three</span>
+            <p style="margin-top:var(--space-sm);">
+              By Legendre&ndash;Fenchel duality on $\Psi$, $-\mathcal{R} = (\nabla\Psi)^{-1} = \nabla\Psi^*$ is a global $C^1$-diffeomorphism with $\langle \mathcal{R}(\nabla F), \nabla F \rangle > 0$ for $\nabla F \neq 0$. Since $G$ is connected, $B^\top|_{V_0} : V_0 \to \operatorname{im} B^\top$ is injective; hence $\mathcal{J}|_{V_0}$ is $C^2$, superlinear, and strictly convex with positive-definite Hessian. Thus $\Phi := B \circ (-\mathcal{R}) \circ B^\top|_{V_0} = \nabla(\mathcal{J}|_{V_0}) : V_0 \to \operatorname{ann}(\mathbf{1})$ is a global $C^1$-diffeomorphism. In the factorization $\Phi = B|_{\mathcal{F}_{\mathrm{reach}}} \circ g$ with diffeomorphism $g := (-\mathcal{R}) \circ B^\top|_{V_0} : V_0 \xrightarrow{\sim} \mathcal{F}_{\mathrm{reach}}$, the two-out-of-three property shows $B|_{\mathcal{F}_{\mathrm{reach}}} = \Phi \circ g^{-1} : \mathcal{F}_{\mathrm{reach}} \to \operatorname{ann}(\mathbf{1})$ is a global $C^1$-diffeomorphism, and $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$.
+            </p>
+          </div>
+          <div>
+            <span class="step-badge step-badge-blue">Proof of (3) &middot; Energy &amp; Irreducibility</span>
+            <p style="margin-top:var(--space-sm);">
+              Substituting (L)&ndash;(C) yields $M\dot{x} = -B\,\mathcal{R}(B^\top x) = -\nabla\mathcal{J}(x)$. Adjointness $\langle Bf, x \rangle = \langle f, B^\top x \rangle$ gives the energy-dissipation identity directly; compactness of sublevel sets of $E \succ 0$ guarantees global forward existence on $[0,\infty)$. Dropping $B^\top$ breaks (L); dropping $-\mathcal{R}$ mismatches $\mathbb{R}^E$ and $(\mathbb{R}^E)^*$ (or zeroes the flux); dropping $B$ breaks (C); and dropping integral closure leaves the codomain in $(\mathbb{R}^V)^*$ rather than $\mathbb{R}^V$, breaking (E).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Irreducibility / Counter-Omission Workbench -->
+      <div class="dossier-panel">
+        <div class="section-header-bar">
+          <div>
+            <span class="label-voice orange-text">Irreducibility Verification Lab</span>
+            <h3 style="margin-top:2px;">Test Omitting Any Single Transition Arrow</h3>
+          </div>
+          <span class="label-voice blue-text">Click a Tab to Break the Cycle</span>
+        </div>
+
+        <div class="tab-strip" role="tablist" aria-label="Arrow Omission Tabs">
+          <button type="button" class="tab-btn tab-dual is-active" id="omit-none" onclick="setOmission('none')" role="tab" aria-selected="true">All 4 Intact</button>
+          <button type="button" class="tab-btn tab-blue" id="omit-L" onclick="setOmission('L')" role="tab" aria-selected="false">Drop (L) $B^\top$</button>
+          <button type="button" class="tab-btn tab-orange" id="omit-M" onclick="setOmission('M')" role="tab" aria-selected="false">Drop (M) $-\mathcal{R}$</button>
+          <button type="button" class="tab-btn tab-blue" id="omit-C" onclick="setOmission('C')" role="tab" aria-selected="false">Drop (C) $B$</button>
+          <button type="button" class="tab-btn tab-orange" id="omit-E" onclick="setOmission('E')" role="tab" aria-selected="false">Drop (E) $M^{-1}\!\int dt$</button>
+        </div>
+
+        <div class="two-col-editorial" style="align-items:center;">
+          <div id="omission-diagnostic" style="display:grid; gap:var(--space-sm);">
+            <div class="label-voice mint-text" id="omit-status-tag">Valid Admissible Cycle &middot; Length 4</div>
+            <h4 id="omit-title" style="font-size:1.25rem;">All axioms (L)&ndash;(E) hold and typing closes in $\mathcal{S}_{0,0}$</h4>
+            <p id="omit-explanation">
+              The composition $x(0) + M^{-1}\!\int_0^T (B \circ (-\mathcal{R}) \circ B^\top x(t))\,dt$ lands cleanly back in $\mathcal{S}_{0,0} = \mathbb{R}^V$, driving $E(x(t))$ strictly downward whenever $x(t) \notin \ker B^\top$.
+            </p>
+          </div>
+          <div class="quiver-frame" style="padding:var(--space-sm) var(--space-md);">
+            <div class="label-voice muted-text" id="omit-chain-label">Active Operator Typing Chain</div>
+            <div id="omit-chain-formula" style="font-size:1.05rem; overflow-x:auto; padding:var(--space-xs) 0;">
+              $$\mathcal{S}_{0,0} \xrightarrow{B^\top} \mathcal{S}_{1,0} \xrightarrow{-\mathcal{R}} \mathcal{S}_{1,1} \xrightarrow{B} \mathcal{S}_{0,1} \xrightarrow{M^{-1}\int} \mathcal{S}_{0,0}$$
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: INTERACTIVE FLOW & DISSIPATION SIMULATOR -->
+    <section id="sec-simulator" class="section-open reveal-on-scroll">
+      <div class="section-header-bar">
+        <span class="section-label">Section III &middot; Numerical Verification</span>
+        <span class="section-desk-blue">Self-Driven ODE $M\dot{x} = -B\,\mathcal{R}(B^\top x)$</span>
+      </div>
+
+      <div>
+        <h2>Nonlinear edge dissipation bends flux into the cycle space without violating injectivity</h2>
+        <p>
+          Because $\Psi(f) = \sum_{e\in E}(\tfrac{r}{2}f_e^2 + \tfrac{\alpha}{4}f_e^4)$ is strictly convex and superlinear for $r &gt; 0, \alpha \ge 0$, its inverse $-\mathcal{R}(\nabla F) = (\nabla\Psi)^{-1}(-\nabla F)$ is a global $C^1$-diffeomorphism. Notice what happens when $\alpha &gt; 0$: the reachable flux $F = -\mathcal{R}(B^\top x)$ acquires a nonzero projection onto $\ker B$ on graphs with cycles, yet $BF \neq 0$ whenever $F \neq 0$ because $\mathcal{F}_{\mathrm{reach}} \cap \ker B = \{0\}$.
+        </p>
+      </div>
+
+      <!-- Graph Topology Tabs (Blue) -->
+      <div class="tab-strip" role="tablist" aria-label="Graph Topology Presets">
+        <button type="button" class="tab-btn tab-blue is-active" id="gtab-triangle" onclick="setGraphPreset('triangle')" role="tab" aria-selected="true">Triangle $K_3$ ($\dim\ker B = 1$)</button>
+        <button type="button" class="tab-btn tab-blue" id="gtab-cycle4" onclick="setGraphPreset('cycle4')" role="tab" aria-selected="false">4-Cycle $C_4$ ($\dim\ker B = 1$)</button>
+        <button type="button" class="tab-btn tab-orange" id="gtab-bridge" onclick="setGraphPreset('bridge')" role="tab" aria-selected="false">Wheatstone Bridge ($\dim\ker B = 2$)</button>
+        <button type="button" class="tab-btn tab-blue" id="gtab-path4" onclick="setGraphPreset('path4')" role="tab" aria-selected="false">Path $P_4$ ($\ker B = \{0\}$)</button>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Left Controls + Graph State SVG -->
+        <div class="control-stack">
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label orange-text" for="slider-alpha">Nonlinear Dissipation $\alpha$ ($\Psi$ quartic term)</label>
+              <span class="field-readout orange-text" id="val-alpha">1.80</span>
+            </div>
+            <input type="range" id="slider-alpha" min="0" max="4" step="0.1" value="1.8" oninput="onSimParamChange()">
+          </div>
+
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label orange-text" for="slider-r">Linear Resistance $r$ ($\Psi$ quadratic term)</label>
+              <span class="field-readout orange-text" id="val-r">1.00</span>
+            </div>
+            <input type="range" id="slider-r" min="0.4" max="3.0" step="0.1" value="1.0" oninput="onSimParamChange()">
+          </div>
+
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label blue-text" for="slider-m">Storage Scale $m$ ($M = m I_V$)</label>
+              <span class="field-readout blue-text" id="val-m">1.20</span>
+            </div>
+            <input type="range" id="slider-m" class="slider-blue" min="0.5" max="3.0" step="0.1" value="1.2" oninput="onSimParamChange()">
+          </div>
+
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label blue-text" for="slider-time">Inspection Time $t \in [0, 4.0]$</label>
+              <span class="field-readout blue-text" id="val-time">0.60</span>
+            </div>
+            <input type="range" id="slider-time" class="slider-blue" min="0" max="4.0" step="0.05" value="0.6" oninput="onTimeScrub(this.value)">
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-orange" onclick="randomizeInitialState()">New Initial State $x(0)$</button>
+            <button type="button" class="btn btn-blue" onclick="togglePlaySim()" id="btn-play-sim">Animate Flow</button>
+          </div>
+
+          <div class="quiver-frame" style="padding:var(--space-sm);">
+            <div class="label-voice muted-text" id="graph-snapshot-title">Graph Snapshot at $t = 0.60$</div>
+            <svg id="sim-graph-svg" class="quiver-svg" viewBox="0 0 360 210" role="img" aria-label="Graph potential and edge flux snapshot"></svg>
+          </div>
+        </div>
+
+        <!-- Right Energy & Dissipation Plot + Theorem Readouts -->
+        <div class="viz-well">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+            <div>
+              <span class="label-voice orange-text">Energy $E(x(t))$</span>
+              <span class="muted-text">&nbsp;vs&nbsp;</span>
+              <span class="label-voice blue-text">Dissipation $-\dot{E} = \langle \mathcal{R}(\nabla F), \nabla F\rangle$</span>
+            </div>
+            <span class="label-voice muted-text" id="sim-time-badge">t = 0.60</span>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="sim-chart" class="sim-canvas"></canvas>
+          </div>
+
+          <div class="readout-strip">
+            <div class="readout-cell">
+              <div class="label-voice orange-text">Energy $E(x(t))$</div>
+              <div class="key-fig-val" style="font-size:1.35rem;" id="ro-energy">0.000</div>
+              <div class="key-fig-note" id="ro-dissipation">$-\dot{E} = 0.000$</div>
+            </div>
+            <div class="readout-cell">
+              <div class="label-voice blue-text">Cut vs Cycle Flux</div>
+              <div class="key-fig-val" style="font-size:1.35rem;" id="ro-flux-split">0.00 / 0.00</div>
+              <div class="key-fig-note">$\|F_{\mathrm{cut}}\| / \|F_{\mathrm{cyc}}\|$</div>
+            </div>
+            <div class="readout-cell">
+              <div class="label-voice mint-text">Lossless $\|BF\|$</div>
+              <div class="key-fig-val" style="font-size:1.35rem;" id="ro-div">0.000</div>
+              <div class="key-fig-note" id="ro-cons">$|\langle BF, \mathbf{1}\rangle| = 0$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: OPEN CONJECTURES FOR A MATHEMATICAL JOURNAL -->
+    <section id="sec-conjectures" class="section-open reveal-on-scroll">
+      <div class="section-header-bar">
+        <span class="section-label">Section IV &middot; Journal Research Program</span>
+        <span class="section-desk-blue">Open Conjectures Extending Theorem 1</span>
+      </div>
+
+      <div>
+        <h2>Three conjectures where the $\mathbb{Z}_2^2$-typing principle meets higher complexes, time-varying media, and discrete steps</h2>
+        <p>
+          Whereas Sections I&ndash;III present the proved Theorem 1 from Spartac Cebanu&rsquo;s manuscript, the proposals below are <strong>open editorial conjectures</strong> formulated to test how far the parity-driven four-transition factorization generalizes. Select a conjecture tab below to inspect its formal statement, proof obstacle, and relation to the base theorem.
+        </p>
+      </div>
+
+      <!-- Orange & Sky-Blue Conjecture Tabs -->
+      <div class="tab-strip" role="tablist" aria-label="Open Conjectures Tabs">
+        <button type="button" class="tab-btn tab-blue is-active" id="ctab-1" onclick="selectConjecture(1)" role="tab" aria-selected="true">Conjecture 1 &middot; $k$-Complex Parity</button>
+        <button type="button" class="tab-btn tab-orange" id="ctab-2" onclick="selectConjecture(2)" role="tab" aria-selected="false">Conjecture 2 &middot; Non-Autonomous $M(t), \Psi_t$</button>
+        <button type="button" class="tab-btn tab-blue" id="ctab-3" onclick="selectConjecture(3)" role="tab" aria-selected="false">Conjecture 3 &middot; Typed Variational Step</button>
+      </div>
+
+      <div id="conjecture-detail" class="conjecture-panel accent-blue">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:baseline;">
+          <span class="tag-blue" id="conj-kicker">Conjecture 1 &middot; Topological Higher-Form Extension</span>
+          <span class="label-voice muted-text" id="conj-status">Status: Open &middot; Target: Combinatorial Hodge Theory</span>
+        </div>
+        <h3 id="conj-title">Minimal $2(k+1)$-Transition Cycles on $\mathbb{Z}_{k+1}\times\mathbb{Z}_2$-Typed Cellular Complexes</h3>
+        <p id="conj-statement">
+          Let $K$ be a finite connected $k$-dimensional oriented cell complex with boundary operators $\partial_d$ ($1 \le d \le k$) and carriers $\mathcal{S}_{d,p}$ indexed by $(d,p) \in \{0,\dots,k\} \times \mathbb{Z}_2$. Suppose topological maps $(\delta_d, \partial_{d+1})$ shift degree by $\pm 1$ while constitutive/Hodge maps flip duality $p \in \mathbb{Z}_2$. We conjecture that every nontrivial non-backtracking closed transport walk from $\mathcal{S}_{0,0}$ back to $\mathcal{S}_{0,0}$ visiting the top-degree $k$-cell sector has length at least $2(k+1)$, and that lossless realization $B_k|_{\mathcal{F}_{\mathrm{reach}}}$ persists whenever the $k$-cochain dissipation potential $\Psi_k$ is $C^2$, superlinear, and strictly convex.
+        </p>
+        <div class="two-col-editorial" style="border-top:1px solid var(--outline-variant); padding-top:var(--space-md);">
+          <div>
+            <div class="label-voice blue-text">Why It Generalizes Theorem 1(1)</div>
+            <p id="conj-rationale" style="margin-top:var(--space-xs); font-size:0.98rem;">
+              For $k=1$ (graphs), $2(k+1) = 4$, recovering the exact four-transition lower bound proved in Theorem 1(1). Climbing from $0$-cochains to $k$-cochains forces $k$ ascending coboundary steps and $k$ descending boundary steps, interleaved with primal-to-dual and dual-to-primal flips.
+            </p>
+          </div>
+          <div>
+            <div class="label-voice orange-text">Primary Proof Obstruction</div>
+            <p id="conj-obstacle" style="margin-top:var(--space-xs); font-size:0.98rem;">
+              Unlike $\mathbb{Z}_2^2$, higher complexes allow intermediate duality flips at degree $1 \le d < k$, creating shortcut loops that visit $1$-cells without reaching $k$-cells, and nontrivial Betti numbers $b_d$ require careful restriction to exact/coexact Hodge strata.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table so all 3 conjectures remain scannable at a glance -->
+      <div class="broadsheet-table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th>Conjecture</th>
+              <th>Deformation of Setup</th>
+              <th>Hypothesized Bound / Law</th>
+              <th>Base Theorem Anchor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="blue-text">C1. Higher $k$-Complex</strong></td>
+              <td>Graph $G=(V,E)$ &rarr; $k$-complex $K$</td>
+              <td>Minimal cycle length $\ge 2(k+1)$</td>
+              <td>Theorem 1(1): $4$-step bound ($k=1$)</td>
+            </tr>
+            <tr>
+              <td><strong class="orange-text">C2. Non-Autonomous</strong></td>
+              <td>Static $M, \Psi$ &rarr; $C^1$ time-dependent $M(t), \Psi_t$</td>
+              <td>Convergence iff $\int_0^\infty \lambda_{\min}(M(t)^{-1})\,dt = \infty$</td>
+              <td>Theorem 1(2)&ndash;(3): global flow &amp; compactness</td>
+            </tr>
+            <tr>
+              <td><strong class="blue-text">C3. Typed Integrator</strong></td>
+              <td>Continuous $t \in [0,T]$ &rarr; discrete $\Delta t &gt; 0$</td>
+              <td>$E(x^{n+1}) \le E(x^n)$ under $\Delta t &lt; \tau(M, \nabla^2\Psi^*)$</td>
+              <td>Theorem 1(3): $\dot{E} = -\langle\mathcal{R}(\nabla F),\nabla F\rangle$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote class="pull-quote">
+        &ldquo;Typing does not merely decorate the transport equations; in $\mathbb{Z}_2^2$, parity alone forces the four-transition factorization.&rdquo;
+      </blockquote>
+    </section>
+
+    <!-- COLOPHON -->
+    <footer class="colophon">
+      <div class="label-voice muted-text">Editorial Colophon &amp; Sources</div>
+      <p>
+        <strong>Primary Source:</strong> Setup, axioms (L)&ndash;(E), Theorem 1 (Forced Four-Transition Factorization), and its three-part proof are drawn directly from Spartac Cebanu, <em>The Minimal Typed Proof of Four-Transition Transport</em>.
+      </p>
+      <p>
+        <strong>Editorial Extensions:</strong> The interactive $\mathbb{Z}_2^2$ quiver workbench, the RK4 numerical solver for $M\dot{x} = -B\,\mathcal{R}(B^\top x)$ with cubic/quartic Legendre&ndash;Fenchel duality, and the three open conjectures in Section IV were authored for this mathematical journal presentation.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // --- KaTeX Render Helper ---
+    function renderMathInNode(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    // --- Section I: Quiver Explorer Data & Handlers ---
+    const quiverModes = {
+      cycle: {
+        kicker: `Full Cycle &middot; 4 Transitions, 5 Carrier Occurrences`,
+        kickerClass: `label-voice blue-text`,
+        body: `Each arrow changes exactly one coordinate of $(d,p) \\in \\mathbb{Z}_2^2$. Because $\\mathcal{Q}$ is bipartite with respect to parity $d+p \\pmod 2$, any closed walk from $\\mathcal{S}_{0,0}$ back to $\\mathcal{S}_{0,0}$ has even length. Entering the edge sector $\\{(1,0),(1,1)\\}$ forces both a forward and reverse degree flip plus a primal-to-dual and dual-to-primal flip: at least $4$ arrows and $5$ carrier occurrences.`
+      },
+      topo: {
+        kicker: `Topological Sector &middot; Degree Flips d: 0 &harr; 1`,
+        kickerClass: `label-voice blue-text`,
+        body: `The horizontal maps $B^\\top : \\mathcal{S}_{0,0} \\to \\mathcal{S}_{1,0}$ (discrete gradient) and $B : \\mathcal{S}_{1,1} \\to \\mathcal{S}_{0,1}$ (discrete divergence) depend solely on graph incidence $G=(V,E)$. By adjointness $\\langle Bf, x \\rangle = \\langle f, B^\\top x \\rangle$, the image of $B$ always lands inside $\\operatorname{ann}(\\mathbf{1}) \\subset (\\mathbb{R}^V)^*$.`
+      },
+      const: {
+        kicker: `Constitutive &amp; Storage Sector &middot; Duality Flips p: 0 &harr; 1`,
+        kickerClass: `label-voice orange-text`,
+        body: `The vertical maps $-\\mathcal{R} = (\\nabla\\Psi)^{-1} = \\nabla\\Psi^* : \\mathcal{S}_{1,0} \\to \\mathcal{S}_{1,1}$ and integral storage closure $x(0) + M^{-1}\\!\\int_0^T dt : \\mathcal{S}_{0,1} \\to \\mathcal{S}_{0,0}$ carry all metric, energetic, and nonlinear dissipative physics. Both flip only duality $p$ while keeping vertex/edge degree $d$ fixed.`
+      }
+    };
+
+    const quiverSteps = [
+      {
+        nodeId: 'qnode-00',
+        arrowId: 'qarrow-L',
+        activeClass: 'active-blue',
+        kicker: `Step 1 &middot; Axiom (L): x &rarr; &nabla;F via B&top;`,
+        kickerClass: `label-voice blue-text`,
+        body: `Topological gradient $B^\\top : \\mathbb{R}^V \\to \\mathbb{R}^E$ maps vertex potentials $x(t) \\in \\mathcal{S}_{0,0}$ to edge driving forces $\\nabla F := B^\\top x \\in \\mathcal{S}_{1,0}$. Because $G$ is connected, $B^\\top|_{V_0}$ is injective with kernel $\\operatorname{span}(\\mathbf{1})$.`
+      },
+      {
+        nodeId: 'qnode-10',
+        arrowId: 'qarrow-M',
+        activeClass: 'active-orange',
+        kicker: `Step 2 &middot; Axiom (M): &nabla;F &rarr; F via &minus;R`,
+        kickerClass: `label-voice orange-text`,
+        body: `Constitutive map $-\\mathcal{R} := (\\nabla\\Psi)^{-1} = \\nabla\\Psi^* : \\mathbb{R}^E \\to (\\mathbb{R}^E)^*$ converts edge force $\\nabla F \\in \\mathcal{S}_{1,0}$ into dual edge flux $F \\in \\mathcal{S}_{1,1}$. By Legendre–Fenchel duality, $-\\mathcal{R}$ is a global $C^1$-diffeomorphism satisfying $\\langle \\mathcal{R}(\\nabla F), \\nabla F \\rangle > 0$ for $\\nabla F \\neq 0$.`
+      },
+      {
+        nodeId: 'qnode-11',
+        arrowId: 'qarrow-C',
+        activeClass: 'active-blue',
+        kicker: `Step 3 &middot; Axiom (C): F &rarr; F&prime; via B`,
+        kickerClass: `label-voice blue-text`,
+        body: `Topological divergence $B : (\\mathbb{R}^E)^* \\to (\\mathbb{R}^V)^*$ aggregates edge fluxes into dual nodal impulses $F' := BF \\in \\operatorname{ann}(\\mathbf{1}) \\subset \\mathcal{S}_{0,1}$, enforcing $M\\dot{x} = F'$. On the reachable manifold $\\mathcal{F}_{\\mathrm{reach}} = (-\\mathcal{R})(\\operatorname{im} B^\\top)$, $B|_{\\mathcal{F}_{\\mathrm{reach}}}$ is a global $C^1$-diffeomorphism onto $\\operatorname{ann}(\\mathbf{1})$.`
+      },
+      {
+        nodeId: 'qnode-01',
+        arrowId: 'qarrow-E',
+        activeClass: 'active-orange',
+        kicker: `Step 4 &middot; Axiom (E): F&prime; &rarr; y via M&minus;1&int;dt`,
+        kickerClass: `label-voice orange-text`,
+        body: `Storage closure $y := x(T) = x(0) + M^{-1}\\!\\int_0^T F'(t)\\,dt$ maps dual impulses in $\\mathcal{S}_{0,1}$ back to primal states in $\\mathcal{S}_{0,0} = \\mathbb{R}^V$, closing the unique minimal $4$-arrow cycle (with $5$ carrier occurrences $x \\to \\nabla F \\to F \\to F' \\to y$).`
+      }
+    ];
+
+    function clearQuiverHighlights() {
+      const nodeIds = ['qnode-00', 'qnode-10', 'qnode-11', 'qnode-01'];
+      nodeIds.forEach(function(id) {
+        const n = document.getElementById(id);
+        if (n) {
+          n.classList.remove('active-blue', 'active-orange');
+        }
+      });
+      const arrowIds = ['qarrow-L', 'qarrow-M', 'qarrow-C', 'qarrow-E'];
+      arrowIds.forEach(function(id) {
+        const a = document.getElementById(id);
+        if (a) {
+          a.classList.remove('is-dim', 'is-omitted');
+        }
+      });
+    }
+
+    function setQuiverMode(mode) {
+      const tabs = {
+        cycle: document.getElementById('qtab-cycle'),
+        topo: document.getElementById('qtab-topo'),
+        const: document.getElementById('qtab-const')
+      };
+      Object.keys(tabs).forEach(function(key) {
+        const btn = tabs[key];
+        if (!btn) return;
+        const active = key === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      clearQuiverHighlights();
+      const qL = document.getElementById('qarrow-L');
+      const qM = document.getElementById('qarrow-M');
+      const qC = document.getElementById('qarrow-C');
+      const qE = document.getElementById('qarrow-E');
+
+      if (mode === 'topo') {
+        if (qM) qM.classList.add('is-dim');
+        if (qE) qE.classList.add('is-dim');
+      } else if (mode === 'const') {
+        if (qL) qL.classList.add('is-dim');
+        if (qC) qC.classList.add('is-dim');
+      }
+
+      const info = quiverModes[mode];
+      const kickerEl = document.getElementById('quiver-inspector-kicker');
+      const bodyEl = document.getElementById('quiver-inspector-body');
+      if (kickerEl && info) {
+        kickerEl.className = info.kickerClass;
+        kickerEl.innerHTML = info.kicker;
+      }
+      if (bodyEl && info) {
+        bodyEl.textContent = info.body;
+        renderMathInNode(bodyEl);
+      }
+    }
+
+    function selectQuiverStep(idx) {
+      const step = quiverSteps[idx];
+      if (!step) return;
+      clearQuiverHighlights();
+      const node = document.getElementById(step.nodeId);
+      if (node) node.classList.add(step.activeClass);
+
+      const arrowIds = ['qarrow-L', 'qarrow-M', 'qarrow-C', 'qarrow-E'];
+      arrowIds.forEach(function(id) {
+        const a = document.getElementById(id);
+        if (a && id !== step.arrowId) a.classList.add('is-dim');
+      });
+
+      const kickerEl = document.getElementById('quiver-inspector-kicker');
+      const bodyEl = document.getElementById('quiver-inspector-body');
+      if (kickerEl) {
+        kickerEl.className = step.kickerClass;
+        kickerEl.innerHTML = step.kicker;
+      }
+      if (bodyEl) {
+        bodyEl.textContent = step.body;
+        renderMathInNode(bodyEl);
+      }
+    }
+
+    // --- Section II: Arrow Omission Lab ---
+    const omissionData = {
+      none: {
+        status: `Valid Admissible Cycle &middot; Length 4`,
+        statusClass: `label-voice mint-text`,
+        title: `All axioms (L)&ndash;(E) hold and typing closes in $\\mathcal{S}_{0,0}$`,
+        body: `The composition $x(0) + M^{-1}\\!\\int_0^T (B \\circ (-\\mathcal{R}) \\circ B^\\top x(t))\\,dt$ lands cleanly back in $\\mathcal{S}_{0,0} = \\mathbb{R}^V$, driving $E(x(t))$ strictly downward whenever $x(t) \\notin \\ker B^\\top$.`,
+        chain: `$$\\mathcal{S}_{0,0} \\xrightarrow{\\;B^\\top\\;} \\mathcal{S}_{1,0} \\xrightarrow{\\;-\\mathcal{R}\\;} \\mathcal{S}_{1,1} \\xrightarrow{\\;B\\;} \\mathcal{S}_{0,1} \\xrightarrow{\\;M^{-1}\\!\\int\\;} \\mathcal{S}_{0,0}$$`
+      },
+      L: {
+        status: `Violation &middot; Breaks Axiom (L)`,
+        statusClass: `label-voice orange-text`,
+        title: `Dropping $B^\\top$ leaves edge forces undefined and breaks (L)`,
+        body: `Without the discrete gradient $B^\\top : \\mathcal{S}_{0,0} \\to \\mathcal{S}_{1,0}$, primal vertex states $x \\in \\mathbb{R}^V$ cannot enter the edge sector $\\mathbb{R}^E$. No driving force $\\nabla F$ exists for $-\\mathcal{R}$ to act upon, violating (L) and halting transport.`,
+        chain: `$$\\mathcal{S}_{0,0} \\;\\;\\not\\!\\!\\longrightarrow\\;\\; \\mathcal{S}_{1,0} \\xrightarrow{\\;-\\mathcal{R}\\;} \\mathcal{S}_{1,1} \\xrightarrow{\\;B\\;} \\mathcal{S}_{0,1} \\xrightarrow{\\;M^{-1}\\!\\int\\;} \\mathcal{S}_{0,0}$$`
+      },
+      M: {
+        status: `Violation &middot; Breaks Typing &amp; Axiom (M)`,
+        statusClass: `label-voice orange-text`,
+        title: `Dropping $-\\mathcal{R}$ mismatches $\\mathbb{R}^E$ and $(\\mathbb{R}^E)^*$ (or zeroes flux)`,
+        body: `Without the constitutive map $-\\mathcal{R} : \\mathcal{S}_{1,0} \\to \\mathcal{S}_{1,1}$, primal forces $\\nabla F \\in \\mathbb{R}^E$ cannot be fed into the divergence $B : (\\mathbb{R}^E)^* \\to (\\mathbb{R}^V)^*$ without collapsing primal and dual spaces or zeroing the flux.`,
+        chain: `$$\\mathcal{S}_{0,0} \\xrightarrow{\\;B^\\top\\;} \\mathcal{S}_{1,0} \\;\\;\\not\\!\\!\\longrightarrow\\;\\; \\mathcal{S}_{1,1} \\xrightarrow{\\;B\\;} \\mathcal{S}_{0,1} \\xrightarrow{\\;M^{-1}\\!\\int\\;} \\mathcal{S}_{0,0}$$`
+      },
+      C: {
+        status: `Violation &middot; Breaks Axiom (C)`,
+        statusClass: `label-voice orange-text`,
+        title: `Dropping $B$ leaves edge fluxes disconnected from $\\operatorname{ann}(\\mathbf{1})$`,
+        body: `Without the divergence $B : \\mathcal{S}_{1,1} \\to \\mathcal{S}_{0,1}$, dual edge fluxes $F \\in (\\mathbb{R}^E)^*$ never aggregate into nodal impulses $F' = BF \\in \\operatorname{ann}(\\mathbf{1})$. Conservation $M\\dot{x} = F'$ cannot be stated, breaking (C).`,
+        chain: `$$\\mathcal{S}_{0,0} \\xrightarrow{\\;B^\\top\\;} \\mathcal{S}_{1,0} \\xrightarrow{\\;-\\mathcal{R}\\;} \\mathcal{S}_{1,1} \\;\\;\\not\\!\\!\\longrightarrow\\;\\; \\mathcal{S}_{0,1} \\xrightarrow{\\;M^{-1}\\!\\int\\;} \\mathcal{S}_{0,0}$$`
+      },
+      E: {
+        status: `Violation &middot; Breaks Axiom (E)`,
+        statusClass: `label-voice orange-text`,
+        title: `Dropping integral closure leaves codomain in $(\\mathbb{R}^V)^*$ instead of $\\mathbb{R}^V$`,
+        body: `Without $x(0) + M^{-1}\\!\\int_0^T F'(t)\\,dt$, the walk terminates at $F' \\in \\mathcal{S}_{0,1} = (\\mathbb{R}^V)^*$ rather than returning to $\\mathcal{S}_{0,0} = \\mathbb{R}^V$. The cycle fails to close in the primal state space, breaking (E).`,
+        chain: `$$\\mathcal{S}_{0,0} \\xrightarrow{\\;B^\\top\\;} \\mathcal{S}_{1,0} \\xrightarrow{\\;-\\mathcal{R}\\;} \\mathcal{S}_{1,1} \\xrightarrow{\\;B\\;} \\mathcal{S}_{0,1} \\;\\;\\not\\!\\!\\longrightarrow\\;\\; \\mathcal{S}_{0,0}$$`
+      }
+    };
+
+    function setOmission(key) {
+      const ids = { none: 'omit-none', L: 'omit-L', M: 'omit-M', C: 'omit-C', E: 'omit-E' };
+      Object.keys(ids).forEach(function(k) {
+        const btn = document.getElementById(ids[k]);
+        if (!btn) return;
+        const active = k === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const d = omissionData[key];
+      if (!d) return;
+      const statusEl = document.getElementById('omit-status-tag');
+      const titleEl = document.getElementById('omit-title');
+      const bodyEl = document.getElementById('omit-explanation');
+      const chainEl = document.getElementById('omit-chain-formula');
+
+      if (statusEl) {
+        statusEl.className = d.statusClass;
+        statusEl.innerHTML = d.status;
+      }
+      if (titleEl) {
+        titleEl.innerHTML = d.title;
+        renderMathInNode(titleEl);
+      }
+      if (bodyEl) {
+        bodyEl.textContent = d.body;
+        renderMathInNode(bodyEl);
+      }
+      if (chainEl) {
+        chainEl.textContent = d.chain;
+        renderMathInNode(chainEl);
+      }
+    }
+
+    // --- Section III: Exact Graph Transport ODE Simulator ---
+    const graphPresets = {
+      triangle: {
+        name: `Triangle K3`,
+        nodes: [
+          { x: 180, y: 38, label: `v1` },
+          { x: 75, y: 172, label: `v2` },
+          { x: 285, y: 172, label: `v3` }
+        ],
+        edges: [ [0, 1], [1, 2], [2, 0] ],
+        x0: [1.6, -0.5, -1.1]
+      },
+      cycle4: {
+        name: `4-Cycle C4`,
+        nodes: [
+          { x: 80, y: 45, label: `v1` },
+          { x: 280, y: 45, label: `v2` },
+          { x: 280, y: 168, label: `v3` },
+          { x: 80, y: 168, label: `v4` }
+        ],
+        edges: [ [0, 1], [1, 2], [2, 3], [3, 0] ],
+        x0: [1.8, 0.2, -1.5, -0.5]
+      },
+      bridge: {
+        name: `Wheatstone Bridge`,
+        nodes: [
+          { x: 65, y: 105, label: `v1` },
+          { x: 180, y: 36, label: `v2` },
+          { x: 180, y: 174, label: `v3` },
+          { x: 295, y: 105, label: `v4` }
+        ],
+        edges: [ [0, 1], [1, 3], [0, 2], [2, 3], [1, 2] ],
+        x0: [1.9, 0.4, -0.7, -1.6]
+      },
+      path4: {
+        name: `Path P4`,
+        nodes: [
+          { x: 48, y: 105, label: `v1` },
+          { x: 136, y: 105, label: `v2` },
+          { x: 224, y: 105, label: `v3` },
+          { x: 312, y: 105, label: `v4` }
+        ],
+        edges: [ [0, 1], [1, 2], [2, 3] ],
+        x0: [1.8, 0.5, -0.6, -1.7]
+      }
+    };
+
+    const simState = {
+      presetKey: 'triangle',
+      x0: [1.6, -0.5, -1.1],
+      alpha: 1.8,
+      r: 1.0,
+      m: 1.2,
+      tMax: 4.0,
+      dt: 0.02,
+      tInspect: 0.6,
+      trajectory: [],
+      playing: false,
+      animFrame: null
+    };
+
+    // Exact inverse of dPsi/df = r*f + alpha*f^3 = -w (Cardano depressed cubic)
+    function negR(w, r, alpha) {
+      if (alpha <= 1e-9) return -w / r;
+      const p = r / alpha;
+      const q = w / alpha;
+      const disc = 0.25 * q * q + Math.pow(p / 3, 3);
+      const sq = Math.sqrt(disc);
+      return Math.cbrt(-0.5 * q + sq) + Math.cbrt(-0.5 * q - sq);
+    }
+
+    function computeStepMetrics(x, preset, r, alpha, m) {
+      const nV = preset.nodes.length;
+      const nE = preset.edges.length;
+
+      // (L) gradF = B^T x (with convention (B^T x)_e = x_head - x_tail)
+      const gradF = new Array(nE);
+      for (let e = 0; e < nE; e++) {
+        const u = preset.edges[e][0];
+        const v = preset.edges[e][1];
+        gradF[e] = x[v] - x[u];
+      }
+
+      // (M) F = -R(gradF)
+      const F = new Array(nE);
+      let dissRate = 0;
+      for (let e = 0; e < nE; e++) {
+        F[e] = negR(gradF[e], r, alpha);
+        dissRate += (-F[e]) * gradF[e];
+      }
+
+      // (C) F' = B F
+      const Fprime = new Array(nV).fill(0);
+      for (let e = 0; e < nE; e++) {
+        const u = preset.edges[e][0];
+        const v = preset.edges[e][1];
+        Fprime[u] -= F[e];
+        Fprime[v] += F[e];
+      }
+
+      // Energy E(x) = 0.5 * m * ||x||^2
+      let energy = 0;
+      let divNormSq = 0;
+      let consSum = 0;
+      for (let i = 0; i < nV; i++) {
+        energy += 0.5 * m * x[i] * x[i];
+        divNormSq += Fprime[i] * Fprime[i];
+        consSum += Fprime[i];
+      }
+
+      // Orthogonal projection of F onto im(B^T) using least-squares potential phi
+      // Solve (B B^T) phi = B F via simple Gauss-Seidel / Jacobi on graph Laplacian (gauge phi[0]=0)
+      const phi = new Array(nV).fill(0);
+      for (let iter = 0; iter < 45; iter++) {
+        for (let i = 1; i < nV; i++) {
+          let deg = 0;
+          let sumNeighbor = 0;
+          for (let e = 0; e < nE; e++) {
+            const u = preset.edges[e][0];
+            const v = preset.edges[e][1];
+            if (u === i) { deg += 1; sumNeighbor += phi[v]; }
+            else if (v === i) { deg += 1; sumNeighbor += phi[u]; }
+          }
+          if (deg > 0) phi[i] = (sumNeighbor - Fprime[i]) / deg;
+        }
+      }
+      let cutNormSq = 0;
+      let cycNormSq = 0;
+      for (let e = 0; e < nE; e++) {
+        const u = preset.edges[e][0];
+        const v = preset.edges[e][1];
+        const fCut = phi[v] - phi[u];
+        const fCyc = F[e] - fCut;
+        cutNormSq += fCut * fCut;
+        cycNormSq += fCyc * fCyc;
+      }
+
+      const xDot = Fprime.map(function(val) { return val / m; });
+      return {
+        x: x.slice(),
+        gradF: gradF,
+        F: F,
+        Fprime: Fprime,
+        xDot: xDot,
+        energy: energy,
+        dissRate: dissRate,
+        cutNorm: Math.sqrt(cutNormSq),
+        cycNorm: Math.sqrt(cycNormSq),
+        divNorm: Math.sqrt(divNormSq),
+        consErr: Math.abs(consSum)
+      };
+    }
+
+    function runTrajectory() {
+      const preset = graphPresets[simState.presetKey];
+      if (!preset) return;
+      const steps = Math.round(simState.tMax / simState.dt);
+      let x = simState.x0.slice();
+      const traj = [];
+
+      function rhs(state) {
+        return computeStepMetrics(state, preset, simState.r, simState.alpha, simState.m).xDot;
+      }
+
+      for (let s = 0; s <= steps; s++) {
+        const t = s * simState.dt;
+        const mObj = computeStepMetrics(x, preset, simState.r, simState.alpha, simState.m);
+        mObj.t = t;
+        traj.push(mObj);
+
+        if (s < steps) {
+          const k1 = rhs(x);
+          const x2 = x.map(function(v, i) { return v + 0.5 * simState.dt * k1[i]; });
+          const k2 = rhs(x2);
+          const x3 = x.map(function(v, i) { return v + 0.5 * simState.dt * k2[i]; });
+          const k3 = rhs(x3);
+          const x4 = x.map(function(v, i) { return v + simState.dt * k3[i]; });
+          const k4 = rhs(x4);
+          x = x.map(function(v, i) {
+            return v + (simState.dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+          });
+        }
+      }
+      simState.trajectory = traj;
+      renderSimViews();
+    }
+
+    function setGraphPreset(key) {
+      const preset = graphPresets[key];
+      if (!preset) return;
+      simState.presetKey = key;
+      simState.x0 = preset.x0.slice();
+
+      const tabIds = {
+        triangle: 'gtab-triangle',
+        cycle4: 'gtab-cycle4',
+        bridge: 'gtab-bridge',
+        path4: 'gtab-path4'
+      };
+      Object.keys(tabIds).forEach(function(k) {
+        const btn = document.getElementById(tabIds[k]);
+        if (!btn) return;
+        const active = k === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      runTrajectory();
+    }
+
+    function onSimParamChange() {
+      const sAlpha = document.getElementById('slider-alpha');
+      const sR = document.getElementById('slider-r');
+      const sM = document.getElementById('slider-m');
+      if (sAlpha) simState.alpha = parseFloat(sAlpha.value);
+      if (sR) simState.r = parseFloat(sR.value);
+      if (sM) simState.m = parseFloat(sM.value);
+
+      const vAlpha = document.getElementById('val-alpha');
+      const vR = document.getElementById('val-r');
+      const vM = document.getElementById('val-m');
+      if (vAlpha) vAlpha.textContent = simState.alpha.toFixed(2);
+      if (vR) vR.textContent = simState.r.toFixed(2);
+      if (vM) vM.textContent = simState.m.toFixed(2);
+
+      runTrajectory();
+    }
+
+    function onTimeScrub(val) {
+      simState.tInspect = parseFloat(val);
+      const vTime = document.getElementById('val-time');
+      if (vTime) vTime.textContent = simState.tInspect.toFixed(2);
+      renderSimViews();
+    }
+
+    function randomizeInitialState() {
+      const preset = graphPresets[simState.presetKey];
+      if (!preset) return;
+      const n = preset.nodes.length;
+      const raw = [];
+      let mean = 0;
+      for (let i = 0; i < n; i++) {
+        const val = (Math.random() * 4 - 2);
+        raw.push(val);
+        mean += val;
+      }
+      mean /= n;
+      simState.x0 = raw.map(function(v) { return Number((v - mean).toFixed(2)); });
+      runTrajectory();
+    }
+
+    function togglePlaySim() {
+      const btn = document.getElementById('btn-play-sim');
+      if (simState.playing) {
+        simState.playing = false;
+        if (simState.animFrame) cancelAnimationFrame(simState.animFrame);
+        if (btn) btn.textContent = `Animate Flow`;
+        return;
+      }
+      simState.playing = true;
+      if (simState.tInspect >= simState.tMax - 0.05) simState.tInspect = 0;
+      if (btn) btn.textContent = `Pause Flow`;
+
+      let lastTs = null;
+      function tick(ts) {
+        if (!simState.playing) return;
+        if (lastTs !== null) {
+          const elapsed = (ts - lastTs) / 1000;
+          simState.tInspect += elapsed * 0.9;
+          if (simState.tInspect >= simState.tMax) {
+            simState.tInspect = simState.tMax;
+            simState.playing = false;
+            if (btn) btn.textContent = `Animate Flow`;
+          }
+          const sTime = document.getElementById('slider-time');
+          const vTime = document.getElementById('val-time');
+          if (sTime) sTime.value = simState.tInspect.toFixed(2);
+          if (vTime) vTime.textContent = simState.tInspect.toFixed(2);
+          renderSimViews();
+        }
+        lastTs = ts;
+        if (simState.playing) simState.animFrame = requestAnimationFrame(tick);
+      }
+      simState.animFrame = requestAnimationFrame(tick);
+    }
+
+    function renderSimViews() {
+      const traj = simState.trajectory;
+      if (!traj || traj.length === 0) return;
+      const idx = Math.min(traj.length - 1, Math.max(0, Math.round(simState.tInspect / simState.dt)));
+      const snap = traj[idx];
+
+      // Update numeric readouts
+      const badge = document.getElementById('sim-time-badge');
+      const snapTitle = document.getElementById('graph-snapshot-title');
+      const roE = document.getElementById('ro-energy');
+      const roD = document.getElementById('ro-dissipation');
+      const roSplit = document.getElementById('ro-flux-split');
+      const roDiv = document.getElementById('ro-div');
+      const roCons = document.getElementById('ro-cons');
+
+      if (badge) badge.textContent = `t = ${snap.t.toFixed(2)}`;
+      if (snapTitle) snapTitle.textContent = `Graph Snapshot at t = ${snap.t.toFixed(2)}`;
+      if (roE) roE.textContent = snap.energy.toFixed(3);
+      if (roD) roD.textContent = `-dE/dt = ${snap.dissRate.toFixed(3)}`;
+      if (roSplit) roSplit.textContent = `${snap.cutNorm.toFixed(2)} / ${snap.cycNorm.toFixed(2)}`;
+      if (roDiv) roDiv.textContent = snap.divNorm.toFixed(3);
+      if (roCons) roCons.textContent = `|<BF, 1>| = ${snap.consErr.toExponential(1)}`;
+
+      renderGraphSvg(snap);
+      renderEnergyCanvas(traj, idx);
+    }
+
+    function renderGraphSvg(snap) {
+      const svg = document.getElementById('sim-graph-svg');
+      const preset = graphPresets[simState.presetKey];
+      if (!svg || !preset) return;
+
+      let html = `<defs>
+        <marker id="sim-arr-orange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0.5 L6.5,3.5 L0,6.5 Z" fill="var(--primary)" />
+        </marker>
+        <marker id="sim-arr-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0.5 L6.5,3.5 L0,6.5 Z" fill="var(--secondary)" />
+        </marker>
+      </defs>`;
+
+      // Draw edges with flux orientation & thickness
+      for (let e = 0; e < preset.edges.length; e++) {
+        const u = preset.nodes[preset.edges[e][0]];
+        const v = preset.nodes[preset.edges[e][1]];
+        const f = snap.F[e];
+        const mag = Math.min(6, 1.4 + Math.abs(f) * 2.2);
+        const isNeg = f < 0;
+        const p1 = isNeg ? v : u;
+        const p2 = isNeg ? u : v;
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const x1 = p1.x + ux * 24;
+        const y1 = p1.y + uy * 24;
+        const x2 = p2.x - ux * 26;
+        const y2 = p2.y - uy * 26;
+        const mx = (u.x + v.x) * 0.5;
+        const my = (u.y + v.y) * 0.5;
+        const strokeColor = Math.abs(f) < 0.02 ? `var(--outline)` : (isNeg ? `var(--primary)` : `var(--secondary)`);
+        const marker = Math.abs(f) < 0.02 ? `` : (isNeg ? `url(#sim-arr-orange)` : `url(#sim-arr-blue)`);
+
+        html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${strokeColor}" stroke-width="${mag.toFixed(2)}" ${marker ? `marker-end="${marker}"` : ``} />`;
+        html += `<text x="${mx.toFixed(1)}" y="${(my - 6).toFixed(1)}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10" font-weight="700">F${e + 1}=${f.toFixed(2)}</text>`;
+      }
+
+      // Draw nodes
+      for (let i = 0; i < preset.nodes.length; i++) {
+        const nd = preset.nodes[i];
+        const val = snap.x[i];
+        const fill = val >= 0 ? `var(--secondary-container)` : `var(--primary-container)`;
+        const stroke = val >= 0 ? `var(--secondary)` : `var(--primary)`;
+        html += `<rect x="${nd.x - 22}" y="${nd.y - 20}" width="44" height="40" fill="${fill}" stroke="${stroke}" stroke-width="2" />`;
+        html += `<text x="${nd.x}" y="${nd.y - 3}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="700">${nd.label}</text>`;
+        html += `<text x="${nd.x}" y="${nd.y + 11}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">${val.toFixed(2)}</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    function renderEnergyCanvas(traj, activeIdx) {
+      const canvas = document.getElementById('sim-chart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 560;
+      const h = canvas.clientHeight || 280;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cs = getComputedStyle(document.documentElement);
+      const colBg = cs.getPropertyValue('--background').trim();
+      const colGrid = cs.getPropertyValue('--outline-variant').trim();
+      const colAxis = cs.getPropertyValue('--outline').trim();
+      const colText = cs.getPropertyValue('--on-surface-variant').trim();
+      const colOrange = cs.getPropertyValue('--primary').trim();
+      const colBlue = cs.getPropertyValue('--secondary').trim();
+      const colInk = cs.getPropertyValue('--on-surface').trim();
+
+      ctx.fillStyle = colBg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 48;
+      const padR = 18;
+      const padT = 18;
+      const padB = 34;
+      const plotW = Math.max(40, w - padL - padR);
+      const plotH = Math.max(40, h - padT - padB);
+
+      let maxY = 0.05;
+      for (let i = 0; i < traj.length; i++) {
+        if (traj[i].energy > maxY) maxY = traj[i].energy;
+        if (traj[i].dissRate > maxY) maxY = traj[i].dissRate;
+      }
+      maxY *= 1.12;
+
+      // Horizontal gridlines
+      ctx.strokeStyle = colGrid;
+      ctx.lineWidth = 1;
+      ctx.font = `700 11px "Source Sans 3", sans-serif`;
+      ctx.fillStyle = colText;
+      ctx.textAlign = `right`;
+      ctx.textBaseline = `middle`;
+
+      for (let g = 0; g <= 4; g++) {
+        const frac = g / 4;
+        const y = padT + plotH * (1 - frac);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+        ctx.fillText((maxY * frac).toFixed(2), padL - 8, y);
+      }
+
+      // Baseline & t ticks
+      ctx.strokeStyle = colAxis;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + plotH);
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.stroke();
+
+      ctx.textAlign = `center`;
+      ctx.textBaseline = `top`;
+      for (let t = 0; t <= 4; t++) {
+        const x = padL + (t / simState.tMax) * plotW;
+        ctx.fillText(`t=${t}`, x, padT + plotH + 8);
+      }
+
+      function xOf(t) { return padL + (t / simState.tMax) * plotW; }
+      function yOf(val) { return padT + plotH * (1 - val / maxY); }
+
+      // Plot Dissipation (Sky Blue)
+      ctx.strokeStyle = colBlue;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i < traj.length; i++) {
+        const x = xOf(traj[i].t);
+        const y = yOf(traj[i].dissRate);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Plot Energy (Orange)
+      ctx.strokeStyle = colOrange;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i < traj.length; i++) {
+        const x = xOf(traj[i].t);
+        const y = yOf(traj[i].energy);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Inspection cursor
+      const active = traj[activeIdx];
+      if (active) {
+        const cx = xOf(active.t);
+        ctx.strokeStyle = colInk;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(cx, padT);
+        ctx.lineTo(cx, padT + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = colOrange;
+        ctx.fillRect(cx - 4, yOf(active.energy) - 4, 8, 8);
+        ctx.fillStyle = colBlue;
+        ctx.fillRect(cx - 4, yOf(active.dissRate) - 4, 8, 8);
+      }
+    }
+
+    // --- Section IV: Open Conjectures Data & Handler ---
+    const conjectures = {
+      1: {
+        panelClass: `conjecture-panel accent-blue`,
+        kickerClass: `tag-blue`,
+        kicker: `Conjecture 1 &middot; Topological Higher-Form Extension`,
+        status: `Status: Open · Target: Combinatorial Hodge Theory`,
+        title: `Minimal $2(k+1)$-Transition Cycles on $\\mathbb{Z}_{k+1}\\times\\mathbb{Z}_2$-Typed Cellular Complexes`,
+        statement: `Let $K$ be a finite connected $k$-dimensional oriented cell complex with boundary operators $\\partial_d$ ($1 \\le d \\le k$) and carriers $\\mathcal{S}_{d,p}$ indexed by $(d,p) \\in \\{0,\\dots,k\\} \\times \\mathbb{Z}_2$. Suppose topological maps $(\\delta_d, \\partial_{d+1})$ shift degree by $\\pm 1$ while constitutive/Hodge maps flip duality $p \\in \\mathbb{Z}_2$. We conjecture that every nontrivial non-backtracking closed transport walk from $\\mathcal{S}_{0,0}$ back to $\\mathcal{S}_{0,0}$ visiting the top-degree $k$-cell sector has length at least $2(k+1)$, and that lossless realization $B_k|_{\\mathcal{F}_{\\mathrm{reach}}}$ persists whenever the $k$-cochain dissipation potential $\\Psi_k$ is $C^2$, superlinear, and strictly convex.`,
+        rationale: `For $k=1$ (graphs), $2(k+1) = 4$, recovering the exact four-transition lower bound proved in Theorem 1(1). Climbing from $0$-cochains to $k$-cochains forces $k$ ascending coboundary steps and $k$ descending boundary steps, interleaved with primal-to-dual and dual-to-primal flips.`,
+        obstacle: `Unlike $\\mathbb{Z}_2^2$, higher complexes allow intermediate duality flips at degree $1 \\le d < k$, creating shortcut loops that visit $1$-cells without reaching $k$-cells, and nontrivial Betti numbers $b_d$ require careful restriction to exact/coexact Hodge strata.`
+      },
+      2: {
+        panelClass: `conjecture-panel accent-orange`,
+        kickerClass: `tag-orange`,
+        kicker: `Conjecture 2 &middot; Constitutive &amp; Storage Non-Autonomy`,
+        status: `Status: Open · Target: Non-Autonomous Gradient Flows`,
+        title: `Lossless Instantaneous Realization and Asymptotic Consensus under Time-Varying $M(t)$ and $\\Psi_t$`,
+        statement: `Suppose the storage operator $M(t) \\succ 0$ and superlinear $C^2$ dissipation potential $\\Psi_t$ vary smoothly with $t \\in [0,\\infty)$, with $\\Psi_t(0)=0$ and $\\nabla^2\\Psi_t \\succ 0$ uniformly on compact sets. We conjecture that instantaneous lossless realization $B|_{\\mathcal{F}_{\\mathrm{reach}}(t)} : \\mathcal{F}_{\\mathrm{reach}}(t) \\to \\operatorname{ann}(\\mathbf{1})$ remains a global $C^1$-diffeomorphism at every frozen $t$, while every admissible trajectory converges to consensus $\\nabla F(t) \\to 0$ as $t \\to \\infty$ if and only if $\\int_0^\\infty \\lambda_{\\min}(M(t)^{-1})\\,dt = \\infty$ and $\\Psi_t$ does not degenerate to zero slope.`,
+        rationale: `Because the static proof of Theorem 1(2) relies only on fiberwise Legendre–Fenchel duality and graph connectivity $B^\\top|_{V_0}$, the algebraic factorization $\\Phi_t = B|_{\\mathcal{F}_{\\mathrm{reach}}(t)} \\circ g_t$ holds pointwise in $t$.`,
+        obstacle: `When $M(t)$ grows rapidly or oscillates, the energy $E_t(x) = \\tfrac{1}{2}\\langle M(t)x, x \\rangle$ acquires an explicit $\\tfrac{1}{2}\\langle \\dot{M}(t)x, x \\rangle$ injection term that can oppose dissipation $-\\langle \\mathcal{R}_t(\\nabla F), \\nabla F \\rangle$, breaking monotonicity of $E_t(x(t))$.`
+      },
+      3: {
+        panelClass: `conjecture-panel accent-blue`,
+        kickerClass: `tag-blue`,
+        kicker: `Conjecture 3 &middot; Structure-Preserving Discretization`,
+        status: `Status: Open · Target: Discrete-Time Typed Integrators`,
+        title: `$\\mathbb{Z}_2^2$-Typed Variational Splitting Preserves $\\mathcal{F}_{\\mathrm{reach}} \\cap \\ker B = \\{0\\}$ and Monotone Energy`,
+        statement: `Replace the continuous integral closure (E) by a discrete-time update $x^{n+1} = x^n + \\Delta t\\, M^{-1} B\\,\\big((-\\mathcal{R})(B^\\top \\tilde{x}^n)\\big)$ evaluated along a convex combination $\\tilde{x}^n = (1-\\theta)x^n + \\theta x^{n+1}$ ($\\theta \\in [0,1]$). We conjecture that for $\\theta \\ge \\tfrac{1}{2}$ the scheme preserves $\\mathcal{F}_{\\mathrm{reach}} \\cap \\ker B = \\{0\\}$ unconditionally, whereas for explicit Euler ($\\theta = 0$) monotone decay $E(x^{n+1}) \\le E(x^n)$ holds globally on sublevel sets iff $\\Delta t$ obeys a sharp curvature bound determined by $\\nabla^2\\Psi^*$ and $M^{-1}$.`,
+        rationale: `Every discrete step still traverses the four typed operators $B^\\top \\to -\\mathcal{R} \\to B \\to M^{-1}\\Delta t$, so adjointness $\\langle BF^n, x^n \\rangle = \\langle F^n, B^\\top x^n \\rangle$ holds algebraically at each step without numerical projection.`,
+        obstacle: `For superlinear $\\Psi$ (such as quartic growth), the dual Hessian $\\nabla^2\\Psi^* = (\\nabla^2\\Psi)^{-1}$ flattens at large forces while $\\nabla^2\\Psi$ stiffens; an explicit step can overshoot the quadratic sublevel bound unless $\\theta \\ge \\tfrac{1}{2}$ or an adaptive step-size law is enforced.`
+      }
+    };
+
+    function selectConjecture(num) {
+      const ids = { 1: 'ctab-1', 2: 'ctab-2', 3: 'ctab-3' };
+      Object.keys(ids).forEach(function(k) {
+        const btn = document.getElementById(ids[k]);
+        if (!btn) return;
+        const active = Number(k) === num;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const c = conjectures[num];
+      if (!c) return;
+      const panel = document.getElementById('conjecture-detail');
+      const kicker = document.getElementById('conj-kicker');
+      const status = document.getElementById('conj-status');
+      const title = document.getElementById('conj-title');
+      const stmt = document.getElementById('conj-statement');
+      const rat = document.getElementById('conj-rationale');
+      const obs = document.getElementById('conj-obstacle');
+
+      if (panel) panel.className = c.panelClass;
+      if (kicker) {
+        kicker.className = c.kickerClass;
+        kicker.innerHTML = c.kicker;
+      }
+      if (status) status.textContent = c.status;
+      if (title) {
+        title.textContent = c.title;
+        renderMathInNode(title);
+      }
+      if (stmt) {
+        stmt.textContent = c.statement;
+        renderMathInNode(stmt);
+      }
+      if (rat) {
+        rat.textContent = c.rationale;
+        renderMathInNode(rat);
+      }
+      if (obs) {
+        obs.textContent = c.obstacle;
+        renderMathInNode(obs);
+      }
+    }
+
+    // --- Scroll Reveal & Initialization ---
+    document.addEventListener('DOMContentLoaded', function() {
+      renderMathInNode(document.body);
+      runTrajectory();
+
+      window.addEventListener('resize', function() {
+        renderSimViews();
+      });
+
+      const revealNodes = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealNodes.forEach(function(el) { observer.observe(el); });
+      } else {
+        revealNodes.forEach(function(el) { el.classList.add('is-visible'); });
+      }
+    });
+  </script>
+</body>
+</html>
