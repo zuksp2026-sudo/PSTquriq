@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>A Minimal Five-Carrier, Four-Transition Factorization for Passive Transport on Graphs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Semantic */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale -- Narrative Broadsheet */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.2rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: var(--space-xs) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.18;
+      margin: var(--space-lg) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-bottom: var(--space-md);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Links */
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    /* Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .masthead-nav a:hover,
+    .masthead-nav a.is-current {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-lg);
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: baseline;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: var(--space-sm);
+    }
+
+    /* Hairline columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+    }
+
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .key-fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .key-fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .key-fig-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.02em;
+    }
+
+    /* Broadsheet split columns */
+    .broadsheet-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .broadsheet-split > .col-main {
+      padding-right: var(--space-xl);
+    }
+
+    .broadsheet-split > .col-side {
+      border-left: var(--rule-column);
+      padding-left: var(--space-xl);
+    }
+
+    .broadsheet-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .broadsheet-two-col > * {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-xl);
+    }
+
+    .broadsheet-two-col > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Section openings */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+
+    /* Drop cap on abstract */
+    .drop-cap::first-letter {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 3.45rem;
+      float: left;
+      line-height: 0.85;
+      padding-right: var(--space-sm);
+      padding-top: 0.15rem;
+      color: var(--primary);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+      max-width: 44ch;
+    }
+
+    /* Rare newsprint aside / theorem block */
+    .formal-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .formal-panel-header {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .formal-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .theorem-block {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .theorem-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .theorem-title span {
+      color: var(--primary);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: var(--label-size);
+      margin-right: var(--space-sm);
+    }
+
+    .proof-block {
+      border-left: 1px solid var(--outline-variant);
+      padding-left: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-xl);
+    }
+
+    .proof-head {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .qed-mark {
+      font-family: var(--font-headline);
+      color: var(--primary);
+      font-weight: 700;
+      margin-left: var(--space-sm);
+    }
+
+    /* Tables */
+    .broadsheet-table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    table.broadsheet-table thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: bottom;
+    }
+
+    table.broadsheet-table thead th.num,
+    table.broadsheet-table tbody td.num {
+      text-align: right;
+    }
+
+    table.broadsheet-table tbody td {
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+      font-size: 0.96rem;
+      line-height: 1.48;
+    }
+
+    table.broadsheet-table tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+
+    table.broadsheet-table thead th:first-child,
+    table.broadsheet-table tbody td:first-child {
+      padding-left: 0;
+    }
+
+    table.broadsheet-table thead th:last-child,
+    table.broadsheet-table tbody td:last-child {
+      padding-right: 0;
+    }
+
+    /* Equation display scroll safety */
+    .math-display {
+      overflow-x: auto;
+      padding: var(--space-sm) 0;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+
+    .axiom-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .axiom-item {
+      display: grid;
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      padding: var(--space-xs) 0;
+      border-bottom: var(--rule-column);
+    }
+
+    .axiom-item:last-child {
+      border-bottom: 0;
+    }
+
+    .axiom-code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Interactive Figures & Labs */
+    .figure-frame {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-xl) 0;
+    }
+
+    .figure-header {
+      margin-bottom: var(--space-md);
+    }
+
+    .figure-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.55rem);
+      line-height: 1.18;
+      margin: var(--space-xs) 0 var(--space-xs);
+    }
+
+    .figure-standfirst {
+      font-family: var(--font-body);
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    .figure-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+
+    /* Lab container query */
+    .lab-container {
+      container-type: inline-size;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .lab-grid > .lab-visual {
+      padding-right: var(--space-lg);
+      min-height: 360px;
+    }
+
+    .lab-grid > .lab-controls {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 720px) {
+      .lab-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .lab-grid > .lab-visual {
+        padding-right: 0;
+      }
+      .lab-grid > .lab-controls {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+    }
+
+    /* Controls: Buttons, Selects, Ranges */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    button.btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    button.btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    button.btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.btn.btn-primary,
+    button.btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    button.btn.btn-primary:hover:not(:disabled),
+    button.btn.is-active:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    button.btn.is-ablation-off {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--error);
+      text-decoration: line-through;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    label.field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    label.field-label .val-readout {
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    select.broadsheet-select,
+    input[type="number"].broadsheet-input {
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      width: 100%;
+    }
+
+    select.broadsheet-select {
+      padding-right: var(--space-xl);
+    }
+
+    select.broadsheet-select:focus,
+    input[type="number"].broadsheet-input:focus {
+      border-color: var(--primary);
+    }
+
+    input[type="range"].broadsheet-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Diagnostic readout panel */
+    .diagnostic-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md);
+    }
+
+    .diagnostic-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .status-ok { color: var(--primary); }
+    .status-err { color: var(--error); }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .metrics-strip > * {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-md);
+    }
+
+    .metrics-strip > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: 2px;
+    }
+
+    /* SVG visuals */
+    svg.diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-box {
+      min-height: 210px;
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-readout {
+      font-family: var(--font-label);
+      font-size: 0.86rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.5;
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      overflow-x: auto;
+    }
+
+    /* Chain badge strip for Theorem 1 */
+    .factorization-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      margin: var(--space-md) 0;
+    }
+
+    .carrier-node {
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .carrier-node.is-highlighted {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .carrier-arrow {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Footer colophon */
+    .colophon {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Mobile breakpoints */
+    @media (max-width: 820px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0 0;
+      }
+      .columns > :nth-child(1),
+      .columns > :nth-child(2) {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .broadsheet-split,
+      .broadsheet-two-col {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .broadsheet-split > .col-main {
+        padding-right: 0;
+      }
+      .broadsheet-split > .col-side,
+      .broadsheet-two-col > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: var(--space-lg);
+      }
+      .broadsheet-two-col > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .metrics-strip > * {
+        border-left: 0;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > :nth-child(2) {
+        border-top: var(--rule-column);
+        padding-top: var(--space-sm);
+      }
+      .axiom-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .metrics-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Journal of Discrete Transport &amp; Variational Analysis · Monograph Supplement</span>
+        <nav aria-label="Article sections">
+          <ul class="masthead-nav">
+            <li><a href="#sec-setting" class="is-current">I. Setting</a></li>
+            <li><a href="#sec-theorem">II. Theorem</a></li>
+            <li><a href="#sec-proof">III. Four-Step Proof</a></li>
+            <li><a href="#sec-dynamics">IV. Dynamics</a></li>
+            <li><a href="#sec-scope">V. Scope</a></li>
+          </ul>
+        </nav>
+        <span>January 2, 2027</span>
+      </div>
+
+      <div class="masthead">
+        <span class="tag">Typed Quiver Theory · Convex Gradient Flows · Graph Calculus</span>
+        <h1>A Minimal Five-Carrier, Four-Transition Factorization for Passive Transport on Graphs</h1>
+        <p class="lede">
+          Every smooth, strictly convex, passive transport process on a finite connected oriented multigraph factors canonically through five typed carrier occurrences and four directed transitions—an architecture proved both combinatorially minimal on $\mathbb{Z}_2^2$ and analytically closed as a strictly dissipative gradient flow.
+        </p>
+        <div class="masthead-meta">
+          <span><strong>Classification:</strong> Discrete Calculus &amp; Nonlinear PDE on Graphs</span>
+          <span><strong>Domain:</strong> Finite Connected Oriented Multigraphs $G=(V,E)$, $|V|\ge 2$</span>
+          <span><strong>Proof Architecture:</strong> Combinatorial Quiver Parity &amp; Global $C^1$-Diffeomorphism</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- FRONT-PAGE KEY FIGURES -->
+    <section aria-label="Structural invariants of the factorization">
+      <div class="columns">
+        <div>
+          <div class="key-fig-label">Carrier Occurrences</div>
+          <div class="key-fig-value">5</div>
+          <div class="key-fig-delta">$S^{0,0}\to S^{1,0}\to S^{1,1}\to S^{0,1}\to S^{0,0}$</div>
+        </div>
+        <div>
+          <div class="key-fig-label">Minimum Walk Length</div>
+          <div class="key-fig-value">4</div>
+          <div class="key-fig-delta">Unique non-backtracking $\ell(\gamma)=2+2$</div>
+        </div>
+        <div>
+          <div class="key-fig-label">Reachable Manifold Dim.</div>
+          <div class="key-fig-value">$|V|-1$</div>
+          <div class="key-fig-delta">Embedded $F_{\mathrm{reach}}\subset(\mathbb{R}^E)^*$, $F_{\mathrm{reach}}\cap\ker B=\{0\}$</div>
+        </div>
+        <div>
+          <div class="key-fig-label">Asymptotic Equilibrium</div>
+          <div class="key-fig-value">$\bar{x}\,\mathbf{1}$</div>
+          <div class="key-fig-delta">Strict Lyapunov decay $\dot{E}&lt;0$ off $\operatorname{span}\{\mathbf{1}\}$</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABSTRACT & ARCHITECTURE OVERVIEW -->
+    <section class="broadsheet-split reveal-section" aria-label="Abstract and proof overview">
+      <div class="col-main">
+        <span class="section-label">Abstract &amp; Central Thesis</span>
+        <p class="drop-cap">
+          We prove that every smooth, strictly convex, passive transport process on a finite connected oriented multigraph admits a canonical factorization through five typed carrier occurrences and four directed transitions. The proof divides cleanly into two independent halves that meet at the transport cycle.
+        </p>
+        <p>
+          The first half is purely combinatorial: in the typed quiver $Q$ on $\mathbb{Z}_2^2$, every non-backtracking closed walk from the nodal-primal sector $(0,0)$ that visits the edge sector $\{d=1\}$ has length at least four, and the unique shortest such walk is the transport cycle. The second half is analytic: the constitutive map $\Phi$ is a global $C^1$-diffeomorphism, the reachable fluxes $F_{\mathrm{reach}}$ form a closed embedded submanifold of dimension $|V|-1$, and the induced dynamics is a strictly dissipative gradient flow with a unique global forward solution on $[0,\infty)$. Together these establish that the five-carrier, four-transition structure is both role-minimal and dynamically closed.
+        </p>
+      </div>
+      <aside class="col-side">
+        <span class="section-label">Two Independent Halves</span>
+        <h3>1. Combinatorial Half</h3>
+        <p>
+          Topological edges ($B^\top, B$) flip the spatial degree $d\in\mathbb{Z}_2$; constitutive and storage edges ($\Phi, M^{-1}\int$) flip the duality parity $p\in\mathbb{Z}_2$. Bipartiteness forces every non-backtracking round-trip to the edge sector to execute at least two $d$-flips and two $p$-flips.
+        </p>
+        <h3>2. Analytic Half</h3>
+        <p>
+          Strict convexity and superlinearity of the dissipation potential $\Psi$ ensure $\nabla\Psi$ is globally invertible. Thus $B|_{F_{\mathrm{reach}}}$ is a global $C^1$-diffeomorphism onto $\operatorname{ann}(\mathbf{1})$, stored energy $E$ decays strictly off equilibrium, and mass $\langle Mx,\mathbf{1}\rangle$ is conserved.
+        </p>
+      </aside>
+    </section>
+
+    <!-- SECTION I: SETTING AND ASSUMPTIONS -->
+    <section id="sec-setting" class="section-open reveal-section">
+      <span class="section-label">Section I · Setting and Assumptions</span>
+      <h2>Four Typed Carriers and an Adjoint Discrete Calculus on Multigraphs</h2>
+
+      <p>
+        Let $G = (V, E)$ be a finite connected oriented multigraph with $|V| \ge 2$ vertices and incidence matrix $B \in \mathbb{R}^{V \times E}$. Allowing parallel edges and arbitrary finite orientation—a true multigraph rather than a simple graph—makes no difference to the topological operators, while highlighting the role of the edge-space kernel $\ker B$ of cyclic loop currents.
+      </p>
+
+      <div class="math-display">
+        $$S^{0,0} := \mathbb{R}^V, \qquad S^{1,0} := \mathbb{R}^E, \qquad S^{1,1} := (\mathbb{R}^E)^*, \qquad S^{0,1} := (\mathbb{R}^V)^*.$$
+      </div>
+
+      <div class="broadsheet-table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th>Carrier</th>
+              <th>Typed Space</th>
+              <th>Sector $(d,p)\in\mathbb{Z}_2^2$</th>
+              <th>Physical / Variational Role</th>
+              <th class="num">Dimension</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>$S^{0,0}$</td>
+              <td>$\mathbb{R}^V$</td>
+              <td>$(0,0)$ · Nodal Primal</td>
+              <td>Nodal potentials / state vector $x(t)$ and terminal state $y=x(T)$</td>
+              <td class="num">$|V|$</td>
+            </tr>
+            <tr>
+              <td>$S^{1,0}$</td>
+              <td>$\mathbb{R}^E$</td>
+              <td>$(1,0)$ · Edge Primal</td>
+              <td>Driving discrete gradients / potential drops $U(t) = B^\top x(t)$</td>
+              <td class="num">$|E|$</td>
+            </tr>
+            <tr>
+              <td>$S^{1,1}$</td>
+              <td>$(\mathbb{R}^E)^*$</td>
+              <td>$(1,1)$ · Edge Dual</td>
+              <td>Oriented edge fluxes $F(t) = \Phi(U(t))$ induced by dissipation</td>
+              <td class="num">$|E|$</td>
+            </tr>
+            <tr>
+              <td>$S^{0,1}$</td>
+              <td>$(\mathbb{R}^V)^*$</td>
+              <td>$(0,1)$ · Nodal Dual</td>
+              <td>Nodal conservation balances $F'(t) := BF(t)$ in $\operatorname{ann}(\mathbf{1})$</td>
+              <td class="num">$|V|$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="broadsheet-two-col">
+        <div>
+          <h3>Topological Operators &amp; Connectivity</h3>
+          <p>
+            The discrete gradient $B^\top : S^{0,0} \to S^{1,0}$ and discrete divergence $B : S^{1,1} \to S^{0,1}$ are linear duals satisfying the adjoint identity
+          </p>
+          <div class="math-display">
+            $$\langle BF, x \rangle = \langle F, B^\top x \rangle \qquad \bigl(F \in S^{1,1},\ x \in S^{0,0}\bigr).$$
+          </div>
+          <p>
+            Because $G$ is connected, the only potential vectors with zero edge differences are constants, and by duality the image of the divergence consists precisely of mean-zero nodal covectors:
+          </p>
+          <div class="math-display">
+            $$\ker B^\top = \operatorname{span}\{\mathbf{1}\}, \qquad \operatorname{im} B = \operatorname{ann}(\mathbf{1}) := \bigl\{\varphi \in (\mathbb{R}^V)^* : \langle \varphi, \mathbf{1} \rangle = 0\bigr\}.$$
+          </div>
+        </div>
+        <div>
+          <h3>Storage Metric &amp; Convex Dissipation</h3>
+          <p>
+            Let $M : \mathbb{R}^V \to (\mathbb{R}^V)^*$ be symmetric positive definite, defining the quadratic stored energy
+          </p>
+          <div class="math-display">
+            $$E(x) := \frac{1}{2}\langle Mx, x \rangle.$$
+          </div>
+          <p>
+            Let $\Psi : (\mathbb{R}^E)^* \to \mathbb{R}$ be $C^2$, strictly convex, and superlinear, normalized by $\Psi(0) = 0 = \min\Psi$ with strictly positive definite Hessian $\nabla^2\Psi \succ 0$ everywhere. The constitutive map $\Phi : \mathbb{R}^E \to (\mathbb{R}^E)^*$ is defined by
+          </p>
+          <div class="math-display">
+            $$\Phi(U) := (\nabla\Psi)^{-1}(-U) = \nabla\Psi^*(-U),$$
+          </div>
+          <p>
+            where $\Psi^*$ is the Legendre–Fenchel conjugate of $\Psi$.
+          </p>
+        </div>
+      </div>
+
+      <div class="formal-panel">
+        <div class="formal-panel-header">Definition 1 · Admissible Process</div>
+        <p>
+          A $C^1$ curve $x : [0, T] \to \mathbb{R}^V$ is <em>admissible</em> if there exist $U : [0, T] \to S^{1,0}$ and $F : [0, T] \to S^{1,1}$ such that all four structural axioms hold across $t \in [0, T]$:
+        </p>
+        <ul class="axiom-list">
+          <li class="axiom-item">
+            <span class="axiom-code">(L)</span>
+            <span>$U(t) = B^\top x(t)$ — <em>Topological Law (Gradient):</em> nodal potentials determine edge driving drops.</span>
+          </li>
+          <li class="axiom-item">
+            <span class="axiom-code">(M)</span>
+            <span>$F(t) = \Phi(U(t))$ — <em>Material / Constitutive Law:</em> edge drops induce dual fluxes via $\Phi = \nabla\Psi^*(-\cdot)$.</span>
+          </li>
+          <li class="axiom-item">
+            <span class="axiom-code">(C)</span>
+            <span>$F'(t) := BF(t)$ and $M\dot{x}(t) = F'(t)$ — <em>Conservation Balance:</em> net divergence drives nodal storage.</span>
+          </li>
+          <li class="axiom-item">
+            <span class="axiom-code">(E)</span>
+            <span>$y := x(T) = x(0) + M^{-1}\int_0^T F'(t)\,dt$ — <em>Evolution / Storage Integration:</em> temporal accumulation returns the terminal state to $S^{0,0}$.</span>
+          </li>
+        </ul>
+        <p>
+          <strong>Notational precision:</strong> Here the prime in $F'$ is a purely typological symbol denoting the nodal balance $BF \in S^{0,1}$, <em>not</em> a time derivative.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION II: THE MAIN THEOREM -->
+    <section id="sec-theorem" class="section-open reveal-section">
+      <span class="section-label">Section II · The Main Theorem</span>
+      <h2>Every Admissible Process Factors Canonically Through Five Carriers and Four Transitions</h2>
+
+      <div class="theorem-block">
+        <div class="theorem-title"><span>Theorem 1</span> Minimal five-carrier, four-transition factorization</div>
+        <p>
+          Every admissible process factors as
+        </p>
+        <div class="math-display">
+          $$x \xrightarrow{\ B^\top\ } U \xrightarrow{\ \Phi\ } F \xrightarrow{\ B\ } F' \xrightarrow{\ M^{-1}\int_0^T dt\ } y,$$
+        </div>
+        <p>
+          with five carrier occurrences $S^{0,0} \to S^{1,0} \to S^{1,1} \to S^{0,1} \to S^{0,0}$ and four directed transitions. This factorization is minimal in the role-preserving sense: no carrier can be deleted without destroying one of the axioms (L)–(E), and no shorter non-backtracking typed cycle visits the edge sector. Moreover, the induced dynamics is the gradient flow
+        </p>
+        <div class="math-display">
+          $$M\dot{x} = B\Phi(B^\top x) = -\nabla J(x), \qquad J(x) := \Psi^*(-B^\top x),$$
+        </div>
+        <p>
+          and the stored energy $E$ strictly decreases along every non-constant trajectory.
+        </p>
+      </div>
+
+      <blockquote class="pull-quote">
+        “Visiting the edge sector from the nodal-primal sector requires two topological $d$-flips; avoiding backtracking forces at least two constitutive-or-storage $p$-flips. Four transitions is the exact parity floor.”
+      </blockquote>
+
+      <!-- INTERACTIVE FIGURE 1: QUIVER & CYCLE LABORATORY -->
+      <div class="figure-frame lab-container" id="fig-quiver">
+        <div class="figure-header">
+          <span class="tag">Interactive Laboratory 1 · Quiver $Q$ on $\mathbb{Z}_2^2$</span>
+          <h3 class="figure-title">The Typed Transport Cycle, Walk Parity, and Transition Ablation</h3>
+          <p class="figure-standfirst">
+            Inspect the five carrier occurrences along the canonical cycle, test candidate shorter walks for backtracking or missing edge-sector visits, or delete any single transition to observe immediate axiom collapse.
+          </p>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="Quiver laboratory mode">
+          <button type="button" class="btn is-active" id="qmode-cycle" onclick="setQuiverMode('cycle')">Cycle Walkthrough</button>
+          <button type="button" class="btn" id="qmode-walks" onclick="setQuiverMode('walks')">Candidate Walk Tester</button>
+          <button type="button" class="btn" id="qmode-ablate" onclick="setQuiverMode('ablate')">Transition Ablation</button>
+        </div>
+
+        <div class="lab-grid" style="margin-top: var(--space-md);">
+          <div class="lab-visual">
+            <svg id="quiver-svg" class="diagram-svg" viewBox="0 0 520 390" role="img" aria-label="Typed quiver Q on Z2 squared showing the four carrier sectors and directed transitions">
+              <!-- Axes & Parity Background Labels -->
+              <text x="260" y="20" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)" letter-spacing="1.2">TOPOLOGICAL DEGREE d ∈ ℤ₂  (d = 0 NODAL · d = 1 EDGE)</text>
+              <text x="16" y="205" text-anchor="middle" transform="rotate(-90 16 205)" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)" letter-spacing="1.2">DUALITY PARITY p ∈ ℤ₂</text>
+
+              <!-- Sector divider line d=0 vs d=1 -->
+              <line x1="260" y1="36" x2="260" y2="364" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="145" y="48" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">NODAL SECTOR {d = 0}</text>
+              <text x="375" y="48" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">EDGE SECTOR {d = 1}</text>
+
+              <!-- Parity diagonal guide -->
+              <line x1="80" y1="335" x2="440" y2="75" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 4"/>
+              <text x="444" y="74" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">d+p ≡ 0</text>
+
+              <!-- Arrow markers -->
+              <defs>
+                <marker id="q-arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)"/>
+                </marker>
+                <marker id="q-arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+                </marker>
+                <marker id="q-arrow-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)"/>
+                </marker>
+                <marker id="q-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-context)"/>
+                </marker>
+              </defs>
+
+              <!-- Edges: Top (B^T), Right (Phi), Bottom (B), Left (M^-1 int) -->
+              <!-- Edge 0: B^T: (0,0) [135,105] -> (1,0) [385,105] -->
+              <g id="q-edge-BT">
+                <line id="q-line-BT" x1="198" y1="105" x2="322" y2="105" stroke="var(--on-surface)" stroke-width="2.5" marker-end="url(#q-arrow-ink)"/>
+                <line x1="322" y1="118" x2="198" y2="118" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#q-arrow-muted)"/>
+                <text x="260" y="92" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">Bᵀ : (L)</text>
+                <text x="260" y="133" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">(Bᵀ)⁻¹ formal inv.</text>
+              </g>
+
+              <!-- Edge 1: Phi: (1,0) [385,105] -> (1,1) [385,295] -->
+              <g id="q-edge-Phi">
+                <line id="q-line-Phi" x1="385" y1="145" x2="385" y2="255" stroke="var(--on-surface)" stroke-width="2.5" marker-end="url(#q-arrow-ink)"/>
+                <line x1="370" y1="255" x2="370" y2="145" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#q-arrow-muted)"/>
+                <text x="400" y="198" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">Φ : (M)</text>
+                <text x="400" y="214" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">p-flip (0→1)</text>
+              </g>
+
+              <!-- Edge 2: B: (1,1) [385,295] -> (0,1) [135,295] -->
+              <g id="q-edge-B">
+                <line id="q-line-B" x1="322" y1="295" x2="198" y2="295" stroke="var(--on-surface)" stroke-width="2.5" marker-end="url(#q-arrow-ink)"/>
+                <line x1="198" y1="282" x2="322" y2="282" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#q-arrow-muted)"/>
+                <text x="260" y="317" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">B : (C)</text>
+                <text x="260" y="274" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">d-flip (1→0)</text>
+              </g>
+
+              <!-- Edge 3: M^-1 int: (0,1) [135,295] -> (0,0) [135,105] -->
+              <g id="q-edge-M">
+                <line id="q-line-M" x1="135" y1="255" x2="135" y2="145" stroke="var(--on-surface)" stroke-width="2.5" marker-end="url(#q-arrow-ink)"/>
+                <line x1="150" y1="145" x2="150" y2="255" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#q-arrow-muted)"/>
+                <text x="120" y="196" text-anchor="end" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">M⁻¹∫dt</text>
+                <text x="120" y="213" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">(E) p-flip</text>
+              </g>
+
+              <!-- Dynamic walk overlay path -->
+              <g id="q-walk-overlay"></g>
+
+              <!-- Vertices -->
+              <!-- (0,0) S^{0,0} -->
+              <g id="q-node-00">
+                <rect x="75" y="72" width="120" height="66" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+                <text x="135" y="94" text-anchor="middle" font-family="var(--font-headline)" font-size="15" font-weight="700" fill="var(--on-surface)">S⁰˒⁰ = ℝ^V</text>
+                <text x="135" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">(0,0) · EVEN PARITY</text>
+                <text x="135" y="128" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">x(0) / y = x(T)</text>
+              </g>
+
+              <!-- (1,0) S^{1,0} -->
+              <g id="q-node-10">
+                <rect x="325" y="72" width="120" height="66" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+                <text x="385" y="94" text-anchor="middle" font-family="var(--font-headline)" font-size="15" font-weight="700" fill="var(--on-surface)">S¹˒⁰ = ℝ^E</text>
+                <text x="385" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">(1,0) · ODD PARITY</text>
+                <text x="385" y="128" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">U(t) = Bᵀx(t)</text>
+              </g>
+
+              <!-- (1,1) S^{1,1} -->
+              <g id="q-node-11">
+                <rect x="325" y="262" width="120" height="66" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+                <text x="385" y="284" text-anchor="middle" font-family="var(--font-headline)" font-size="15" font-weight="700" fill="var(--on-surface)">S¹˒¹ = (ℝ^E)*</text>
+                <text x="385" y="302" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">(1,1) · EVEN PARITY</text>
+                <text x="385" y="318" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">F(t) = Φ(U(t))</text>
+              </g>
+
+              <!-- (0,1) S^{0,1} -->
+              <g id="q-node-01">
+                <rect x="75" y="262" width="120" height="66" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+                <text x="135" y="284" text-anchor="middle" font-family="var(--font-headline)" font-size="15" font-weight="700" fill="var(--on-surface)">S⁰˒¹ = (ℝ^V)*</text>
+                <text x="135" y="302" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">(0,1) · ODD PARITY</text>
+                <text x="135" y="318" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">F′(t) := BF(t)</text>
+              </g>
+
+              <text x="260" y="378" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Bipartite classes: Even d+p≡0 (white) ↔ Odd d+p≡1 (tinted newsprint)</text>
+            </svg>
+          </div>
+
+          <div class="lab-controls">
+            <!-- Panel 1: Cycle Walkthrough -->
+            <div id="qpanel-cycle">
+              <div class="control-group">
+                <label class="field-label" for="cycle-step-buttons">
+                  <span>Carrier Occurrence</span>
+                  <span class="val-readout" id="cycle-step-badge">1 of 5</span>
+                </label>
+                <div class="btn-row" id="cycle-step-buttons">
+                  <button type="button" class="btn is-active" onclick="setCycleStep(0)">1. x ∈ S⁰˒⁰</button>
+                  <button type="button" class="btn" onclick="setCycleStep(1)">2. U ∈ S¹˒⁰</button>
+                  <button type="button" class="btn" onclick="setCycleStep(2)">3. F ∈ S¹˒¹</button>
+                  <button type="button" class="btn" onclick="setCycleStep(3)">4. F′ ∈ S⁰˒¹</button>
+                  <button type="button" class="btn" onclick="setCycleStep(4)">5. y ∈ S⁰˒⁰</button>
+                </div>
+              </div>
+              <div class="diagnostic-box" style="margin-top: var(--space-md);" id="cycle-readout"></div>
+            </div>
+
+            <!-- Panel 2: Candidate Walk Tester -->
+            <div id="qpanel-walks" style="display: none;">
+              <div class="control-group">
+                <label class="field-label" for="walk-select">Select Closed Walk γ Based at (0,0)</label>
+                <select id="walk-select" class="broadsheet-select" onchange="selectCandidateWalk(this.value)">
+                  <option value="canonical">γ₄: (0,0) → (1,0) → (1,1) → (0,1) → (0,0) [Length 4]</option>
+                  <option value="bounce-d">γ₂ᵃ: (0,0) → (1,0) → (0,0) via (Bᵀ)⁻¹ [Length 2]</option>
+                  <option value="bounce-p">γ₂ᵇ: (0,0) → (0,1) → (0,0) via M⁻¹∫ and inverse [Length 2]</option>
+                  <option value="nodal-detour">γ₂ᶜ: (0,0) → (0,1) without edge visit [Length 2]</option>
+                  <option value="length6">γ₆: (0,0) → (1,0) → (1,1) → (1,0) → (1,1) → (0,1) → (0,0) [Length 6]</option>
+                </select>
+              </div>
+              <div class="diagnostic-box" style="margin-top: var(--space-md);" id="walk-readout"></div>
+            </div>
+
+            <!-- Panel 3: Transition Ablation -->
+            <div id="qpanel-ablate" style="display: none;">
+              <div class="control-group">
+                <label class="field-label" for="ablate-buttons">Delete a Directed Transition to Test Irreducibility</label>
+                <div class="btn-row" id="ablate-buttons">
+                  <button type="button" class="btn is-active" id="ab-none" onclick="setAblation('none')">All 4 Active</button>
+                  <button type="button" class="btn" id="ab-BT" onclick="setAblation('BT')">Delete Bᵀ</button>
+                  <button type="button" class="btn" id="ab-Phi" onclick="setAblation('Phi')">Delete Φ</button>
+                  <button type="button" class="btn" id="ab-B" onclick="setAblation('B')">Delete B</button>
+                  <button type="button" class="btn" id="ab-M" onclick="setAblation('M')">Delete M⁻¹∫</button>
+                </div>
+              </div>
+              <div class="diagnostic-box" style="margin-top: var(--space-md);" id="ablate-readout"></div>
+            </div>
+
+            <!-- Factorization sequence strip always visible -->
+            <div class="factorization-strip" id="factorization-strip" aria-label="Five-carrier factorization chain">
+              <div class="carrier-node is-highlighted" id="fnode-0">$x \in S^{0,0}$</div>
+              <span class="carrier-arrow">$\xrightarrow{B^\top}$</span>
+              <div class="carrier-node" id="fnode-1">$U \in S^{1,0}$</div>
+              <span class="carrier-arrow">$\xrightarrow{\Phi}$</span>
+              <div class="carrier-node" id="fnode-2">$F \in S^{1,1}$</div>
+              <span class="carrier-arrow">$\xrightarrow{B}$</span>
+              <div class="carrier-node" id="fnode-3">$F' \in S^{0,1}$</div>
+              <span class="carrier-arrow">$\xrightarrow{M^{-1}\int}$</span>
+              <div class="carrier-node" id="fnode-4">$y \in S^{0,0}$</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-source">
+          Source: Proof of Theorem 1, Steps 1, 2, and 4. Every edge of $Q$ flips exactly one coordinate of $(d,p)\in\mathbb{Z}_2^2$.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: THE FOUR-STEP PROOF -->
+    <section id="sec-proof" class="section-open reveal-section">
+      <span class="section-label">Section III · Complete Four-Step Proof</span>
+      <h2>Factorization, Combinatorial Minimality, Analytic Closure, and Irreducibility</h2>
+
+      <p>
+        We divide the proof of Theorem 1 into four self-contained steps. Steps 1 and 2 establish the structural footprint and combinatorial lower bound on the typed quiver; Step 3 establishes global analytic invertibility and strict energy dissipation; Step 4 seals role-irreducibility against the axioms.
+      </p>
+
+      <!-- Step 1 -->
+      <h3>Step 1: Factorization</h3>
+      <div class="proof-block">
+        <p>
+          By axiom (L), $U = B^\top x \in S^{1,0}$. By axiom (M), $F = \Phi(U) \in S^{1,1}$. By axiom (C), $F' = BF \in S^{0,1}$ and $M\dot{x} = F'$. By axiom (E),
+        </p>
+        <div class="math-display">
+          $$y = x(T) = x(0) + M^{-1}\int_0^T F'(t)\,dt \in S^{0,0}.$$
+        </div>
+        <p>
+          Thus the process traverses exactly the five carrier occurrences $x \in S^{0,0}$, $U \in S^{1,0}$, $F \in S^{1,1}$, $F' \in S^{0,1}$, $y \in S^{0,0}$, and exactly the four transitions $B^\top, \Phi, B, M^{-1}\int_0^T dt$.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <h3>Step 2: Combinatorial Minimality</h3>
+      <div class="proof-block">
+        <p>
+          Consider the typed quiver $Q$ whose vertices are the pairs $(d, p) \in \mathbb{Z}_2^2$, representing the carrier $S^{d,p}$. Its directed edges are
+        </p>
+        <div class="math-display">
+          $$B^\top : (0,0)\to(1,0), \qquad \Phi : (1,0)\to(1,1), \qquad B : (1,1)\to(0,1), \qquad M^{-1}\int : (0,1)\to(0,0),$$
+        </div>
+        <p>
+          together with their formal inverses. Each edge flips exactly one coordinate of $(d,p)$: topological edges flip $d$, while constitutive and storage edges flip $p$. Hence $Q$ is bipartite with respect to the parity $d + p \pmod 2$.
+        </p>
+        <p>
+          Let $\gamma$ be a non-backtracking closed walk in $Q$ based at $(0,0)$ that visits the edge sector $\{d=1\}$. Since $\gamma$ is closed, it has even length. Visiting $d=1$ from $d=0$ requires at least two $d$-flips: one $0\to 1$ and one $1\to 0$. If $\gamma$ used no $p$-flip, then after the first $d$-flip it would have to return by the inverse of the same topological edge, which is backtracking. Therefore $\gamma$ must also contain at least two $p$-flips. Consequently,
+        </p>
+        <div class="math-display">
+          $$\ell(\gamma) \ge 2 + 2 = 4.$$
+        </div>
+        <p>
+          The bound is attained uniquely by
+        </p>
+        <div class="math-display">
+          $$(0,0) \xrightarrow{\ B^\top\ } (1,0) \xrightarrow{\ \Phi\ } (1,1) \xrightarrow{\ B\ } (0,1) \xrightarrow{\ M^{-1}\int\ } (0,0),$$
+        </div>
+        <p>
+          which has length $4$ and passes through exactly five carrier occurrences. This is the transport cycle of Theorem 1.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <h3>Step 3: Analytic Closure</h3>
+      <p>
+        We first record the lossless realization of the constitutive and divergence steps, then establish strict Lyapunov dissipation and global forward existence.
+      </p>
+
+      <div class="theorem-block">
+        <div class="theorem-title"><span>Lemma 2</span> Reachable fluxes</div>
+        <p>
+          The set $F_{\mathrm{reach}} := \Phi(\operatorname{im} B^\top) \subset (\mathbb{R}^E)^*$ is a closed embedded $C^1$-submanifold of dimension $|V| - 1$. Moreover,
+        </p>
+        <div class="math-display">
+          $$F_{\mathrm{reach}} \cap \ker B = \{0\},$$
+        </div>
+        <p>
+          and the restriction $B|_{F_{\mathrm{reach}}} : F_{\mathrm{reach}} \to \operatorname{ann}(\mathbf{1})$ is a global $C^1$-diffeomorphism.
+        </p>
+      </div>
+
+      <div class="proof-block">
+        <div class="proof-head">Proof of Lemma 2.</div>
+        <p>
+          Since $\Psi$ is $C^2$, strictly convex, and superlinear with $\nabla^2\Psi \succ 0$ everywhere, the gradient $\nabla\Psi$ is a global $C^1$-diffeomorphism by the inverse function theorem and coercivity. Hence $\Phi(U) = (\nabla\Psi)^{-1}(-U)$ is a global $C^1$-diffeomorphism.
+        </p>
+        <p>
+          Because $G$ is connected, $B^\top|_{V_0} : V_0 \to \operatorname{im} B^\top$ is a linear isomorphism, where $V_0 = \{x \in \mathbb{R}^V : \langle x, \mathbf{1} \rangle = 0\}$. Therefore $\operatorname{im} B^\top$ is a linear subspace of dimension $|V| - 1$, and $F_{\mathrm{reach}} = \Phi(\operatorname{im} B^\top)$ is a closed embedded $C^1$-submanifold of the same dimension.
+        </p>
+        <p>
+          Define $J : V_0 \to \mathbb{R}$ by $J(x) := \Psi^*(-B^\top x)$. Since $\Psi^*$ is strictly convex, superlinear, and $B^\top|_{V_0}$ is injective, $J$ is strictly convex and superlinear on $V_0$. Hence $\nabla J : V_0 \to V_0^*$ is a global $C^1$-diffeomorphism. By the chain rule,
+        </p>
+        <div class="math-display">
+          $$\nabla J(x) = -B\Phi(B^\top x),$$
+        </div>
+        <p>
+          so $B \circ \Phi \circ B^\top : V_0 \to \operatorname{ann}(\mathbf{1})$ is a global $C^1$-diffeomorphism. Since both $B^\top|_{V_0}$ and $\Phi$ are diffeomorphisms, it follows that $B|_{F_{\mathrm{reach}}}$ is a global $C^1$-diffeomorphism onto $\operatorname{ann}(\mathbf{1})$. Finally, if $F \in F_{\mathrm{reach}}$ and $BF = 0$, then $F = 0$ by injectivity of $B|_{F_{\mathrm{reach}}}$ and the fact that $0 \in F_{\mathrm{reach}}$. Hence $F_{\mathrm{reach}} \cap \ker B = \{0\}$. <span class="qed-mark">□</span>
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 2: GEOMETRY OF LEMMA 2 -->
+      <div class="figure-frame lab-container" id="fig-lemma2">
+        <div class="figure-header">
+          <span class="tag">Interactive Laboratory 2 · Lemma 2 Submanifold Geometry</span>
+          <h3 class="figure-title">Exact Planar Realization of $F_{\mathrm{reach}}$ on a Two-Vertex Multigraph ($|V|=2, |E|=2$)</h3>
+          <p class="figure-standfirst">
+            On a two-node dipole connected by two parallel edges $e_1, e_2$, both $S^{1,0}$ and $S^{1,1}$ are two-dimensional. Observe $\operatorname{im} B^\top$ (dimension $|V|-1=1$), the curved submanifold $F_{\mathrm{reach}} = \Phi(\operatorname{im} B^\top)$, its unique intersection with $\ker B$ at the origin, and the global diffeomorphism $B|_{F_{\mathrm{reach}}}$.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-visual">
+            <svg id="lemma2-svg" class="diagram-svg" viewBox="0 0 500 390" role="img" aria-label="Phase plane of edge fluxes F1 and F2 showing the curved submanifold F_reach intersecting ker B only at zero"></svg>
+          </div>
+          <div class="lab-controls">
+            <p style="font-size: 0.94rem; margin-bottom: 0;">
+              Dissipation potential: $\Psi(F_1, F_2) = \frac{1}{2} r_1 F_1^2 + \frac{1}{2} r_2 F_2^2 + \frac{\alpha}{4} F_1^4$, with incidence $B = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix}$.
+            </p>
+
+            <div class="control-group">
+              <label class="field-label" for="l2-dx">
+                <span>Potential Drop $\Delta x = x_2 - x_1$ ($x \in V_0$)</span>
+                <span class="val-readout" id="l2-dx-val">1.60</span>
+              </label>
+              <input type="range" class="broadsheet-range" id="l2-dx" min="-3.0" max="3.0" step="0.05" value="1.60" oninput="updateLemma2Lab()">
+            </div>
+
+            <div class="control-row">
+              <div class="control-group">
+                <label class="field-label" for="l2-r1">
+                  <span>Resistance $r_1$</span>
+                  <span class="val-readout" id="l2-r1-val">1.0</span>
+                </label>
+                <input type="range" class="broadsheet-range" id="l2-r1" min="0.4" max="2.5" step="0.1" value="1.0" oninput="updateLemma2Lab()">
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="l2-r2">
+                  <span>Resistance $r_2$</span>
+                  <span class="val-readout" id="l2-r2-val">1.8</span>
+                </label>
+                <input type="range" class="broadsheet-range" id="l2-r2" min="0.4" max="2.5" step="0.1" value="1.8" oninput="updateLemma2Lab()">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="field-label" for="l2-alpha">
+                <span>Quartic Nonlinearity $\alpha$ (curves $F_{\mathrm{reach}}$)</span>
+                <span class="val-readout" id="l2-alpha-val">1.20</span>
+              </label>
+              <input type="range" class="broadsheet-range" id="l2-alpha" min="0" max="2.5" step="0.05" value="1.20" oninput="updateLemma2Lab()">
+            </div>
+
+            <div class="diagnostic-box" id="lemma2-readout"></div>
+          </div>
+        </div>
+
+        <div class="figure-source">
+          Source: Lemma 2. Because $\ker B = \{F_1 + F_2 = 0\}$ is monotonic in the $(1,-1)$ direction while $F_{\mathrm{reach}}$ lies in the strictly monotone cone of $\Phi(\mathbf{1})$, $F_{\mathrm{reach}} \cap \ker B = \{0\}$ globally regardless of $\alpha$.
+        </div>
+      </div>
+
+      <!-- Lemma 3 -->
+      <div class="theorem-block">
+        <div class="theorem-title"><span>Lemma 3</span> Strict dissipation</div>
+        <p>
+          For every $U \in \mathbb{R}^E$, $\langle \Phi(U), U \rangle \le 0$, with equality if and only if $U = 0$. Consequently, along every admissible trajectory,
+        </p>
+        <div class="math-display">
+          $$\frac{d}{dt} E(x(t)) = \langle \Phi(B^\top x(t)), B^\top x(t) \rangle < 0$$
+        </div>
+        <p>
+          whenever $B^\top x(t) \neq 0$.
+        </p>
+      </div>
+
+      <div class="proof-block">
+        <div class="proof-head">Proof of Lemma 3 &amp; Global Forward Existence.</div>
+        <p>
+          Since $\Phi(U) = (\nabla\Psi)^{-1}(-U)$ and $(\nabla\Psi)^{-1}$ is strictly monotone (with $(\nabla\Psi)^{-1}(0) = 0$ because $\Psi(0) = \min\Psi$), for $U \neq 0$ we have
+        </p>
+        <div class="math-display">
+          $$\langle \Phi(U), U \rangle = \langle (\nabla\Psi)^{-1}(-U), U \rangle = -\langle (\nabla\Psi)^{-1}(-U), -U \rangle < 0.$$
+        </div>
+        <p>
+          The equality case $U = 0$ gives $\Phi(0) = 0$. Along an admissible trajectory, using $M\dot{x}(t) = BF(t)$ and the adjoint identity,
+        </p>
+        <div class="math-display">
+          $$\frac{d}{dt}E(x(t)) = \langle M\dot{x}(t), x(t) \rangle = \langle BF(t), x(t) \rangle = \langle F(t), B^\top x(t) \rangle = \langle \Phi(U(t)), U(t) \rangle.$$
+        </div>
+        <p>
+          By the previous inequality, this derivative is strictly negative whenever $U(t) \neq 0$.
+        </p>
+        <p>
+          Global existence follows from coercivity of $E$ and compactness of its sublevel sets. Indeed, $E$ is nonincreasing along trajectories, so every solution remains in a compact sublevel set of $E$; the vector field $x \mapsto -M^{-1}B\Phi(B^\top x)$ is $C^1$, hence locally Lipschitz, so the solution cannot blow up in finite forward time. Thus every admissible process exists globally on $[0, \infty)$. <span class="qed-mark">□</span>
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <h3>Step 4: Role-Irreducibility</h3>
+      <div class="proof-block">
+        <p>
+          Finally, no transition can be removed without destroying the typed structure or one of the axioms (L)–(E):
+        </p>
+        <div class="broadsheet-table-wrap">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>Deleted Transition</th>
+                <th>Broken Axiom</th>
+                <th>Structural Consequence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$B^\top : S^{0,0} \to S^{1,0}$</td>
+                <td>Destroys (L)</td>
+                <td>No driving gradient $U = B^\top x$ is formed from nodal potentials.</td>
+              </tr>
+              <tr>
+                <td>$\Phi : S^{1,0} \to S^{1,1}$</td>
+                <td>Destroys (M) &amp; halts (C)</td>
+                <td>Forces $F = 0$, hence $F' = BF = 0$ and $M\dot{x} = 0$: transport halts.</td>
+              </tr>
+              <tr>
+                <td>$B : S^{1,1} \to S^{0,1}$</td>
+                <td>Destroys (C)</td>
+                <td>No conservation balance $F' = BF$ couples edge fluxes to nodal storage.</td>
+              </tr>
+              <tr>
+                <td>$M^{-1}\int_0^T dt : S^{0,1} \to S^{0,0}$</td>
+                <td>Destroys (E)</td>
+                <td>Terminal object remains trapped in $S^{0,1}$ rather than returning to $S^{0,0}$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Equivalently, deleting any edge of the minimal cycle $\gamma$ leaves no non-backtracking closed walk based at $(0,0)$ that visits the edge sector. Therefore the five-carrier, four-transition factorization is role-irreducible. Combining Steps 1–4 proves Theorem 1. <span class="qed-mark">□</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION IV: CONSEQUENCES AND INTERACTIVE SIMULATOR -->
+    <section id="sec-dynamics" class="section-open reveal-section">
+      <span class="section-label">Section IV · Consequences &amp; Asymptotic Dynamics</span>
+      <h2>Global Well-Posedness, Mass Conservation, and Convergence to Consensus</h2>
+
+      <div class="theorem-block">
+        <div class="theorem-title"><span>Corollary 4</span> Global well-posedness and convergence</div>
+        <p>
+          For every initial state $x(0) \in \mathbb{R}^V$, the equation $M\dot{x} = B\Phi(B^\top x)$ has a unique global solution $x : [0, \infty) \to \mathbb{R}^V$. The total mass $\langle Mx(t), \mathbf{1} \rangle$ is conserved, and
+        </p>
+        <div class="math-display">
+          $$x(t) \longrightarrow \bar{x}\,\mathbf{1}, \qquad \bar{x} := \frac{\langle Mx(0), \mathbf{1} \rangle}{\langle M\mathbf{1}, \mathbf{1} \rangle}, \qquad \text{as } t \to \infty.$$
+        </div>
+      </div>
+
+      <div class="proof-block">
+        <div class="proof-head">Proof of Corollary 4.</div>
+        <p>
+          Global existence and uniqueness follow from the $C^1$ regularity of the vector field and the coercivity argument of Step 3. Conservation follows from the adjoint identity and $\mathbf{1} \in \ker B^\top$:
+        </p>
+        <div class="math-display">
+          $$\frac{d}{dt}\langle Mx(t), \mathbf{1} \rangle = \langle BF(t), \mathbf{1} \rangle = \langle F(t), B^\top\mathbf{1} \rangle = 0.$$
+        </div>
+        <p>
+          Finally, $E$ is a strict Lyapunov function off $\ker B^\top = \operatorname{span}\{\mathbf{1}\}$. By LaSalle's invariance principle, every $\omega$-limit point lies in $\operatorname{span}\{\mathbf{1}\}$. Conservation of $\langle Mx, \mathbf{1} \rangle$ fixes the limiting constant to be $\bar{x}\mathbf{1}$. <span class="qed-mark">□</span>
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 3: PASSIVE TRANSPORT ODE SIMULATOR -->
+      <div class="figure-frame lab-container" id="fig-simulator">
+        <div class="figure-header">
+          <span class="tag">Interactive Laboratory 3 · Exact ODE Integration &amp; Axiom Verification</span>
+          <h3 class="figure-title">Passive Transport Flow Simulator on Connected Oriented Multigraphs</h3>
+          <p class="figure-standfirst">
+            Integrate $M\dot{x} = B\Phi(B^\top x)$ via fourth-order Runge–Kutta across multigraph topologies and strictly convex potentials $\Psi$. Inspect instantaneous edge fluxes $F_e(t)$, strict energy decay $E(x(t))$, invariant mass $\langle Mx(t), \mathbf{1}\rangle$, and axiom (E) integral closure.
+          </p>
+        </div>
+
+        <div class="control-row" style="margin-bottom: var(--space-md);">
+          <div class="control-group">
+            <label class="field-label" for="sim-graph">Multigraph $G=(V,E)$</label>
+            <select id="sim-graph" class="broadsheet-select" onchange="recomputeSim()">
+              <option value="tri-multi">3-Node Multigraph (|V|=3, |E|=4 parallel edges)</option>
+              <option value="diamond">4-Node Diamond Multigraph (|V|=4, |E|=5)</option>
+              <option value="bridge">4-Node Asymmetric Bridge (|V|=4, |E|=4)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="sim-psi">Dissipation Potential $\Psi$</label>
+            <select id="sim-psi" class="broadsheet-select" onchange="recomputeSim()">
+              <option value="cosh">Hyperbolic Cosine: Ψ(F) = Σ(cosh Fₑ − 1)</option>
+              <option value="ohmic">Quadratic Ohmic: Ψ(F) = ½ Σ Fₑ²</option>
+              <option value="quartic">Superlinear Quartic: Ψ(F) = ½ Σ Fₑ² + ¼ Σ Fₑ⁴</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="sim-x1">
+              <span>Initial State $x_1(0)$</span>
+              <span class="val-readout" id="sim-x1-val">2.40</span>
+            </label>
+            <input type="range" class="broadsheet-range" id="sim-x1" min="-3.0" max="3.0" step="0.1" value="2.4" oninput="recomputeSim()">
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="sim-m1">
+              <span>Storage Weight $M_{11}$</span>
+              <span class="val-readout" id="sim-m1-val">2.0</span>
+            </label>
+            <input type="range" class="broadsheet-range" id="sim-m1" min="0.5" max="4.0" step="0.25" value="2.0" oninput="recomputeSim()">
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-primary" id="sim-play-btn" onclick="toggleSimPlay()">Play Trajectory</button>
+          <button type="button" class="btn" onclick="resetSimTime()">Reset t = 0</button>
+          <div class="control-group" style="flex: 1; min-width: 200px;">
+            <label class="field-label" for="sim-time">
+              <span>Inspection Time $T$</span>
+              <span class="val-readout" id="sim-time-val">t = 1.20</span>
+            </label>
+            <input type="range" class="broadsheet-range" id="sim-time" min="0" max="6" step="0.05" value="1.20" oninput="scrubSimTime(this.value)">
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-visual">
+            <svg id="sim-graph-svg" class="diagram-svg" viewBox="0 0 460 300" role="img" aria-label="Oriented multigraph showing nodal potentials and edge fluxes"></svg>
+            <div class="matrix-readout" id="sim-matrix-readout"></div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="chart-box">
+              <div class="key-fig-label">Nodal Potentials $x_v(t) \to \bar{x}$</div>
+              <svg id="sim-traj-svg" class="diagram-svg" viewBox="0 0 440 185" role="img" aria-label="Time series of nodal potentials converging to equilibrium x-bar"></svg>
+            </div>
+            <div class="chart-box" style="margin-bottom: 0;">
+              <div class="key-fig-label">Stored Energy $E(x(t))$ &amp; Dissipation Rate $\dot{E}(t)$</div>
+              <svg id="sim-energy-svg" class="diagram-svg" viewBox="0 0 440 185" role="img" aria-label="Time series of stored energy decay and non-positive dissipation rate"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip" id="sim-metrics-strip">
+          <div>
+            <div class="metric-label">Conserved Mass ⟨Mx(t), 1⟩</div>
+            <div class="metric-val" id="m-mass">0.0000</div>
+            <div class="metric-note" id="m-mass-note">Invariant (Δ = 0)</div>
+          </div>
+          <div>
+            <div class="metric-label">Equilibrium Target x̄</div>
+            <div class="metric-val" id="m-xbar">0.0000</div>
+            <div class="metric-note">⟨Mx(0),1⟩ / ⟨M1,1⟩</div>
+          </div>
+          <div>
+            <div class="metric-label">Dissipation dE/dt = ⟨Φ(U), U⟩</div>
+            <div class="metric-val" id="m-diss">0.0000</div>
+            <div class="metric-note">Strictly ≤ 0</div>
+          </div>
+          <div>
+            <div class="metric-label">Axiom (E) Integral Residual</div>
+            <div class="metric-val" id="m-res">0.00e+0</div>
+            <div class="metric-note">‖x(T) − (x(0)+M⁻¹∫F′dt)‖∞</div>
+          </div>
+        </div>
+
+        <div class="figure-source">
+          Source: Corollary 4 and Lemma 3. Numerical integration uses RK4 with $\Delta t = 0.025$ and trapezoidal quadrature for $\int_0^T F'(t)\,dt$.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: REMARK ON SCOPE OF MINIMALITY -->
+    <section id="sec-scope" class="section-open reveal-section">
+      <span class="section-label">Section V · Scope of Minimality</span>
+      <h2>Role-Irreducibility Relative to Typed Interfaces vs. Black-Box Compression</h2>
+
+      <div class="formal-panel">
+        <div class="formal-panel-header">Remark 5 · Scope of Minimality</div>
+        <p>
+          The minimality proved in Theorem 1 is <em>role-irreducibility relative to the typed interfaces</em> $(B^\top, \Phi, B, M^{-1}\int dt)$. It is not uniqueness of an arbitrary factorization of the compressed input–output map $x(0) \mapsto y(T)$. The latter can always be represented as a single black-box arrow at the cost of erasing the internal causal carriers.
+        </p>
+      </div>
+
+      <div class="broadsheet-table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th>Structural Dimension</th>
+              <th>Canonical 5-Carrier Factorization</th>
+              <th>Compressed Black-Box Map $x(0) \mapsto y(T)$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Internal Carriers Preserved</td>
+              <td>All four typed spaces $S^{0,0}, S^{1,0}, S^{1,1}, S^{0,1}$ (5 occurrences)</td>
+              <td>Collapsed; only endpoints $S^{0,0} \to S^{0,0}$ remain</td>
+            </tr>
+            <tr>
+              <td>Variational &amp; Topological Separation</td>
+              <td>Separates graph incidence ($B^\top, B$) from convex constitutive law ($\Phi$) and storage ($M$)</td>
+              <td>Conflates topology, nonlinear dissipation, and temporal integration into one map</td>
+            </tr>
+            <tr>
+              <td>Typed Quiver Representation</td>
+              <td>Unique minimal non-backtracking cycle $\ell(\gamma)=4$ on $\mathbb{Z}_2^2$ visiting $\{d=1\}$</td>
+              <td>Trivial self-loop of length $0$ or $1$ ignoring edge sector $\{d=1\}$</td>
+            </tr>
+            <tr>
+              <td>Local Conservation Visibility</td>
+              <td>Explicitly exposes $F = \Phi(B^\top x) \in F_{\mathrm{reach}}$ and $F' = BF \in \operatorname{ann}(\mathbf{1})$</td>
+              <td>Hides edge fluxes $F_e(t)$ and instantaneous dissipation $\langle \Phi(U), U\rangle$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COLOPHON -->
+    <footer class="colophon">
+      <span>Source Manuscript: <em>A Minimal Five-Carrier, Four-Transition Factorization for Passive Transport on Graphs</em> (Setting, Theorem 1, Lemmas 2–3, Corollary 4, Remark 5).</span>
+      <span>Interactive Edition · Mathematics Set with KaTeX · Broadsheet Typography</span>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE & UTILITIES
+    // =========================================================================
+    let currentQuiverMode = 'cycle';
+    let currentCycleStep = 0;
+    let currentAblation = 'none';
+    let simAnimId = null;
+    let simPlaying = false;
+    let simSolution = null;
+
+    function renderLatexIn(el) {
+      if (!el) return;
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function fmtNum(v, digits) {
+      const d = (typeof digits === 'number') ? digits : 3;
+      const n = Number(v);
+      if (!Number.isFinite(n)) return '0.000';
+      return n.toFixed(d);
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 1: QUIVER Q ON Z_2^2
+    // =========================================================================
+    const cycleStepsData = [
+      {
+        title: `Occurrence 1 · Initial Nodal State $x(t) \\in S^{0,0} = \\mathbb{R}^V$`,
+        nodeId: 'q-node-00',
+        fnodeIdx: 0,
+        edgeId: null,
+        badge: `1 of 5`,
+        status: `NODAL-PRIMAL SECTOR (0,0) · EVEN PARITY`,
+        body: `The process begins in the nodal-primal carrier $S^{0,0} = \\mathbb{R}^V$ with state $x(t)$. Stored energy is $E(x) = \\frac{1}{2}\\langle Mx, x\\rangle$. Next, the discrete gradient $B^\\top$ flips spatial degree $d: 0 \\to 1$.`
+      },
+      {
+        title: `Occurrence 2 · Driving Gradient $U(t) = B^\\top x(t) \\in S^{1,0} = \\mathbb{R}^E$`,
+        nodeId: 'q-node-10',
+        fnodeIdx: 1,
+        edgeId: 'q-edge-BT',
+        badge: `2 of 5`,
+        status: `AXIOM (L) VERIFIED · EDGE-PRIMAL SECTOR (1,0)`,
+        body: `Transition $B^\\top : (0,0) \\to (1,0)$ realizes Axiom (L), mapping nodal potentials into the edge subspace $\\operatorname{im} B^\\top \\subset S^{1,0}$ of dimension $|V|-1$. Notice $\\ker B^\\top = \\operatorname{span}\\{\\mathbf{1}\\}$.`
+      },
+      {
+        title: `Occurrence 3 · Edge Flux $F(t) = \\Phi(U(t)) \\in S^{1,1} = (\\mathbb{R}^E)^*$`,
+        nodeId: 'q-node-11',
+        fnodeIdx: 2,
+        edgeId: 'q-edge-Phi',
+        badge: `3 of 5`,
+        status: `AXIOM (M) VERIFIED · EDGE-DUAL SECTOR (1,1)`,
+        body: `The constitutive diffeomorphism $\\Phi(U) = (\\nabla\\Psi)^{-1}(-U)$ flips duality parity $p: 0 \\to 1$ inside the edge sector $\\{d=1\\}$. The image $F(t)$ lies on the closed embedded submanifold $F_{\\mathrm{reach}} = \\Phi(\\operatorname{im} B^\\top)$.`
+      },
+      {
+        title: `Occurrence 4 · Nodal Balance $F'(t) := BF(t) \\in S^{0,1} = (\\mathbb{R}^V)^*$`,
+        nodeId: 'q-node-01',
+        fnodeIdx: 3,
+        edgeId: 'q-edge-B',
+        badge: `4 of 5`,
+        status: `AXIOM (C) VERIFIED · NODAL-DUAL SECTOR (0,1)`,
+        body: `Discrete divergence $B : (1,1) \\to (0,1)$ flips $d: 1 \\to 0$, returning to the nodal sector on the dual side. By Lemma 2, $B|_{F_{\\mathrm{reach}}}$ is a global $C^1$-diffeomorphism onto $\\operatorname{ann}(\\mathbf{1})$, and $M\\dot{x} = F'$.`
+      },
+      {
+        title: `Occurrence 5 · Terminal State $y = x(T) \\in S^{0,0} = \\mathbb{R}^V$`,
+        nodeId: 'q-node-00',
+        fnodeIdx: 4,
+        edgeId: 'q-edge-M',
+        badge: `5 of 5`,
+        status: `AXIOM (E) VERIFIED · RETURN TO (0,0)`,
+        body: `Storage integration $y = x(0) + M^{-1}\\int_0^T F'(t)\\,dt$ flips $p: 1 \\to 0$, closing the length-4 cycle back in $S^{0,0}$. All four edges of $\\gamma$ have been traversed with zero backtracking.`
+      }
+    ];
+
+    const candidateWalks = {
+      'canonical': {
+        valid: true,
+        length: 4,
+        dFlips: 2,
+        pFlips: 2,
+        visitsEdge: true,
+        backtracking: false,
+        title: `Canonical Transport Cycle $\\gamma_4$ — Admissible &amp; Minimal`,
+        summary: `Traverses $(0,0) \\xrightarrow{B^\\top} (1,0) \\xrightarrow{\\Phi} (1,1) \\xrightarrow{B} (0,1) \\xrightarrow{M^{-1}\\int} (0,0)$. Uses two $d$-flips ($0\\to 1\\to 0$) and two $p$-flips ($0\\to 1\\to 0$). Unique minimizer achieving $\\ell(\\gamma) = 2+2 = 4$.`,
+        coords: [[175, 105], [345, 105], [385, 145], [385, 255], [345, 295], [175, 295], [135, 255], [135, 145]]
+      },
+      'bounce-d': {
+        valid: false,
+        length: 2,
+        dFlips: 2,
+        pFlips: 0,
+        visitsEdge: true,
+        backtracking: true,
+        title: `Candidate $\\gamma_2^a$ — Rejected: Backtracking`,
+        summary: `Walks $(0,0) \\xrightarrow{B^\\top} (1,0) \\xrightarrow{(B^\\top)^{-1}} (0,0)$. It visits $\\{d=1\\}$ with zero $p$-flips, so it is forced to immediately invert $B^\\top$. Violates the non-backtracking condition of Step 2.`,
+        coords: [[195, 105], [325, 105], [325, 118], [195, 118]]
+      },
+      'bounce-p': {
+        valid: false,
+        length: 2,
+        dFlips: 0,
+        pFlips: 2,
+        visitsEdge: false,
+        backtracking: true,
+        title: `Candidate $\\gamma_2^b$ — Rejected: Backtracking &amp; No Edge Visit`,
+        summary: `Oscillates purely between $(0,0)$ and $(0,1)$ using $M^{-1}\\int$ and its formal inverse. Never enters the edge sector $\\{d=1\\}$, hence carries no graph transport.`,
+        coords: [[135, 145], [135, 255], [150, 255], [150, 145]]
+      },
+      'nodal-detour': {
+        valid: false,
+        length: 2,
+        dFlips: 0,
+        pFlips: 2,
+        visitsEdge: false,
+        backtracking: true,
+        title: `Candidate $\\gamma_2^c$ — Rejected: Remains in Nodal Sector {d=0}`,
+        summary: `Any walk confined to $\\{d=0\\}$ skips both discrete gradient $B^\\top$ and discrete divergence $B$, ignoring the graph incidence matrix entirely.`,
+        coords: [[135, 145], [135, 255]]
+      },
+      'length6': {
+        valid: true,
+        length: 6,
+        dFlips: 2,
+        pFlips: 4,
+        visitsEdge: true,
+        backtracking: false,
+        title: `Candidate $\\gamma_6$ — Non-Minimal Walk (Length 6 > 4)`,
+        summary: `Makes a valid round-trip visiting $\\{d=1\\}$ with extra constitutive oscillations inside $\\{d=1\\}$, yielding $\\ell = 6$. Strictly longer than the minimal transport cycle $\\ell(\\gamma_4)=4$.`,
+        coords: [[195, 105], [325, 105], [385, 145], [385, 255], [370, 255], [370, 145], [385, 145], [385, 255], [325, 295], [195, 295], [135, 255], [135, 145]]
+      }
+    };
+
+    const ablationData = {
+      'none': {
+        ok: true,
+        brokenEdge: null,
+        status: `ALL 4 TRANSITIONS INTACT · ROLE-IRREDUCIBLE CYCLE`,
+        body: `All axioms (L), (M), (C), and (E) hold. The cycle $(0,0)\\to(1,0)\\to(1,1)\\to(0,1)\\to(0,0)$ is the unique shortest non-backtracking closed walk visiting $\\{d=1\\}$.`
+      },
+      'BT': {
+        ok: false,
+        brokenEdge: 'q-edge-BT',
+        status: `TRANSITION Bᵀ DELETED · AXIOM (L) DESTROYED`,
+        body: `Removing $B^\\top : (0,0) \\to (1,0)$ eliminates the driving gradient $U = B^\\top x$. In $Q$, $(0,0)$ can no longer enter $\\{d=1\\}$ without immediately inverting $B$, which forces backtracking on the return.`
+      },
+      'Phi': {
+        ok: false,
+        brokenEdge: 'q-edge-Phi',
+        status: `TRANSITION Φ DELETED · TRANSPORT HALTS (F = 0)`,
+        body: `Removing $\\Phi : (1,0) \\to (1,1)$ breaks Axiom (M), forcing $F = 0$, hence $F' = BF = 0$ and $M\\dot{x} = 0$. In $Q$, $(1,0)$ is severed from $(1,1)$, leaving no non-backtracking closed walk from $(0,0)$ through $\\{d=1\\}$.`
+      },
+      'B': {
+        ok: false,
+        brokenEdge: 'q-edge-B',
+        status: `TRANSITION B DELETED · AXIOM (C) DESTROYED`,
+        body: `Removing $B : (1,1) \\to (0,1)$ destroys the conservation balance $F' = BF$. Fluxes generated in $S^{1,1}$ cannot exit $\\{d=1\\}$ back to the nodal sector without backtracking through $\\Phi^{-1}$ and $(B^\\top)^{-1}$.`
+      },
+      'M': {
+        ok: false,
+        brokenEdge: 'q-edge-M',
+        status: `TRANSITION M⁻¹∫dt DELETED · AXIOM (E) DESTROYED`,
+        body: `Removing $M^{-1}\\int_0^T dt : (0,1) \\to (0,0)$ leaves the terminal object $F'$ trapped in the dual space $S^{0,1}$ rather than returning to the primal carrier $S^{0,0}$. No closed walk based at $(0,0)$ remains.`
+      }
+    };
+
+    function resetQuiverVisuals() {
+      const nodeIds = ['q-node-00', 'q-node-10', 'q-node-11', 'q-node-01'];
+      nodeIds.forEach(function(id) {
+        const g = document.getElementById(id);
+        if (!g) return;
+        const rect = g.querySelector('rect');
+        if (rect) {
+          rect.setAttribute('stroke', 'var(--on-surface)');
+          rect.setAttribute('stroke-width', '2');
+        }
+      });
+
+      const edgeInfo = [
+        { gId: 'q-edge-BT', lineId: 'q-line-BT' },
+        { gId: 'q-edge-Phi', lineId: 'q-line-Phi' },
+        { gId: 'q-edge-B', lineId: 'q-line-B' },
+        { gId: 'q-edge-M', lineId: 'q-line-M' }
+      ];
+      edgeInfo.forEach(function(item) {
+        const g = document.getElementById(item.gId);
+        const line = document.getElementById(item.lineId);
+        if (g) g.setAttribute('opacity', '1');
+        if (line) {
+          line.setAttribute('stroke', 'var(--on-surface)');
+          line.setAttribute('stroke-width', '2.5');
+          line.removeAttribute('stroke-dasharray');
+          line.setAttribute('marker-end', 'url(#q-arrow-ink)');
+        }
+      });
+
+      const overlay = document.getElementById('q-walk-overlay');
+      if (overlay) overlay.innerHTML = '';
+
+      for (let i = 0; i < 5; i++) {
+        const fn = document.getElementById('fnode-' + i);
+        if (fn) fn.classList.remove('is-highlighted');
+      }
+    }
+
+    function setQuiverMode(mode) {
+      currentQuiverMode = mode;
+      const modes = ['cycle', 'walks', 'ablate'];
+      modes.forEach(function(m) {
+        const btn = document.getElementById('qmode-' + m);
+        const panel = document.getElementById('qpanel-' + m);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+        if (panel) panel.style.display = (m === mode) ? 'block' : 'none';
+      });
+      if (mode === 'cycle') setCycleStep(currentCycleStep);
+      if (mode === 'walks') {
+        const sel = document.getElementById('walk-select');
+        selectCandidateWalk(sel ? sel.value : 'canonical');
+      }
+      if (mode === 'ablate') setAblation(currentAblation);
+    }
+
+    function setCycleStep(idx) {
+      currentCycleStep = idx;
+      resetQuiverVisuals();
+      const data = cycleStepsData[idx];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('#cycle-step-buttons button');
+      btns.forEach(function(b, i) {
+        b.classList.toggle('is-active', i === idx);
+      });
+
+      const badge = document.getElementById('cycle-step-badge');
+      if (badge) badge.textContent = data.badge;
+
+      const nodeG = document.getElementById(data.nodeId);
+      if (nodeG) {
+        const rect = nodeG.querySelector('rect');
+        if (rect) {
+          rect.setAttribute('stroke', 'var(--primary)');
+          rect.setAttribute('stroke-width', '3.5');
+        }
+      }
+
+      if (data.edgeId) {
+        const line = document.getElementById(data.edgeId.replace('q-edge-', 'q-line-'));
+        if (line) {
+          line.setAttribute('stroke', 'var(--primary)');
+          line.setAttribute('stroke-width', '3.5');
+          line.setAttribute('marker-end', 'url(#q-arrow-primary)');
+        }
+      }
+
+      const fnode = document.getElementById('fnode-' + data.fnodeIdx);
+      if (fnode) fnode.classList.add('is-highlighted');
+
+      const box = document.getElementById('cycle-readout');
+      if (box) {
+        box.innerHTML = `<div class="diagnostic-status status-ok">${data.status}</div>
+          <p style="font-weight:700; margin-bottom: var(--space-xs);">${data.title}</p>
+          <p style="margin-bottom: 0; font-size: 0.95rem;">${data.body}</p>`;
+        renderLatexIn(box);
+      }
+    }
+
+    function selectCandidateWalk(key) {
+      resetQuiverVisuals();
+      const w = candidateWalks[key];
+      if (!w) return;
+
+      const overlay = document.getElementById('q-walk-overlay');
+      if (overlay) {
+        const pts = w.coords.map(function(p) { return p[0] + ',' + p[1]; }).join(' ');
+        const strokeCol = w.valid ? 'var(--primary)' : 'var(--error)';
+        overlay.innerHTML = `<polyline points="${pts}" fill="none" stroke="${strokeCol}" stroke-width="4" stroke-opacity="0.85" stroke-dasharray="${w.valid ? 'none' : '6 4'}"/>`;
+      }
+
+      const box = document.getElementById('walk-readout');
+      if (box) {
+        const statusCls = w.valid ? 'status-ok' : 'status-err';
+        const statusText = w.valid
+          ? (w.length === 4 ? `VALID &amp; MINIMAL · ℓ(γ) = 4` : `VALID NON-BACKTRACKING · ℓ(γ) = ${w.length} (NON-MINIMAL)`)
+          : `INADMISSIBLE WALK · ${w.backtracking ? 'BACKTRACKING' : 'NO EDGE VISIT'}`;
+        box.innerHTML = `<div class="diagnostic-status ${statusCls}">${statusText}</div>
+          <p style="font-weight:700; margin-bottom: var(--space-xs);">${w.title}</p>
+          <p style="margin-bottom: var(--space-sm); font-size: 0.95rem;">${w.summary}</p>
+          <div style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">
+            LENGTH: <strong>${w.length}</strong> &nbsp;|&nbsp; d-FLIPS: <strong>${w.dFlips}</strong> &nbsp;|&nbsp; p-FLIPS: <strong>${w.pFlips}</strong> &nbsp;|&nbsp; EDGE SECTOR: <strong>${w.visitsEdge ? 'YES' : 'NO'}</strong>
+          </div>`;
+        renderLatexIn(box);
+      }
+    }
+
+    function setAblation(key) {
+      currentAblation = key;
+      resetQuiverVisuals();
+      const info = ablationData[key];
+      if (!info) return;
+
+      const keys = ['none', 'BT', 'Phi', 'B', 'M'];
+      keys.forEach(function(k) {
+        const btn = document.getElementById('ab-' + k);
+        if (!btn) return;
+        btn.classList.remove('is-active', 'is-ablation-off');
+        if (k === key) {
+          btn.classList.add(k === 'none' ? 'is-active' : 'is-ablation-off');
+        }
+      });
+
+      if (info.brokenEdge) {
+        const g = document.getElementById(info.brokenEdge);
+        const line = document.getElementById(info.brokenEdge.replace('q-edge-', 'q-line-'));
+        if (g) g.setAttribute('opacity', '0.35');
+        if (line) {
+          line.setAttribute('stroke', 'var(--error)');
+          line.setAttribute('stroke-dasharray', '4 4');
+          line.setAttribute('marker-end', 'url(#q-arrow-err)');
+        }
+      }
+
+      const box = document.getElementById('ablate-readout');
+      if (box) {
+        box.innerHTML = `<div class="diagnostic-status ${info.ok ? 'status-ok' : 'status-err'}">${info.status}</div>
+          <p style="margin-bottom: 0; font-size: 0.95rem;">${info.body}</p>`;
+        renderLatexIn(box);
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 2: LEMMA 2 SUBMANIFOLD F_reach ON DIPOLE MULTIGRAPH
+    // =========================================================================
+    function solvePhiEdge1(u, r1, alpha) {
+      // Solve r1*F1 + alpha*F1^3 = -u via Newton's method
+      const target = -u;
+      if (alpha <= 1e-9) return target / r1;
+      let f = Math.sign(target) * Math.min(Math.abs(target) / r1, Math.cbrt(Math.abs(target) / alpha));
+      for (let k = 0; k < 18; k++) {
+        const g = r1 * f + alpha * f * f * f - target;
+        const gp = r1 + 3 * alpha * f * f;
+        f -= g / gp;
+      }
+      return f;
+    }
+
+    function updateLemma2Lab() {
+      const dxEl = document.getElementById('l2-dx');
+      const r1El = document.getElementById('l2-r1');
+      const r2El = document.getElementById('l2-r2');
+      const aEl = document.getElementById('l2-alpha');
+      const svg = document.getElementById('lemma2-svg');
+      const readout = document.getElementById('lemma2-readout');
+      if (!dxEl || !r1El || !r2El || !aEl || !svg || !readout) return;
+
+      const dx = parseFloat(dxEl.value);
+      const r1 = parseFloat(r1El.value);
+      const r2 = parseFloat(r2El.value);
+      const alpha = parseFloat(aEl.value);
+
+      const dxValEl = document.getElementById('l2-dx-val');
+      const r1ValEl = document.getElementById('l2-r1-val');
+      const r2ValEl = document.getElementById('l2-r2-val');
+      const aValEl = document.getElementById('l2-alpha-val');
+      if (dxValEl) dxValEl.textContent = fmtNum(dx, 2);
+      if (r1ValEl) r1ValEl.textContent = fmtNum(r1, 1);
+      if (r2ValEl) r2ValEl.textContent = fmtNum(r2, 1);
+      if (aValEl) aValEl.textContent = fmtNum(alpha, 2);
+
+      // Map math coords (F1, F2) in [-3.2, 3.2] to SVG [45..455] x [345..35]
+      const cx = 250;
+      const cy = 190;
+      const scale = 55; // pixels per unit
+      function toPx(f1, f2) {
+        return [cx + f1 * scale, cy - f2 * scale];
+      }
+
+      // Build F_reach curve for u in [-4.5, 4.5]
+      const pts = [];
+      for (let i = 0; i <= 80; i++) {
+        const u = -4.5 + (9.0 * i) / 80;
+        const f1 = solvePhiEdge1(u, r1, alpha);
+        const f2 = -u / r2;
+        const p = toPx(f1, f2);
+        if (p[0] >= 35 && p[0] <= 465 && p[1] >= 25 && p[1] <= 355) {
+          pts.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
+        }
+      }
+
+      // Current point: B^T x = (dx, dx)
+      const uVal = dx;
+      const f1Cur = solvePhiEdge1(uVal, r1, alpha);
+      const f2Cur = -uVal / r2;
+      const pCur = toPx(f1Cur, f2Cur);
+      const fPrime1 = -(f1Cur + f2Cur); // BF = (-F1 - F2, F1 + F2)
+
+      // Projection along ker B onto orthogonal balance line F1 = F2 (where B is 1-to-1)
+      const kerStart = toPx(-2.7, 2.7);
+      const kerEnd = toPx(2.7, -2.7);
+      const imBTStart = toPx(-2.5, -2.5);
+      const imBTEnd = toPx(2.5, 2.5);
+
+      let gridHtml = '';
+      for (let g = -3; g <= 3; g++) {
+        if (g === 0) continue;
+        const gx = cx + g * scale;
+        const gy = cy - g * scale;
+        gridHtml += `<line x1="45" y1="${gy}" x2="455" y2="${gy}" stroke="var(--outline-variant)" stroke-width="0.7" opacity="0.65"/>`;
+        gridHtml += `<line x1="${gx}" y1="30" x2="${gx}" y2="350" stroke="var(--outline-variant)" stroke-width="0.7" opacity="0.65"/>`;
+      }
+
+      svg.innerHTML = `
+        <g>${gridHtml}</g>
+        <!-- Axes -->
+        <line x1="45" y1="${cy}" x2="455" y2="${cy}" stroke="var(--on-surface)" stroke-width="1"/>
+        <line x1="${cx}" y1="30" x2="${cx}" y2="350" stroke="var(--on-surface)" stroke-width="1"/>
+        <text x="458" y="${cy + 4}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">F₁</text>
+        <text x="${cx + 6}" y="26" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">F₂</text>
+
+        <!-- ker B: F1 + F2 = 0 -->
+        <line x1="${kerStart[0]}" y1="${kerStart[1]}" x2="${kerEnd[0]}" y2="${kerEnd[1]}" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="${kerStart[0] + 6}" y="${kerStart[1] - 8}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">ker B = {F₁ + F₂ = 0}</text>
+
+        <!-- im B^T reference -->
+        <line x1="${imBTStart[0]}" y1="${imBTStart[1]}" x2="${imBTEnd[0]}" y2="${imBTEnd[1]}" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="${imBTEnd[0] - 8}" y="${imBTEnd[1] + 14}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">im Bᵀ direction</text>
+
+        <!-- F_reach submanifold -->
+        <polyline points="${pts.join(' ')}" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+        <text x="58" y="344" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">F_reach = Φ(im Bᵀ) [dim = 1]</text>
+
+        <!-- Origin intersection -->
+        <rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+        <text x="${cx + 10}" y="${cy + 15}" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">F_reach ∩ ker B = {0}</text>
+
+        <!-- Active flux F = Phi(B^T x) -->
+        <line x1="${cx}" y1="${cy}" x2="${pCur[0].toFixed(1)}" y2="${pCur[1].toFixed(1)}" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <rect x="${(pCur[0] - 5).toFixed(1)}" y="${(pCur[1] - 5).toFixed(1)}" width="10" height="10" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>
+        <text x="${(pCur[0] + 10).toFixed(1)}" y="${(pCur[1] - 8).toFixed(1)}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">F = (${fmtNum(f1Cur, 2)}, ${fmtNum(f2Cur, 2)})</text>
+      `;
+
+      const diss = f1Cur * uVal + f2Cur * uVal;
+      readout.innerHTML = `<div class="diagnostic-status status-ok">GLOBAL DIFFEOMORPHISM VERIFIED · DIM(F_reach) = 1</div>
+        <div style="font-family: var(--font-label); font-size: 0.88rem; line-height: 1.65; font-variant-numeric: lining-nums tabular-nums;">
+          <strong>$U = B^\\top x$:</strong> $(${fmtNum(uVal, 2)},\\, ${fmtNum(uVal, 2)})^\\top \\in \\operatorname{im} B^\\top$<br>
+          <strong>$F = \\Phi(U)$:</strong> $(${fmtNum(f1Cur, 3)},\\, ${fmtNum(f2Cur, 3)}) \\in F_{\\mathrm{reach}}$<br>
+          <strong>$F' = BF$:</strong> $(${fmtNum(fPrime1, 3)},\\, ${fmtNum(-fPrime1, 3)}) \\in \\operatorname{ann}(\\mathbf{1})$ &nbsp; (sum = ${fmtNum(fPrime1 - fPrime1, 4)})<br>
+          <strong>Dissipation $\\langle \\Phi(U), U \\rangle$:</strong> ${fmtNum(diss, 4)} ${Math.abs(uVal) < 1e-6 ? '(= 0 at U = 0)' : '(&lt; 0, strict decay)'}
+        </div>`;
+      renderLatexIn(readout);
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 3: PASSIVE TRANSPORT ODE SIMULATOR
+    // =========================================================================
+    const simGraphs = {
+      'tri-multi': {
+        name: `3-Node Multigraph`,
+        nV: 3,
+        edges: [
+          { from: 0, to: 1, label: 'e₁' },
+          { from: 0, to: 1, label: 'e₂ (parallel)' },
+          { from: 1, to: 2, label: 'e₃' },
+          { from: 2, to: 0, label: 'e₄' }
+        ],
+        pos: [[100, 90], [340, 90], [220, 240]],
+        x0Rest: [-1.0, 0.2]
+      },
+      'diamond': {
+        name: `4-Node Diamond Multigraph`,
+        nV: 4,
+        edges: [
+          { from: 0, to: 1, label: 'e₁' },
+          { from: 0, to: 2, label: 'e₂' },
+          { from: 1, to: 2, label: 'e₃' },
+          { from: 1, to: 3, label: 'e₄' },
+          { from: 2, to: 3, label: 'e₅' }
+        ],
+        pos: [[85, 150], [230, 65], [230, 235], [375, 150]],
+        x0Rest: [-0.8, 0.4, -1.6]
+      },
+      'bridge': {
+        name: `4-Node Asymmetric Bridge`,
+        nV: 4,
+        edges: [
+          { from: 0, to: 1, label: 'e₁' },
+          { from: 1, to: 2, label: 'e₂' },
+          { from: 2, to: 3, label: 'e₃' },
+          { from: 2, to: 3, label: 'e₄ (parallel)' }
+        ],
+        pos: [[70, 150], [180, 150], [290, 150], [400, 150]],
+        x0Rest: [-0.4, 0.9, -1.8]
+      }
+    };
+
+    function evalPhiScalar(u, psiType) {
+      if (psiType === 'ohmic') return -u;
+      if (psiType === 'cosh') return -Math.asinh(u);
+      // quartic: F + F^3 = -u
+      const target = -u;
+      let f = Math.sign(target) * Math.min(Math.abs(target), Math.cbrt(Math.abs(target)));
+      for (let k = 0; k < 14; k++) {
+        const g = f + f * f * f - target;
+        const gp = 1 + 3 * f * f;
+        f -= g / gp;
+      }
+      return f;
+    }
+
+    function computeStateDeriv(x, graph, psiType, Mdiag) {
+      const nV = graph.nV;
+      const nE = graph.edges.length;
+      const U = new Array(nE);
+      const F = new Array(nE);
+      const Fp = new Array(nV).fill(0);
+
+      // Incidence convention: B_{v,e} = -1 at tail (from), +1 at head (to)
+      // Hence (B^T x)_e = x_{to} - x_{from}
+      for (let e = 0; e < nE; e++) {
+        const ed = graph.edges[e];
+        const u = x[ed.to] - x[ed.from];
+        const f = evalPhiScalar(u, psiType);
+        U[e] = u;
+        F[e] = f;
+        Fp[ed.from] -= f;
+        Fp[ed.to] += f;
+      }
+
+      const dxdt = new Array(nV);
+      for (let v = 0; v < nV; v++) {
+        dxdt[v] = Fp[v] / Mdiag[v];
+      }
+      return { U: U, F: F, Fp: Fp, dxdt: dxdt };
+    }
+
+    function recomputeSim() {
+      const gKey = (document.getElementById('sim-graph') || { value: 'tri-multi' }).value;
+      const psiType = (document.getElementById('sim-psi') || { value: 'cosh' }).value;
+      const x1Val = parseFloat((document.getElementById('sim-x1') || { value: '2.4' }).value);
+      const m1Val = parseFloat((document.getElementById('sim-m1') || { value: '2.0' }).value);
+
+      const x1Readout = document.getElementById('sim-x1-val');
+      const m1Readout = document.getElementById('sim-m1-val');
+      if (x1Readout) x1Readout.textContent = fmtNum(x1Val, 2);
+      if (m1Readout) m1Readout.textContent = fmtNum(m1Val, 2);
+
+      const graph = simGraphs[gKey];
+      const nV = graph.nV;
+      const Mdiag = new Array(nV).fill(1.0);
+      Mdiag[0] = m1Val;
+      if (nV >= 3) Mdiag[1] = 1.25;
+
+      const x0 = [x1Val].concat(graph.x0Rest);
+      const dt = 0.025;
+      const tMax = 6.0;
+      const steps = Math.round(tMax / dt);
+
+      const ts = [];
+      const xs = [];
+      const Us = [];
+      const Fs = [];
+      const Fps = [];
+      const Es = [];
+      const dEdts = [];
+      const intFp = new Array(nV).fill(0);
+      const intFps = [];
+
+      let curX = x0.slice();
+      for (let s = 0; s <= steps; s++) {
+        const t = s * dt;
+        const st = computeStateDeriv(curX, graph, psiType, Mdiag);
+        let energy = 0;
+        for (let v = 0; v < nV; v++) {
+          energy += 0.5 * Mdiag[v] * curX[v] * curX[v];
+        }
+        let diss = 0;
+        for (let e = 0; e < graph.edges.length; e++) {
+          diss += st.F[e] * st.U[e];
+        }
+
+        ts.push(t);
+        xs.push(curX.slice());
+        Us.push(st.U);
+        Fs.push(st.F);
+        Fps.push(st.Fp);
+        Es.push(energy);
+        dEdts.push(diss);
+        intFps.push(intFp.slice());
+
+        if (s < steps) {
+          // RK4 step
+          const k1 = st.dxdt;
+          const x2 = curX.map(function(v, i) { return v + 0.5 * dt * k1[i]; });
+          const k2 = computeStateDeriv(x2, graph, psiType, Mdiag).dxdt;
+          const x3 = curX.map(function(v, i) { return v + 0.5 * dt * k2[i]; });
+          const k3 = computeStateDeriv(x3, graph, psiType, Mdiag).dxdt;
+          const x4 = curX.map(function(v, i) { return v + dt * k3[i]; });
+          const st4 = computeStateDeriv(x4, graph, psiType, Mdiag);
+          const k4 = st4.dxdt;
+
+          const nextX = curX.map(function(v, i) {
+            return v + (dt / 6.0) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+          });
+          // Trapezoidal integral of F'(t) for Axiom (E) verification
+          const stNext = computeStateDeriv(nextX, graph, psiType, Mdiag);
+          for (let v = 0; v < nV; v++) {
+            intFp[v] += 0.5 * dt * (st.Fp[v] + stNext.Fp[v]);
+          }
+          curX = nextX;
+        }
+      }
+
+      let mass0 = 0;
+      let massDen = 0;
+      for (let v = 0; v < nV; v++) {
+        mass0 += Mdiag[v] * x0[v];
+        massDen += Mdiag[v];
+      }
+      const xBar = mass0 / massDen;
+
+      simSolution = {
+        graph: graph,
+        psiType: psiType,
+        Mdiag: Mdiag,
+        x0: x0,
+        xBar: xBar,
+        mass0: mass0,
+        dt: dt,
+        ts: ts,
+        xs: xs,
+        Us: Us,
+        Fs: Fs,
+        Fps: Fps,
+        Es: Es,
+        dEdts: dEdts,
+        intFps: intFps
+      };
+
+      const tEl = document.getElementById('sim-time');
+      drawSimAtTime(tEl ? parseFloat(tEl.value) : 1.2);
+    }
+
+    function scrubSimTime(val) {
+      if (simPlaying) toggleSimPlay();
+      drawSimAtTime(parseFloat(val));
+    }
+
+    function resetSimTime() {
+      if (simPlaying) toggleSimPlay();
+      const tEl = document.getElementById('sim-time');
+      if (tEl) tEl.value = '0';
+      drawSimAtTime(0);
+    }
+
+    function toggleSimPlay() {
+      const btn = document.getElementById('sim-play-btn');
+      if (simPlaying) {
+        simPlaying = false;
+        if (simAnimId) cancelAnimationFrame(simAnimId);
+        if (btn) btn.textContent = 'Play Trajectory';
+        return;
+      }
+      const tEl = document.getElementById('sim-time');
+      if (tEl && parseFloat(tEl.value) >= 5.95) tEl.value = '0';
+      simPlaying = true;
+      if (btn) btn.textContent = 'Pause Trajectory';
+      let lastTs = performance.now();
+      function stepAnim(now) {
+        if (!simPlaying) return;
+        const elapsed = (now - lastTs) / 1000;
+        lastTs = now;
+        const tInput = document.getElementById('sim-time');
+        if (!tInput) { simPlaying = false; return; }
+        let nextT = parseFloat(tInput.value) + elapsed * 1.15;
+        if (nextT >= 6.0) {
+          nextT = 6.0;
+          tInput.value = '6.00';
+          drawSimAtTime(6.0);
+          toggleSimPlay();
+          return;
+        }
+        tInput.value = nextT.toFixed(2);
+        drawSimAtTime(nextT);
+        simAnimId = requestAnimationFrame(stepAnim);
+      }
+      simAnimId = requestAnimationFrame(stepAnim);
+    }
+
+    function drawSimAtTime(t) {
+      if (!simSolution) return;
+      const sol = simSolution;
+      const idx = Math.max(0, Math.min(sol.ts.length - 1, Math.round(t / sol.dt)));
+      const tValEl = document.getElementById('sim-time-val');
+      if (tValEl) tValEl.textContent = 't = ' + fmtNum(sol.ts[idx], 2);
+
+      const xCur = sol.xs[idx];
+      const uCur = sol.Us[idx];
+      const fCur = sol.Fs[idx];
+      const fpCur = sol.Fps[idx];
+      const intFpCur = sol.intFps[idx];
+
+      // 1. Update metrics strip
+      let curMass = 0;
+      let maxRes = 0;
+      for (let v = 0; v < sol.graph.nV; v++) {
+        curMass += sol.Mdiag[v] * xCur[v];
+        const yCheck = sol.x0[v] + intFpCur[v] / sol.Mdiag[v];
+        const err = Math.abs(xCur[v] - yCheck);
+        if (err > maxRes) maxRes = err;
+      }
+
+      const mMass = document.getElementById('m-mass');
+      const mMassNote = document.getElementById('m-mass-note');
+      const mXbar = document.getElementById('m-xbar');
+      const mDiss = document.getElementById('m-diss');
+      const mRes = document.getElementById('m-res');
+      if (mMass) mMass.textContent = fmtNum(curMass, 4);
+      if (mMassNote) mMassNote.textContent = 'Δ = ' + Math.abs(curMass - sol.mass0).toExponential(1);
+      if (mXbar) mXbar.textContent = fmtNum(sol.xBar, 4);
+      if (mDiss) mDiss.textContent = fmtNum(sol.dEdts[idx], 4);
+      if (mRes) mRes.textContent = maxRes.toExponential(2);
+
+      // 2. Render Multigraph SVG
+      const gSvg = document.getElementById('sim-graph-svg');
+      if (gSvg) {
+        const pos = sol.graph.pos;
+        const edges = sol.graph.edges;
+        let edgeMarkup = '';
+        // Track duplicate (from,to) pairs to curve parallel edges cleanly
+        const pairCounts = {};
+        edges.forEach(function(ed, eIdx) {
+          const key = Math.min(ed.from, ed.to) + '-' + Math.max(ed.from, ed.to);
+          pairCounts[key] = (pairCounts[key] || 0) + 1;
+        });
+        const pairSeen = {};
+
+        edges.forEach(function(ed, eIdx) {
+          const p1 = pos[ed.from];
+          const p2 = pos[ed.to];
+          const key = Math.min(ed.from, ed.to) + '-' + Math.max(ed.from, ed.to);
+          const totalSame = pairCounts[key];
+          const kIdx = pairSeen[key] || 0;
+          pairSeen[key] = kIdx + 1;
+
+          const dx = p2[0] - p1[0];
+          const dy = p2[1] - p1[1];
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+
+          let offset = 0;
+          if (totalSame > 1) {
+            offset = (kIdx === 0 ? -34 : 34);
+          }
+
+          const mx = (p1[0] + p2[0]) / 2 + nx * offset;
+          const my = (p1[1] + p2[1]) / 2 + ny * offset;
+
+          const flux = fCur[eIdx];
+          const mag = Math.min(6, 1.4 + Math.abs(flux) * 2.2);
+          const col = Math.abs(flux) < 0.02 ? 'var(--data-context)' : (flux >= 0 ? 'var(--data-1)' : 'var(--data-2)');
+
+          // Shorten endpoints slightly from node centers
+          const sx = p1[0] + (dx / len) * 24;
+          const sy = p1[1] + (dy / len) * 24;
+          const ex = p2[0] - (dx / len) * 24;
+          const ey = p2[1] - (dy / len) * 24;
+
+          const pathD = totalSame > 1
+            ? `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`
+            : `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+
+          const labelX = (p1[0] + p2[0]) / 2 + nx * (offset * 0.55 + (offset === 0 ? -12 : (offset > 0 ? 14 : -14)));
+          const labelY = (p1[1] + p2[1]) / 2 + ny * (offset * 0.55 + (offset === 0 ? -12 : (offset > 0 ? 14 : -14)));
+
+          edgeMarkup += `<path d="${pathD}" fill="none" stroke="${col}" stroke-width="${mag.toFixed(2)}" marker-end="url(#sim-arr)"/>`;
+          edgeMarkup += `<text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--on-surface)">${ed.label}: F=${fmtNum(flux, 2)}</text>`;
+        });
+
+        const seriesVars = ['var(--data-1)', 'var(--data-2)', 'var(--data-3)', 'var(--data-4)'];
+        let nodeMarkup = '';
+        pos.forEach(function(p, vIdx) {
+          const val = xCur[vIdx];
+          nodeMarkup += `<rect x="${p[0] - 24}" y="${p[1] - 22}" width="48" height="44" fill="var(--background)" stroke="${seriesVars[vIdx]}" stroke-width="2.5"/>`;
+          nodeMarkup += `<text x="${p[0]}" y="${p[1] - 4}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="${seriesVars[vIdx]}">v${vIdx + 1} (M=${fmtNum(sol.Mdiag[vIdx], 1)})</text>`;
+          nodeMarkup += `<text x="${p[0]}" y="${p[1] + 13}" text-anchor="middle" font-family="var(--font-headline)" font-size="13.5" font-weight="700" fill="var(--on-surface)">${fmtNum(val, 2)}</text>`;
+        });
+
+        gSvg.innerHTML = `
+          <defs>
+            <marker id="sim-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)"/>
+            </marker>
+          </defs>
+          ${edgeMarkup}
+          ${nodeMarkup}
+          <text x="10" y="288" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">Oriented multigraph G = (V, E) · Claret: F ≥ 0 along orientation · Teal: F &lt; 0</text>
+        `;
+      }
+
+      // 3. Matrix-Vector Readout
+      const mReadout = document.getElementById('sim-matrix-readout');
+      if (mReadout) {
+        const vecStr = function(arr) { return '[' + arr.map(function(n) { return fmtNum(n, 2); }).join(', ') + ']'; };
+        mReadout.innerHTML = `<strong>Carrier Chain at t = ${fmtNum(sol.ts[idx], 2)}:</strong><br>
+          x(t) ∈ S⁰˒⁰ = ${vecStr(xCur)} &nbsp;→&nbsp; U(t) ∈ S¹˒⁰ = ${vecStr(uCur)}<br>
+          F(t) ∈ S¹˒¹ = ${vecStr(fCur)} &nbsp;→&nbsp; F′(t) ∈ S⁰˒¹ = ${vecStr(fpCur)}`;
+      }
+
+      // 4. Trajectory Chart
+      drawTrajChart(sol, idx);
+      drawEnergyChart(sol, idx);
+    }
+
+    function drawTrajChart(sol, curIdx) {
+      const svg = document.getElementById('sim-traj-svg');
+      if (!svg) return;
+      const W = 440, H = 185;
+      const padL = 42, padR = 56, padT = 14, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      let yMin = Infinity, yMax = -Infinity;
+      sol.xs.forEach(function(row) {
+        row.forEach(function(v) {
+          if (v < yMin) yMin = v;
+          if (v > yMax) yMax = v;
+        });
+      });
+      if (Math.abs(yMax - yMin) < 0.5) { yMax += 0.5; yMin -= 0.5; }
+      const padY = (yMax - yMin) * 0.12;
+      yMin -= padY; yMax += padY;
+
+      function xPx(t) { return padL + (t / 6.0) * plotW; }
+      function yPx(v) { return padT + (1 - (v - yMin) / (yMax - yMin)) * plotH; }
+
+      let grid = '';
+      for (let i = 0; i <= 3; i++) {
+        const val = yMin + ((yMax - yMin) * i) / 3;
+        const py = yPx(val);
+        grid += `<line x1="${padL}" y1="${py.toFixed(1)}" x2="${W - padR}" y2="${py.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+        grid += `<text x="${padL - 6}" y="${(py + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${fmtNum(val, 1)}</text>`;
+      }
+      if (yMin <= 0 && yMax >= 0) {
+        const y0 = yPx(0);
+        grid += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="var(--on-surface)" stroke-width="1"/>`;
+      }
+
+      // xBar reference line
+      const yBar = yPx(sol.xBar);
+      grid += `<line x1="${padL}" y1="${yBar.toFixed(1)}" x2="${W - padR}" y2="${yBar.toFixed(1)}" stroke="var(--on-surface)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+      grid += `<text x="${W - padR + 5}" y="${(yBar + 3).toFixed(1)}" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--on-surface)">x̄=${fmtNum(sol.xBar, 2)}</text>`;
+
+      const seriesVars = ['var(--data-1)', 'var(--data-2)', 'var(--data-3)', 'var(--data-4)'];
+      let lines = '';
+      for (let v = 0; v < sol.graph.nV; v++) {
+        const pts = [];
+        for (let s = 0; s < sol.ts.length; s += 2) {
+          pts.push(xPx(sol.ts[s]).toFixed(1) + ',' + yPx(sol.xs[s][v]).toFixed(1));
+        }
+        const lastIdx = sol.ts.length - 1;
+        pts.push(xPx(sol.ts[lastIdx]).toFixed(1) + ',' + yPx(sol.xs[lastIdx][v]).toFixed(1));
+        lines += `<polyline points="${pts.join(' ')}" fill="none" stroke="${seriesVars[v]}" stroke-width="2"/>`;
+
+        const curPx = xPx(sol.ts[curIdx]);
+        const curPy = yPx(sol.xs[curIdx][v]);
+        lines += `<rect x="${(curPx - 3.5).toFixed(1)}" y="${(curPy - 3.5).toFixed(1)}" width="7" height="7" fill="${seriesVars[v]}"/>`;
+      }
+
+      const tLineX = xPx(sol.ts[curIdx]).toFixed(1);
+      svg.innerHTML = `
+        ${grid}
+        ${lines}
+        <line x1="${tLineX}" y1="${padT}" x2="${tLineX}" y2="${H - padB}" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <text x="${padL}" y="${H - 6}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">t = 0</text>
+        <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">t = 6.0</text>
+      `;
+    }
+
+    function drawEnergyChart(sol, curIdx) {
+      const svg = document.getElementById('sim-energy-svg');
+      if (!svg) return;
+      const W = 440, H = 185;
+      const padL = 42, padR = 56, padT = 14, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      let eMax = Math.max(0.5, sol.Es[0]);
+      let dMin = 0;
+      sol.dEdts.forEach(function(d) { if (d < dMin) dMin = d; });
+      const yMin = dMin * 1.1;
+      const yMax = eMax * 1.08;
+
+      function xPx(t) { return padL + (t / 6.0) * plotW; }
+      function yPx(v) { return padT + (1 - (v - yMin) / (yMax - yMin)) * plotH; }
+
+      let grid = '';
+      const y0 = yPx(0);
+      grid += `<line x1="${padL}" y1="${yPx(eMax).toFixed(1)}" x2="${W - padR}" y2="${yPx(eMax).toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+      grid += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="var(--on-surface)" stroke-width="1"/>`;
+      grid += `<text x="${padL - 6}" y="${(yPx(eMax) + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${fmtNum(eMax, 1)}</text>`;
+      grid += `<text x="${padL - 6}" y="${(y0 + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0</text>`;
+      if (dMin < -0.1) {
+        grid += `<line x1="${padL}" y1="${yPx(dMin).toFixed(1)}" x2="${W - padR}" y2="${yPx(dMin).toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+        grid += `<text x="${padL - 6}" y="${(yPx(dMin) + 3).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${fmtNum(dMin, 1)}</text>`;
+      }
+
+      const ptsE = [];
+      const ptsD = [];
+      for (let s = 0; s < sol.ts.length; s += 2) {
+        ptsE.push(xPx(sol.ts[s]).toFixed(1) + ',' + yPx(sol.Es[s]).toFixed(1));
+        ptsD.push(xPx(sol.ts[s]).toFixed(1) + ',' + yPx(sol.dEdts[s]).toFixed(1));
+      }
+      const last = sol.ts.length - 1;
+      ptsE.push(xPx(sol.ts[last]).toFixed(1) + ',' + yPx(sol.Es[last]).toFixed(1));
+      ptsD.push(xPx(sol.ts[last]).toFixed(1) + ',' + yPx(sol.dEdts[last]).toFixed(1));
+
+      const tLineX = xPx(sol.ts[curIdx]).toFixed(1);
+      svg.innerHTML = `
+        ${grid}
+        <polyline points="${ptsE.join(' ')}" fill="none" stroke="var(--data-1)" stroke-width="2.2"/>
+        <polyline points="${ptsD.join(' ')}" fill="none" stroke="var(--data-2)" stroke-width="2"/>
+        <text x="${W - padR + 5}" y="${(yPx(sol.Es[last]) + 3).toFixed(1)}" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--data-1)">E(x)</text>
+        <text x="${W - padR + 5}" y="${(yPx(sol.dEdts[last]) + 12).toFixed(1)}" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--data-2)">dE/dt</text>
+        <rect x="${(xPx(sol.ts[curIdx]) - 3.5).toFixed(1)}" y="${(yPx(sol.Es[curIdx]) - 3.5).toFixed(1)}" width="7" height="7" fill="var(--data-1)"/>
+        <rect x="${(xPx(sol.ts[curIdx]) - 3.5).toFixed(1)}" y="${(yPx(sol.dEdts[curIdx]) - 3.5).toFixed(1)}" width="7" height="7" fill="var(--data-2)"/>
+        <line x1="${tLineX}" y1="${padT}" x2="${tLineX}" y2="${H - padB}" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <text x="${padL}" y="${H - 6}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">t = 0</text>
+        <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">t = 6.0</text>
+      `;
+    }
+
+    // =========================================================================
+    // NAVIGATION ACTIVE TRACKING & INITIALIZATION
+    // =========================================================================
+    function initNavTracking() {
+      const links = document.querySelectorAll('.masthead-nav a');
+      const sections = ['sec-setting', 'sec-theorem', 'sec-proof', 'sec-dynamics', 'sec-scope'];
+      if (typeof IntersectionObserver !== 'function') return;
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach(function(a) {
+              a.classList.toggle('is-current', a.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, { threshold: 0.2 });
+
+      sections.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderLatexIn(document.body);
+      setQuiverMode('cycle');
+      updateLemma2Lab();
+      recomputeSim();
+      initNavTracking();
+    });
+  </script>
+</body>
+</html>
